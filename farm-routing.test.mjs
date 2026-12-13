@@ -1,0 +1,16 @@
+import {acquireWithRoutes} from './farm-routing.js';
+import assert from 'node:assert/strict';
+const m=['active','unattended','offline'], rates=(a,b)=>Object.fromEntries(m.map(k=>[k,{a,b}]));
+const routes=[{id:'floor-1',rates:rates(10,0)},{id:'floor-2',rates:rates(0,10)},{id:'floor-3',rates:rates(6,6)}];
+const initial={elapsedHours:0,resources:{a:0,b:0},rates:rates(0,0),passiveRates:rates(0,0),farmId:null};
+const a={costs:{a:10,b:10},activeOnly:true,apply:s=>s};
+const r=acquireWithRoutes(initial,a,{active:24,unattended:0},routes);
+assert.equal(r.elapsedHours,10/6);assert.equal(r.resources.a,0);assert.equal(r.resources.b,0);
+const split=acquireWithRoutes(initial,a,{active:24,unattended:0},routes.slice(0,2));
+assert.equal(split.elapsedHours,2);assert.equal(split.lastFarms.length,2);
+assert.equal(split.lastFarms[0].floor!==split.lastFarms[1].floor,true);
+assert.equal(acquireWithRoutes(initial,a,{active:24,unattended:0},routes.slice(0,1)),null);
+const slow=acquireWithRoutes(initial,{...a,costs:{a:1}},{active:24,unattended:0},[{id:'slow',rates:rates(.1,0)}]);assert.equal(slow.elapsedHours,10);
+const offline={...initial,elapsedHours:0};
+const v=acquireWithRoutes(offline,a,{active:2,unattended:0,startHour:3},routes);assert.equal(v.elapsedHours,21+10/6);
+console.log('Farm routing tests passed');
