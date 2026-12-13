@@ -127,7 +127,7 @@ export function comparePlans(args){
   for(const step of path){
    const a=actions.find(x=>x.id===step.action),price=a.costs(s);
    s=transition(s,a,schedule);const r=s.rows.find(x=>x.id===a.id);
-   steps.push({name:r.name,level:r.level,elapsedHours:s.elapsedHours,damage:s.damage,costs:price,farms:s.lastFarms??[],productionFactor:s.farmRateFactor??1});
+   steps.push({name:r.name,group:r.group,level:r.level,elapsedHours:s.elapsedHours,damage:s.damage,costs:price,farms:s.lastFarms??[],productionFactor:s.farmRateFactor??1});
   }
   return {elapsedHours:s.elapsedHours,damage:s.damage,steps,reached:goal(s)};
  };
