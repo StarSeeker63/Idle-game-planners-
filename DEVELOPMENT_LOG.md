@@ -24,3 +24,9 @@ Repository: StarSeeker63/Idle-game-planners-, default branch main.
 
 ### Continuity
 Start from `index.html`, `PROJECT_BASELINE.md`, and this log. Do not restart the UI or claim that new schedule inputs already affect optimization.
+
+## 2026-12-12: Schedule-aware search integration
+
+- Actual phase-aware affordability and accrual now drive each search transition; startHour is position within a repeating active -> unattended -> offline cycle, default 0. Elapsed time advances phase. Whole cycles can be skipped. Costs may depend on state. Missing tracked balances/rates are rejected, not coerced to zero.
+- 15 deterministic synthetic test groups passed in JavaScript execution before commit (JSON clone shim for test runtime; fixtures are plain JSON data). Re-run with `node --experimental-default-type=module optimizer-core.test.mjs`. The comparison used the same engine transitions for positive marginal log-damage/hour greedy and beam search: 20 versus 9 hours (55% shorter). This is a toy scenario, not a game ETA or direct invocation of the legacy UI simulator.
+- Existing UI, artwork and formulas unchanged. The smoke-test panel uses the new engine automatically; legacy damage rankings remain separate. The contiguous-block order and purchases being allowed in any mode are explicit modeling assumptions, not verified game mechanics. Real save adapters, formula validation, purchase eligibility by mode, browser regression and broader benchmarking remain pending. Beam search is bounded, not proof of optimality.
