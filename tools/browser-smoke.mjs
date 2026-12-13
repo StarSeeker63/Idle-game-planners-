@@ -24,6 +24,22 @@ try{
  await page.getByRole('button',{name:'Use advanced configuration'}).click();
  await page.getByRole('button',{name:'Calculate plan'}).click();
  await page.getByText('Plan found and replayed.',{exact:false}).waitFor({timeout:30000});
+ await page.getByRole('button',{name:'Load fictional demo'}).click();
+ await page.locator('#goalKind').selectOption('obelisk');
+ assert.equal(await page.locator('#combatFields').isVisible(),true);
+ await page.locator('#target').fill('11');
+ for(const [id,value] of Object.entries({combatHP:100,combatArmor:50,combatReady:0,combatDuration:30,combatAttack:1,combatCooldown:1200,combatClock:1,combatCooldownClock:1}))await page.locator('#'+id).fill(String(value));
+ for(let i=0;i<4;i++){await page.locator('#combatChance'+i).fill('0');await page.locator('#combatMulti'+i).fill('1');}
+ await page.locator('#combatConvention').check();
+ await page.getByRole('button',{name:'Prepare relevant inputs'}).click();
+ for(const k of f.scenario.resourceScope)await page.locator('[id="wallet:'+k+'"]').fill('0');
+ for(const k of Object.keys(f.scenario.barCards))await page.locator('[id="card:'+k+'"]').fill('1');
+ for(const floor of f.scenario.accessibleFloors){await page.locator('[id="status:'+floor+'"]').selectOption('synthetic');await page.locator('[id="rate:'+floor+':active"]').fill('1000');}
+ await page.getByRole('button',{name:'Calculate plan'}).click();
+ await page.getByText('Plan found and replayed.',{exact:false}).waitFor({timeout:30000});
+ assert.match(await page.locator('#resultMetrics').innerText(),/Expected remaining HP\\s*0/);
+ assert.match(await page.locator('#steps tbody').innerText(),/fight/);
+ await page.locator('#combatHP').fill('200');assert.equal(await page.locator('#result').isHidden(),true);
  await page.setViewportSize({width:390,height:844});
  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
  await page.getByRole('button',{name:'Clear account'}).click();

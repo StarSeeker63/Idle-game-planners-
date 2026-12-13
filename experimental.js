@@ -3,6 +3,7 @@ import {importAccount} from './account-import.js';
 import {economyCatalog} from './economy-ledger.js';
 import {auditObservation} from './observation-model.js';
 import {applyObservationToConfig} from './calibration-config.js';
+import {simpleCombatConfig} from './simple-combat-config.js';
 const $=id=>document.getElementById(id);
 const el=(tag,text)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=String(text);return n};
 let raw=null,account=null,worker=null,request=0,advancedConfig=null,simpleScope=[],simpleFloors=[];
@@ -15,9 +16,19 @@ function metrics(node,items){node.replaceChildren();for(const [label,value] of i
 function invalidate(){if(worker){worker.terminate();worker=null;request++}$('run').disabled=false;$('cancel').disabled=true;$('result').hidden=true}
 function resetSimple(){simpleScope=[];simpleFloors=[];$('simpleInputs').hidden=true;$('walletInputs').replaceChildren();$('rateInputs').replaceChildren()}
 function clearObservation(){set('obsFloor','');set('obsMode','active');set('obsTolerance','');set('obsData','');$('obsFile').value='';$('obsResult').hidden=true;$('obsResult').textContent='';$('obsStatus').textContent='';}
+const combatNumberIds=['combatHP','combatArmor','combatReady','combatDuration','combatAttack','combatCooldown','combatClock','combatCooldownClock',...Array.from({length:4},(_,i)=>['combatChance'+i,'combatMulti'+i]).flat()];
+function resetCombat(stats={}){
+ for(const id of combatNumberIds)set(id,'');
+ for(const [i,tier] of ['','super_','ultra_','omega_'].entries()){
+  const chance=stats['pickaxe_'+tier+'crit_chance'],multi=stats['pickaxe_'+tier+'crit_damage'];
+  if(typeof chance==='number'&&Number.isFinite(chance)&&chance>=0)set('combatChance'+i,chance);
+  if(typeof multi==='number'&&Number.isFinite(multi)&&multi>=1)set('combatMulti'+i,multi);
+ }
+ $('combatCap').checked=false;$('combatConvention').checked=false;
+}
 function renderAccount(data){
  clearObservation();invalidate();resetSimple();advancedConfig=null;set('config','');$('configStatus').textContent='';
- account=importAccount(data);raw=account.raw;
+ account=importAccount(data);raw=account.raw;resetCombat(raw.stats);
  $('accountStatus').textContent='Loaded '+(account.version??'unknown version')+' · '+account.versionStatus;
  $('coverage').hidden=false;const s=account.summary;
  metrics($('coverageMetrics'),[['Stat fields',s.fields],['Interpreted fields',s.interpretedFields],['Array slots',s.arraySlots],['Mapped array slots',s.mappedArraySlots]]);
@@ -27,10 +38,10 @@ function renderAccount(data){
  $('candidate').checked=false;set('goalKind','workshop');updateGoal();updateSchedule();
  stateText('Account loaded. Configure only the relevant scope, or load an advanced config.');
 }
-function updateGoal(){$('resourceField').hidden=$('goalKind').value!=='resource'}
+function updateGoal(){$('resourceField').hidden=$('goalKind').value!=='resource';$('combatFields').hidden=$('goalKind').value!=='obelisk'}
 function updateSchedule(){const a=Number($('active').value),u=Number($('unattended').value);$('offlineText').textContent=$('active').value!==''&&$('unattended').value!==''&&a+u<=24?'Offline hours/day: '+fmt(24-a-u):'Specify a valid schedule totaling at most 24 online hours.'}
 for(const r of economyCatalog.resources){const o=el('option',r.id);o.value=r.id;$('goalResource').append(o)}
-$('goalKind').onchange=()=>{updateGoal();resetSimple();advancedConfig=null;invalidate()};
+$('goalKind').onchange=()=>{updateGoal();if($('goalKind').value==='obelisk')set('target','');resetSimple();advancedConfig=null;invalidate()};
 for(const id of ['active','unattended'])$(id).oninput=updateSchedule;
 function floorList(){
  const highest=num('highest',{integer:true,min:1,max:132}),start=num('floor',{integer:true,min:1,max:highest});
@@ -46,7 +57,7 @@ function prepareInputs(prefill=null){
  if(!account)throw Error('Load an account first');
  advancedConfig=null;invalidate();
  const fs=floorList(),g=goal();
- if(['obelisk','contracts'].includes(g.kind))throw Error('This goal requires advanced config');
+ if(g.kind==='contracts')throw Error('This goal requires advanced config');
  const keys=new Set();
  for(const floor of fs){const f=economyCatalog.floors.find(x=>x.id===floor);for(const k of Object.keys(f.shares))keys.add(k)}
  if(g.kind==='workshop'||g.kind==='damage'||$('workshopUnlocked').value==='yes')for(const n of ['Topaz','Obsidian','Demonite']){keys.add(n+'.ore');keys.add(n+'.bar')}
@@ -90,7 +101,8 @@ function simpleConfig(replacement=null){
  }
  const priceVariant=$('priceVariant').value,craftRounding=$('craftRounding').value;if(!priceVariant||!craftRounding)throw Error('Choose explicit rounding variants');
  const initialOfflineGameHours=startHour>=active+unattended?num('offlineUsed'):0;
- return {accountOptions:{highestFloor:num('highest',{min:1,max:132,integer:true}),balances},scenario:{allowCandidate:$('candidate').checked,resourceScope:simpleScope,schedule:{active,unattended,startHour},initialOfflineGameHours,founder:bool('founder'),transmuterEnabled:false,mineWhileCrafting:false,secondsPerPaidCraft:num('craftSeconds'),floorSwitchSeconds:num('switchSeconds'),purchaseSeconds:num('buySeconds'),workshopUnlocked:bool('workshopUnlocked'),priceVariant,craftRounding,accessibleFloors:fs,floor:num('floor',{integer:true,min:1,max:132}),barCards,equalExpectedOreYield:true,profiles},goal:g};
+ const combat=g.kind==='obelisk'?simpleCombatConfig({level:g.target,remainingHealth:num('combatHP'),effectiveArmor:num('combatArmor'),readySeconds:num('combatReady'),fightSeconds:num('combatDuration'),attacksPerFightSecond:num('combatAttack'),cooldownSeconds:num('combatCooldown'),fightSecondsPerRealSecond:num('combatClock'),cooldownSecondsPerRealSecond:num('combatCooldownClock'),chances:Array.from({length:4},(_,i)=>num('combatChance'+i)),multipliers:Array.from({length:4},(_,i)=>num('combatMulti'+i,{min:1})),capOver100:$('combatCap').checked,confirmConvention:$('combatConvention').checked}):null;
+ return {accountOptions:{highestFloor:num('highest',{min:1,max:132,integer:true}),balances},scenario:{allowCandidate:$('candidate').checked,resourceScope:simpleScope,schedule:{active,unattended,startHour},initialOfflineGameHours,founder:bool('founder'),transmuterEnabled:false,mineWhileCrafting:false,secondsPerPaidCraft:num('craftSeconds'),floorSwitchSeconds:num('switchSeconds'),purchaseSeconds:num('buySeconds'),workshopUnlocked:bool('workshopUnlocked'),priceVariant,craftRounding,accessibleFloors:fs,floor:num('floor',{integer:true,min:1,max:132}),barCards,equalExpectedOreYield:true,profiles,...(combat?{combat}:{})},goal:g};
 }
 function applyDemo(){
  const f=prototypeFixture();renderAccount(f.exportData);
@@ -99,9 +111,9 @@ function applyDemo(){
  prepareInputs(f);updateSchedule();stateText('Fictional example ready. All production rates and action timing are synthetic.');
 }
 $('demo').onclick=()=>{try{applyDemo()}catch(e){stateText(e.message)}};
-$('clear').onclick=()=>{clearObservation();invalidate();raw=null;account=null;advancedConfig=null;resetSimple();$('coverage').hidden=true;$('accountStatus').textContent='No account loaded.';set('config','');$('configStatus').textContent='';$('exportFile').value='';$('configFile').value='';for(const id of ['highest','floor','floors','target','active','unattended','startHour','founder','transmuter','offlineUsed','workshopUnlocked','priceVariant','craftRounding','craftSeconds','switchSeconds','buySeconds'])set(id,'');$('candidate').checked=false;updateSchedule();stateText('Account cleared.')};
+$('clear').onclick=()=>{clearObservation();invalidate();raw=null;account=null;advancedConfig=null;resetSimple();resetCombat();set('goalKind','workshop');updateGoal();$('coverage').hidden=true;$('accountStatus').textContent='No account loaded.';set('config','');$('configStatus').textContent='';$('exportFile').value='';$('configFile').value='';for(const id of ['highest','floor','floors','target','active','unattended','startHour','founder','transmuter','offlineUsed','workshopUnlocked','priceVariant','craftRounding','craftSeconds','switchSeconds','buySeconds'])set(id,'');$('candidate').checked=false;updateSchedule();stateText('Account cleared.')};
 $('exportFile').onchange=async()=>{try{const file=$('exportFile').files[0];if(file){if(file.size>10_000_000)throw Error('Export exceeds 10 MB');renderAccount(JSON.parse(await file.text()))}}catch(e){stateText('Import failed: '+e.message)}};
-$('configFile').onchange=async()=>{try{const file=$('configFile').files[0];if(file){if(file.size>10_000_000)throw Error('Config exceeds 10 MB');set('config',await file.text());$('configStatus').textContent='Review and use configuration.'}}catch(e){stateText(e.message)}};
+$('configFile').onchange=async()=>{try{const file=$('configFile').files[0];if(file){if(file.size>10_000_000)throw Error('Config exceeds 10 MB');invalidate();advancedConfig=null;set('config',await file.text());$('configStatus').textContent='Review and use configuration.'}}catch(e){stateText(e.message)}};
 $('useConfig').onclick=()=>{try{const c=JSON.parse($('config').value);if(!c.accountOptions||!c.scenario||!c.goal)throw Error('Config must contain accountOptions, scenario and goal');invalidate();advancedConfig=c;$('configStatus').textContent='Advanced config selected; it overrides simple setup. Search budget below still applies.';stateText('Advanced configuration ready.')}catch(e){stateText(e.message)}};
 $('build').onclick=()=>{try{prepareInputs();stateText('Enter only the balances, rates and card multipliers in this scope.')}catch(e){stateText(e.message)}};
 $('cancel').onclick=()=>{invalidate();stateText('Search cancelled.')};
@@ -129,14 +141,14 @@ $('obsApply').onclick=()=>{
   if(!account)throw Error('Load an account first');
   const observation=JSON.parse($('obsData').value),config=advancedConfig??simpleConfig({floor:observation.floor,mode:observation.mode});
   const result=applyObservationToConfig(config,observation,{version:account.version,shareTolerance:config.scenario.support?undefined:num('obsTolerance',{max:1})});
-  invalidate();set('config',JSON.stringify(result.config,null,2));$('advanced').open=true;
+  invalidate();advancedConfig=null;set('config',JSON.stringify(result.config,null,2));$('advanced').open=true;
   $('configStatus').textContent='Calibrated configuration prepared; review and select Use advanced configuration.';
   observationMessage('Calibrated configuration prepared. It is not active until you select Use advanced configuration.',result.profile);
  }catch(e){observationMessage(e.message)}
 };
 function renderResult(r){
  $('result').hidden=false;const best=r.best,search=r.search;
- metrics($('resultMetrics'),[['Status',r.status],['Best real hours',fmt(best?.elapsedHours)],['Greedy real hours',fmt(search?.greedy?.elapsedHours)],['Final damage',fmt(best?.finalDamage)]]);
+ metrics($('resultMetrics'),[['Status',r.status],['Best real hours',fmt(best?.elapsedHours)],['Greedy real hours',fmt(search?.greedy?.elapsedHours)],['Final damage',fmt(best?.finalDamage)],...(best?.finalCombat?[['Expected remaining HP',fmt(best.finalCombat.remainingHealth)]]:[])]);
  $('resultEvidence').textContent=best?'Candidate model: '+(r.evidence?.limitations??[]).join('; '):[...(r.readiness?.missing??[]),...(r.readiness?.warnings??[])].join('; ')||'No supported goal-reaching path found within this search.';
  const tbody=$('steps').querySelector('tbody');tbody.replaceChildren();for(const s of best?.steps??[]){const tr=el('tr');
   for(const v of [s.command.type+(s.command.id?' '+s.command.id:s.command.recipe?' '+s.command.recipe:'')+' — '+(s.reason??''),fmt(s.durationHours)+' h',String(s.floorBefore)+' → '+String(s.floorAfter),Object.entries(s.changes).map(([k,v])=>(v>0?'+':'')+fmt(v)+' '+k).join('; ')||'—',fmt(s.pickaxeDamageBefore)+' → '+fmt(s.pickaxeDamageAfter)])tr.append(el('td',v));tbody.append(tr)}
@@ -154,3 +166,14 @@ $('run').onclick=()=>{
  }catch(e){stateText(e.message)}
 };
 updateGoal();updateSchedule();
+
+// Invalidate displayed and in-flight plans on any change to planning inputs.
+// Editing a selected advanced configuration requires explicit reactivation.
+$('scenarioPanel').addEventListener('input',e=>{
+ const id=e.target.id;if(!id||e.target.type==='file')return;
+ const wasAdvanced=advancedConfig!==null;advancedConfig=null;invalidate();
+ if(['highest','floor','floors','goalResource','goalKind','workshopUnlocked'].includes(id))resetSimple();
+ if(wasAdvanced){$('configStatus').textContent='Configuration changed. Review and select Use advanced configuration again, or use simple setup.';}
+ stateText('Inputs changed. Calculate a new plan.');
+});
+for(const id of ['depth','width','horizon','budget'])$(id).addEventListener('input',()=>{invalidate();stateText('Search settings changed. Calculate a new plan.');});
