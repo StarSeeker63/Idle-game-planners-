@@ -308,9 +308,9 @@ function saveEconomy(){try{localStorage.setItem(economyKey,JSON.stringify(Object
 function optNum(id){const v=num($(id).value);return finite(v)?v:undefined;}
 function parseEfficiency(){const out={};for(const e of $('floorEfficiencies').value.split(',').map(x=>x.trim()).filter(Boolean)){const [a,b,...rest]=e.split(':').map(x=>x.trim());if(rest.length||!Number.isInteger(Number(a))||Number(a)<1||Number(a)>132||!b||!(Number(b)>=0&&Number(b)<=1))throw Error('Invalid floor override '+e);out[Number(a)]=Number(b);}return out;}
 function parseCards(){const out={};for(const e of $('cardCorrections').value.split(',').map(x=>x.trim()).filter(Boolean)){const [a,b,c,...rest]=e.split(':').map(x=>x.trim());if(rest.length||!oreCatalog.some(x=>x.name===a)||!b||!c||!(Number(b)>=1&&Number(c)>=1))throw Error('Invalid card correction '+e);out[a]={ore:Number(b),bar:Number(c)};}return out;}
-function autoScenarios(){
+function autoScenarios(includePotential=false){
  if(!$('capClear').checked)throw Error('Confirm maximum clear-speed estimate or supply a floor clearing model. No timed run is required.');
- const stats=state.stats,opts={highestFloor:optNum('highestFloor'),goldenFloorMultiplier:optNum('goldFloorMulti'),defaultEfficiency:1,efficiencies:parseEfficiency(),cards:parseCards(),ignoreUnknownCards:$('ignoreCards').checked,voidMode:$('voidMode').value==='on',world3Factor:num($('world3Factor').value),world4Factor:optNum('world4Factor'),allowCandidate:$('acceptSearchModel').checked};
+ const stats=state.stats,opts={highestFloor:optNum('highestFloor'),goldenFloorMultiplier:optNum('goldFloorMulti'),defaultEfficiency:1,efficiencies:parseEfficiency(),cards:parseCards(),ignoreUnknownCards:$('ignoreCards').checked,voidMode:$('voidMode').value==='on',world3Factor:num($('world3Factor').value),world4Factor:optNum('world4Factor'),allowCandidate:$('acceptSearchModel').checked,includePotential};
  return buildFloorScenarios(stats,opts);
 }
 function getObjective(){return obeliskObjective(state.stats,{level:optNum('nextObelisk'),remainingHealth:optNum('remainingHp'),armorOverride:optNum('effectiveArmor')});}
@@ -332,12 +332,21 @@ for(const x of oreCatalog){const o=document.createElement('option');o.value=x.na
 $('autoMaterial').value='Runite';
 $('runAutoProduction').onclick=()=>{
  const out=$('autoProductionResult');out.textContent='';
- try{const r=autoScenarios(),name=$('autoMaterial').value,key=name+' bars',list=r.scenarios.filter(s=>(s.barRates[key]??0)>0).sort((a,b)=>b.barRates[key]-a.barRates[key]);
- addLine(out,'p',r.highestFloor+' accessible floors · '+r.unreached.length+' more floors in unlocked worlds (push time unknown).');
- if(!list.length){addLine(out,'p','No accessible floor produces this material under the selected assumptions.');return;}
- const table=document.createElement('table');out.append(table);const head=table.createTHead().insertRow();for(const k of ['Floor','Ore/hr','Bar equivalents/hr'])addLine(head,'th',k);
- const body=table.createTBody();for(const s of list){const tr=body.insertRow();for(const v of [String(s.floor),fmt(s.oreRates[name]),fmt(s.barRates[key])])addLine(tr,'td',v);}
- addLine(out,'small','Capped-speed estimate unless overridden. Bar equivalents assume subsequent active crafting; no timed run or exact bomb/fuel model. Slow positive rates are retained.');
+ try{const r=autoScenarios(),name=$('autoMaterial').value,key=name+' bars';
+ let potential=[],potentialError='';
+ try{potential=autoScenarios(true).potentialScenarios;}catch(e){potentialError=e.message;}
+ const list=r.scenarios.filter(s=>(s.barRates[key]??0)>0).sort((a,b)=>b.barRates[key]-a.barRates[key]);
+ const candidates=potential.filter(s=>(s.barRates[key]??0)>0).sort((a,b)=>b.barRates[key]-a.barRates[key]);
+ addLine(out,'p',r.highestFloor+' accessible floors · '+r.unreached.length+' unreached floors in unlocked worlds.');
+ function floorTable(title,items,locked){
+  addLine(out,'h3',title);
+  if(!items.length){addLine(out,'p','No modeled positive production for '+name+'.');return;}
+  const table=document.createElement('table');out.append(table);const head=table.createTHead().insertRow();for(const k of ['Floor','Ore/hr','Bar equivalents/hr'])addLine(head,'th',k);
+  const body=table.createTBody();for(const s of items){const tr=body.insertRow();for(const v of [String(s.floor)+(locked?' (unreached)':''),fmt(s.oreRates[name]),fmt(s.barRates[key])])addLine(tr,'td',v);}
+ }
+ floorTable('Farm now',list,false);
+ if(r.unreached.length){if(potentialError)addLine(out,'p','Future floor estimates unavailable: '+potentialError);else floorTable('Potential floors to push toward',candidates,true);}
+ addLine(out,'small','Capped-speed estimates unless overridden. No unreachable floor enters the purchase plan without push-time data. Slow positive rates remain candidates. Bar equivalents assume subsequent active crafting; bomb/fuel effects are incomplete.');
  }catch(e){addLine(out,'p',e.message);}
 };
 $('autoMaterial').onchange=()=>$('runAutoProduction').click();
