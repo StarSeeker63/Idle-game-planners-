@@ -82,7 +82,7 @@ export function createSliceSimulator(input){
  const passive=c.passive===undefined?null:createPassiveEngine(c.passive);
  const veins=c.veins===undefined?null:createVeinModel(c.veins,possibleFloors);
  if(veins){for(const id of veins.resourceIds){if(!resourceIds.includes(id))throw Error('Missing tracked vein currency '+id);if(support){for(const rows of Object.values(c.jointProfiles??{}))for(const r of rows)if(r.prePenaltyRates?.[id]!==0)throw Error('Joint profile must explicitly exclude natural vein income '+id);}else for(const m of modes.filter(m=>schedule[m]>0))if(c.currencyRates?.[m]?.[id]!==0)throw Error('External currency rate must explicitly exclude natural vein income '+id);}}
- const stars=c.stars===undefined?null:createStarModel(c.stars,possibleFloors);
+ const stars=c.stars===undefined?null:createStarModel(c.stars,c.accessibleFloors);
  if(stars){
   for(const id of stars.resourceIds)if(!resourceIds.includes(id))throw Error('Missing tracked star currency '+id);
   for(const id of starResourceIds.filter(k=>resourceIds.includes(k))){
