@@ -86,7 +86,8 @@ export function prepareAccountSimulation(account,scenario){
  if(level===null||bonus===null||p.damage===null)throw Error('Missing imported Workshop stats');
  const ids=scenario.resourceScope;if(!Array.isArray(ids)||!ids.length)throw Error('Explicit tracked resource scope required');
  const balances=Object.fromEntries(ids.map(k=>[k,a.wallet[k]??null]));
- if(scenario.support){for(const [resource,key] of [['Gems','gems'],['Coal','coal'],['Fuel','fuelItems']]){const known=a.wallet[resource];if(known!==null&&scenario.support.generator?.[key]!==known)throw Error('Support balance conflicts with imported wallet '+resource);}}
+ if(scenario.support){for(const [id,x] of Object.entries(scenario.support.suitPurchases??{})){const d=a.drones[id];if(d?.owned===false||d?.level!=null&&d.level!==x.level)throw Error('Suit purchase conflicts with imported ownership or level '+id);}
+  for(const [resource,key] of [['Gems','gems'],['Coal','coal'],['Fuel','fuelItems']]){const known=a.wallet[resource];if(known!==null&&scenario.support.generator?.[key]!==known)throw Error('Support balance conflicts with imported wallet '+resource);}}
  if(scenario.regular){for(const id of ['regular.damage.1','regular.damage.2']){const level=a.upgrades[id]?.level;if(level!==null&&level!==undefined&&scenario.regular.levels?.[id]!==level)throw Error('Regular level conflicts with export '+id);}
   // Effective cap bonus and XP remain explicit until verified from export fields.
  }

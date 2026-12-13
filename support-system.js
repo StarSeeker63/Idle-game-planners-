@@ -87,12 +87,17 @@ export function createSupportClock(input){
  n(g.coalPerGameHour,'coal rate');for(const m of modes)bool(g.runs?.[m],'generator mode '+m);
  const automatic=Object.values(bombDefs).some(b=>Object.values(b.autoPerGameHour).some(v=>v>0));
  if(automatic&&c.cherryCharges!==0)throw Error('Automatic Cherry consumption not modeled');
+ const suitPurchases=c.suitPurchases??{};
+ if(Object.keys(suitPurchases).some(id=>id!=='midas'))throw Error('Unsupported executable suit upgrade');
+ for(const [id,x] of Object.entries(suitPurchases)){if(!Object.hasOwn(droneDefs,id)||x.priceVariant!=='source-table'||x.effectVariant!=='prose-per-level')throw Error('Explicit unlocked Midas price/effect variant required');
+  integer(x.level,'suit level');integer(x.cap,'suit cap');n(x.buySeconds,'suit purchase seconds');quoteDroneSuitUpgrade(id,x.level,x.cap);
+ }
  const owned=new WeakSet();
  function state(s){for(const [id,v] of Object.entries(s.charges)){n(v,'charges '+id);if(v>bombDefs[id].capacity)throw Error('Charge overflow')}
   for(const d of Object.values(s.drones))n(d.fuelSeconds,'fuel');n(s.coal,'coal');n(s.gems,'gems');integer(s.fuelItems,'fuel items');n(s.cherryCharges,'cherry charges');
   const x=freeze(s);owned.add(x);return x}
  const check=s=>{if(!owned.has(s))throw Error('Foreign support state')};
- const initial=state({charges:Object.fromEntries(Object.entries(bombDefs).map(([id,b])=>[id,b.charges])),drones:Object.fromEntries(Object.entries(droneDefs).map(([id,d])=>[id,{equipped:d.equipped,fuelSeconds:d.fuelSeconds,grade:d.grade}])),coal,gems:n(g.gems,'gems'),fuelItems:integer(g.fuelItems,'fuel items'),cherryCharges:n(c.cherryCharges,'cherry charges')});
+ const initial=state({charges:Object.fromEntries(Object.entries(bombDefs).map(([id,b])=>[id,b.charges])),drones:Object.fromEntries(Object.entries(droneDefs).map(([id,d])=>[id,{equipped:d.equipped,fuelSeconds:d.fuelSeconds,grade:d.grade}])),coal,gems:n(g.gems,'gems'),fuelItems:integer(g.fuelItems,'fuel items'),cherryCharges:n(c.cherryCharges,'cherry charges'),...(Object.keys(suitPurchases).length?{suitLevels:Object.fromEntries(Object.entries(suitPurchases).map(([id,x])=>[id,x.level]))}:{})});
  const reduced=bool(g.hephaestusDiscount,'Hephaestus discount'),fuelCost= reduced?40:50;
  function plan(s,mode,floor,{deploy=true,eligible=true}={}){
   check(s);if(!modes.includes(mode))throw Error('Unknown mode');
@@ -118,7 +123,7 @@ export function createSupportClock(input){
   const coalRate=eligible&&gen&&g.runs[mode]&&s.coal<coalCap?g.coalPerGameHour:0;
   if(coalRate)events.push({kind:'coal-capacity',hours:(coalCap-s.coal)/coalRate});
   const until=Math.min(Infinity,...events.map(e=>e.hours));
-  return {rates,fireRates,fuelRates,coalRate,equipped:equipped.sort(),powered:powered.sort(),until,events:events.filter(e=>e.hours===until)};
+  return {rates,fireRates,fuelRates,coalRate,equipped:equipped.sort(),powered:powered.sort(),...(s.suitLevels?{suitLevels:{...s.suitLevels}}:{}),until,events:events.filter(e=>e.hours===until)};
  }
  function advance(s,mode,floor,hours,options={}){
   const p=plan(s,mode,floor,options);n(hours,'game hours');if(hours>p.until&&!eq(hours,p.until))throw Error('Advance crosses support event');
@@ -155,7 +160,9 @@ export function createSupportClock(input){
   if(id==='battery'&&Object.values(extraCharges).reduce((a,b)=>a+b,0)!==2)throw Error('Battery outcome must distribute two charges');
   return {state:state({...s,charges,cherryCharges:s.cherryCharges+cherryAward-(payment==='cherry'?1:0)}),lost};
  }
- return Object.freeze({initial,plan,advance,equip,makeFuel,refuel,recordFire,actionInfo:Object.freeze({slots,fuelCosts:Object.freeze({Coal:fuelCost,Gems:5})}),evidence:'fluid expected charges; fixed grades; explicit firing/mode choices; no mark/targeting physics'});
+ function suitQuotes(s){check(s);return Object.entries(suitPurchases).flatMap(([id,d])=>{const q=quoteDroneSuitUpgrade(id,s.suitLevels[id],d.cap);return q?[{id,level:q.level,costs:{'Drone points':q.dronePoints},seconds:d.buySeconds,rawEffect:q.rawEffect,effect:q.effect,status:q.status}]:[]})}
+ function buySuit(s,id){check(s);const q=suitQuotes(s).find(x=>x.id===id);if(!q)throw Error('Suit upgrade locked or capped');return state({...s,suitLevels:{...s.suitLevels,[id]:q.level}})}
+ return Object.freeze({initial,plan,advance,equip,makeFuel,refuel,recordFire,suitQuotes,buySuit,actionInfo:Object.freeze({slots,fuelCosts:Object.freeze({Coal:fuelCost,Gems:5})}),evidence:'fluid expected charges; fixed grades; explicit firing/mode choices; no mark/targeting physics'});
 }
 
 // Drones rev35036 and Drones/Costs rev32835; Module:CostTable rev30599
