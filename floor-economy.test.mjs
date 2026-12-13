@@ -1,0 +1,17 @@
+import {floorCatalog,oreCatalog,portalShares,buildFloorScenarios} from './floor-economy.js';
+import assert from 'node:assert/strict';
+assert.equal(floorCatalog.length,132);assert.equal(oreCatalog.length,86);
+assert.equal(floorCatalog[8].ores[0].id,5);assert.equal(floorCatalog[8].ores[0].share,.8);
+assert.equal(floorCatalog[41].world,1);assert.equal(floorCatalog[42].world,2);assert.equal(floorCatalog[72].world,3);assert.equal(floorCatalog[102].world,4);
+const ps={void_portal_chance:100,void_portal_base_multi:1,void_portal_multi:2,golden_void_portal_chance:0,golden_void_portal_multi:5,rainbow_void_portal_chance:0,rainbow_void_portal_multi:5,galactic_void_portal_chance:0,galactic_void_portal_multi:5};
+assert.equal(portalShares([{id:2,share:1}],ps,true)[1],1);
+assert.equal(portalShares([{id:2,share:1}],ps,true)[2],1);
+assert.equal(portalShares([{id:2,share:1}],ps,false)[1],undefined);
+const s={current_floor:9,worlds_unlocked:1,game_speed_multi:1,ores_per_screen:10,ore_income_multi:1,multi_rock_chance:0,golden_floor_chance:0,golden_floor_multi:5,rainbow_floor_chance:0,rainbow_floor_multi:50,galactic_floor_chance:0,galactic_floor_multi:10,prismatic_floor_chance:0,prismatic_floor_multi:2,golden_ore_chance:0,golden_ore_multi:5,rainbow_ore_chance:0,rainbow_ore_multi:3,bar_craft_cost_multi:1,free_craft_chance:0,bar_output_multi:1,double_craft_chance:0,triple_craft_chance:0,craft_5x_chance:0,craft_10x_chance:0,craft_20x_chance:0,craft_100x_chance:0};
+const opts={highestFloor:10,defaultEfficiency:1,ignoreUnknownCards:true,allowCandidate:true};
+const r=buildFloorScenarios(s,opts);
+assert.equal(r.scenarios.length,10);assert.equal(r.unreached.length,32);assert.equal(r.scenarios[8].oreRates.Runite,23040);assert.equal(r.scenarios[8].barRates['Runite bars'],2560);assert.equal(r.scenarios[8].barRates['Tin bars'],undefined);
+assert.equal(buildFloorScenarios(s,{...opts,efficiencies:{9:.00001}}).scenarios[8].barRates['Runite bars']>0,true);
+assert.throws(()=>buildFloorScenarios(s,{...opts,highestFloor:8}));
+assert.throws(()=>buildFloorScenarios(s,{...opts,ignoreUnknownCards:false}));
+console.log('Floor economy tests passed');
