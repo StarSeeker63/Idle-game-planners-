@@ -88,6 +88,8 @@ export function prepareAccountSimulation(account,scenario){
  const balances=Object.fromEntries(ids.map(k=>[k,a.wallet[k]??null]));
  if(scenario.support){for(const [id,x] of Object.entries(scenario.support.suitPurchases??{})){const d=a.drones[id];if(d?.owned===false||d?.level!=null&&d.level!==x.level)throw Error('Suit purchase conflicts with imported ownership or level '+id);}
   for(const [resource,key] of [['Gems','gems'],['Coal','coal'],['Fuel','fuelItems']]){const known=a.wallet[resource];if(known!==null&&scenario.support.generator?.[key]!==known)throw Error('Support balance conflicts with imported wallet '+resource);}}
+ if(scenario.gemUpgrades){for(const [id,x] of Object.entries(scenario.gemUpgrades.upgrades??{})){const slot={pickaxe:0,freebieCap:2,oreSell:5}[id];if(slot!==undefined){const l=at(s,'gem_upgrades_array',slot);if(l!==null&&l!==x.level)throw Error('Gem level conflicts with export '+id);}}}
+ if(scenario.conversions?.sell){const multiplier=read(s,'ore_sell_price_multi');if(multiplier!==null&&multiplier!==scenario.conversions.sell.multiplier)throw Error('Ore sell multiplier conflicts with export');}
  if(scenario.regular){for(const id of ['regular.damage.1','regular.damage.2']){const level=a.upgrades[id]?.level;if(level!==null&&level!==undefined&&scenario.regular.levels?.[id]!==level)throw Error('Regular level conflicts with export '+id);}
   // Effective cap bonus and XP remain explicit until verified from export fields.
  }

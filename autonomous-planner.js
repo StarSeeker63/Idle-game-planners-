@@ -38,8 +38,30 @@ export function discoverActions(sim,s,goal,{remainingHours=720,reserves={},allow
  for(const q of info.contractQuotes??[]){if(fit(q.seconds)&&affordable(q.costs))add('contract-upgrade:'+q.id,[{type:'buyContractUpgrade',id:q.id}],'Reinvest points in '+q.effect);demand('contract-upgrade:'+q.id,q.costs);}
  for(const q of info.regularQuotes??[]){if(fit(q.seconds)&&affordable(q.costs))add('regular:'+q.id,[{type:'buyRegular',id:q.id}],'Improve regular damage pool');demand('regular:'+q.id,q.costs);}
  for(const reason of info.regularBlockers??[])blocked.push(reason);
+ for(const q of info.gemQuotes??[]){if(fit(q.seconds)&&affordable(q.costs))add('gem:'+q.id,[{type:'buyGem',id:q.id}],'Invest Gems in '+q.effect);demand('gem:'+q.id,q.costs);}
  if(allowSupport)for(const q of info.suitQuotes??[]){if(fit(q.seconds)&&affordable(q.costs))add('suit:'+q.id,[{type:'buyDroneSuit',id:q.id}],'Invest Drone points in '+q.effect);demand('suit:'+q.id,q.costs);}
  if(allowSupport&&info.support&&info.supportActions&&s.support.fuelItems<1)demand('makeFuel',info.supportActions.fuelCosts);
+ // Back-chain needed Drone points into Gold, then needed Gold into ore.
+ // Each conversion has an explicit price and active action cost.
+ if(info.conversion?.dronePoints)for(const d of [...demands]){
+  const v=d.costs['Drone points'];if(!valid(v)||!valid(wallet['Drone points'])||enough(wallet['Drone points'],v))continue;
+  const count=Math.ceil(v-wallet['Drone points']);if(!Number.isSafeInteger(count))continue;
+  const q=sim.quoteDronePoints(s,count);
+  if(fit(q.seconds)&&affordable(q.costs))add('points:'+count,[{type:'buyDronePoints',count}],'Buy Drone points needed for '+d.id);
+  demand('points:'+d.id,q.costs);
+ }
+ if(info.conversion?.sell)for(const d of [...demands]){
+  const v=d.costs.Gold;if(!valid(v)||!valid(wallet.Gold)||enough(wallet.Gold,v))continue;
+  const deficit=v-wallet.Gold,amount=info.conversion.sell.rounding==='floor-batch'?Math.ceil(deficit):deficit;
+  for(const [ore,unit] of Object.entries(info.conversion.sell.unitPrices)){
+   const available=spendable(ore);if(!(unit>0)||available===null)continue;
+   const want=Math.ceil(amount/unit);
+   if(!Number.isSafeInteger(want)||want<=0)continue;
+   const count=Math.min(want,Math.floor(available));
+   if(count>0&&fit(info.conversion.sell.seconds)&&(info.conversion.sell.rounding==='raw-expected'||Math.floor(count*unit)>0))add('sell:'+ore+':'+count,[{type:'sellOre',ore,count}],'Sell ore for '+d.id);
+   target(ore,want+(reserves[ore]??0));
+  }
+ }
  // Keep every purchase's requirements separate. A cheap intermediate purchase
  // must not inherit the target of a more expensive competing purchase.
  for(const {id,costs} of demands){

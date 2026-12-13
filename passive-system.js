@@ -16,11 +16,11 @@ export function createPassiveEngine(input){
  if(offlineChests&&!['game-hour','real-hour'].includes(clock))throw Error('Explicit offline chest clock required');
  const owned=new WeakSet(),state=x=>{const s=Object.freeze(x);owned.add(s);return s};
  const check=s=>{if(!owned.has(s))throw Error('Foreign passive state')};
- const initial=state({banked:bank,progressGameSeconds:progress});
+ const initial=state({banked:bank,progressGameSeconds:progress,capacity:cap});
  function plan(s,mode,speed,eligible){
   check(s);n(speed,'game speed');if(!speed)throw Error('Positive speed required');
   if(!['active','unattended','offline'].includes(mode))throw Error('Invalid mode');
-  const enabled=eligible&&c.bankingEnabled[mode]&&s.banked<cap,until=enabled?(cooldown-s.progressGameSeconds)/(3600*speed):Infinity;
+  const enabled=eligible&&c.bankingEnabled[mode]&&s.banked<s.capacity,until=enabled?(cooldown-s.progressGameSeconds)/(3600*speed):Infinity;
   const factor=eligible&&mode==='offline'&&offlineChests?(chrono?2:1)*(clock==='game-hour'?speed:1):0;
   return {until,enabled,rates:{'Item chests':.3*factor,'Relic chests':.1*factor}};
  }
@@ -28,9 +28,10 @@ export function createPassiveEngine(input){
   const p=plan(s,mode,speed,eligible);n(hours,'real hours');
   if(!p.enabled)return s;
   if(hours>p.until+8*Number.EPSILON*Math.max(hours,p.until))throw Error('Advance crosses passive bank event');
-  if(hours>=p.until-8*Number.EPSILON*p.until)return state({banked:s.banked+1,progressGameSeconds:0});
-  return state({banked:s.banked,progressGameSeconds:s.progressGameSeconds+hours*speed*3600});
+  if(hours>=p.until-8*Number.EPSILON*p.until)return state({...s,banked:s.banked+1,progressGameSeconds:0});
+  return state({...s,progressGameSeconds:s.progressGameSeconds+hours*speed*3600});
  }
  function claim(s){check(s);if(!s.banked)throw Error('No banked freebie');return {state:state({...s,banked:0}),reward:Object.fromEntries(Object.entries(reward).map(([k,v])=>[k,v*s.banked]))}}
- return Object.freeze({initial,plan,advance,claim,claimSeconds:n(c.claimSeconds,'freebie claim seconds'),status:'source-documented base rewards; candidate clock and expected RNG'});
+ function increaseCap(s){check(s);return state({...s,capacity:s.capacity+1})}
+ return Object.freeze({initial,plan,advance,claim,increaseCap,claimSeconds:n(c.claimSeconds,'freebie claim seconds'),status:'source-documented base rewards; candidate clock and expected RNG'});
 }
