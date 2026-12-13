@@ -60,8 +60,8 @@ export function buildFloorScenarios(stats,opts){
  if(!opts?.allowCandidate)throw Error('Confirm scenario assumptions');
  const max=worldMax[stats.worlds_unlocked];if(!max)throw Error('Unknown unlocked world');
  const high=check(opts.highestFloor,'highest unlocked floor');if(!Number.isInteger(high)||high<stats.current_floor||high>max)throw Error('Highest floor must be within unlocked world and at least export floor');
- const base=normalize(stats,opts),out=[];
- for(const f of floorCatalog.filter(f=>f.floor<=high)){
+ const limit=opts.includePotential?max:high,base=normalize(stats,{...opts,highestFloor:limit}),out=[];
+ for(const f of floorCatalog.filter(f=>f.floor<=limit)){
   const s=floorStats(base,f.floor,opts);
   const efficiency=opts.efficiencies?.[f.floor]??opts.defaultEfficiency;
   if(efficiency===undefined)throw Error('Choose a clearing assumption');
@@ -79,5 +79,5 @@ export function buildFloorScenarios(stats,opts){
   const rates=Object.fromEntries(modes.map(m=>[m,Object.fromEntries(Object.entries(barRates).map(([k,v])=>[k,v*(m==='offline'?(opts.offlineFactor??.92):1)]))]));
   out.push({id:'floor-'+f.floor,floor:f.floor,world:f.world,oreRates,barRates,rates,efficiency,voidEnabled:enabled});
  }
- return {scenarios:out,highestFloor:high,potentialFloorMax:max,unreached:floorCatalog.filter(f=>f.floor>high&&f.floor<=max).map(f=>f.floor)};
+ return {scenarios:out.filter(f=>f.floor<=high),potentialScenarios:out.filter(f=>f.floor>high),highestFloor:high,potentialFloorMax:max,unreached:floorCatalog.filter(f=>f.floor>high&&f.floor<=max).map(f=>f.floor)};
 }
