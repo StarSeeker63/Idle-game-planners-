@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {bombCatalog,droneCatalog,droneFuelQuote,bombRechargePerGameHour,bombHitDistribution,droneHitDistribution,goldenBombMarkStats,portalYieldWeights,createSupportClock} from './support-system.js';
+import {bombCatalog,droneCatalog,droneFuelQuote,bombRechargePerGameHour,bombHitDistribution,droneHitDistribution,goldenBombMarkStats,portalYieldWeights,createSupportClock,droneSuitUpgrades,quoteDroneSuitUpgrade,quoteBaseDroneUpgrade} from './support-system.js';
 import {selectJointProfile} from './joint-production.js';
 const close=(a,b)=>assert.ok(Math.abs(a-b)<1e-9*Math.max(1,Math.abs(b)),a+' != '+b);
 const modes=['active','unattended','offline'],all=v=>Object.fromEntries(modes.map(m=>[m,v]));
@@ -47,3 +47,18 @@ assert.equal(selectJointProfile([row],{mode:'active',damage:100,plan:p,resourceI
 assert.throws(()=>selectJointProfile([row],{mode:'active',damage:100,plan:p,resourceIds:['ore','bar','missing']}));
 assert.throws(()=>selectJointProfile([row,row],{mode:'active',damage:100,plan:p,resourceIds:['ore','bar']}));
 console.log('P3 support clock and joint profile assertions passed');
+
+assert.equal(Object.keys(droneSuitUpgrades).length,11);
+assert.equal(quoteDroneSuitUpgrade('midas',0,5).dronePoints,300);
+assert.equal(quoteDroneSuitUpgrade('midas',10,15).dronePoints,16500);
+close(quoteDroneSuitUpgrade('midas',14,15).rawEffect,.25);
+assert.equal(quoteDroneSuitUpgrade('midas',5,5),null);
+close(quoteDroneSuitUpgrade('prism',10,15).dronePoints,33e18);
+assert.equal(quoteDroneSuitUpgrade('elixir',14,15).rawEffect,135);
+assert.equal(quoteBaseDroneUpgrade('damage',0).dronePoints,5);
+assert.equal(quoteBaseDroneUpgrade('damage',1).dronePoints,7);
+assert.equal(quoteBaseDroneUpgrade('triple',1).dronePoints,8);
+assert.equal(quoteBaseDroneUpgrade('rapidFire',15),null);
+assert.throws(()=>quoteDroneSuitUpgrade('midas',5,16));
+assert.throws(()=>quoteBaseDroneUpgrade('unknown',0));
+console.log('P3 drone price references passed');

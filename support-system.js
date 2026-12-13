@@ -157,3 +157,38 @@ export function createSupportClock(input){
  }
  return Object.freeze({initial,plan,advance,equip,makeFuel,refuel,recordFire,evidence:'fluid expected charges; fixed grades; explicit firing/mode choices; no mark/targeting physics'});
 }
+
+// Drones rev35036 and Drones/Costs rev32835; Module:CostTable rev30599
+// evaluates n=displayed level-1 and floors by default. This catalog quotes
+// costs and raw effects only, not all suit stacking, unlocks, or purchases.
+const suitUpgradeRows=[
+ ['bear',2,100,60,'bomb damage bonus',0,.15],['chain',4,250,150,'double chain chance',0,.04],
+ ['midas',6,500,300,'ore value gained',.10,.01],['frogger',8,1000,480,'autofire interval seconds',30,-1.5],
+ ['veinseeker',19,1e6,1e5,'vein spawn bonus',.10,.02],['starburst',23,2.5e6,2e5,'triple star chance',.06,.01],
+ ['elixir',23,5e6,5e5,'buff interval seconds',360,-15],['void',23,1e7,1e6,'portal chance contribution',.10,.02],
+ ['angler',37,5e9,1e9,'fishing tick interval seconds',1140,-40],
+ ['prism',64,15e18,3e18,'galactic chance contribution',0,.0025],
+ ['minotaur',70,5e24,.5e24,'pickaxe/bomb damage bonus',0,.30]];
+export const droneSuitUpgrades=freeze(Object.fromEntries(suitUpgradeRows.map(([id,obelisk,unlockPoints,basePrice,stat,base,perLevel])=>[id,{id,obelisk,unlockPoints,basePrice,stat,base,perLevel,sourceRevisions:[35036,32835,30599],status:id==='midas'?'conflicting displayed maximum; per-level prose and C01 Drone D28 agree':'source-extracted'}])));
+export function quoteDroneSuitUpgrade(id,ownedLevel,effectiveCap){
+ const d=droneSuitUpgrades[id];if(!d)throw Error('Unknown suit upgrade');integer(ownedLevel,'owned level');integer(effectiveCap,'effective cap');
+ if(effectiveCap>15||ownedLevel>effectiveCap)throw Error('Cap outside source table');
+ if(ownedLevel===effectiveCap)return null;
+ const level=ownedLevel+1,scale=level<=10||id==='prism'?level:[55,96,143,196,255][level-11];
+ const raw=n(d.basePrice*scale,'suit price');
+ return {level,dronePoints:id==='minotaur'?Math.round(raw):Math.floor(raw),rawEffect:d.base+d.perLevel*level,effect:d.stat,status:d.status};
+}
+const basicUpgrades=freeze({
+ damage:{cap:10,scaling:1.45,perLevel:.20,stat:'pickaxe damage proportion bonus'},
+ radius:{cap:10,scaling:1.45,perLevel:.12,stat:'radius bonus'},
+ movespeed:{cap:10,scaling:1.45,perLevel:.10,stat:'movement speed bonus'},
+ attackSpeed:{cap:10,scaling:1.45,perLevel:.10,stat:'attack speed bonus'},
+ triple:{cap:15,scaling:1.6,perLevel:.02,stat:'triple damage chance',obelisk:1},
+ rapidFire:{cap:15,scaling:1.7,perLevel:.02,stat:'five-hit proc chance',obelisk:2}
+});
+export function quoteBaseDroneUpgrade(id,ownedLevel){
+ if(!Object.hasOwn(basicUpgrades,id))throw Error('Unknown base drone upgrade');
+ const d=basicUpgrades[id];integer(ownedLevel,'owned level');if(ownedLevel>d.cap)throw Error('Level exceeds cap');
+ if(ownedLevel===d.cap)return null;
+ return {level:ownedLevel+1,dronePoints:Math.floor(5*d.scaling**ownedLevel),rawBonus:d.perLevel*(ownedLevel+1),stat:d.stat,cap:d.cap,obelisk:d.obelisk??null,sourceRevisions:[35036,32835,30599],status:'source-extracted; no stacking inference'};
+}
