@@ -1,5 +1,7 @@
 // Source candidates: Game Utilities glossary and ore/bar income; recovered F02/F03.
-// Craft table: https://obeliskminer.fandom.com/wiki/Craft (base ore costs).
+// Craft proc independence and free craft EV corroborated by wiki Craft revision 29052.
+// Existing candidate gate, cost rounding, exported percent clamp and bar-output multiplier remain unchanged.
+import {wikiCraftProcYield} from './wiki-mechanics.js';
 import {validateSchedule,accumulateResources,purchaseAfterWait} from './optimizer-core.js';
 export const recipes={
  'Runite':{base:9,floors:'7–10'},'Amethyst':{base:11,floors:'11–14'},
@@ -16,11 +18,11 @@ export function craftYield(stats,baseCost,card,{allowCandidate=false,rounding='f
  const cost=Math.max(1,(rounding==='nearest'?Math.round:Math.floor)(baseCost*n(stats.bar_craft_cost_multi,'craft cost multiplier')));
  const free=n(stats.free_craft_chance,'free craft chance')/100;
  if(free>=1)throw Error('Free craft chance must be below 100%');
- let ev=1;
+ const chances={};
  for(const [field,m] of [['double_craft_chance',2],['triple_craft_chance',3],['craft_5x_chance',5],['craft_10x_chance',10],['craft_20x_chance',20],['craft_100x_chance',100]]){
-  const p=Math.min(1,n(stats[field],field)/100);ev*=1+(m-1)*p;
+  chances[m]=Math.min(1,n(stats[field],field)/100);
  }
- const barsPerPaidCraft=ev/(1-free)*n(stats.bar_output_multi,'bar output multiplier')*n(card,'bar card multiplier');
+ const barsPerPaidCraft=wikiCraftProcYield(chances,free)*n(stats.bar_output_multi,'bar output multiplier')*n(card,'bar card multiplier');
  if(!Number.isFinite(barsPerPaidCraft)||barsPerPaidCraft<=0)throw Error('Invalid expected craft output');
  return {cost,barsPerPaidCraft,barsPerOre:barsPerPaidCraft/cost};
 }
