@@ -20,7 +20,7 @@ assert.throws(()=>createSupportClock({...config,generator:{...generator,capacity
 assert.throws(()=>createSupportClock({...config,generator:{...generator,investment:undefined}}),/explicit generator model/);
 assert.equal(createGeneratorModel({...investment,level:10}).quote(10),null);
 const f=prototypeFixture(),base=prepareAccountSimulation(importAccount(f.exportData,f.accountOptions),f.scenario);
-const sim=createSliceSimulator({...base,accessibleFloors:[16],profiles:undefined,support:config,jointProfiles:{16:[{mode:'active',equipped:[],powered:[],fireRates:{},minDamage:0,status:'synthetic',prePenaltyRates:base.balances}]},supportActionSeconds:0,workshopUnlocked:false});
+const sim=createSliceSimulator({...base,accessibleFloors:[16],profiles:undefined,support:config,jointProfiles:{16:[{mode:'active',equipped:[],powered:[],fireRates:{},minDamage:0,status:'synthetic',conditions:{droneFuelDurationMultiplier:1},prePenaltyRates:base.balances}]},supportActionSeconds:0,workshopUnlocked:false});
 const next=sim.buyCoalUpgrade(sim.initial,'generatorLevel');assert.equal(sim.wallet(next).Fuel,0);assert.equal(next.support.generatorLevel,6);near(sim.production(next).targetRates.Coal,240);
 const plan=planAutomatically({sim,goal:{kind:'resource',resource:'Coal',target:2000},depth:5,beamWidth:30,horizonHours:4});assert.equal(plan.status,'goal-reached');near(plan.best.elapsedHours,500/240);assert.ok(plan.best.commands.some(e=>e.id==='generatorLevel'));
 console.log('Candidate generator production, additive capacity, spending, caps and search passed');
