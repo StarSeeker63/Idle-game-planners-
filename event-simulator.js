@@ -9,7 +9,8 @@ import {profileApplies} from './profile-validity.js';
 import {expectedObeliskAttempt} from './combat-model.js';
 import {createContractEngine} from './contract-system.js';
 import {createRegularEngine} from './regular-upgrades.js';
-import {economyCatalog,normalizeWallet,ledgerDebit,walletView,supportCurrencyIds} from './economy-ledger.js';
+import {createPassiveEngine,passiveResourceIds} from './passive-system.js';
+import {economyCatalog,normalizeWallet,ledgerDebit,ledgerCredit,walletView,supportCurrencyIds} from './economy-ledger.js';
 import {resourceIds as legacyResourceIds,sliceCatalog,validateCatalog,workshopPrices} from './simulation-catalog.js';
 const modes=['active','unattended','offline'];
 const num=(x,label)=>{if(typeof x!=='number'||!Number.isFinite(x)||x<0)throw Error('Unknown/invalid '+label);return x};
@@ -67,6 +68,8 @@ export function createSliceSimulator(input){
  // modifier and per simulated game hour. Shares assume equal expected yield per node;
  // direct Transmuter rates are separate and never inferred from mined ore.
  const support=c.support===undefined?null:createSupportClock(c.support);
+ const passive=c.passive===undefined?null:createPassiveEngine(c.passive);
+ if(passive){if(support)throw Error('Freebie rewards with support-owned Gems not integrated');for(const id of passiveResourceIds)if(!resourceIds.includes(id))throw Error('Missing tracked passive currency '+id);for(const m of modes.filter(m=>schedule[m]>0))for(const id of passiveResourceIds)if(c.currencyRates?.[m]?.[id]!==0)throw Error('Passive currency rate must explicitly exclude other sources in this slice');}
  const jointProfiles=c.jointProfiles;
  if(support&&transmuter&&!Object.hasOwn(c.support.bombs,'transmuter'))throw Error('Direct bar scenario requires tracked Transmuter');
  if(support&&(!jointProfiles||c.supportActionSeconds!==0))throw Error('Explicit joint profiles and zero support action duration required');
@@ -106,7 +109,7 @@ export function createSliceSimulator(input){
  const firstMode=phaseAt({phase:schedule.startHour}).mode;
  const used=firstMode==='offline'?num(c.initialOfflineGameHours,'initial consumed offline game hours'):0;
  if(used>offlineCap)throw Error('Offline usage above cap');
- const initial=state({elapsedHours:0,phase:schedule.startHour,floor:c.floor,balances:wallet,workshopLevel:level,pickaxeDamage:damage,offlineUsed:used,...(support?{support:support.initial}:{}),...(combat?{combat:{level:combat.level,remainingHealth:combat.remainingHealth,readyAt:combat.readyAt,expectedDefeated:combat.remainingHealth===0}}:{}),...(contract?{contracts:contract.initial}:{}),...(regular?{regular:regular.initial}:{}),...(floorProgress?{floorProgress:{highestFloor:floorProgress.highestFloor,clears:floorProgress.initialClears}}:{})});
+ const initial=state({elapsedHours:0,phase:schedule.startHour,floor:c.floor,balances:wallet,workshopLevel:level,pickaxeDamage:damage,offlineUsed:used,...(support?{support:support.initial}:{}),...(combat?{combat:{level:combat.level,remainingHealth:combat.remainingHealth,readyAt:combat.readyAt,expectedDefeated:combat.remainingHealth===0}}:{}),...(contract?{contracts:contract.initial}:{}),...(regular?{regular:regular.initial}:{}),...(passive?{passive:passive.initial}:{}),...(floorProgress?{floorProgress:{highestFloor:floorProgress.highestFloor,clears:floorProgress.initialClears}}:{})});
  // Cache rates by floor and damage; state wallets and time do not affect the
  // fixed-stat scenario. Keep cache bounded for long search runs.
  const rateCache=new Map();
@@ -125,6 +128,8 @@ export function createSliceSimulator(input){
   else {if(!p)throw Error('Missing applicable production profile for current damage and mode');for(const [k,share] of Object.entries(floorMap.get(s.floor).shares))rates[k]=p.orePerGameHour*share*speed*(phase.mode==='offline'?sliceCatalog.offline.ore:1);}
   if(income&&remainingCap>0&&!support&&transmuter)for(const k of bars)rates[k]=p.transmuterBars[k]*speed*(phase.mode==='offline'?sliceCatalog.offline.transmuter:1);
   if(!support)for(const k of currencyScope)rates[k]=c.currencyRates[phase.mode][k];
+  const passivePlan=passive?passive.plan(s.passive,phase.mode,speed,remainingCap>0):null;
+  if(passivePlan&&income)for(const [k,v] of Object.entries(passivePlan.rates))rates[k]+=v;
   if(!income||remainingCap===0)for(const k of resourceIds)rates[k]=0;
   for(const k of resourceIds)num(rates[k],'rate '+k);
   let clearRate=0,untilPush=Infinity,requiredClears=null;
@@ -134,15 +139,15 @@ export function createSliceSimulator(input){
    if(clearRate>0)untilPush=(requiredClears-s.floorProgress.clears)/clearRate;
   }
   const targetRates={...rates};if(support){targetRates.Coal=supportPlan.coalRate*speed;targetRates.Gems=0;targetRates.Fuel=0;}
-  return {mode:phase.mode,untilBoundary:phase.remaining,untilCap:remainingCap,untilPush,requiredClears,clearRate,rates,targetRates,profileStatus:support?profileStatus:calc?'provisional-calculated-serial':row?.status??profileStatus,untilSupport:supportPlan?supportPlan.until/speed:Infinity,supportPlan};
+  return {mode:phase.mode,untilBoundary:phase.remaining,untilCap:remainingCap,untilPush,requiredClears,clearRate,untilPassive:passivePlan?.until??Infinity,rates,targetRates,profileStatus:support?profileStatus:calc?'provisional-calculated-serial':row?.status??profileStatus,untilSupport:supportPlan?supportPlan.until/speed:Infinity,supportPlan};
  }
  // Advance at most to a meaningful event. Cap exhaustion is separate from
  // the end of offline time; split waits cannot replenish the cap.
  function step(s,maxHours,{income=true,target}={}){
   check(s);num(maxHours,'advance limit');const p=production(s,{income});
-  let dt=Math.min(maxHours,p.untilBoundary,p.untilCap>0?p.untilCap:Infinity,p.untilSupport,p.untilPush),event='limit';
+  let dt=Math.min(maxHours,p.untilBoundary,p.untilCap>0?p.untilCap:Infinity,p.untilSupport,p.untilPush,p.untilPassive),event='limit';
   if(target!==undefined){if(!income)throw Error('Target requires income');let wait=0;for(const [k,v] of Object.entries(target)){num(v,'target '+k);const current=walletView(s)[k];if(typeof current!=='number'||!Number.isFinite(current))throw Error('Unknown target resource');const deficit=Math.max(0,v-current);wait=Math.max(wait,deficit===0?0:p.targetRates[k]>0?deficit/p.targetRates[k]:Infinity)}if(wait<=dt){dt=wait;event='target'}}
-  if(event!=='target'){if(dt===p.untilBoundary)event='schedule-boundary';else if(dt===p.untilCap)event='offline-cap';else if(dt===p.untilSupport)event='support-boundary';else if(dt===p.untilPush)event='floor-clear-unlock'}
+  if(event!=='target'){if(dt===p.untilBoundary)event='schedule-boundary';else if(dt===p.untilCap)event='offline-cap';else if(dt===p.untilSupport)event='support-boundary';else if(dt===p.untilPush)event='floor-clear-unlock';else if(dt===p.untilPassive)event='freebie-banked'}
   if(dt===0)return {state:s,event};
   const elapsed=s.elapsedHours+dt;if(elapsed===s.elapsedHours)throw Error('Time precision exhausted');
   const balances={...s.balances};if(income)for(const k of resourceIds)balances[k]+=p.rates[k]*dt;
@@ -159,8 +164,9 @@ export function createSliceSimulator(input){
    if(dt===p.untilPush||clears>=p.requiredClears){progress={highestFloor:progress.highestFloor+1,clears:0};}
    else progress={...progress,clears};
   }
+  const nextPassive=passive?passive.advance(s.passive,p.mode,speed,p.untilCap>0,dt):null;
   const nextSupport=support?support.advance(s.support,p.mode,s.floor,dt*speed,{deploy:income,eligible:p.untilCap>0}):null;
-  return {state:state({...s,elapsedHours:elapsed,phase,balances,offlineUsed,...(support?{support:nextSupport}:{}),...(floorProgress?{floorProgress:progress}:{})}),event};
+  return {state:state({...s,elapsedHours:elapsed,phase,balances,offlineUsed,...(support?{support:nextSupport}:{}),...(floorProgress?{floorProgress:progress}:{}),...(passive?{passive:nextPassive}:{})}),event};
  }
  function advance(s,hours,{income=true}={}){
   check(s);num(hours,'duration');const end=s.elapsedHours+hours;num(end,'end time');let cur=s;
@@ -214,11 +220,18 @@ export function createSliceSimulator(input){
  function buyRegular(s,id){check(s);if(!regular)throw Error('Regular upgrades disabled');const tr=regular.buy(s.regular,s.balances,id);
   const next=activeAction(s,tr.seconds,false);return state({...next,balances:tr.wallet,regular:tr.state,pickaxeDamage:damageAt(next.workshopLevel,next.contracts,tr.state)});
  }
- function replay(events,s=initial){
-  check(s);const trace=[];for(const e of events){if(e.type==='wait')s=advance(s,e.hours);else if(e.type==='eventWait')s=step(s,e.maxHours,{target:e.target}).state;else if(e.type==='fight')s=fight(s);else if(e.type==='buyRegular')s=buyRegular(s,e.id);else if(['completeContract','buyContractUpgrade'].includes(e.type))s=contractAction(s,e.type,e.id);else if(e.type==='switch')s=switchFloor(s,e.floor);else if(e.type==='craft')s=craft(s,e.recipe,e.paidCrafts);else if(e.type==='purchase')s=purchase(s);else if(['equip','refuel','makeFuel'].includes(e.type))s=supportAction(s,e.type,e);else throw Error('Unknown event '+e.type);trace.push(s)}return {state:s,trace};
+ function claimFreebies(s){check(s);if(!passive)throw Error('Freebies disabled');if(phaseAt(s).mode!=='active')throw Error('Claim requires active play');
+  // Claim the bank at action start, then advance the cooldown through the
+  // explicit claim duration; reward is credited on completion.
+  const tr=passive.claim(s.passive);
+  const next=activeAction(state({...s,passive:tr.state}),passive.claimSeconds,false);
+  return state({...next,balances:ledgerCredit(next.balances,tr.reward)});
  }
- function actionInfo(s){check(s);return {floor:s.floor,accessibleFloors:accessible(s),floorProgress:floorProgress?{...s.floorProgress,confirmedGateThrough:floorProgress.confirmedGateThrough}:null,recipes:recipes.filter(r=>Object.hasOwn(yields,r.id)).map(r=>({...r,...recipeYield(s,r)})),mode:phaseAt(s).mode,untilBoundary:phaseAt(s).remaining,craftSeconds,switchSeconds,buySeconds,workshopQuote:quote(s),support:!!support,supportActions:support?support.actionInfo:null,contractOffer:contract?contract.offer(s.contracts):null,contractQuotes:contract?contract.quotes(s.contracts):[],regularQuotes:regular?regular.quotes(s.regular):[],regularBlockers:regular?regular.blockers(s.regular):[],combat:combat?{...s.combat,fightHours:combat.fightSeconds/combat.fightSecondsPerRealSecond/3600}:null}}
- return Object.freeze({initial,production,step,advance,switchFloor,craft,quote,purchase,replay,supportAction,fight,contractAction,buyRegular,actionInfo,wallet:s=>{check(s);return walletView(s)},
+ function replay(events,s=initial){
+  check(s);const trace=[];for(const e of events){if(e.type==='wait')s=advance(s,e.hours);else if(e.type==='eventWait')s=step(s,e.maxHours,{target:e.target}).state;else if(e.type==='fight')s=fight(s);else if(e.type==='claimFreebies')s=claimFreebies(s);else if(e.type==='buyRegular')s=buyRegular(s,e.id);else if(['completeContract','buyContractUpgrade'].includes(e.type))s=contractAction(s,e.type,e.id);else if(e.type==='switch')s=switchFloor(s,e.floor);else if(e.type==='craft')s=craft(s,e.recipe,e.paidCrafts);else if(e.type==='purchase')s=purchase(s);else if(['equip','refuel','makeFuel'].includes(e.type))s=supportAction(s,e.type,e);else throw Error('Unknown event '+e.type);trace.push(s)}return {state:s,trace};
+ }
+ function actionInfo(s){check(s);return {floor:s.floor,accessibleFloors:accessible(s),floorProgress:floorProgress?{...s.floorProgress,confirmedGateThrough:floorProgress.confirmedGateThrough}:null,recipes:recipes.filter(r=>Object.hasOwn(yields,r.id)).map(r=>({...r,...recipeYield(s,r)})),mode:phaseAt(s).mode,untilBoundary:phaseAt(s).remaining,craftSeconds,switchSeconds,buySeconds,workshopQuote:quote(s),support:!!support,supportActions:support?support.actionInfo:null,contractOffer:contract?contract.offer(s.contracts):null,contractQuotes:contract?contract.quotes(s.contracts):[],regularQuotes:regular?regular.quotes(s.regular):[],regularBlockers:regular?regular.blockers(s.regular):[],passive:passive?{banked:s.passive.banked,claimSeconds:passive.claimSeconds}:null,combat:combat?{...s.combat,fightHours:combat.fightSeconds/combat.fightSecondsPerRealSecond/3600}:null}}
+ return Object.freeze({initial,production,step,advance,switchFloor,craft,quote,purchase,replay,supportAction,fight,contractAction,buyRegular,claimFreebies,actionInfo,wallet:s=>{check(s);return walletView(s)},
   evidence:freeze({status:'expected-value-candidate',support:support?.evidence??null,priceVariant:c.priceVariant,craftRounding:c.craftRounding,rawExport:c.rawExport??null,importedWallet:c.importedWallet??null,
-  limitations:['fixed speed and other stats','calculated active serial scenario or explicit fallback; no verified targeting physics','equal yield per ore node only in fallback','craft count is expected paid crafts; RNG not simulated','action timing and income assumptions supplied by scenario',...(floorProgress?['floor progression uses expected online clears and explicitly confirmed same-world gates; not guaranteed unlock']:[])]})});
+  limitations:['fixed speed and other stats','calculated active serial scenario or explicit fallback; no verified targeting physics','equal yield per ore node only in fallback','craft count is expected paid crafts; RNG not simulated','action timing and income assumptions supplied by scenario',...(floorProgress?['floor progression uses expected online clears and explicitly confirmed same-world gates; not guaranteed unlock']:[]),...(passive?['freebie banking clock and extra reward procs explicitly selected; offline chest quantities are expectations']:[])]})});
 }
