@@ -87,7 +87,8 @@ export function prepareAccountSimulation(account,scenario){
  const balances=Object.fromEntries(ids.map(k=>[k,a.wallet[k]??null]));
  if(scenario.support){for(const [resource,key] of [['Gems','gems'],['Coal','coal'],['Fuel','fuelItems']]){const known=a.wallet[resource];if(known!==null&&scenario.support.generator?.[key]!==known)throw Error('Support balance conflicts with imported wallet '+resource);}}
  if(scenario.regular){for(const id of ['regular.damage.1','regular.damage.2']){const level=a.upgrades[id]?.level;if(level!==null&&level!==undefined&&scenario.regular.levels?.[id]!==level)throw Error('Regular level conflicts with export '+id);}
-  // Effective cap bonus and XP remain explicit until verified from export fields.}
+  // Effective cap bonus and XP remain explicit until verified from export fields.
+ }
  if(scenario.contracts){for(const [id,importId] of [['damage','contract.w1.damage'],['completedDamage','contract.w1.completedDamage'],['tripleCraft','contract.w1.tripleCraft'],['tenCraft','contract.w1.tenCraft']]){const level=a.upgrades[importId]?.level;if(level!==null&&level!==undefined&&scenario.contracts.levels?.[id]!==level)throw Error('Contract level conflicts with export '+id);}
   const bonus=read(s,'contract_cap_increase'),mult=read(s,'contract_upgrade_cost_reduction');if(bonus!==null&&scenario.contracts.capBonus!==bonus)throw Error('Contract cap conflicts with export');if(mult!==null&&scenario.contracts.upgradePriceMultiplier!==mult)throw Error('Contract price multiplier conflicts with export');}
  const craftFields=['bar_craft_cost_multi','bar_output_multi','free_craft_chance','double_craft_chance','triple_craft_chance','craft_5x_chance','craft_10x_chance','craft_20x_chance','craft_100x_chance'];
