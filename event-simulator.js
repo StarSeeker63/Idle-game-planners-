@@ -3,6 +3,8 @@ import {validateSchedule} from './optimizer-core.js';
 import {craftYield} from './production-model.js';
 import {calculateMining} from './mining-model.js';
 import {compileStatGraph} from './stat-graph.js';
+import {createSupportClock} from './support-system.js';
+import {selectJointProfile} from './joint-production.js';
 import {resourceIds,sliceCatalog,validateCatalog,workshopPrices} from './simulation-catalog.js';
 const modes=['active','unattended','offline'];
 const num=(x,label)=>{if(typeof x!=='number'||!Number.isFinite(x)||x<0)throw Error('Unknown/invalid '+label);return x};
@@ -38,15 +40,20 @@ export function createSliceSimulator(input){
  // Each floor has an explicit ordered damage response; rate is BEFORE offline
  // modifier and per simulated game hour. Shares assume equal expected yield per node;
  // direct Transmuter rates are separate and never inferred from mined ore.
+ const support=c.support===undefined?null:createSupportClock(c.support);
+ const jointProfiles=c.jointProfiles;
+ if(support&&(!jointProfiles||c.supportActionSeconds!==0))throw Error('Explicit joint profiles and zero support action duration required');
  const calculated=c.calculatedMining??{};
+ if(support&&Object.keys(calculated).length)throw Error('Joint profiles replace calculated mining, never add to it');
  if(typeof calculated!=='object'||Array.isArray(calculated))throw Error('Invalid calculated mining map');
  if(transmuter&&Object.keys(calculated).length)throw Error('Calculated pickaxe-only mining cannot be combined with Transmuter; use explicit profiles');
  const calcFor=(f,m)=>m==='active'?calculated[f]:undefined;
  if(Object.keys(calculated).some(f=>!c.accessibleFloors.includes(Number(f))))throw Error('Calculated floor inaccessible');
  for(const f of c.accessibleFloors)if(calcFor(f,'active'))calculateMining(f,damage,calcFor(f,'active'));
  const requiresProfile=(f,m)=>!calcFor(f,m)||transmuter;
- if(c.accessibleFloors.some(f=>modes.some(m=>schedule[m]>0&&!calcFor(f,m)))&&c.equalExpectedOreYield!==true)throw Error('Explicit equal ore yield scenario required for fallback');
+ if(!support&&c.accessibleFloors.some(f=>modes.some(m=>schedule[m]>0&&!calcFor(f,m)))&&c.equalExpectedOreYield!==true)throw Error('Explicit equal ore yield scenario required for fallback');
  for(const f of c.accessibleFloors){
+  if(support){if(!Array.isArray(jointProfiles[f]))throw Error('Missing joint profiles for floor '+f);continue;}
   if(!modes.some(m=>schedule[m]>0&&requiresProfile(f,m)))continue;
   const rows=c.profiles?.[f];if(!Array.isArray(rows)||!rows.length||rows[0].minDamage!==0)throw Error('Missing baseline profile for floor '+f);
   let previous=-1;for(const row of rows){num(row.minDamage,'damage threshold');if(row.minDamage<=previous)throw Error('Unordered profile');previous=row.minDamage;
@@ -65,28 +72,35 @@ export function createSliceSimulator(input){
  const firstMode=phaseAt({phase:schedule.startHour}).mode;
  const used=firstMode==='offline'?num(c.initialOfflineGameHours,'initial consumed offline game hours'):0;
  if(used>offlineCap)throw Error('Offline usage above cap');
- const initial=state({elapsedHours:0,phase:schedule.startHour,floor:c.floor,balances:wallet,workshopLevel:level,pickaxeDamage:damage,offlineUsed:used});
+ const initial=state({elapsedHours:0,phase:schedule.startHour,floor:c.floor,balances:wallet,workshopLevel:level,pickaxeDamage:damage,offlineUsed:used,...(support?{support:support.initial}:{})});
  // Cache rates by floor and damage; state wallets and time do not affect the
  // fixed-stat scenario. Keep cache bounded for long search runs.
  const rateCache=new Map();
  function calcRates(s,calc){const key=s.floor+':'+s.pickaxeDamage;if(rateCache.has(key))return rateCache.get(key);const r=calculateMining(s.floor,s.pickaxeDamage,calc).oreRates;if(rateCache.size>=512)rateCache.clear();rateCache.set(key,r);return r}
- function production(s){
+ function production(s,{income=true}={}){
   check(s);const phase=phaseAt(s),row=c.profiles?.[s.floor]?.filter(r=>r.minDamage<=s.pickaxeDamage).at(-1),p=row?.[phase.mode],rates=zero(),calc=calcFor(s.floor,phase.mode);
-  if(calc){for(const [k,v] of Object.entries(calcRates(s,calc)))rates[k]=v*speed;}
-  else for(const [k,share] of Object.entries(floorMap.get(s.floor).shares))rates[k]=p.orePerGameHour*share*speed*(phase.mode==='offline'?sliceCatalog.offline.ore:1);
-  if(transmuter)for(const k of bars)rates[k]=p.transmuterBars[k]*speed*(phase.mode==='offline'?sliceCatalog.offline.transmuter:1);
   const remainingCap=phase.mode==='offline'?Math.max(0,offlineCap-s.offlineUsed)/speed:Infinity;
+  const supportPlan=support?support.plan(s.support,phase.mode,s.floor,{deploy:income,eligible:remainingCap>0}):null;
+  let profileStatus;
+  if(support){
+   if(income&&remainingCap>0){const joint=selectJointProfile(jointProfiles[s.floor],{mode:phase.mode,damage:s.pickaxeDamage,plan:supportPlan,resourceIds});
+    for(const k of resourceIds)rates[k]=joint.rates[k]*speed*(phase.mode==='offline'?(k.endsWith('.bar')?sliceCatalog.offline.transmuter:sliceCatalog.offline.ore):1);
+    profileStatus='joint-'+joint.status;
+   }else profileStatus='joint-paused';
+  }else if(calc){for(const [k,v] of Object.entries(calcRates(s,calc)))rates[k]=v*speed;}
+  else for(const [k,share] of Object.entries(floorMap.get(s.floor).shares))rates[k]=p.orePerGameHour*share*speed*(phase.mode==='offline'?sliceCatalog.offline.ore:1);
+  if(!support&&transmuter)for(const k of bars)rates[k]=p.transmuterBars[k]*speed*(phase.mode==='offline'?sliceCatalog.offline.transmuter:1);
   if(remainingCap===0)for(const k of resourceIds)rates[k]=0;
   for(const k of resourceIds)num(rates[k],'rate '+k);
-  return {mode:phase.mode,untilBoundary:phase.remaining,untilCap:remainingCap,rates,profileStatus:calc?'provisional-calculated-serial':row.status};
+  return {mode:phase.mode,untilBoundary:phase.remaining,untilCap:remainingCap,rates,profileStatus:support?profileStatus:calc?'provisional-calculated-serial':row.status,untilSupport:supportPlan?supportPlan.until/speed:Infinity,supportPlan};
  }
  // Advance at most to a meaningful event. Cap exhaustion is separate from
  // the end of offline time; split waits cannot replenish the cap.
  function step(s,maxHours,{income=true,target}={}){
-  check(s);num(maxHours,'advance limit');const p=production(s);
-  let dt=Math.min(maxHours,p.untilBoundary,p.untilCap>0?p.untilCap:Infinity),event='limit';
+  check(s);num(maxHours,'advance limit');const p=production(s,{income});
+  let dt=Math.min(maxHours,p.untilBoundary,p.untilCap>0?p.untilCap:Infinity,p.untilSupport),event='limit';
   if(target!==undefined){if(!income)throw Error('Target requires income');let wait=0;for(const [k,v] of Object.entries(target)){num(v,'target '+k);if(!resourceIds.includes(k))throw Error('Unknown target resource');const deficit=Math.max(0,v-s.balances[k]);wait=Math.max(wait,deficit===0?0:p.rates[k]>0?deficit/p.rates[k]:Infinity)}if(wait<=dt){dt=wait;event='target'}}
-  if(event!=='target'){if(dt===p.untilBoundary)event='schedule-boundary';else if(dt===p.untilCap)event='offline-cap'}
+  if(event!=='target'){if(dt===p.untilBoundary)event='schedule-boundary';else if(dt===p.untilCap)event='offline-cap';else if(dt===p.untilSupport)event='support-boundary'}
   if(dt===0)return {state:s,event};
   const elapsed=s.elapsedHours+dt;if(elapsed===s.elapsedHours)throw Error('Time precision exhausted');
   const balances={...s.balances};if(income)for(const k of resourceIds)balances[k]+=p.rates[k]*dt;
@@ -98,7 +112,8 @@ export function createSliceSimulator(input){
    const nextMode=phaseAt({phase}).mode;
    if(nextMode!=='offline'||p.mode!=='offline')offlineUsed=0;
   }
-  return {state:state({...s,elapsedHours:elapsed,phase,balances,offlineUsed}),event};
+  const nextSupport=support?support.advance(s.support,p.mode,s.floor,dt*speed,{deploy:income,eligible:p.untilCap>0}):null;
+  return {state:state({...s,elapsedHours:elapsed,phase,balances,offlineUsed,...(support?{support:nextSupport}:{})}),event};
  }
  function advance(s,hours,{income=true}={}){
   check(s);num(hours,'duration');const end=s.elapsedHours+hours;num(end,'end time');let cur=s;
@@ -127,10 +142,13 @@ export function createSliceSimulator(input){
   const next=activeAction(state({...s,balances:debit(s.balances,prices)}),buySeconds,false),l=s.workshopLevel+1;
   return state({...next,workshopLevel:l,pickaxeDamage:derive({workshopDamageLevel:l,otherDamage}).pickaxeDamage});
  }
+ function supportAction(s,type,args){check(s);if(!support)throw Error('Support disabled');if(phaseAt(s).mode!=='active')throw Error('Support action requires active play');
+  const next=type==='equip'?support.equip(s.support,args.ids):type==='refuel'?support.refuel(s.support,args.id,args.count):type==='makeFuel'?support.makeFuel(s.support,args.count):null;
+  if(!next)throw Error('Unknown support action');return state({...s,support:next});}
  function replay(events,s=initial){
-  check(s);const trace=[];for(const e of events){if(e.type==='wait')s=advance(s,e.hours);else if(e.type==='switch')s=switchFloor(s,e.floor);else if(e.type==='craft')s=craft(s,e.recipe,e.paidCrafts);else if(e.type==='purchase')s=purchase(s);else throw Error('Unknown event '+e.type);trace.push(s)}return {state:s,trace};
+  check(s);const trace=[];for(const e of events){if(e.type==='wait')s=advance(s,e.hours);else if(e.type==='switch')s=switchFloor(s,e.floor);else if(e.type==='craft')s=craft(s,e.recipe,e.paidCrafts);else if(e.type==='purchase')s=purchase(s);else if(['equip','refuel','makeFuel'].includes(e.type))s=supportAction(s,e.type,e);else throw Error('Unknown event '+e.type);trace.push(s)}return {state:s,trace};
  }
- return Object.freeze({initial,production,step,advance,switchFloor,craft,quote,purchase,replay,
-  evidence:freeze({status:'expected-value-candidate',priceVariant:c.priceVariant,craftRounding:c.craftRounding,rawExport:c.rawExport??null,
+ return Object.freeze({initial,production,step,advance,switchFloor,craft,quote,purchase,replay,supportAction,
+  evidence:freeze({status:'expected-value-candidate',support:support?.evidence??null,priceVariant:c.priceVariant,craftRounding:c.craftRounding,rawExport:c.rawExport??null,
   limitations:['fixed speed and other stats','calculated active serial scenario or explicit fallback; no verified targeting physics','equal yield per ore node only in fallback','craft count is expected paid crafts; RNG not simulated','action timing and income assumptions supplied by scenario']})});
 }

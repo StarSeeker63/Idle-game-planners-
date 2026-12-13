@@ -1,0 +1,154 @@
+// P3 support budgets: Bombs rev35461; Stats/Bombs rev30608;
+// Drones rev35036; Stats/Drones rev31215; Offline rev31039.
+// Expected fluid charge model, NOT a reproduction of discrete game RNG/timers.
+import {criticalDistribution} from './mining-model.js';
+const n=(x,k)=>{if(typeof x!=='number'||!Number.isFinite(x)||x<0)throw Error('Missing/invalid '+k);return x};
+const integer=(x,k)=>{n(x,k);if(!Number.isSafeInteger(x))throw Error('Integer required '+k);return x};
+const prob=(x,k)=>{n(x,k);if(x>1)throw Error('Fractional probability required '+k);return x};
+const bool=(x,k)=>{if(typeof x!=='boolean')throw Error('Explicit '+k+' required');return x};
+const positive=(x,k)=>{n(x,k);if(!x)throw Error('Positive '+k+' required');return x};
+const modes=['active','unattended','offline'];
+const freeze=x=>{if(x&&typeof x==='object'&&!Object.isFrozen(x)){Object.values(x).forEach(freeze);Object.freeze(x)}return x};
+const copy=x=>structuredClone(x);
+const eq=(a,b)=>Math.abs(a-b)<=16*Number.EPSILON*Math.max(Math.abs(a),Math.abs(b));
+const bombRows=[
+ ['basic',30,'default','all-rock damage',3],['chain',60,'default','repeated hits',4],
+ ['plenty',110,'workshop','ore mark',5],['exp',120,'workshop','XP mark',7],
+ ['mega',120,'store','damage mark; mark disabled offline',8],['infinity',160,'workshop','persistent damage scaling',9],
+ ['transmuter',250,'store','direct bar mark',10],['gem',315,'skill tree','gem chance',12],
+ ['cherry',330,'workshop','free next bomb',13],['battery',345,'store','random other charges/cap chance',15],
+ ['d20',400,'workshop','random other charges',17],['founder',540,'founder bundle','temporary game speed; separate cap',18],
+ ['veinmorpher',570,'skill tree','vein rolls',19]];
+export const bombCatalog=freeze(Object.fromEntries(bombRows.map(([id,baseSeconds,unlock,ability,row])=>[id,{id,baseSeconds,unlock,ability,sources:[{page:'Bombs',revision:35461},{workbook:'C01',sheet:'Bombs',cells:'E'+row+':F'+row}],status:'source-corroborated'}])));
+const suitRows=[
+ ['bear',240,12,40,'lootbug spawn',.30,.03],['chain',220,11,257,'golden floor multiplier',.50,.10],
+ ['midas',200,10,150,'ore-destruction gold bonus',1.20,.18],['frogger',180,9,54,'free bomb count',5,1],
+ ['veinseeker',160,8,166,'golden vein multiplier',.50,.10],['starburst',140,7,60,'star spawn bonus',.15,.03],
+ ['elixir',210,10.5,45,'buff duration bonus',.60,.06],['void',180,9,157,'portal resource multiplier',3,1],
+ ['angler',120,6,42,'fishing ticks on 1% proc',6,6],['prism',70,3.5,50,'prismatic chance bonus',.0035,.0035],
+ ['minotaur',65,3.25,45,'portal/recharge bonus',.0025,.0025]];
+export const droneCatalog=freeze(Object.fromEntries(suitRows.map(([id,baseSeconds,secondsPerGrade,listedMaxGrade,effect,base,perGrade])=>[id,{id,baseSeconds,secondsPerGrade,listedMaxGrade,effect,base,perGrade,sourceRevision:35036,status:'source-extracted'}])));
+export function droneFuelQuote(suit,grade,durationMultiplier){
+ const d=droneCatalog[suit];if(!d)throw Error('Unknown fuelled suit');integer(grade,'grade');if(grade>d.listedMaxGrade)throw Error('Grade exceeds source table');
+ return {seconds:n((d.baseSeconds+d.secondsPerGrade*grade)*positive(durationMultiplier,'duration multiplier'),'fuel duration'),listedEffect:d.effect,listedMagnitude:d.base+d.perGrade*grade,status:'source-documented raw effect; stacking unmodeled'};
+}
+export function bombRechargePerGameHour(id,multiplier){const d=bombCatalog[id];if(!d)throw Error('Unknown bomb');return n(3600/d.baseSeconds*n(multiplier,'recharge multiplier'),'recharge rate')}
+export function bombHitDistribution({baseDamage,effectiveMultiplier,tiers}){
+ const base=n(baseDamage,'bomb damage')*n(effectiveMultiplier,'effective bomb multiplier');
+ return criticalDistribution(tiers).map(x=>({...x,damage:n(base*x.multiplier,'bomb hit damage')}));
+}
+export function droneHitDistribution({pickaxeDamage,droneDamageMultiplier,tiers}){
+ const base=n(pickaxeDamage,'pickaxe damage')*n(droneDamageMultiplier,'drone damage multiplier');
+ return criticalDistribution(tiers).map(x=>({...x,damage:n(base*x.multiplier,'drone hit damage')}));
+}
+export function goldenBombMarkStats({goldenPlenty,goldenTransmuter,plentyMultiplier,plentyGoldenChance,transmuterMultiplier,applyPlentyChance}){
+ return {plentyMultiplier:n(plentyMultiplier,'plenty multiplier')*(bool(goldenPlenty,'golden Plenty')?2:1),
+ plentyGoldenChance:prob(plentyGoldenChance,'Plenty golden chance'),
+ transmuterMultiplier:n(transmuterMultiplier,'transmuter multiplier')*(bool(goldenTransmuter,'golden Transmuter')?2:1),
+ rawApplyPlentyChance:prob(applyPlentyChance,'apply Plenty chance')*(goldenTransmuter?2:1),
+ status:'raw mark effects; caps and mark stacking not resolved'};
+}
+// Expected resource weights for a single original ore. Not extra independent
+// income: a portal replaces that ore. Health/targeting must use resolved ore.
+export function portalYieldWeights({originalOreId,equipped,chance,baseMultiplier,tiers}){
+ integer(originalOreId,'ore ID');if(originalOreId<1||originalOreId>86)throw Error('Ore ID outside catalog');
+ if(!bool(equipped,'Void equipped'))return {[originalOreId]:1};
+ const p=prob(chance,'portal chance');if(!Array.isArray(tiers)||tiers.length!==3)throw Error('Three portal tiers required');
+ let nested=1;for(let i=2;i>=0;i--)nested=1+prob(tiers[i].chance,'portal tier')*(n(tiers[i].multiplier,'portal tier multiplier')*nested-1);
+ const per=n(p*n(baseMultiplier,'portal base multiplier')*nested/originalOreId,'portal weight'),out={};
+ for(let i=1;i<=originalOreId;i++)out[i]=per;out[originalOreId]+=1-p;return out;
+}
+// Support clock units: charge-equivalents and fuel seconds, per GAME hour.
+// Exact manual firing outcomes may be recorded separately; automatic fire is
+// a fluid expectation with explicit desired deployment rates and no Cherry,
+// Battery, Founder, Infinity or D20 recursion. Those require event outcomes.
+export function createSupportClock(input){
+ const c=copy(input);if(c.allowCandidate!==true||c.chargeModel!=='fluid-expected'||c.fixedGrades!==true)throw Error('Confirm expected charge model and fixed grades');
+ const recharge=n(c.rechargeMultiplier,'bomb recharge multiplier'),auto=bool(c.autoUnlocked,'Auto-Bomber unlock');
+ const slots=integer(c.droneSlots,'drone slots');if(slots>5)throw Error('Drone slots exceed documented maximum');
+ const excludedAuto=new Set(['cherry','battery','d20','founder','infinity','gem','exp','veinmorpher']);
+ const bombDefs=c.bombs,droneDefs=c.drones;
+ if(!bombDefs||typeof bombDefs!=='object'||!droneDefs||typeof droneDefs!=='object')throw Error('Explicit bomb/drone maps required');
+ for(const [id,b] of Object.entries(bombDefs)){
+  if(!Object.hasOwn(bombCatalog,id)||b.unlocked!==true)throw Error('Unknown or locked bomb '+id);
+  positive(b.capacity,'capacity');if(b.capacity<1)throw Error('Capacity below one');n(b.charges,'charges');if(b.charges>b.capacity)throw Error('Charges above cap');
+  if(prob(b.freeChance,'free chance')===1)throw Error('100% free chance requires discrete semantics');
+  for(const m of modes){bool(b.rechargeEnabled?.[m],'recharge '+m);const d=n(b.autoPerGameHour?.[m],'deployment '+m);if(d>0&&(!auto||excludedAuto.has(id)))throw Error('Unsupported automatic bomb '+id)}
+ }
+ for(const [id,d] of Object.entries(droneDefs)){
+  if(!Object.hasOwn(droneCatalog,id)||d.unlocked!==true)throw Error('Unknown or locked suit '+id);
+  bool(d.equipped,'equipped');n(d.fuelSeconds,'fuel seconds');droneFuelQuote(id,d.grade,c.fuelDurationMultiplier);
+ }
+ if(Object.values(droneDefs).filter(d=>d.equipped).length>slots)throw Error('Drone slots exceeded');
+ const fuelFactors=c.fuelBurnFactorByFloor;if(!fuelFactors||typeof fuelFactors!=='object')throw Error('Explicit floor fuel factors required');
+ for(const factor of Object.values(fuelFactors))positive(factor,'fuel burn factor');
+ const g=c.generator;if(!g)throw Error('Explicit generator configuration required');const gen=bool(g.enabled,'generator enabled');
+ const coalCap=n(g.capacity,'coal capacity'),coal=n(g.coal,'coal');if(coal>coalCap)throw Error('Coal above cap');
+ n(g.coalPerGameHour,'coal rate');for(const m of modes)bool(g.runs?.[m],'generator mode '+m);
+ const owned=new WeakSet();
+ function state(s){for(const [id,v] of Object.entries(s.charges)){n(v,'charges '+id);if(v>bombDefs[id].capacity)throw Error('Charge overflow')}
+  for(const d of Object.values(s.drones))n(d.fuelSeconds,'fuel');n(s.coal,'coal');n(s.gems,'gems');integer(s.fuelItems,'fuel items');n(s.cherryCharges,'cherry charges');
+  const x=freeze(s);owned.add(x);return x}
+ const check=s=>{if(!owned.has(s))throw Error('Foreign support state')};
+ const initial=state({charges:Object.fromEntries(Object.entries(bombDefs).map(([id,b])=>[id,b.charges])),drones:Object.fromEntries(Object.entries(droneDefs).map(([id,d])=>[id,{equipped:d.equipped,fuelSeconds:d.fuelSeconds,grade:d.grade}])),coal,gems:n(g.gems,'gems'),fuelItems:integer(g.fuelItems,'fuel items'),cherryCharges:n(c.cherryCharges,'cherry charges')});
+ const reduced=bool(g.hephaestusDiscount,'Hephaestus discount'),fuelCost= reduced?40:50;
+ function plan(s,mode,floor,{deploy=true,eligible=true}={}){
+  check(s);if(!modes.includes(mode))throw Error('Unknown mode');
+  const burn=positive(fuelFactors[floor],'fuel burn factor on floor '+floor),rates={},fireRates={},fuelRates={},events=[];
+  for(const [id,b] of Object.entries(bombDefs)){
+   const r=eligible&&b.rechargeEnabled[mode]?bombRechargePerGameHour(id,recharge):0;
+   const wanted=eligible&&deploy?b.autoPerGameHour[mode]:0,paidFraction=1-b.freeChance,charge=s.charges[id];
+   const fire=charge===0?Math.min(wanted,r/paidFraction):wanted;
+   let net=r-fire*paidFraction;if(eq(net,0))net=0;
+   const rawNet=net;if(charge===b.capacity&&net>0)net=0;
+   if(charge===0&&net<0)net=0;
+   rates[id]={net,recharge:r,fire,paidFraction,overflow:Math.max(0,rawNet-net)};
+   fireRates[id]=fire;
+   if(net>0)events.push({kind:'bomb-capacity',id,hours:(b.capacity-charge)/net});
+   if(net<0)events.push({kind:'bomb-depleted',id,hours:charge/-net});
+  }
+  const equipped=[],powered=[];
+  for(const [id,d] of Object.entries(s.drones)){
+   if(d.equipped)equipped.push(id);if(d.equipped&&d.fuelSeconds>0)powered.push(id);
+   const r=eligible&&d.equipped&&d.fuelSeconds>0?3600*burn:0;fuelRates[id]=r;
+   if(r)events.push({kind:'fuel-depleted',id,hours:d.fuelSeconds/r});
+  }
+  const coalRate=eligible&&gen&&g.runs[mode]&&s.coal<coalCap?g.coalPerGameHour:0;
+  if(coalRate)events.push({kind:'coal-capacity',hours:(coalCap-s.coal)/coalRate});
+  const until=Math.min(Infinity,...events.map(e=>e.hours));
+  return {rates,fireRates,fuelRates,coalRate,equipped:equipped.sort(),powered:powered.sort(),until,events:events.filter(e=>e.hours===until)};
+ }
+ function advance(s,mode,floor,hours,options={}){
+  const p=plan(s,mode,floor,options);n(hours,'game hours');if(hours>p.until&&!eq(hours,p.until))throw Error('Advance crosses support event');
+  const charges={...s.charges},drones=copy(s.drones);let nextCoal=Math.min(coalCap,s.coal+p.coalRate*hours);
+  for(const [id,r] of Object.entries(p.rates))charges[id]=Math.max(0,Math.min(bombDefs[id].capacity,charges[id]+r.net*hours));
+  for(const [id,r] of Object.entries(p.fuelRates))drones[id].fuelSeconds=Math.max(0,drones[id].fuelSeconds-r*hours);
+  if(eq(hours,p.until))for(const e of p.events){
+   if(e.kind==='bomb-capacity')charges[e.id]=bombDefs[e.id].capacity;
+   else if(e.kind==='bomb-depleted')charges[e.id]=0;
+   else if(e.kind==='fuel-depleted')drones[e.id].fuelSeconds=0;
+   else if(e.kind==='coal-capacity')nextCoal=coalCap;
+  }
+  return state({...s,charges,drones,coal:nextCoal});
+ }
+ function equip(s,ids){check(s);if(!Array.isArray(ids)||new Set(ids).size!==ids.length||ids.length>slots||ids.some(id=>!Object.hasOwn(s.drones,id)))throw Error('Invalid equipment selection');
+  return state({...s,drones:Object.fromEntries(Object.entries(s.drones).map(([id,d])=>[id,{...d,equipped:ids.includes(id)}]))})}
+ function makeFuel(s,count){check(s);integer(count,'fuel count');if(!count||s.coal<fuelCost*count||s.gems<5*count)throw Error('Unaffordable fuel');return state({...s,coal:s.coal-fuelCost*count,gems:s.gems-5*count,fuelItems:s.fuelItems+count})}
+ function refuel(s,id,count){check(s);integer(count,'fuel count');if(!count||!Object.hasOwn(s.drones,id)||s.fuelItems<count)throw Error('Unavailable fuel/suit');
+  const d=s.drones[id],seconds=droneFuelQuote(id,d.grade,c.fuelDurationMultiplier).seconds*count;
+  return state({...s,fuelItems:s.fuelItems-count,drones:{...s.drones,[id]:{...d,fuelSeconds:d.fuelSeconds+seconds}}})}
+ // Record an explicitly selected discrete outcome. Never generate RNG or
+ // infer ore/bar output. Cherry use preempts the ordinary free roll.
+ function recordFire(s,id,{payment,cherryAward=0,extraCharges={}}={}){
+  check(s);if(!Object.hasOwn(bombDefs,id)||!['paid','free','cherry'].includes(payment))throw Error('Unknown firing outcome');
+  if(s.charges[id]<1)throw Error('No available bomb charge');
+  if(payment==='free'&&bombDefs[id].freeChance===0)throw Error('Free outcome impossible');
+  if(payment==='cherry'&&(id==='cherry'||s.cherryCharges<1))throw Error('No usable Cherry charge');
+  if(id==='cherry'?![1,3].includes(cherryAward):cherryAward!==0)throw Error('Invalid Cherry award');
+  const charges={...s.charges};if(payment==='paid')charges[id]-=1;
+  let lost=0;for(const [k,v] of Object.entries(extraCharges)){if(!['battery','d20'].includes(id)||k===id||!Object.hasOwn(charges,k))throw Error('Invalid recharge target');integer(v,'awarded charges');const sum=charges[k]+v;charges[k]=Math.min(sum,bombDefs[k].capacity);lost+=sum-charges[k]}
+  if(id==='battery'&&Object.values(extraCharges).reduce((a,b)=>a+b,0)!==2)throw Error('Battery outcome must distribute two charges');
+  return {state:state({...s,charges,cherryCharges:s.cherryCharges+cherryAward-(payment==='cherry'?1:0)}),lost};
+ }
+ return Object.freeze({initial,plan,advance,equip,makeFuel,refuel,recordFire,evidence:'fluid expected charges; fixed grades; explicit firing/mode choices; no mark/targeting physics'});
+}

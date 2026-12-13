@@ -82,3 +82,29 @@ const long=mixedSim.advance(mixedSim.initial,24*365);
 assert.equal(long.elapsedHours,24*365);assert.ok(Number.isFinite(long.balances['Topaz.ore']));
 console.log('365-day event advance (ms):',Date.now()-longStart);
 console.log('Event simulator P1/P2 fixture passed');
+
+const supportModes=['active','unattended','offline'],sv=v=>Object.fromEntries(supportModes.map(m=>[m,v]));
+const supportConfig={allowCandidate:true,chargeModel:'fluid-expected',fixedGrades:true,rechargeMultiplier:1,autoUnlocked:true,droneSlots:1,fuelDurationMultiplier:1,fuelBurnFactorByFloor:{16:1},cherryCharges:0,
+ bombs:{basic:{unlocked:true,charges:20,capacity:20,freeChance:0,rechargeEnabled:sv(true),autoPerGameHour:sv(240)}},
+ drones:{midas:{unlocked:true,equipped:true,grade:0,fuelSeconds:600}},
+ generator:{enabled:false,capacity:100,coal:100,gems:10,fuelItems:1,coalPerGameHour:0,runs:sv(false),hephaestusDiscount:false}};
+const jointRows=[];
+for(const mode of supportModes)for(const powered of [[],['midas']])for(const fire of [120,240]){
+ const ore=fire+(powered.length?60:0);
+ jointRows.push({mode,equipped:['midas'],powered,fireRates:{basic:fire},minDamage:0,status:'synthetic',prePenaltyRates:{...wallet,'Topaz.ore':ore,'Topaz.bar':fire/10}});
+}
+const jointSim=createSliceSimulator({...config,accessibleFloors:[16],profiles:undefined,equalExpectedOreYield:false,support:supportConfig,jointProfiles:{16:jointRows},supportActionSeconds:0});
+const js0=jointSim.initial;
+const je=jointSim.step(js0,1);assert.equal(je.event,'support-boundary');close(je.state.elapsedHours,1/6);close(je.state.support.charges.basic,0);close(je.state.support.drones.midas.fuelSeconds,0);
+const js1=jointSim.advance(js0,1);close(js1.balances['Topaz.ore'],150);close(js1.balances['Topaz.bar'],14);close(js1.support.charges.basic,0);
+const js2=jointSim.replay([{type:'wait',hours:1},{type:'makeFuel',count:1},{type:'refuel',id:'midas',count:1}]).state;
+assert.equal(js2.support.coal,50);assert.equal(js2.support.gems,5);assert.equal(js2.support.fuelItems,1);assert.equal(js2.support.drones.midas.fuelSeconds,200);
+assert.deepEqual(jointSim.replay([{type:'wait',hours:1}]).state,js1);
+const joff=createSliceSimulator({...config,accessibleFloors:[16],profiles:undefined,schedule:{active:0,unattended:0},initialOfflineGameHours:0,gameSpeed:2,support:supportConfig,jointProfiles:{16:jointRows},supportActionSeconds:0});
+const jo=joff.advance(joff.initial,24);
+close(jo.balances['Topaz.ore'],(.16666666666666666*300+(12-1/6)*120)*.92);
+close(jo.balances['Topaz.bar'],(1/6*24+(12-1/6)*12)*.92**2);
+assert.equal(jo.support.drones.midas.fuelSeconds,0);assert.throws(()=>joff.supportAction(jo,'makeFuel',{count:1}));
+assert.throws(()=>createSliceSimulator({...config,accessibleFloors:[16],calculatedMining:{16:calculated},support:supportConfig,jointProfiles:{16:jointRows},supportActionSeconds:0}));
+
+console.log('P3 joint simulator integration passed');
