@@ -35,6 +35,8 @@ export function discoverActions(sim,s,goal,{remainingHours=720,reserves={},allow
  }
  if(info.contractOffer){const o=info.contractOffer;if(fit(o.seconds)&&affordable(o.costs))add('contract:'+o.id,[{type:'completeContract',id:o.id}],'Complete known contract for points and completion bonus');demand('contract:'+o.id,o.costs);}
  for(const q of info.contractQuotes??[]){if(fit(q.seconds)&&affordable(q.costs))add('contract-upgrade:'+q.id,[{type:'buyContractUpgrade',id:q.id}],'Reinvest points in '+q.effect);demand('contract-upgrade:'+q.id,q.costs);}
+ for(const q of info.regularQuotes??[]){if(fit(q.seconds)&&affordable(q.costs))add('regular:'+q.id,[{type:'buyRegular',id:q.id}],'Improve regular damage pool');demand('regular:'+q.id,q.costs);}
+ for(const reason of info.regularBlockers??[])blocked.push(reason);
  if(allowSupport&&info.support&&info.supportActions&&s.support.fuelItems<1)demand('makeFuel',info.supportActions.fuelCosts);
  // Keep every purchase's requirements separate. A cheap intermediate purchase
  // must not inherit the target of a more expensive competing purchase.
