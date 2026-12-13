@@ -81,6 +81,7 @@ export function prepareAccountSimulation(account,scenario){
  if(!int(floor)||floor<1||floor>p.highestFloor)throw Error('Inaccessible starting floor');
  const accessibleFloors=scenario.accessibleFloors??economyCatalog.floors.filter(f=>f.id<=p.highestFloor&&scenario.profiles?.[f.id]).map(f=>f.id);
  if(!accessibleFloors.length||accessibleFloors.some(f=>!int(f)||f<1||f>p.highestFloor))throw Error('Confirmed profiled accessible floors required');
+ if(scenario.floorProgress&&scenario.floorProgress.highestFloor!==p.highestFloor)throw Error('Floor progression highest conflicts with import configuration');
  const level=a.upgrades['workshop.w1.pickaxe'].level,bonus=read(s,'bomb_workshop_cap_increase');
  if(level===null||bonus===null||p.damage===null)throw Error('Missing imported Workshop stats');
  const ids=scenario.resourceScope;if(!Array.isArray(ids)||!ids.length)throw Error('Explicit tracked resource scope required');

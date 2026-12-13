@@ -8,6 +8,7 @@ function goalFns(sim,goal){
  if(goal.kind==='resource'&&typeof goal.resource==='string')return {value:s=>sim.wallet(s)[goal.resource],target:goal.target};
  if(goal.kind==='damage')return {value:s=>s.pickaxeDamage,target:goal.target};
  if(goal.kind==='contracts')return {value:s=>s.contracts?.completed,target:goal.target};
+ if(goal.kind==='floor'&&Number.isInteger(goal.target)&&goal.target>=1&&goal.target<=132)return {value:s=>s.floorProgress?.highestFloor,target:goal.target};
  if(goal.kind==='workshop')return {value:s=>s.workshopLevel,target:goal.target};
  if(goal.kind==='obelisk'&&Number.isInteger(goal.target)&&goal.target>0)return {value:s=>s.combat?.level===goal.target?(s.combat.expectedDefeated?1:0):null,target:1};
  throw Error('Unsupported goal');
@@ -77,7 +78,7 @@ export function discoverActions(sim,s,goal,{remainingHours=720,reserves={},allow
  if(remainingHours>0){
   let p;try{p=sim.production(s)}catch(e){blocked.push(String(e.message??e))}
   if(p){
-   const boundary=Math.min(remainingHours,p.untilBoundary,p.untilCap>0?p.untilCap:Infinity,p.untilSupport??Infinity,
+   const boundary=Math.min(remainingHours,p.untilBoundary,p.untilCap>0?p.untilCap:Infinity,p.untilSupport??Infinity,p.untilPush??Infinity,
     info.combat&&!info.combat.expectedDefeated&&info.combat.readyAt>s.elapsedHours?info.combat.readyAt-s.elapsedHours:Infinity);
    if(boundary>0)add('wait:boundary',[{type:'eventWait',maxHours:boundary}],'Advance to next schedule, support, cap or cooldown event');
    const rates=p.targetRates??p.rates;
@@ -104,6 +105,7 @@ export function planAutomatically({sim,goal,depth=16,beamWidth=40,maxTransitions
  // not just immediate damage. It is a ranking heuristic, NOT a lower bound.
  function rank(s){
   if(goal.kind==='contracts'&&s.contracts){const o=sim.actionInfo(s).contractOffer;let short=0;if(o)for(const [k,v] of Object.entries(o.costs))short+=valid(s.balances[k])?Math.max(0,v-s.balances[k])/Math.max(1,v):1;return [remaining(s),short,s.elapsedHours];}
+  if(goal.kind==='floor'&&s.floorProgress)return [remaining(s),-s.floorProgress.clears,s.elapsedHours];
   if(goal.kind==='obelisk'&&s.combat)return [s.combat.remainingHealth,s.elapsedHours];
   let q=sim.actionInfo(s).workshopQuote,short=0;
   if(q)for(const [k,v] of Object.entries(q))short+=valid(s.balances[k])?Math.max(0,v-s.balances[k])/Math.max(1,v):1;

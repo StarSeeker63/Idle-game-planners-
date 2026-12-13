@@ -14,6 +14,7 @@ export function accountReadiness(account,scenario,goal){
  if(typeof scenario.founder!=='boolean')missing.push('Founder status');
  if(typeof scenario.transmuterEnabled!=='boolean')missing.push('Transmuter status');
  if(scenario.allowCandidate!==true)missing.push('Candidate model consent');
+ if(goal?.kind==='floor'&&!scenario.floorProgress)missing.push('Confirmed floor gates, initial clears and clear-rate scenario');
  if(goal?.kind==='obelisk'&&!scenario.combat)missing.push('Current target Obelisk HP, armor, cooldown and combat clock assumptions');
  if(goal?.kind==='resource'&&!scenario.resourceScope?.includes(goal.resource)&&!scenario.support)missing.push('Goal resource must be tracked');
  if(goal?.kind==='contracts'&&!scenario.contracts)missing.push('Known contract offers and current completed count');
@@ -34,7 +35,7 @@ export function runAccountPlan({exportData,accountOptions={},scenario={},goal,se
   steps.push({command:plan.best.commands[i],floorBefore:previous.floor,floorAfter:s.floor,elapsedHours:s.elapsedHours,durationHours:s.elapsedHours-previous.elapsedHours,changes,pickaxeDamageBefore:previous.pickaxeDamage,pickaxeDamageAfter:s.pickaxeDamage,combatRemainingHP:s.combat?.remainingHealth??null,reason:plan.best.trace[i]?.reason??null});
   previous=s;
  }
- return {status:plan.status,readiness,coverage,search:plan,best:{elapsedHours:plan.best.elapsedHours,commands:plan.best.commands,steps,finalDamage:replay.state.pickaxeDamage,finalWorkshopLevel:replay.state.workshopLevel,finalCombat:replay.state.combat??null},evidence:{status:sim.evidence.status,limitations:sim.evidence.limitations,priceVariant:sim.evidence.priceVariant,craftRounding:sim.evidence.craftRounding}};
+ return {status:plan.status,readiness,coverage,search:plan,best:{elapsedHours:plan.best.elapsedHours,commands:plan.best.commands,steps,finalDamage:replay.state.pickaxeDamage,finalWorkshopLevel:replay.state.workshopLevel,finalCombat:replay.state.combat??null,finalFloorProgress:replay.state.floorProgress??null},evidence:{status:sim.evidence.status,limitations:sim.evidence.limitations,priceVariant:sim.evidence.priceVariant,craftRounding:sim.evidence.craftRounding}};
 }
 // Calibration of a single constant-condition observation. Do not extrapolate
 // across equipment, floors, damage, schedule, or depletion transitions.

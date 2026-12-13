@@ -1,7 +1,7 @@
 // Pure expected-value simulator; no game automation, hidden state or search integration.
 import {validateSchedule} from './optimizer-core.js';
 import {craftYield} from './production-model.js';
-import {calculateMining} from './mining-model.js';
+import {calculateMining,floorClearRequirement} from './mining-model.js';
 import {compileStatGraph} from './stat-graph.js';
 import {createSupportClock} from './support-system.js';
 import {selectJointProfile} from './joint-production.js';
@@ -41,7 +41,18 @@ export function createSliceSimulator(input){
  const coefficient=sliceCatalog.upgrade.bonusPerLevel,derive=compileStatGraph(['workshopDamageLevel','otherDamage'],[{output:'pickaxeDamage',inputs:['workshopDamageLevel','otherDamage'],operator:'multiply-by-linear-pool',parameters:{coefficient}}]);
  const otherDamage=damage/(1+coefficient*level),offlineCap=founder?sliceCatalog.offline.founderCapGameHours:sliceCatalog.offline.capGameHours;
  if(!Array.isArray(c.accessibleFloors)||!c.accessibleFloors.length||new Set(c.accessibleFloors).size!==c.accessibleFloors.length)throw Error('Explicit accessible floor IDs required');
- const floorMap=new Map((generalized?economyCatalog.floors:sliceCatalog.floors).map(f=>[f.id,f]));for(const f of c.accessibleFloors){if(!floorMap.has(f))throw Error('Unsupported floor '+f);if(Object.keys(floorMap.get(f).shares).some(k=>!resourceIds.includes(k)))throw Error('Missing tracked ore for floor '+f);}
+ const floorProgress=c.floorProgress??null;
+ const worldEnd=f=>f<=42?42:f<=72?72:f<=102?102:132;
+ if(floorProgress){
+  if(!generalized||floorProgress.allowCandidate!==true||floorProgress.unlockPolicy!=='expected-clears-then-active-switch'||c.support!==undefined)throw Error('Explicit generalized pickaxe/profile floor-push scenario required');
+  const highest=integer(floorProgress.highestFloor,'highest floor'),gate=integer(floorProgress.confirmedGateThrough,'confirmed gate through');
+  if(highest<1||highest>132||gate<highest||gate>worldEnd(highest)||!c.accessibleFloors.includes(highest)||c.accessibleFloors.some(f=>f>highest))throw Error('Unsupported world gate or highest floor');
+  if(!Array.isArray(floorProgress.countModes)||!floorProgress.countModes.includes('active')||floorProgress.countModes.some(m=>!['active','unattended'].includes(m)))throw Error('Explicit online clear-count modes required; offline progression unresolved');
+  num(floorProgress.clearMultiplier,'floor clear multiplier');if(!['ceil','floor','round'].includes(floorProgress.rounding))throw Error('Explicit integer clear rounding required');
+  const clears=num(floorProgress.initialClears,'initial clears');if(highest<gate&&clears>=floorClearRequirement(highest,floorProgress.clearMultiplier,floorProgress.rounding).required)throw Error('Initial clears already reach next floor');
+ }
+ const possibleFloors=[...c.accessibleFloors,...(floorProgress?Array.from({length:floorProgress.confirmedGateThrough-floorProgress.highestFloor},(_,i)=>floorProgress.highestFloor+i+1):[])];
+ const floorMap=new Map((generalized?economyCatalog.floors:sliceCatalog.floors).map(f=>[f.id,f]));for(const f of possibleFloors){if(!floorMap.has(f))throw Error('Unsupported floor '+f);if(Object.keys(floorMap.get(f).shares).some(k=>!resourceIds.includes(k)))throw Error('Missing tracked ore for floor '+f);}
  if(!c.accessibleFloors.includes(c.floor))throw Error('Starting floor inaccessible');
  const wallet=Object.fromEntries(resourceIds.map(k=>[k,num(c.balances?.[k],'balance '+k)]));
  const currencyScope=resourceIds.filter(k=>!k.endsWith('.ore')&&!k.endsWith('.bar'));
@@ -70,11 +81,11 @@ export function createSliceSimulator(input){
  if(typeof calculated!=='object'||Array.isArray(calculated))throw Error('Invalid calculated mining map');
  if(transmuter&&Object.keys(calculated).length)throw Error('Calculated pickaxe-only mining cannot be combined with Transmuter; use explicit profiles');
  const calcFor=(f,m)=>m==='active'?calculated[f]:undefined;
- if(Object.keys(calculated).some(f=>!c.accessibleFloors.includes(Number(f))))throw Error('Calculated floor inaccessible');
- for(const f of c.accessibleFloors)if(calcFor(f,'active'))calculateMining(f,damage,calcFor(f,'active'));
+ if(Object.keys(calculated).some(f=>!possibleFloors.includes(Number(f))))throw Error('Calculated floor inaccessible');
+ for(const f of possibleFloors)if(calcFor(f,'active'))calculateMining(f,damage,calcFor(f,'active'));
  const requiresProfile=(f,m)=>!calcFor(f,m)||transmuter;
- if(!support&&c.accessibleFloors.some(f=>modes.some(m=>schedule[m]>0&&!calcFor(f,m)))&&c.equalExpectedOreYield!==true)throw Error('Explicit equal ore yield scenario required for fallback');
- for(const f of c.accessibleFloors){
+ if(!support&&possibleFloors.some(f=>modes.some(m=>schedule[m]>0&&!calcFor(f,m)))&&c.equalExpectedOreYield!==true)throw Error('Explicit equal ore yield scenario required for fallback');
+ for(const f of possibleFloors){
   if(support){if(!Array.isArray(jointProfiles[f]))throw Error('Missing joint profiles for floor '+f);continue;}
   if(!modes.some(m=>schedule[m]>0&&requiresProfile(f,m)))continue;
   const rows=c.profiles?.[f];if(!Array.isArray(rows)||!rows.length||rows[0].minDamage!==0)throw Error('Missing baseline profile for floor '+f);
@@ -82,6 +93,7 @@ export function createSliceSimulator(input){
    if(!['synthetic','measured','provisional'].includes(row.status))throw Error('Missing profile evidence status');
    for(const m of modes.filter(m=>schedule[m]>0&&requiresProfile(f,m))){
     const p=row[m];if(!calcFor(f,m))num(p?.orePerGameHour,'ore rate '+f+'/'+m);
+    if(floorProgress&&f>=floorProgress.highestFloor&&f<floorProgress.confirmedGateThrough&&floorProgress.countModes.includes(m)&&!calcFor(f,m))num(p?.clearsPerGameHour,'explicit clear rate '+f+'/'+m);
     if(transmuter)for(const k of bars)num(p.transmuterBars?.[k],'direct bar rate '+k);
    }
   }
@@ -94,11 +106,11 @@ export function createSliceSimulator(input){
  const firstMode=phaseAt({phase:schedule.startHour}).mode;
  const used=firstMode==='offline'?num(c.initialOfflineGameHours,'initial consumed offline game hours'):0;
  if(used>offlineCap)throw Error('Offline usage above cap');
- const initial=state({elapsedHours:0,phase:schedule.startHour,floor:c.floor,balances:wallet,workshopLevel:level,pickaxeDamage:damage,offlineUsed:used,...(support?{support:support.initial}:{}),...(combat?{combat:{level:combat.level,remainingHealth:combat.remainingHealth,readyAt:combat.readyAt,expectedDefeated:combat.remainingHealth===0}}:{}),...(contract?{contracts:contract.initial}:{}),...(regular?{regular:regular.initial}:{})});
+ const initial=state({elapsedHours:0,phase:schedule.startHour,floor:c.floor,balances:wallet,workshopLevel:level,pickaxeDamage:damage,offlineUsed:used,...(support?{support:support.initial}:{}),...(combat?{combat:{level:combat.level,remainingHealth:combat.remainingHealth,readyAt:combat.readyAt,expectedDefeated:combat.remainingHealth===0}}:{}),...(contract?{contracts:contract.initial}:{}),...(regular?{regular:regular.initial}:{}),...(floorProgress?{floorProgress:{highestFloor:floorProgress.highestFloor,clears:floorProgress.initialClears}}:{})});
  // Cache rates by floor and damage; state wallets and time do not affect the
  // fixed-stat scenario. Keep cache bounded for long search runs.
  const rateCache=new Map();
- function calcRates(s,calc){const key=s.floor+':'+s.pickaxeDamage;if(rateCache.has(key))return rateCache.get(key);const r=calculateMining(s.floor,s.pickaxeDamage,calc).oreRates;if(rateCache.size>=512)rateCache.clear();rateCache.set(key,r);return r}
+ function calcRates(s,calc){const key=s.floor+':'+s.pickaxeDamage;if(rateCache.has(key))return rateCache.get(key);const r=calculateMining(s.floor,s.pickaxeDamage,calc);if(rateCache.size>=512)rateCache.clear();rateCache.set(key,r);return r}
  function production(s,{income=true}={}){
   check(s);const phase=phaseAt(s),row=income&&!(phase.mode==='offline'&&s.offlineUsed>=offlineCap)?c.profiles?.[s.floor]?.filter(r=>profileApplies(r,s.pickaxeDamage)).at(-1):null,p=row?.[phase.mode],rates=zero(),calc=calcFor(s.floor,phase.mode);
   const remainingCap=phase.mode==='offline'?Math.max(0,offlineCap-s.offlineUsed)/speed:Infinity;
@@ -109,22 +121,28 @@ export function createSliceSimulator(input){
     for(const k of resourceIds)rates[k]=joint.rates[k]*speed*(phase.mode==='offline'?(k.endsWith('.bar')?sliceCatalog.offline.transmuter:k.endsWith('.ore')?sliceCatalog.offline.ore:1):1);
     profileStatus='joint-'+joint.status;
    }else profileStatus='joint-paused';
-  }else if(!income||remainingCap===0){profileStatus='paused';}else if(calc){for(const [k,v] of Object.entries(calcRates(s,calc))){if(!resourceIds.includes(k))throw Error('Untracked calculated ore '+k);rates[k]=v*speed;}}
+  }else if(!income||remainingCap===0){profileStatus='paused';}else if(calc){for(const [k,v] of Object.entries(calcRates(s,calc).oreRates)){if(!resourceIds.includes(k))throw Error('Untracked calculated ore '+k);rates[k]=v*speed;}}
   else {if(!p)throw Error('Missing applicable production profile for current damage and mode');for(const [k,share] of Object.entries(floorMap.get(s.floor).shares))rates[k]=p.orePerGameHour*share*speed*(phase.mode==='offline'?sliceCatalog.offline.ore:1);}
   if(income&&remainingCap>0&&!support&&transmuter)for(const k of bars)rates[k]=p.transmuterBars[k]*speed*(phase.mode==='offline'?sliceCatalog.offline.transmuter:1);
   if(!support)for(const k of currencyScope)rates[k]=c.currencyRates[phase.mode][k];
   if(!income||remainingCap===0)for(const k of resourceIds)rates[k]=0;
   for(const k of resourceIds)num(rates[k],'rate '+k);
+  let clearRate=0,untilPush=Infinity,requiredClears=null;
+  if(floorProgress&&income&&remainingCap>0&&s.floor===s.floorProgress.highestFloor&&s.floor<floorProgress.confirmedGateThrough&&floorProgress.countModes.includes(phase.mode)){
+   requiredClears=floorClearRequirement(s.floor,floorProgress.clearMultiplier,floorProgress.rounding).required;
+   clearRate=num(calc?calcRates(s,calc).clearsPerGameHour:p?.clearsPerGameHour,'clear rate')*speed;
+   if(clearRate>0)untilPush=(requiredClears-s.floorProgress.clears)/clearRate;
+  }
   const targetRates={...rates};if(support){targetRates.Coal=supportPlan.coalRate*speed;targetRates.Gems=0;targetRates.Fuel=0;}
-  return {mode:phase.mode,untilBoundary:phase.remaining,untilCap:remainingCap,rates,targetRates,profileStatus:support?profileStatus:calc?'provisional-calculated-serial':row?.status??profileStatus,untilSupport:supportPlan?supportPlan.until/speed:Infinity,supportPlan};
+  return {mode:phase.mode,untilBoundary:phase.remaining,untilCap:remainingCap,untilPush,requiredClears,clearRate,rates,targetRates,profileStatus:support?profileStatus:calc?'provisional-calculated-serial':row?.status??profileStatus,untilSupport:supportPlan?supportPlan.until/speed:Infinity,supportPlan};
  }
  // Advance at most to a meaningful event. Cap exhaustion is separate from
  // the end of offline time; split waits cannot replenish the cap.
  function step(s,maxHours,{income=true,target}={}){
   check(s);num(maxHours,'advance limit');const p=production(s,{income});
-  let dt=Math.min(maxHours,p.untilBoundary,p.untilCap>0?p.untilCap:Infinity,p.untilSupport),event='limit';
+  let dt=Math.min(maxHours,p.untilBoundary,p.untilCap>0?p.untilCap:Infinity,p.untilSupport,p.untilPush),event='limit';
   if(target!==undefined){if(!income)throw Error('Target requires income');let wait=0;for(const [k,v] of Object.entries(target)){num(v,'target '+k);const current=walletView(s)[k];if(typeof current!=='number'||!Number.isFinite(current))throw Error('Unknown target resource');const deficit=Math.max(0,v-current);wait=Math.max(wait,deficit===0?0:p.targetRates[k]>0?deficit/p.targetRates[k]:Infinity)}if(wait<=dt){dt=wait;event='target'}}
-  if(event!=='target'){if(dt===p.untilBoundary)event='schedule-boundary';else if(dt===p.untilCap)event='offline-cap';else if(dt===p.untilSupport)event='support-boundary'}
+  if(event!=='target'){if(dt===p.untilBoundary)event='schedule-boundary';else if(dt===p.untilCap)event='offline-cap';else if(dt===p.untilSupport)event='support-boundary';else if(dt===p.untilPush)event='floor-clear-unlock'}
   if(dt===0)return {state:s,event};
   const elapsed=s.elapsedHours+dt;if(elapsed===s.elapsedHours)throw Error('Time precision exhausted');
   const balances={...s.balances};if(income)for(const k of resourceIds)balances[k]+=p.rates[k]*dt;
@@ -136,8 +154,13 @@ export function createSliceSimulator(input){
    const nextMode=phaseAt({phase}).mode;
    if(nextMode!=='offline'||p.mode!=='offline')offlineUsed=0;
   }
+  let progress=s.floorProgress;
+  if(floorProgress&&p.clearRate>0){const clears=progress.clears+p.clearRate*dt;
+   if(dt===p.untilPush||clears>=p.requiredClears){progress={highestFloor:progress.highestFloor+1,clears:0};}
+   else progress={...progress,clears};
+  }
   const nextSupport=support?support.advance(s.support,p.mode,s.floor,dt*speed,{deploy:income,eligible:p.untilCap>0}):null;
-  return {state:state({...s,elapsedHours:elapsed,phase,balances,offlineUsed,...(support?{support:nextSupport}:{})}),event};
+  return {state:state({...s,elapsedHours:elapsed,phase,balances,offlineUsed,...(support?{support:nextSupport}:{}),...(floorProgress?{floorProgress:progress}:{})}),event};
  }
  function advance(s,hours,{income=true}={}){
   check(s);num(hours,'duration');const end=s.elapsedHours+hours;num(end,'end time');let cur=s;
@@ -149,8 +172,9 @@ export function createSliceSimulator(input){
   if(p.mode!=='active'||hours>p.untilBoundary)throw Error('Action requires sufficient active time');
   return advance(s,hours,{income});
  }
+ function accessible(s){return floorProgress?possibleFloors.filter(f=>f<=s.floorProgress.highestFloor):[...c.accessibleFloors]}
  function switchFloor(s,floor){
-  check(s);if(!c.accessibleFloors.includes(floor))throw Error('Floor not accessible');
+  check(s);if(!accessible(s).includes(floor))throw Error('Floor not accessible');
   const next=activeAction(s,switchSeconds,false);return state({...next,floor});
  }
  function recipeYield(s,r){return contract?craftYield(contract.craftStats(s.contracts,c.craftStats),r.baseCost,num(c.barCards?.[r.bar],'card '+r.bar),{allowCandidate:true,rounding:c.craftRounding}):yields[r.id]}
@@ -193,8 +217,8 @@ export function createSliceSimulator(input){
  function replay(events,s=initial){
   check(s);const trace=[];for(const e of events){if(e.type==='wait')s=advance(s,e.hours);else if(e.type==='eventWait')s=step(s,e.maxHours,{target:e.target}).state;else if(e.type==='fight')s=fight(s);else if(e.type==='buyRegular')s=buyRegular(s,e.id);else if(['completeContract','buyContractUpgrade'].includes(e.type))s=contractAction(s,e.type,e.id);else if(e.type==='switch')s=switchFloor(s,e.floor);else if(e.type==='craft')s=craft(s,e.recipe,e.paidCrafts);else if(e.type==='purchase')s=purchase(s);else if(['equip','refuel','makeFuel'].includes(e.type))s=supportAction(s,e.type,e);else throw Error('Unknown event '+e.type);trace.push(s)}return {state:s,trace};
  }
- function actionInfo(s){check(s);return {floor:s.floor,accessibleFloors:[...c.accessibleFloors],recipes:recipes.filter(r=>Object.hasOwn(yields,r.id)).map(r=>({...r,...recipeYield(s,r)})),mode:phaseAt(s).mode,untilBoundary:phaseAt(s).remaining,craftSeconds,switchSeconds,buySeconds,workshopQuote:quote(s),support:!!support,supportActions:support?support.actionInfo:null,contractOffer:contract?contract.offer(s.contracts):null,contractQuotes:contract?contract.quotes(s.contracts):[],regularQuotes:regular?regular.quotes(s.regular):[],regularBlockers:regular?regular.blockers(s.regular):[],combat:combat?{...s.combat,fightHours:combat.fightSeconds/combat.fightSecondsPerRealSecond/3600}:null}}
+ function actionInfo(s){check(s);return {floor:s.floor,accessibleFloors:accessible(s),floorProgress:floorProgress?{...s.floorProgress,confirmedGateThrough:floorProgress.confirmedGateThrough}:null,recipes:recipes.filter(r=>Object.hasOwn(yields,r.id)).map(r=>({...r,...recipeYield(s,r)})),mode:phaseAt(s).mode,untilBoundary:phaseAt(s).remaining,craftSeconds,switchSeconds,buySeconds,workshopQuote:quote(s),support:!!support,supportActions:support?support.actionInfo:null,contractOffer:contract?contract.offer(s.contracts):null,contractQuotes:contract?contract.quotes(s.contracts):[],regularQuotes:regular?regular.quotes(s.regular):[],regularBlockers:regular?regular.blockers(s.regular):[],combat:combat?{...s.combat,fightHours:combat.fightSeconds/combat.fightSecondsPerRealSecond/3600}:null}}
  return Object.freeze({initial,production,step,advance,switchFloor,craft,quote,purchase,replay,supportAction,fight,contractAction,buyRegular,actionInfo,wallet:s=>{check(s);return walletView(s)},
   evidence:freeze({status:'expected-value-candidate',support:support?.evidence??null,priceVariant:c.priceVariant,craftRounding:c.craftRounding,rawExport:c.rawExport??null,importedWallet:c.importedWallet??null,
-  limitations:['fixed speed and other stats','calculated active serial scenario or explicit fallback; no verified targeting physics','equal yield per ore node only in fallback','craft count is expected paid crafts; RNG not simulated','action timing and income assumptions supplied by scenario']})});
+  limitations:['fixed speed and other stats','calculated active serial scenario or explicit fallback; no verified targeting physics','equal yield per ore node only in fallback','craft count is expected paid crafts; RNG not simulated','action timing and income assumptions supplied by scenario',...(floorProgress?['floor progression uses expected online clears and explicitly confirmed same-world gates; not guaranteed unlock']:[])]})});
 }
