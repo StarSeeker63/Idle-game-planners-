@@ -79,7 +79,7 @@ function seedDemo(){
   const [balance,activeRate,unattendedRate,offlineRate]=example[k]||[0,0,0,0];
   resources[k]={balance,rate:(2*activeRate+6*unattendedRate+16*offlineRate)/24,farming:activeRate+unattendedRate+offlineRate>0,activeRate,unattendedRate,offlineRate,voidIncome:false,void_activeRate:0,void_unattendedRate:0,void_offlineRate:0};
  }
- const costs={'Regular pickaxe damage I':80,'Regular pickaxe damage II':120,'Regular pickaxe damage III':180,'Regular pickaxe damage IV':250,'Regular pickaxe damage V':350,'Base pickaxe upgrade':100};
+ const costs={'Regular pickaxe damage I':80000,'Regular pickaxe damage II':120000,'Regular pickaxe damage III':180000,'Regular pickaxe damage IV':250000,'Regular pickaxe damage V':350000,'Base pickaxe upgrade':100};
  for(const r of rows)if(Object.hasOwn(costs,r.name)){r.cost=costs[r.name];r.growth=1.25;r.note+=' DEMO: manual next price and growth are fictional test inputs, not game values.';}
 }
 function refreshPools(){for(const r of rows){if(r.audit&&r.poolKey==='regular')r.pool=regularPool();if(r.audit&&r.poolKey==='contract')r.pool=contractPool();}}
@@ -373,13 +373,13 @@ function runProgression(){
  const args={account:state,rows:sourceRows.concat(farmRoutes.length?productionRows():[]),resources,schedule,target:objective.target,farmRoutes,depth:num($('searchDepth').value),beamWidth:num($('searchWidth').value),allowCandidate:$('acceptSearchModel').checked};
  const result=comparePlans(args);
  if(!result.initial){addLine(searchOut,'p','No eligible purchases. Add known balances and missing costs in Resources or upgrade setup.');}
- else{showSearchPlan(searchOut,'Recommended purchases',result.beam);
- if(!result.beam&&result.greedy?.steps?.length)showSearchPlan(searchOut,'Partial progress (not a completed target)',result.greedy);
+ else{showSearchPlan(searchOut,'Recommended purchases',result.recommended);
+ if(!result.recommended&&result.greedy?.steps?.length)showSearchPlan(searchOut,'Partial progress (not a completed target)',result.greedy);
  }
  const diag=document.createElement('details');searchOut.append(diag);addLine(diag,'summary','Model coverage & greedy benchmark');
  addLine(diag,'p',result.eligible.length+' eligible upgrade types · '+result.excluded.length+' missing or unsupported · '+result.explored+' transitions.');
  if(result.reason)addLine(diag,'p',result.reason);for(const r of result.excluded)addLine(diag,'p',r.name+': '+r.reason);
- showSearchPlan(diag,'Greedy benchmark',result.greedy);
+ addLine(diag,'p','Recommended strategy: '+(result.recommendedStrategy??'none'));showSearchPlan(diag,'Multi-step beam',result.beam);showSearchPlan(diag,'Greedy benchmark',result.greedy);
  addLine(diag,'small','Bounded search, not a proof of optimality. Production effects currently include triple and 10x crafting contract upgrades. Route choice is a bounded heuristic; unknown prices, other currencies, bomb/fuel limits, pushing, and prestige are incomplete. No full long-term Obelisk unlock lookahead.');
  }catch(e){addLine(searchOut,'p',e.message);}
 }
