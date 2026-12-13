@@ -82,7 +82,7 @@ export function importAccount(input,{balances={},highestFloor=null}={}){
 // Only import the fields needed by the supported Workshop slice. Additional
 // scenario choices are supplied explicitly; no caller override of save stats.
 export function prepareAccountSimulation(account,scenario){
- const a=account,p=a.progression,s=a.raw.stats;
+ const a=account,p=a.progression,s=a.raw.stats,resolved=structuredClone(scenario);
  if(a.versionStatus==='unvalidated version'&&scenario.allowUnverifiedVersion!==true)throw Error('Unvalidated export version requires explicit consent');
  if(a.issues?.length)throw Error('Invalid or inconsistent export: '+a.issues.join('; '));
  const floor=scenario.floor??p.currentFloor;
@@ -98,7 +98,7 @@ export function prepareAccountSimulation(account,scenario){
  if(resolved.support?.gradeProgression){const mult=read(s,'coal_drone_exp_multi');if(mult!==null){if(resolved.support.gradeProgression.xpMultiplier!==undefined&&resolved.support.gradeProgression.xpMultiplier!==mult)throw Error('Drone XP multiplier conflicts with export');resolved.support.gradeProgression.xpMultiplier=mult;}for(const [id,d] of Object.entries(resolved.support.drones??{})){const imported=a.drones[id]?.grade;if(imported!=null){if(d.grade!==undefined&&d.grade!==imported)throw Error('Drone grade conflicts with export '+id);d.grade=imported;}}}
  if(scenario.support){for(const [id,x] of Object.entries(scenario.support.suitPurchases??{})){const d=a.drones[id];if(d?.owned===false||d?.level!=null&&d.level!==x.level)throw Error('Suit purchase conflicts with imported ownership or level '+id);}
   for(const [resource,key] of [['Gems','gems'],['Coal','coal'],['Fuel','fuelItems']]){const known=a.wallet[resource];if(known!==null&&scenario.support.generator?.[key]!==known)throw Error('Support balance conflicts with imported wallet '+resource);}}
- const resolved=structuredClone(scenario);
+ 
  if(resolved.gemUpgrades){for(const [id,x] of Object.entries(resolved.gemUpgrades.upgrades??{})){
   const imported=a.upgrades['gem.'+id]?.level,baseCap={pickaxe:10,freebieCap:2,oreSell:2,bombDamageCapacity:10}[id],bonus=read(s,'gem_upgrade_cap_increase');
   if(imported!=null){if(x.level!==undefined&&x.level!==imported)throw Error('Gem level conflicts with export '+id);x.level=imported;}
