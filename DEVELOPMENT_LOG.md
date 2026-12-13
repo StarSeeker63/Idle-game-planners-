@@ -32,3 +32,8 @@ Start from `index.html`, `PROJECT_BASELINE.md`, and this log. Do not restart the
 - Existing UI, artwork and formulas unchanged. The smoke-test panel uses the new engine automatically; legacy damage rankings remain separate. The contiguous-block order and purchases being allowed in any mode are explicit modeling assumptions, not verified game mechanics. Real save adapters, formula validation, purchase eligibility by mode, browser regression and broader benchmarking remain pending. Beam search is bounded, not proof of optimality.
 
 - Follow-up: added a persisted current-cycle-hour input to the existing schedule panel and passed it to the synthetic search. Both inline scripts passed JavaScript syntax checks; interactive browser execution remains unverified. Existing saved schedules migrate with startHour=0. No changes to game artwork or damage rankings.
+
+## 2026-12-12: Save adapter and candidate formula primitives
+
+- Added game-model.js and 10 passing test groups, including an actual D01-derived fixture and a synthetic rate scenario through the schedule search. Verified the full D01 export round-trip without publishing it. Candidate formulas are explicitly gated; no real production ETA claimed.
+- F01/F02/F04/F05 and existing baseline CP/workshop costs implemented as documented in FORMULA_VALIDATION.md. The original calculator workbook could not be retrieved directly in this session, so prices are baseline reproductions rather than independently audited workbook values. No changes to existing UI, artwork, or ranking behavior. Next: connect user-supplied rates and eligible upgrades to experimental UI, validate workbook prices and mode-specific purchase rules, run browser regressions.
