@@ -17,8 +17,10 @@ function metadata(o){
  positive(o.damage,'observed pickaxe damage');positive(o.realHours,'observation real hours');positive(o.gameSpeed,'observed game speed');
  if(!['active','unattended','offline'].includes(o.mode)||o.constantConditions!==true)throw Error('Explicit constant-condition observation required');
  if(!o.conditions||typeof o.conditions!=='object'||Array.isArray(o.conditions))throw Error('Explicit observation conditions required');
- const conditions={...structuredClone(o.conditions),floor:o.floor,mode:o.mode,gameSpeed:o.gameSpeed};
- for(const k of ['floor','mode','gameSpeed'])if(Object.hasOwn(o.conditions,k)&&o.conditions[k]!==conditions[k])throw Error('Observation condition conflicts '+k);
+ const conditions={...structuredClone(o.conditions),floor:o.floor,mode:o.mode,gameSpeed:o.gameSpeed,gameVersion:o.version};
+ for(const k of ['floor','mode','gameSpeed','gameVersion'])if(Object.hasOwn(o.conditions,k)&&o.conditions[k]!==conditions[k])throw Error('Observation condition conflicts '+k);
+ for(const k of ['equipment','powered'])if(Object.hasOwn(conditions,k)){const a=conditions[k];if(!Array.isArray(a)||a.some(x=>typeof x!=='string'||!x)||new Set(a).size!==a.length)throw Error('Invalid observation '+k);conditions[k]=[...a].sort()}
+ if(Array.isArray(conditions.powered)&&Array.isArray(conditions.equipment)&&conditions.powered.some(k=>!conditions.equipment.includes(k)))throw Error('Powered suit not equipped');
  if(!profileConditionsMatch({conditions},conditions,Object.keys(conditions)))throw Error('Unknown observation condition');
  const gameHours=o.mode==='offline'?positive(o.eligibleGameHours,'eligible offline game hours'):o.realHours*o.gameSpeed;
  if(gameHours>o.realHours*o.gameSpeed+1e-10)throw Error('Observation exceeds elapsed simulated hours');
@@ -67,9 +69,11 @@ export function auditObservation(o){
  }
  return {...meta,metrics,resourceRates,status:'observed single condition; predictions not globally validated'};
 }
-export function measuredProfile(o,{kind,resourceScope,shareTolerance=undefined}){
+export function measuredProfile(o,{kind,resourceScope,shareTolerance=undefined,allowDirectBars=false}){
+ if(o.purpose!=='production-only'||o.damageChange||o.combat||Object.keys(o.crafting??{}).length)throw Error('Profile requires production-only interval without crafting, upgrade or combat transitions');
  const r=auditObservation(o),rates=r.resourceRates?.prePenaltyRates;
  if(!rates||!Array.isArray(resourceScope)||new Set(resourceScope).size!==resourceScope.length||!eqKeys(Object.keys(rates),resourceScope))throw Error('Measured profile requires exact tracked resource vector');
+ if(allowDirectBars!==true&&Object.entries(rates).some(([k,v])=>k.endsWith('.bar')&&v>0))throw Error('Direct bar observation requires explicit Transmuter scenario');
  const base={minDamage:0,measuredDamage:r.damage,status:'measured',mode:r.mode,conditions:r.conditions,observation:{version:r.version,conditionId:r.conditionId,realHours:r.realHours,gameHours:r.gameHours}};
  if(kind==='joint'){
   const c=r.conditions;for(const key of ['equipment','powered','fireRates','droneGrades','baseDroneLevels','suitLevels'])if(!Object.hasOwn(c,key))throw Error('Missing measured joint condition '+key);

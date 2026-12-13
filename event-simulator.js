@@ -84,7 +84,9 @@ export function createSliceSimulator(input){
  const jointProfiles=c.jointProfiles;
  const fixedConditions=c.productionConditions??{},requiredConditions=c.requiredProfileConditions??[];
  if(!fixedConditions||typeof fixedConditions!=='object'||Array.isArray(fixedConditions)||!Array.isArray(requiredConditions)||requiredConditions.some(k=>typeof k!=='string'||!k)||new Set(requiredConditions).size!==requiredConditions.length)throw Error('Invalid profile condition configuration');
- const reservedConditions=['floor','mode','gameSpeed','droneGrades','baseDroneLevels','suitLevels','equipment','powered','fireRates'];
+ const gameVersion=typeof c.rawExport?.version==='string'?c.rawExport.version:c.gameVersion;
+ if(c.gameVersion!==undefined&&c.gameVersion!==gameVersion)throw Error('Scenario game version conflicts with imported export');
+ const reservedConditions=['floor','mode','gameSpeed','gameVersion','droneGrades','baseDroneLevels','suitLevels','equipment','powered','fireRates'];
  if(reservedConditions.some(k=>Object.hasOwn(fixedConditions,k)))throw Error('Cannot override dynamic production conditions');
  if(support&&transmuter&&!Object.hasOwn(c.support.bombs,'transmuter'))throw Error('Direct bar scenario requires tracked Transmuter');
  if(support&&(!jointProfiles||c.supportActionSeconds!==0))throw Error('Explicit joint profiles and zero support action duration required');
@@ -134,7 +136,7 @@ export function createSliceSimulator(input){
   check(s);const phase=phaseAt(s),rates=zero(),calc=calcFor(s.floor,phase.mode);
   const remainingCap=phase.mode==='offline'?Math.max(0,offlineCap-s.offlineUsed)/speed:Infinity;
   const supportPlan=support?support.plan(s.support,phase.mode,s.floor,{deploy:income,eligible:remainingCap>0}):null;
-  const context={...fixedConditions,floor:s.floor,mode:phase.mode,gameSpeed:speed,...(supportPlan?{droneGrades:supportPlan.droneGrades,baseDroneLevels:supportPlan.baseLevels??{},suitLevels:supportPlan.suitLevels??{},equipment:supportPlan.equipped,powered:supportPlan.powered,fireRates:supportPlan.fireRates}:{})};
+  const context={...fixedConditions,floor:s.floor,mode:phase.mode,gameSpeed:speed,gameVersion,...(supportPlan?{droneGrades:supportPlan.droneGrades,baseDroneLevels:supportPlan.baseLevels??{},suitLevels:supportPlan.suitLevels??{},equipment:supportPlan.equipped,powered:supportPlan.powered,fireRates:supportPlan.fireRates}:{})};
   const eligibleRows=income&&remainingCap>0&&!support&&!calc?(c.profiles?.[s.floor]??[]).filter(r=>(r.mode===undefined||r.mode===phase.mode)&&profileApplies(r,s.pickaxeDamage)&&profileConditionsMatch(r,context,requiredConditions)):[];
   const row=eligibleRows.at(-1);
   if(eligibleRows.length>1&&eligibleRows.at(-2).minDamage===row.minDamage)throw Error('Ambiguous production profile for current conditions');
@@ -146,7 +148,7 @@ export function createSliceSimulator(input){
     profileStatus='joint-'+joint.status;
    }else profileStatus='joint-paused';
   }else if(!income||remainingCap===0){profileStatus='paused';}else if(calc){for(const [k,v] of Object.entries(calcRates(s,calc).oreRates)){if(!resourceIds.includes(k))throw Error('Untracked calculated ore '+k);rates[k]=v*speed;}}
-  else {if(!p)throw Error('Missing applicable production profile for current damage and mode');for(const [k,share] of Object.entries(floorMap.get(s.floor).shares))rates[k]=p.orePerGameHour*share*speed*(phase.mode==='offline'?sliceCatalog.offline.ore:1);}
+  else {if(!p)throw Error('Missing applicable production profile for current damage and mode');if(!transmuter&&Object.values(p.transmuterBars??{}).some(v=>v>0))throw Error('Direct bars require explicit Transmuter scenario');for(const [k,share] of Object.entries(floorMap.get(s.floor).shares))rates[k]=p.orePerGameHour*share*speed*(phase.mode==='offline'?sliceCatalog.offline.ore:1);}
   if(income&&remainingCap>0&&!support&&transmuter)for(const k of bars)rates[k]=p.transmuterBars[k]*speed*(phase.mode==='offline'?sliceCatalog.offline.transmuter:1);
   if(!support)for(const k of currencyScope)rates[k]=c.currencyRates[phase.mode][k];
   const passivePlan=passive?passive.plan(s.passive,phase.mode,speed,remainingCap>0):null;
