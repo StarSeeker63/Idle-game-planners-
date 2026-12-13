@@ -34,6 +34,7 @@ export function discoverActions(sim,s,goal,{remainingHours=720,reserves={},allow
   if(fit(info.buySeconds)&&affordable(info.workshopQuote))add('purchase:workshop',[{type:'purchase'}],'Increase pickaxe damage using current quote');
   demand('workshop',info.workshopQuote);
  }
+ for(const q of info.workshopProductionQuotes??[]){if(fit(q.seconds)&&affordable(q.costs))add('workshop-production:'+q.id,[{type:'buyWorkshopProduction',id:q.id}],'Invest bars in '+q.effect);demand('workshop-production:'+q.id,q.costs);}
  if(info.contractOffer){const o=info.contractOffer;if(fit(o.seconds)&&affordable(o.costs))add('contract:'+o.id,[{type:'completeContract',id:o.id}],'Complete known contract for points and completion bonus');demand('contract:'+o.id,o.costs);}
  for(const q of info.contractQuotes??[]){if(fit(q.seconds)&&affordable(q.costs))add('contract-upgrade:'+q.id,[{type:'buyContractUpgrade',id:q.id}],'Reinvest points in '+q.effect);demand('contract-upgrade:'+q.id,q.costs);}
  for(const q of info.regularQuotes??[]){if(fit(q.seconds)&&affordable(q.costs))add('regular:'+q.id,[{type:'buyRegular',id:q.id}],'Improve regular damage pool');demand('regular:'+q.id,q.costs);}
