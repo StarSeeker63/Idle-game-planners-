@@ -43,3 +43,11 @@ test('external online income remains an explicit measured input',()=>{
  const sim=createSliceSimulator({...base,schedule:{active:24,unattended:0},currencyRates:{...base.currencyRates,active:{...curr,Virgo:7}}});
  near(sim.production(sim.initial).rates.Virgo,7);
 });
+test('C06 independent spawn and quality rolls include Novagiant combination without mixing regular and super spawns',()=>{
+ const {regularYieldMultiplier,superYieldMultiplier,...rest}=stars;
+ const rolls={model:'C06-independent-rolls',novagiantMultiplier:2,regular:{doubleChance:.2,tripleChance:.1,novaChance:.1,novaMultiplier:10,giantChance:.2,giantMultiplier:3,radiantChance:.05,radiantMultiplier:10},super:{tripleChance:.1,tenChance:.05,novaChance:.2,novaMultiplier:10,giantChance:.1,giantMultiplier:3,radiantChance:.1,radiantMultiplier:10}};
+ const sim=createSliceSimulator({...base,stars:{...rest,rolls}});
+ const r=sim.production(sim.initial).rates;near(r.Virgo,23.143392);near(r.Libra,23.143392);near(r['Super Star'],1.78047936);
+ assert.throws(()=>createSliceSimulator({...base,stars:{...rest,rolls:{...rolls,regular:{...rolls.regular,tripleChance:1.1}}}}),/probability/i);
+ assert.throws(()=>createSliceSimulator({...base,stars:{...stars,rolls}}),/yield/i);
+});
