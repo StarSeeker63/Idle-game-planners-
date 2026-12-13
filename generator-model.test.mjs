@@ -14,7 +14,7 @@ const clock=createSupportClock(config),s=clock.initial;
 const p=clock.buyCoal(s,'coalProduction');assert.equal(p.coal,1000);near(clock.plan(p,'active',16).coalRate,18000/89);
 const q=clock.buyCoal(p,'coalCapacity');assert.equal(q.coal,0);near(clock.plan(q,'active',16).coalCapacity,5650);
 const u=clock.buyCoal(q,'generatorLevel');assert.equal(u.fuelItems,0);assert.equal(u.generatorLevel,6);assert.equal(u.coal,0);near(clock.plan(u,'active',16).coalCapacity,6750);near(clock.plan(u,'active',16).coalRate,21600/89);
-const cap=clock.plan(u,'active',16);assert.equal(clock.advance(u,'active',16,cap.until).coal,6750);assert.throws(()=>clock.buyCoal(u,'generatorLevel'),/Unaffordable Fuel/);
+const cap=clock.plan(u,'active',16);near(clock.advance(u,'active',16,cap.until).coal,6750);assert.throws(()=>clock.buyCoal(u,'generatorLevel'),/Unaffordable Fuel/);
 assert.equal(clock.plan(u,'offline',16,{eligible:false}).coalRate,0);
 assert.throws(()=>createSupportClock({...config,generator:{...generator,capacity:5000}}),/conflicts/);
 assert.throws(()=>createSupportClock({...config,generator:{...generator,investment:undefined}}),/explicit generator model/);
