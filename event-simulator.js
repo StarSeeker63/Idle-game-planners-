@@ -81,7 +81,19 @@ export function createSliceSimulator(input){
  if(bombGem&&(!support||!Object.keys(c.support.bombs).some(id=>id!=='founder')||!startingBombDamage))throw Error('Bomb Gem upgrade requires tracked non-Founder bombs and positive damage');
  if(gems&&Object.hasOwn(gems.initial.levels,'freebieCap')&&!passive)throw Error('Gem bank capacity upgrade requires passive engine');
  if(sellGem){if(!c.conversions?.sell)throw Error('Gem sell price upgrade requires selling');if(!support)for(const m of modes.filter(m=>schedule[m]>0))if(c.currencyRates?.[m]?.Gold!==0)throw Error('Gold income with dynamic sell multiplier requires explicit zero external rate');}
- if(passive){if(support)throw Error('Freebie rewards with support-owned Gems not integrated');for(const id of passiveResourceIds)if(!resourceIds.includes(id))throw Error('Missing tracked passive currency '+id);for(const m of modes.filter(m=>schedule[m]>0))for(const id of passiveResourceIds)if(c.currencyRates?.[m]?.[id]!==0)throw Error('Passive currency rate must explicitly exclude other sources in this slice');}
+ if(passive){
+  const mainRewards=passiveResourceIds.filter(id=>!support||id!=='Gems');
+  for(const id of mainRewards)if(!resourceIds.includes(id))throw Error('Missing tracked passive currency '+id);
+  if(support){
+   if(c.passive.jointRewardPolicy!=='passive-exclusive')throw Error('Explicit passive-exclusive joint reward policy required');
+   // Joint profiles describe mining/support only. Passive rewards are
+   // credited by the passive engine; never add a duplicate source.
+   for(const rows of Object.values(c.jointProfiles??{}))for(const r of rows){
+    for(const id of mainRewards)if(r.prePenaltyRates?.[id]!==0)throw Error('Joint profile must explicitly exclude passive currency '+id);
+    if(Object.hasOwn(r.prePenaltyRates??{},'Gems'))throw Error('Duplicate support currency Gems in joint profile');
+   }
+  }else for(const m of modes.filter(m=>schedule[m]>0))for(const id of mainRewards)if(c.currencyRates?.[m]?.[id]!==0)throw Error('Passive currency rate must explicitly exclude other sources in this slice');
+ }
  if(support&&Object.keys(c.support.suitPurchases??{}).length&&(!resourceIds.includes('Drone points')||!resourceIds.includes('Gold')))throw Error('Midas purchase requires tracked Drone points and Gold');
  if(support&&Object.keys(c.support.basePurchases??{}).length&&!resourceIds.includes('Drone points'))throw Error('Base drone upgrades require tracked Drone points');
  const jointProfiles=c.jointProfiles;
@@ -253,7 +265,13 @@ export function createSliceSimulator(input){
   // explicit claim duration; reward is credited on completion.
   const tr=passive.claim(s.passive);
   const next=activeAction(state({...s,passive:tr.state}),passive.claimSeconds,false);
-  return state({...next,balances:ledgerCredit(next.balances,tr.reward)});
+  const rewards={...tr.reward};
+  if(support){
+   const credited=support.creditGems(next.support,rewards.Gems);
+   delete rewards.Gems;
+   return state({...next,support:credited,balances:ledgerCredit(next.balances,rewards)});
+  }
+  return state({...next,balances:ledgerCredit(next.balances,rewards)});
  }
  function buyDroneSuit(s,id){check(s);if(!support)throw Error('Support disabled');const q=support.suitQuotes(s.support).find(x=>x.id===id);if(!q)throw Error('Suit upgrade locked or capped');
   const balances=ledgerDebit(s.balances,q.costs),next=activeAction(state({...s,balances}),q.seconds,false);

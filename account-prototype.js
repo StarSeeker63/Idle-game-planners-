@@ -2,6 +2,7 @@
 import {importAccount,prepareAccountSimulation} from './account-import.js';
 import {createSliceSimulator} from './event-simulator.js';
 import {planAutomatically} from './autonomous-planner.js';
+import {supportCurrencyIds} from './economy-ledger.js';
 const known=x=>typeof x==='number'&&Number.isFinite(x)&&x>=0;
 export function accountReadiness(account,scenario,goal){
  const missing=[],warnings=[...account.issues];
@@ -16,7 +17,8 @@ export function accountReadiness(account,scenario,goal){
  if(scenario.allowCandidate!==true)missing.push('Candidate model consent');
  if(goal?.kind==='floor'&&!scenario.floorProgress)missing.push('Confirmed floor gates, initial clears and clear-rate scenario');
  if(goal?.kind==='obelisk'&&!scenario.combat)missing.push('Current target Obelisk HP, armor, cooldown and combat clock assumptions');
- if(goal?.kind==='resource'&&!scenario.resourceScope?.includes(goal.resource)&&!scenario.support)missing.push('Goal resource must be tracked');
+ if(goal?.kind==='resource'&&!scenario.resourceScope?.includes(goal.resource)&&!(scenario.support&&supportCurrencyIds.includes(goal.resource)))missing.push('Goal resource must be tracked');
+ if(scenario.support)for(const [id,key] of [['Gems','gems'],['Coal','coal'],['Fuel','fuelItems']])if(!known(scenario.support.generator?.[key]))missing.push('Support balance: '+id);
  if(goal?.kind==='contracts'&&!scenario.contracts)missing.push('Known contract offers and current completed count');
  return {ready:missing.length===0&&warnings.length===0,missing:[...new Set(missing)],warnings};
 }
