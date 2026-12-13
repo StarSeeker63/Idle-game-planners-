@@ -2,6 +2,7 @@
 // candidates. No automatic game income, unlock progression or prestige.
 import {makeSearchState,baselineContractPointCost,baselineWorkshopBarCosts} from './game-model.js';
 import {validateSchedule,beamSearch,purchaseAfterWait} from './optimizer-core.js';
+import {acquireWithRoutes} from './farm-routing.js';
 const modes=['active','unattended','offline'];
 const read=v=>typeof v==='number'?v:typeof v==='string'&&v.trim()!==''?Number(v):NaN;
 const valid=v=>Number.isFinite(v)&&v>=0;
@@ -33,10 +34,12 @@ function costs(r,account){
  const n=read(r.cost);if(!valid(n)||typeof r.currency!=='string'||!r.currency)throw Error('Missing next cost');
  return {[r.currency]:n};
 }
-export function buildScenario({account,rows,resources,schedule,allowCandidate}){
+export function buildScenario({account,rows,resources,schedule,allowCandidate,farmRoutes=[]}){
  if(allowCandidate!==true)throw Error('Confirm experimental assumptions first.');
  const daily=validateSchedule(schedule),eligible=[],excluded=[],balances={},rates=Object.fromEntries(modes.map(m=>[m,{}]));
  const all=structuredClone(rows);
+ const modeledBars=new Set(farmRoutes.flatMap(r=>Object.keys(r.rates.active)));
+ const income=(k,m)=>modeledBars.has(k)?0:resourceIncome(resources[k],m);
  const ids=new Set();
  for(const r of all){
   const reject=reason=>excluded.push({name:r.name,reason});
@@ -51,17 +54,30 @@ export function buildScenario({account,rows,resources,schedule,allowCandidate}){
   let price;
   try{price=costs(r,account);}catch(e){reject(e.message);continue;}
   const keys=Object.keys(price);
-  const missing=keys.filter(k=>!valid(read(resources[k]?.balance))||modes.some(m=>daily[m]>0&&!valid(resourceIncome(resources[k],m))));
+  const missing=keys.filter(k=>!valid(read(resources[k]?.balance))||modes.some(m=>daily[m]>0&&!valid(income(k,m))));
   if(missing.length){reject('Missing balance or mode-specific rate: '+missing.join(', '));continue;}
   if(ids.has(r.id))throw Error('Duplicate upgrade ID');ids.add(r.id);
   for(const k of keys){
    balances[k]=read(resources[k].balance);
-   for(const m of modes)rates[m][k]=daily[m]===0?0:resourceIncome(resources[k],m);
+   for(const m of modes)rates[m][k]=daily[m]===0?0:income(k,m);
   }
   eligible.push(r);
  }
  if(!eligible.length)return {initial:null,actions:[],excluded,eligible:[]};
  const initial={...makeSearchState(account,{balances,rates}),rows:eligible};
+ // Deduplicate and discard strictly dominated routes over *all* tracked resources.
+ // A slow resource is retained if no other route dominates it.
+ const keys=Object.keys(balances), vec=r=>modes.flatMap(m=>keys.map(k=>r.rates[m][k]??0));
+ const projected=farmRoutes.map(r=>({...r,rates:Object.fromEntries(modes.map(m=>[m,Object.fromEntries(keys.map(k=>[k,r.rates[m][k]??0]))]))}));
+ const unique=[];const seen=new Set();
+ for(const r of projected){const v=vec(r),sig=JSON.stringify(v);if(!seen.has(sig)){seen.add(sig);unique.push({...r,vector:v});}}
+ const routes=unique.filter(r=>r.vector.some(v=>v>0)&&!unique.some(a=>a!==r&&a.vector.every((v,i)=>v>=r.vector[i])&&a.vector.some((v,i)=>v>r.vector[i]))).map(({vector,...r})=>r);
+ if(routes.length){
+  initial.passiveRates=structuredClone(initial.rates);
+  const initialRoute=projected.find(r=>r.floor===account.stats.current_floor);
+  initial.farmId=initialRoute?.id??null;
+  if(initialRoute)for(const m of modes)for(const k of keys)initial.rates[m][k]+=initialRoute.rates[m][k]??0;
+ }
  const actions=eligible.map(row=>({
   id:row.id,activeOnly:true,
   available:s=>{const r=s.rows.find(x=>x.id===row.id);return r.enabled&&read(r.level)<read(r.cap)&&gain(r)>0;},
@@ -80,22 +96,24 @@ export function buildScenario({account,rows,resources,schedule,allowCandidate}){
    return s;
   }
  }));
- return {initial,actions,excluded,eligible:eligible.map(r=>({id:r.id,name:r.name}))};
+ return {initial,actions,excluded,routes,eligible:eligible.map(r=>({id:r.id,name:r.name}))};
 }
 export function comparePlans(args){
- const {target,horizon,depth=12,beamWidth=40}=args;
- if(!Number.isFinite(target)||target<=0||!valid(horizon)||!integer(depth)||depth<1||depth>30||!integer(beamWidth)||beamWidth<1||beamWidth>80)throw Error('Invalid target, horizon or search limits');
+ const {target,horizon=Infinity,depth=24,beamWidth=24}=args;
+ if(!Number.isFinite(target)||target<=0||!(horizon===Infinity||valid(horizon))||!integer(depth)||depth<1||depth>30||!integer(beamWidth)||beamWidth<1||beamWidth>80)throw Error('Invalid target, horizon or search limits');
  const scenario=buildScenario(args);
  const {initial,actions}=scenario;
  if(!initial)return {...scenario,beam:null,greedy:null,explored:0};
  const goal=s=>s.damage>=target, schedule=args.schedule;
- const result=beamSearch({initial,actions,schedule,goal,depth,beamWidth,maxElapsedHours:horizon,score:s=>s.elapsedHours+Math.max(0,Math.log(target/s.damage))*Math.max(1,horizon)});
+ const transition=(s,a,d)=>scenario.routes?.length?acquireWithRoutes(s,a,d,scenario.routes):purchaseAfterWait(s,a,d);
+ const scale=Number.isFinite(horizon)?Math.max(1,horizon):168;
+ const result=beamSearch({initial,actions,schedule,goal,depth,beamWidth,maxElapsedHours:horizon,transition,score:s=>s.elapsedHours+Math.max(0,Math.log(target/s.damage))*scale});
  const unpack=path=>{
   let s=initial;const steps=[];
   for(const step of path){
    const a=actions.find(x=>x.id===step.action),price=a.costs(s);
-   s=purchaseAfterWait(s,a,schedule);const r=s.rows.find(x=>x.id===a.id);
-   steps.push({name:r.name,level:r.level,elapsedHours:s.elapsedHours,damage:s.damage,costs:price});
+   s=transition(s,a,schedule);const r=s.rows.find(x=>x.id===a.id);
+   steps.push({name:r.name,level:r.level,elapsedHours:s.elapsedHours,damage:s.damage,costs:price,farms:s.lastFarms??[]});
   }
   return {elapsedHours:s.elapsedHours,damage:s.damage,steps,reached:goal(s)};
  };
@@ -103,7 +121,7 @@ export function comparePlans(args){
  for(let i=0;i<depth&&!goal(s);i++){
   const options=[];
   for(const a of actions)if(a.available(s)){
-   const next=purchaseAfterWait(s,a,schedule);
+   const next=transition(s,a,schedule);
    if(!next||next.elapsedHours>horizon)continue;
    const dt=next.elapsedHours-s.elapsedHours,g=Math.log(next.damage/s.damage);
    if(g>0)options.push({a,next,score:dt===0?Infinity:g/dt});
@@ -112,5 +130,5 @@ export function comparePlans(args){
   if(!options.length)break;
   const chosen=options[0];s=chosen.next;path.push({action:chosen.a.id});
  }
- return {...scenario,beam:result.best?unpack(result.best.path):null,greedy:unpack(path),explored:result.explored};
+ return {...scenario,beam:result.best?unpack(result.best.path):null,greedy:unpack(path),explored:result.explored,depthReached:result.depthReached,reason:result.reason};
 }
