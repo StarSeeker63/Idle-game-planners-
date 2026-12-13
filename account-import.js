@@ -18,7 +18,7 @@ const fields={
  contract_cost_reduction:d('derived','reduction score','Contracts rev30728; F04'),contract_upgrade_cost_reduction:d('derived','price multiplier candidate','C01 Contracts A3; F06'),contract_points_rewarded:d('derived','points per completion','Contracts rev30728'),
  obelisk_armor_reduction:d('derived','effective armor multiplier candidate','Obelisk rev34089'),obelisk_timer_add:d('derived','seconds','Obelisk rev34089'),obelisk_cooldown_multi:d('derived','cooldown multiplier','Obelisk rev34089'),
  drone_count:d('derived','slots','Drones rev35036'),drone_suit_cap:d('derived','levels; semantics need confirmation','Drones rev35036'),
- coal_fuel_duration_multi:d('derived','multiplier','Stats/Drones rev31215'),coal_generation_seconds:d('derived','seconds; clock unresolved','Stats/Drones rev31215'),coal_capacity_multi:d('derived','multiplier','Stats/Drones rev31215'),
+ coal_fuel_save_chance:d('probability','percentage points; overcap unresolved','Stats/Drones rev31215; Calculator:DroneGrade rev27293'),coal_fuel_duration_multi:d('derived','multiplier','Stats/Drones rev31215'),coal_generation_seconds:d('derived','seconds; clock unresolved','Stats/Drones rev31215'),coal_capacity_multi:d('derived','multiplier','Stats/Drones rev31215'),
  vein_researched_array:d('progress','highest index'),vein_2x_spawn_array:d('progress','highest index')
 };
 for(const stem of ['pickaxe_','bomb_'])for(const tier of ['','super_','ultra_','omega_']){
@@ -101,6 +101,7 @@ export function prepareAccountSimulation(account,scenario){
   const copyKnown=(obj,key,value,label)=>{if(value===null||value===undefined)return;if(obj[key]!==undefined&&obj[key]!==value)throw Error(label+' conflicts with export');obj[key]=value};
   copyKnown(cfg,'droneSlots',read(s,'drone_count'),'Drone slot count');
   copyKnown(cfg,'fuelDurationMultiplier',read(s,'coal_fuel_duration_multi'),'Fuel duration multiplier');
+  if(cfg.fuelSave){const chance=read(s,'coal_fuel_save_chance');if(chance!==null)copyKnown(cfg.fuelSave,'startingChance',chance/100,'Fuel save chance');}
   if(cfg.gradeProgression)copyKnown(cfg.gradeProgression,'xpMultiplier',read(s,'coal_drone_exp_multi'),'Drone XP multiplier');
   for(const [id,d] of Object.entries(cfg.drones??{})){
    const imported=a.drones[id];if(!imported)continue;
