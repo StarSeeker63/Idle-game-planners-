@@ -3,7 +3,7 @@
 // Expected fluid charge model, NOT a reproduction of discrete game RNG/timers.
 import {criticalDistribution} from './mining-model.js';
 import {droneGradeRequirement} from './drone-grade.js';
-import {createCoalInvestment} from './coal-investment.js';
+import {createCoalInvestment,coalCatalog} from './coal-investment.js';
 import {createGeneratorModel,discreteCoalPlan,advanceDiscreteCoal} from './generator-model.js';
 const n=(x,k)=>{if(typeof x!=='number'||!Number.isFinite(x)||x<0)throw Error('Missing/invalid '+k);return x};
 const integer=(x,k)=>{n(x,k);if(!Number.isSafeInteger(x))throw Error('Integer required '+k);return x};
@@ -69,6 +69,14 @@ export function createSupportClock(input){
  const c=copy(input);if(c.allowCandidate!==true||c.chargeModel!=='fluid-expected'||typeof c.fixedGrades!=='boolean')throw Error('Confirm expected charge model and grade policy');
  const gradeConfig=c.gradeProgression;
  const coalInvestment=c.coalInvestment===undefined?null:createCoalInvestment(c.coalInvestment);
+ const fuelSave=c.fuelSave??null;
+ if(c.fuelSave!==undefined&&(!fuelSave||fuelSave.model!=='expected-debit-full-stock'))throw Error('Explicit fuel save expectation policy required');
+ const initialSave=fuelSave?prob(fuelSave.startingChance,'fuel save chance'):0;
+ if(Object.hasOwn(coalInvestment?.initial??{},'fuelSave')){
+  if(!fuelSave)throw Error('Coal fuel save upgrade requires explicit fuel save model');
+  if(initialSave+.01*(coalCatalog.fuelSave.cap-coalInvestment.initial.fuelSave)>1+16*Number.EPSILON)throw Error('Unsupported potential fuel save probability above one');
+ }
+ const saveChance=s=>fuelSave?Math.min(1,initialSave+(coalInvestment?coalInvestment.fuelSaveDelta(s.coalLevels):0)):0;
  if(coalInvestment&&Object.hasOwn(coalInvestment.initial,'droneXP')&&!gradeConfig)throw Error('Coal XP upgrade requires grade progression');
  if(c.fixedGrades&&gradeConfig!==undefined||!c.fixedGrades&&(!gradeConfig||gradeConfig.model!=='calculator-triangular-expected'||gradeConfig.fuelDurationRounding!=='calculator-floor'))throw Error('Explicit grade progression model required');
  const recharge=n(c.rechargeMultiplier,'bomb recharge multiplier'),auto=bool(c.autoUnlocked,'Auto-Bomber unlock');
@@ -130,7 +138,7 @@ export function createSupportClock(input){
  const capacity=(s,id)=>n(bombDefs[id].capacity+(id==='founder'?0:(s.bombCapIncrease??0)),'effective bomb capacity');
  const owned=new WeakSet();
  function state(s){for(const [id,v] of Object.entries(s.charges)){n(v,'charges '+id);if(v>capacity(s,id))throw Error('Charge overflow')}
-  for(const d of Object.values(s.drones))n(d.fuelSeconds,'fuel');n(s.coal,'coal');if(s.coal>generatorValues(s).capacity)throw Error('Coal above effective cap');if(generatorModel?.discrete&&(!Number.isFinite(s.coalCycleProgress)||s.coalCycleProgress<0||s.coalCycleProgress>=1||s.coal===generatorValues(s).capacity&&s.coalCycleProgress!==0))throw Error('Invalid discrete generator phase');n(s.gems,'gems');integer(s.fuelItems,'fuel items');n(s.cherryCharges,'cherry charges');
+  for(const d of Object.values(s.drones))n(d.fuelSeconds,'fuel');n(s.coal,'coal');if(s.coal>generatorValues(s).capacity)throw Error('Coal above effective cap');if(generatorModel?.discrete&&(!Number.isFinite(s.coalCycleProgress)||s.coalCycleProgress<0||s.coalCycleProgress>=1||s.coal===generatorValues(s).capacity&&s.coalCycleProgress!==0))throw Error('Invalid discrete generator phase');n(s.gems,'gems');(fuelSave?n:integer)(s.fuelItems,'fuel items');n(s.cherryCharges,'cherry charges');
   const x=freeze(s);owned.add(x);return x}
  const check=s=>{if(!owned.has(s))throw Error('Foreign support state')};
  const initial=state({charges:Object.fromEntries(Object.entries(bombDefs).map(([id,b])=>[id,b.charges])),drones:Object.fromEntries(Object.entries(droneDefs).map(([id,d])=>[id,{equipped:d.equipped,fuelSeconds:d.fuelSeconds,grade:d.grade,...(gradeConfig?{gradeXP:gradeConfig.suits[id].progressXP}:{})}])),coal,gems:n(g.gems,'gems'),fuelItems:integer(g.fuelItems,'fuel items'),cherryCharges:n(c.cherryCharges,'cherry charges'),...(Object.keys(suitPurchases).length?{suitLevels:Object.fromEntries(Object.entries(suitPurchases).filter(([id])=>Object.hasOwn(droneDefs,id)).map(([id,x])=>[id,x.level]))}:{}),...(Object.keys(basePurchases).length?{baseLevels:Object.fromEntries(Object.entries(basePurchases).map(([id,x])=>[id,x.level]))}:{}),...(coalInvestment?{coalLevels:coalInvestment.initial}:{}),...(generatorModel?{generatorLevel:generatorModel.initialLevel}:{}),...(generatorModel?.discrete?{coalCycleProgress:generatorModel.initialCycleProgress}:{})});
@@ -194,12 +202,12 @@ export function createSupportClock(input){
  function refuelInfo(s,id){check(s);if(!Object.hasOwn(s.drones,id))throw Error('Unavailable fuel/suit');const d=s.drones[id],duration=droneFuelQuote(id,d.grade,fuelMultiplier(s)).seconds;
   const secondsPerItem=gradeConfig?Math.floor(duration):duration;if(!(secondsPerItem>0))throw Error('Unsupported nonpositive fuel duration');
   const gradeFuelSeconds=gradeConfig&&d.grade<gradeCap(id)?(droneGradeRequirement(id,d.grade)-d.gradeXP)/xpMultiplier(s):null;
-  return {secondsPerItem,gradeFuelSeconds};
+  return {secondsPerItem,gradeFuelSeconds,...(fuelSave?{saveChance:saveChance(s),expectedDebitPerAttempt:1-saveChance(s),walletKind:'expected'}:{})};
  }
  function refuel(s,id,count){check(s);integer(count,'fuel count');if(!count||!Object.hasOwn(s.drones,id)||s.fuelItems<count)throw Error('Unavailable fuel/suit');
   const d=s.drones[id],seconds=refuelInfo(s,id).secondsPerItem*count;
   if(!(seconds>0))throw Error('Unsupported nonpositive fuel duration');
-  return state({...s,fuelItems:s.fuelItems-count,drones:{...s.drones,[id]:{...d,fuelSeconds:d.fuelSeconds+seconds}}})}
+  return state({...s,fuelItems:s.fuelItems-count*(1-saveChance(s)),drones:{...s.drones,[id]:{...d,fuelSeconds:d.fuelSeconds+seconds}}})}
  // Record an explicitly selected discrete outcome. Never generate RNG or
  // infer ore/bar output. Cherry use preempts the ordinary free roll.
  function recordFire(s,id,{payment,cherryAward=0,extraCharges={}}={}){
@@ -228,7 +236,7 @@ export function createSupportClock(input){
  function increaseBombCapacity(s,increment){check(s);n(increment,'capacity increment');return state({...s,bombCapIncrease:n((s.bombCapIncrease??0)+increment,'capacity increase')})}
  function baseQuotes(s){check(s);return Object.entries(basePurchases).flatMap(([id,d])=>{const q=quoteBaseDroneUpgrade(id,s.baseLevels[id]);return q?[{id,level:q.level,costs:{'Drone points':q.dronePoints},seconds:d.buySeconds,rawEffect:q.rawBonus,effect:q.stat,status:q.status}]:[]})}
  function buyBase(s,id){check(s);const q=baseQuotes(s).find(x=>x.id===id);if(!q)throw Error('Base drone upgrade locked or capped');return state({...s,baseLevels:{...s.baseLevels,[id]:q.level}})}
- return Object.freeze({initial,plan,advance,equip,makeFuel,refuel,refuelInfo,recordFire,suitQuotes,buySuit,unlockQuotes,unlockSuit,coalQuotes,buyCoal,baseQuotes,buyBase,spendGems,creditGems,increaseBombCapacity,setRechargeFactor,actionInfo:Object.freeze({slots,fuelCosts:Object.freeze({Coal:fuelCost,Gems:5})}),evidence:gradeConfig?'fluid expected charges and grade XP; explicit grade caps/modes; calculator fuel rounding; no mark/targeting physics':'fluid expected charges; fixed grades; explicit firing/mode choices; no mark/targeting physics'});
+ return Object.freeze({initial,plan,advance,equip,makeFuel,refuel,refuelInfo,recordFire,suitQuotes,buySuit,unlockQuotes,unlockSuit,coalQuotes,buyCoal,baseQuotes,buyBase,spendGems,creditGems,increaseBombCapacity,setRechargeFactor,actionInfo:Object.freeze({slots,fuelCosts:Object.freeze({Coal:fuelCost,Gems:5})}),evidence:(gradeConfig?'fluid expected charges and grade XP; explicit grade caps/modes; calculator fuel rounding; no mark/targeting physics':'fluid expected charges; fixed grades; explicit firing/mode choices; no mark/targeting physics')+(fuelSave?'; opt-in fractional expected Fuel wallet; full batch stock required in expected state; random savings not guaranteed':'')});
 }
 
 // Drones rev35036 and Drones/Costs rev32835; Module:CostTable rev30599
