@@ -1,5 +1,6 @@
 // State-dependent action discovery and bounded replay search.
 // Uses the existing simulator; no game mechanics or rates invented here.
+import {productionTargetWait} from './generator-model.js';
 const valid=x=>typeof x==='number'&&Number.isFinite(x)&&x>=0;
 const eps=(a,b)=>8*Number.EPSILON*Math.max(Math.abs(a),Math.abs(b));
 const enough=(a,b)=>valid(a)&&a+eps(a,b)>=b;
@@ -60,6 +61,9 @@ export function discoverActions(sim,s,goal,{remainingHours=720,reserves={},allow
    const missing=Math.max(0,count-available);
    if(missing){fuelBatches.add(missing);demand('fuel:'+missing,Object.fromEntries(Object.entries(costs).map(([k,v])=>[k,v*missing])));}
   };
+  // Fuel can also be required by generator investments. Back-chain each
+  // independent demand, accounting for reserves already in its target.
+  for(const d of [...demands])if(valid(d.costs.Fuel)&&d.costs.Fuel>wallet.Fuel)demandFuel(Math.ceil(d.costs.Fuel-wallet.Fuel)+available);
   if(goal.kind==='resource'&&goal.resource==='Fuel')demandFuel(Math.max(0,Math.ceil(Math.max(goal.target,reserves.Fuel??0)-wallet.Fuel)+available));
   for(const [id,d] of Object.entries(s.support.drones))if(d.equipped){
    const quote=info.supportActions.refuelInfo?.[id],counts=new Set();
@@ -141,13 +145,12 @@ export function discoverActions(sim,s,goal,{remainingHours=720,reserves={},allow
    const boundary=Math.min(remainingHours,p.untilBoundary,p.untilCap>0?p.untilCap:Infinity,p.untilSupport??Infinity,p.untilPush??Infinity,p.untilPassive??Infinity,
     info.combat&&!info.combat.expectedDefeated&&info.combat.readyAt>s.elapsedHours?info.combat.readyAt-s.elapsedHours:Infinity);
    if(boundary>0)add('wait:boundary',[{type:'eventWait',maxHours:boundary}],'Advance to next schedule, support, cap or cooldown event');
-   const rates=p.targetRates??p.rates;
-   for(const [k,values] of targets)if(rates[k]>0&&boundary>0)for(const v of values){
-    const dt=(v-wallet[k])/rates[k];
+   for(const [k,values] of targets)if(boundary>0)for(const v of values){
+    const dt=productionTargetWait(p,k,wallet[k],v);
     if(dt>0&&dt<=boundary)add('wait:'+k,[{type:'eventWait',maxHours:boundary,target:{[k]:v}}],'Farm until required resource is available');
    }
    for(const [id,vec] of vectors){
-    const dt=Math.max(...Object.entries(vec).map(([k,v])=>enough(wallet[k],v)?0:rates[k]>0?(v-wallet[k])/rates[k]:Infinity));
+    const dt=Math.max(...Object.entries(vec).map(([k,v])=>enough(wallet[k],v)?0:productionTargetWait(p,k,wallet[k],v)));
     if(dt>0&&dt<=boundary)add('wait-vector:'+id,[{type:'eventWait',maxHours:boundary,target:vec}],'Farm until simultaneous acquisition targets are available');
    }
   }

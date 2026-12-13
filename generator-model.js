@@ -1,13 +1,13 @@
 // Drones rev35036; Drones/Costs rev32835; Stats/Drones rev31215.
-// Candidate fluid average of the source cycle; no inferred cycle phase,
-// capacity rounding, Elixir clock, or non-explicit price extrapolation.
+// Fluid average or explicit batched discrete candidate; never infer cycle
+// phase, capacity rounding, Elixir clock, or missing prices.
 const overrides=Object.freeze({3:2,4:4,5:6,6:9,7:12,8:17,9:24,10:33,13:97,14:141,16:305,17:452,18:672,19:1002,20:1495,21:2235,22:3345,23:5008,24:7503,25:11200,26:16900});
 const n=(v,k,positive=false)=>{if(typeof v!=='number'||!Number.isFinite(v)||v<0||positive&&v===0)throw Error('Invalid '+k);return v};
 const int=(v,k)=>{n(v,k,true);if(!Number.isSafeInteger(v))throw Error('Invalid '+k);return v};
 const close=(a,b)=>Math.abs(a-b)<=1e-10*Math.max(1,Math.abs(a),Math.abs(b));
 export function createGeneratorModel(config,initialCoalLevels={},initialGeneratorLevel){
  const c=structuredClone(config);
- if(c.model!=='source-cycle-fluid'||c.capacityModel!=='separate-multiplicative-coal-pool'||c.priceVariant!=='literal-target-overrides-only')throw Error('Explicit candidate generator model required');
+ if(!['source-cycle-fluid','source-cycle-discrete'].includes(c.model)||c.capacityModel!=='separate-multiplicative-coal-pool'||c.priceVariant!=='literal-target-overrides-only')throw Error('Explicit candidate generator model required');
  const level=int(c.level,'generator level');if(initialGeneratorLevel!==undefined&&level!==initialGeneratorLevel)throw Error('Generator level conflicts with coal investment');
  const cycle=n(c.startingCycleSeconds,'starting cycle seconds',true),speed=n(c.cycleSpeedMultiplier,'cycle speed multiplier',true),multi=n(c.startingCapacityMultiplier,'capacity multiplier',true),add=n(c.additiveCapacity,'additive capacity'),seconds=n(c.buySeconds,'generator purchase seconds');
  const production0=initialCoalLevels.coalProduction??0,capacity0=initialCoalLevels.coalCapacity??0;
@@ -20,7 +20,39 @@ export function createGeneratorModel(config,initialCoalLevels={},initialGenerato
   return {cycleSeconds,capacity:n(l*1000*capacityMultiplier+add,'effective coal capacity'),coalPerGameHour:n(3600*l*speed/cycleSeconds,'coal rate')};
  }
  const initial=values(level,initialCoalLevels);
+ const discrete=c.model==='source-cycle-discrete';
+ if(discrete&&(c.capPolicy!=='stop-at-cap-reset'||c.upgradePhasePolicy!=='retain-fraction'||c.disabledPhasePolicy!=='pause'||!Number.isFinite(c.initialCycleProgress)||c.initialCycleProgress<0||c.initialCycleProgress>=1))throw Error('Explicit discrete generator phase and policies required');
+ const initialCycleProgress=discrete?c.initialCycleProgress:null;
  function validateBaseline(g){if(!close(g.capacity,initial.capacity)||!close(g.coalPerGameHour,initial.coalPerGameHour))throw Error('Generator capacity or rate conflicts with explicit starting model')}
- function quote(l){int(l,'generator level');const next=l+1;if(!Object.hasOwn(overrides,next))return null;return {id:'generatorLevel',level:next,costs:{Fuel:overrides[next]},seconds,effect:'increase generator coal output and capacity',source:'Drones/Costs rev32835 literal level override; explicit target-level indexing',status:'source-extracted price; candidate indexing and fluid rate'}}
- return Object.freeze({initialLevel:level,values,quote,validateBaseline});
+ function quote(l){int(l,'generator level');const next=l+1;if(!Object.hasOwn(overrides,next))return null;return {id:'generatorLevel',level:next,costs:{Fuel:overrides[next]},seconds,effect:'increase generator coal output and capacity',source:'Drones/Costs rev32835 literal level override; explicit target-level indexing',status:'source-extracted displayed price; candidate indexing'}}
+ return Object.freeze({initialLevel:level,values,quote,validateBaseline,discrete,initialCycleProgress});
+}
+
+// Batch whole cycles without simulating every tick. Phase is normalized
+// elapsed fraction; candidate cap policy clips the final grant and stops.
+export function discreteCoalPlan({level,capacity,coal,progress,cycleSeconds,coalPerGameHour,enabled}){
+ const interval=level/coalPerGameHour;
+ if(!Number.isFinite(interval)||interval<=0||!Number.isFinite(progress)||progress<0||progress>=1||coal>capacity||coal===capacity&&progress!==0)throw Error('Invalid discrete generator state');
+ const running=enabled&&coal<capacity;
+ const untilFirst=(1-progress)*interval;
+ const cyclesToCap=Math.ceil((capacity-coal)/level);
+ return {running,interval,untilFirst,amount:level,capacity,progress,until:running?untilFirst+(cyclesToCap-1)*interval:Infinity};
+}
+export function advanceDiscreteCoal(coal,p,hours){
+ if(!p.running||hours===0)return {coal,progress:p.progress};
+ if(hours>=p.until-16*Number.EPSILON*Math.max(hours,p.until))return {coal:p.capacity,progress:0};
+ const total=p.progress+hours/p.interval;
+ const count=Math.floor(total+8*Number.EPSILON*Math.max(1,total));
+ if(!Number.isSafeInteger(count))throw Error('Unsupported generator cycle count');
+ const next=Math.min(p.capacity,coal+count*p.amount);
+ return {coal:next,progress:next===p.capacity?0:Math.max(0,total-count)};
+}
+// Real-hour wait to a resource target in the current production segment.
+// Coal batches are not spendable before the first completed cycle.
+export function productionTargetWait(p,k,current,target){
+ if(target<=current)return 0;
+ const q=k==='Coal'?p.coalCycle:null;
+ if(q){if(!q.running||target>q.capacity)return Infinity;return q.untilFirst+(Math.ceil((target-current)/q.amount)-1)*q.interval;}
+ const rate=p.targetRates?.[k]??p.rates?.[k];
+ return rate>0?(target-current)/rate:Infinity;
 }

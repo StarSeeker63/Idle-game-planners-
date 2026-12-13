@@ -4,6 +4,7 @@ import {craftYield} from './production-model.js';
 import {calculateMining,floorClearRequirement} from './mining-model.js';
 import {compileStatGraph} from './stat-graph.js';
 import {createSupportClock} from './support-system.js';
+import {productionTargetWait} from './generator-model.js';
 import {selectJointProfile} from './joint-production.js';
 import {profileApplies,profileConditionsMatch} from './profile-validity.js';
 import {expectedObeliskAttempt} from './combat-model.js';
@@ -185,14 +186,15 @@ export function createSliceSimulator(input){
    if(clearRate>0)untilPush=(requiredClears-s.floorProgress.clears)/clearRate;
   }
   const targetRates={...rates};if(support){targetRates.Coal=supportPlan.coalRate*speed;targetRates.Gems=0;targetRates.Fuel=0;}
-  return {mode:phase.mode,untilBoundary:phase.remaining,untilCap:remainingCap,untilPush,requiredClears,clearRate,untilPassive:passivePlan?.until??Infinity,rates,targetRates,conditions:context,profileStatus:support?profileStatus:calc?'provisional-calculated-serial':row?.status??profileStatus,untilSupport:supportPlan?supportPlan.until/speed:Infinity,supportPlan};
+  const q=supportPlan?.coalCycle,coalCycle=q?{...q,interval:q.interval/speed,untilFirst:q.untilFirst/speed,until:q.until/speed}:null;
+  return {coalCycle,mode:phase.mode,untilBoundary:phase.remaining,untilCap:remainingCap,untilPush,requiredClears,clearRate,untilPassive:passivePlan?.until??Infinity,rates,targetRates,conditions:context,profileStatus:support?profileStatus:calc?'provisional-calculated-serial':row?.status??profileStatus,untilSupport:supportPlan?supportPlan.until/speed:Infinity,supportPlan};
  }
  // Advance at most to a meaningful event. Cap exhaustion is separate from
  // the end of offline time; split waits cannot replenish the cap.
  function step(s,maxHours,{income=true,target}={}){
   check(s);num(maxHours,'advance limit');const p=production(s,{income});
   let dt=Math.min(maxHours,p.untilBoundary,p.untilCap>0?p.untilCap:Infinity,p.untilSupport,p.untilPush,p.untilPassive),event='limit';
-  if(target!==undefined){if(!income)throw Error('Target requires income');let wait=0;for(const [k,v] of Object.entries(target)){num(v,'target '+k);const current=walletView(s)[k];if(typeof current!=='number'||!Number.isFinite(current))throw Error('Unknown target resource');const deficit=Math.max(0,v-current);wait=Math.max(wait,deficit===0?0:p.targetRates[k]>0?deficit/p.targetRates[k]:Infinity)}if(wait<=dt){dt=wait;event='target'}}
+  if(target!==undefined){if(!income)throw Error('Target requires income');let wait=0;for(const [k,v] of Object.entries(target)){num(v,'target '+k);const current=walletView(s)[k];if(typeof current!=='number'||!Number.isFinite(current))throw Error('Unknown target resource');wait=Math.max(wait,productionTargetWait(p,k,current,v))}if(wait<=dt){dt=wait;event='target'}}
   if(event!=='target'){if(dt===p.untilBoundary)event='schedule-boundary';else if(dt===p.untilCap)event='offline-cap';else if(dt===p.untilSupport)event='support-boundary';else if(dt===p.untilPush)event='floor-clear-unlock';else if(dt===p.untilPassive)event='freebie-banked'}
   if(dt===0)return {state:s,event};
   const elapsed=s.elapsedHours+dt;if(elapsed===s.elapsedHours)throw Error('Time precision exhausted');

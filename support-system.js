@@ -4,7 +4,7 @@
 import {criticalDistribution} from './mining-model.js';
 import {droneGradeRequirement} from './drone-grade.js';
 import {createCoalInvestment} from './coal-investment.js';
-import {createGeneratorModel} from './generator-model.js';
+import {createGeneratorModel,discreteCoalPlan,advanceDiscreteCoal} from './generator-model.js';
 const n=(x,k)=>{if(typeof x!=='number'||!Number.isFinite(x)||x<0)throw Error('Missing/invalid '+k);return x};
 const integer=(x,k)=>{n(x,k);if(!Number.isSafeInteger(x))throw Error('Integer required '+k);return x};
 const prob=(x,k)=>{n(x,k);if(x>1)throw Error('Fractional probability required '+k);return x};
@@ -129,10 +129,10 @@ export function createSupportClock(input){
  const capacity=(s,id)=>n(bombDefs[id].capacity+(id==='founder'?0:(s.bombCapIncrease??0)),'effective bomb capacity');
  const owned=new WeakSet();
  function state(s){for(const [id,v] of Object.entries(s.charges)){n(v,'charges '+id);if(v>capacity(s,id))throw Error('Charge overflow')}
-  for(const d of Object.values(s.drones))n(d.fuelSeconds,'fuel');n(s.coal,'coal');if(s.coal>generatorValues(s).capacity)throw Error('Coal above effective cap');n(s.gems,'gems');integer(s.fuelItems,'fuel items');n(s.cherryCharges,'cherry charges');
+  for(const d of Object.values(s.drones))n(d.fuelSeconds,'fuel');n(s.coal,'coal');if(s.coal>generatorValues(s).capacity)throw Error('Coal above effective cap');if(generatorModel?.discrete&&(!Number.isFinite(s.coalCycleProgress)||s.coalCycleProgress<0||s.coalCycleProgress>=1||s.coal===generatorValues(s).capacity&&s.coalCycleProgress!==0))throw Error('Invalid discrete generator phase');n(s.gems,'gems');integer(s.fuelItems,'fuel items');n(s.cherryCharges,'cherry charges');
   const x=freeze(s);owned.add(x);return x}
  const check=s=>{if(!owned.has(s))throw Error('Foreign support state')};
- const initial=state({charges:Object.fromEntries(Object.entries(bombDefs).map(([id,b])=>[id,b.charges])),drones:Object.fromEntries(Object.entries(droneDefs).map(([id,d])=>[id,{equipped:d.equipped,fuelSeconds:d.fuelSeconds,grade:d.grade,...(gradeConfig?{gradeXP:gradeConfig.suits[id].progressXP}:{})}])),coal,gems:n(g.gems,'gems'),fuelItems:integer(g.fuelItems,'fuel items'),cherryCharges:n(c.cherryCharges,'cherry charges'),...(Object.keys(suitPurchases).length?{suitLevels:Object.fromEntries(Object.entries(suitPurchases).filter(([id])=>Object.hasOwn(droneDefs,id)).map(([id,x])=>[id,x.level]))}:{}),...(Object.keys(basePurchases).length?{baseLevels:Object.fromEntries(Object.entries(basePurchases).map(([id,x])=>[id,x.level]))}:{}),...(coalInvestment?{coalLevels:coalInvestment.initial}:{}),...(generatorModel?{generatorLevel:generatorModel.initialLevel}:{})});
+ const initial=state({charges:Object.fromEntries(Object.entries(bombDefs).map(([id,b])=>[id,b.charges])),drones:Object.fromEntries(Object.entries(droneDefs).map(([id,d])=>[id,{equipped:d.equipped,fuelSeconds:d.fuelSeconds,grade:d.grade,...(gradeConfig?{gradeXP:gradeConfig.suits[id].progressXP}:{})}])),coal,gems:n(g.gems,'gems'),fuelItems:integer(g.fuelItems,'fuel items'),cherryCharges:n(c.cherryCharges,'cherry charges'),...(Object.keys(suitPurchases).length?{suitLevels:Object.fromEntries(Object.entries(suitPurchases).filter(([id])=>Object.hasOwn(droneDefs,id)).map(([id,x])=>[id,x.level]))}:{}),...(Object.keys(basePurchases).length?{baseLevels:Object.fromEntries(Object.entries(basePurchases).map(([id,x])=>[id,x.level]))}:{}),...(coalInvestment?{coalLevels:coalInvestment.initial}:{}),...(generatorModel?{generatorLevel:generatorModel.initialLevel}:{}),...(generatorModel?.discrete?{coalCycleProgress:generatorModel.initialCycleProgress}:{})});
  const fuelMultiplier=s=>c.fuelDurationMultiplier*(coalInvestment?coalInvestment.ratio(s.coalLevels,'fuelDuration'):1);
  const xpMultiplier=s=>gradeConfig?gradeConfig.xpMultiplier*(coalInvestment?coalInvestment.ratio(s.coalLevels,'droneXP'):1):null;
  const gradeCap=id=>gradeConfig?.suits[id]?.cap??suitUnlocks[id]?.gradeCap;
@@ -160,14 +160,17 @@ export function createSupportClock(input){
    if(gradeConfig&&r>0&&gradeConfig.earnModes[mode]&&(deploy||gradeConfig.earnWhilePaused)&&d.grade<gradeCap(id)){const rate=n(r*xpMultiplier(s),'grade XP rate'),need=droneGradeRequirement(id,d.grade)-d.gradeXP;gradeRates[id]=rate;gradeNeeds[id]=need;events.push({kind:'drone-grade',id,hours:need/rate});}
   }
   const generator=generatorValues(s),effectiveCoalCap=generator.capacity;
-  const coalRate=eligible&&gen&&g.runs[mode]&&s.coal<effectiveCoalCap?generator.coalPerGameHour:0;
-  if(coalRate)events.push({kind:'coal-capacity',hours:(effectiveCoalCap-s.coal)/coalRate});
+  const running=eligible&&gen&&g.runs[mode];
+  const coalCycle=generatorModel?.discrete?discreteCoalPlan({level:s.generatorLevel,capacity:effectiveCoalCap,coal:s.coal,progress:s.coalCycleProgress,cycleSeconds:generator.cycleSeconds,coalPerGameHour:generator.coalPerGameHour,enabled:running}):null;
+  const coalRate=!coalCycle&&running&&s.coal<effectiveCoalCap?generator.coalPerGameHour:0;
+  if(coalCycle?.running)events.push({kind:'coal-capacity',hours:coalCycle.until});
+  else if(coalRate)events.push({kind:'coal-capacity',hours:(effectiveCoalCap-s.coal)/coalRate});
   const until=Math.min(Infinity,...events.map(e=>e.hours));
-  return {rates,fireRates,fuelRates,gradeRates,gradeNeeds,coalRate,coalCapacity:effectiveCoalCap,equipped:equipped.sort(),powered:powered.sort(),...(s.suitLevels?{suitLevels:{...s.suitLevels}}:{}),...(s.baseLevels?{baseLevels:{...s.baseLevels}}:{}),droneGrades:Object.fromEntries(Object.entries(s.drones).map(([id,d])=>[id,d.grade])),bombCapacities:Object.fromEntries(Object.keys(bombDefs).map(id=>[id,capacity(s,id)])),rechargeMultiplier:recharge*(s.rechargeFactor??1),fuelDurationMultiplier:fuelMultiplier(s),droneXPMultiplier:xpMultiplier(s),until,events:events.filter(e=>e.hours===until)};
+  return {rates,fireRates,fuelRates,gradeRates,gradeNeeds,coalRate,coalCycle,coalCapacity:effectiveCoalCap,equipped:equipped.sort(),powered:powered.sort(),...(s.suitLevels?{suitLevels:{...s.suitLevels}}:{}),...(s.baseLevels?{baseLevels:{...s.baseLevels}}:{}),droneGrades:Object.fromEntries(Object.entries(s.drones).map(([id,d])=>[id,d.grade])),bombCapacities:Object.fromEntries(Object.keys(bombDefs).map(id=>[id,capacity(s,id)])),rechargeMultiplier:recharge*(s.rechargeFactor??1),fuelDurationMultiplier:fuelMultiplier(s),droneXPMultiplier:xpMultiplier(s),until,events:events.filter(e=>e.hours===until)};
  }
  function advance(s,mode,floor,hours,options={}){
   const p=plan(s,mode,floor,options);n(hours,'game hours');if(hours>p.until&&!eq(hours,p.until))throw Error('Advance crosses support event');
-  const charges={...s.charges},drones=copy(s.drones);let nextCoal=Math.min(p.coalCapacity,s.coal+p.coalRate*hours);
+  const charges={...s.charges},drones=copy(s.drones);const discrete=p.coalCycle?advanceDiscreteCoal(s.coal,p.coalCycle,hours):null;let nextCoal=discrete?discrete.coal:Math.min(p.coalCapacity,s.coal+p.coalRate*hours);
   for(const [id,r] of Object.entries(p.rates))charges[id]=Math.max(0,Math.min(capacity(s,id),charges[id]+r.net*hours));
   for(const [id,r] of Object.entries(p.fuelRates))drones[id].fuelSeconds=Math.max(0,drones[id].fuelSeconds-r*hours);
   for(const [id,r] of Object.entries(p.gradeRates)){
@@ -182,7 +185,7 @@ export function createSupportClock(input){
    else if(e.kind==='fuel-depleted')drones[e.id].fuelSeconds=0;
    else if(e.kind==='coal-capacity')nextCoal=p.coalCapacity;
   }
-  return state({...s,charges,drones,coal:nextCoal});
+  return state({...s,charges,drones,coal:nextCoal,...(discrete?{coalCycleProgress:discrete.progress}:{})});
  }
  function equip(s,ids){check(s);if(!Array.isArray(ids)||new Set(ids).size!==ids.length||ids.length>slots||ids.some(id=>!Object.hasOwn(s.drones,id)))throw Error('Invalid equipment selection');
   return state({...s,drones:Object.fromEntries(Object.entries(s.drones).map(([id,d])=>[id,{...d,equipped:ids.includes(id)}]))})}
