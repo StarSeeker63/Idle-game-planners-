@@ -1,0 +1,12 @@
+import {comparePlans,compareMilestones} from './planner-search.js';
+import assert from 'node:assert/strict';
+const modes=['active','unattended','offline'],rates=Object.fromEntries(modes.map(m=>[m,{'A bars':1}]));
+const rows=[{id:'p',name:'Production',group:'Contracts',currency:'Contract points',level:0,cap:1,mode:'production',statEffect:'triple_craft_chance',costModel:'contractCraft3',enabled:true,unlock:'known'},{id:'d',name:'Damage',currency:'A bars',level:0,cap:5,mode:'mult',bonus:1,cost:10,growth:1,enabled:true,unlock:'known'}];
+const args={account:{stats:{pickaxe_damage:100,current_floor:1,triple_craft_chance:0,contract_upgrade_cost_reduction:1}},rows,resources:{'Contract points':{balance:0,farming:true,activeRate:14,unattendedRate:14,offlineRate:14},'A bars':{balance:0}},schedule:{active:24,unattended:0},target:200,depth:8,allowCandidate:true,farmRoutes:[{id:'floor-1',floor:1,rates}]};
+const r=comparePlans(args);
+assert.equal(r.recommended.reached,true);
+assert.equal(r.recommended.elapsedHours<=r.greedy.elapsedHours,true);
+const o=compareMilestones(args,800,r).outlook;
+assert.equal(o.reached,true);assert.equal(o.continuation.reached,true);assert.equal(o.continuation.steps[0].id,r.recommended.steps[0].id);
+assert.equal(o.savedHours>=0,true);assert.equal(o.delayHours>=0,true);
+console.log('Milestone and best-route tests passed');
