@@ -5,7 +5,7 @@ import {calculateMining,floorClearRequirement} from './mining-model.js';
 import {compileStatGraph} from './stat-graph.js';
 import {createSupportClock} from './support-system.js';
 import {selectJointProfile} from './joint-production.js';
-import {profileApplies} from './profile-validity.js';
+import {profileApplies,profileConditionsMatch} from './profile-validity.js';
 import {expectedObeliskAttempt} from './combat-model.js';
 import {createContractEngine} from './contract-system.js';
 import {createRegularEngine} from './regular-upgrades.js';
@@ -80,7 +80,12 @@ export function createSliceSimulator(input){
  if(gems&&Object.hasOwn(gems.initial.levels,'oreSell')){if(!c.conversions?.sell)throw Error('Gem sell price upgrade requires selling');for(const m of modes.filter(m=>schedule[m]>0))if(c.currencyRates?.[m]?.Gold!==0)throw Error('Gold income with dynamic sell multiplier requires explicit zero external rate');}
  if(passive){if(support)throw Error('Freebie rewards with support-owned Gems not integrated');for(const id of passiveResourceIds)if(!resourceIds.includes(id))throw Error('Missing tracked passive currency '+id);for(const m of modes.filter(m=>schedule[m]>0))for(const id of passiveResourceIds)if(c.currencyRates?.[m]?.[id]!==0)throw Error('Passive currency rate must explicitly exclude other sources in this slice');}
  if(support&&Object.keys(c.support.suitPurchases??{}).length&&(!resourceIds.includes('Drone points')||!resourceIds.includes('Gold')))throw Error('Midas purchase requires tracked Drone points and Gold');
+ if(support&&Object.keys(c.support.basePurchases??{}).length&&!resourceIds.includes('Drone points'))throw Error('Base drone upgrades require tracked Drone points');
  const jointProfiles=c.jointProfiles;
+ const fixedConditions=c.productionConditions??{},requiredConditions=c.requiredProfileConditions??[];
+ if(!fixedConditions||typeof fixedConditions!=='object'||Array.isArray(fixedConditions)||!Array.isArray(requiredConditions)||requiredConditions.some(k=>typeof k!=='string'||!k)||new Set(requiredConditions).size!==requiredConditions.length)throw Error('Invalid profile condition configuration');
+ const reservedConditions=['floor','mode','gameSpeed','droneGrades','baseDroneLevels','suitLevels','equipment','powered','fireRates'];
+ if(reservedConditions.some(k=>Object.hasOwn(fixedConditions,k)))throw Error('Cannot override dynamic production conditions');
  if(support&&transmuter&&!Object.hasOwn(c.support.bombs,'transmuter'))throw Error('Direct bar scenario requires tracked Transmuter');
  if(support&&(!jointProfiles||c.supportActionSeconds!==0))throw Error('Explicit joint profiles and zero support action duration required');
  const calculated=c.calculatedMining??{};
@@ -125,12 +130,14 @@ export function createSliceSimulator(input){
  const rateCache=new Map();
  function calcRates(s,calc){const key=s.floor+':'+s.pickaxeDamage;if(rateCache.has(key))return rateCache.get(key);const r=calculateMining(s.floor,s.pickaxeDamage,calc);if(rateCache.size>=512)rateCache.clear();rateCache.set(key,r);return r}
  function production(s,{income=true}={}){
-  check(s);const phase=phaseAt(s),row=income&&!(phase.mode==='offline'&&s.offlineUsed>=offlineCap)?c.profiles?.[s.floor]?.filter(r=>profileApplies(r,s.pickaxeDamage)).at(-1):null,p=row?.[phase.mode],rates=zero(),calc=calcFor(s.floor,phase.mode);
+  check(s);const phase=phaseAt(s),rates=zero(),calc=calcFor(s.floor,phase.mode);
   const remainingCap=phase.mode==='offline'?Math.max(0,offlineCap-s.offlineUsed)/speed:Infinity;
   const supportPlan=support?support.plan(s.support,phase.mode,s.floor,{deploy:income,eligible:remainingCap>0}):null;
+  const context={...fixedConditions,floor:s.floor,mode:phase.mode,gameSpeed:speed,...(supportPlan?{droneGrades:supportPlan.droneGrades,baseDroneLevels:supportPlan.baseLevels??{},suitLevels:supportPlan.suitLevels??{},equipment:supportPlan.equipped,powered:supportPlan.powered,fireRates:supportPlan.fireRates}:{})};
+  const row=income&&remainingCap>0?c.profiles?.[s.floor]?.filter(r=>profileApplies(r,s.pickaxeDamage)&&profileConditionsMatch(r,context,requiredConditions)).at(-1):null,p=row?.[phase.mode];
   let profileStatus;
   if(support){
-   if(income&&remainingCap>0){const joint=selectJointProfile(jointProfiles[s.floor],{mode:phase.mode,damage:s.pickaxeDamage,plan:supportPlan,resourceIds,allowDirectBars:transmuter});
+   if(income&&remainingCap>0){const joint=selectJointProfile(jointProfiles[s.floor],{mode:phase.mode,damage:s.pickaxeDamage,plan:supportPlan,resourceIds,allowDirectBars:transmuter,context,requiredConditions});
     for(const k of resourceIds)rates[k]=joint.rates[k]*speed*(phase.mode==='offline'?(k.endsWith('.bar')?sliceCatalog.offline.transmuter:k.endsWith('.ore')?sliceCatalog.offline.ore:1):1);
     profileStatus='joint-'+joint.status;
    }else profileStatus='joint-paused';
@@ -149,7 +156,7 @@ export function createSliceSimulator(input){
    if(clearRate>0)untilPush=(requiredClears-s.floorProgress.clears)/clearRate;
   }
   const targetRates={...rates};if(support){targetRates.Coal=supportPlan.coalRate*speed;targetRates.Gems=0;targetRates.Fuel=0;}
-  return {mode:phase.mode,untilBoundary:phase.remaining,untilCap:remainingCap,untilPush,requiredClears,clearRate,untilPassive:passivePlan?.until??Infinity,rates,targetRates,profileStatus:support?profileStatus:calc?'provisional-calculated-serial':row?.status??profileStatus,untilSupport:supportPlan?supportPlan.until/speed:Infinity,supportPlan};
+  return {mode:phase.mode,untilBoundary:phase.remaining,untilCap:remainingCap,untilPush,requiredClears,clearRate,untilPassive:passivePlan?.until??Infinity,rates,targetRates,conditions:context,profileStatus:support?profileStatus:calc?'provisional-calculated-serial':row?.status??profileStatus,untilSupport:supportPlan?supportPlan.until/speed:Infinity,supportPlan};
  }
  // Advance at most to a meaningful event. Cap exhaustion is separate from
  // the end of offline time; split waits cannot replenish the cap.
@@ -249,11 +256,14 @@ export function createSliceSimulator(input){
   const tr=e.type==='sellOre'?conversions.sell(s.conversions,s.balances,e.ore,e.count,gems?gems.ratio(s.gemUpgrades,'oreSell'):1):conversions.buyPoints(s.conversions,s.balances,e.count);
   const next=activeAction(s,tr.seconds,false);return state({...next,balances:tr.wallet,conversions:tr.state});
  }
- function replay(events,s=initial){
-  check(s);const trace=[];for(const e of events){if(e.type==='wait')s=advance(s,e.hours);else if(e.type==='eventWait')s=step(s,e.maxHours,{target:e.target}).state;else if(e.type==='fight')s=fight(s);else if(e.type==='claimFreebies')s=claimFreebies(s);else if(e.type==='buyDroneSuit')s=buyDroneSuit(s,e.id);else if(e.type==='buyGem')s=buyGem(s,e.id);else if(['sellOre','buyDronePoints'].includes(e.type))s=conversionAction(s,e);else if(e.type==='buyRegular')s=buyRegular(s,e.id);else if(['completeContract','buyContractUpgrade'].includes(e.type))s=contractAction(s,e.type,e.id);else if(e.type==='switch')s=switchFloor(s,e.floor);else if(e.type==='craft')s=craft(s,e.recipe,e.paidCrafts);else if(e.type==='purchase')s=purchase(s);else if(['equip','refuel','makeFuel'].includes(e.type))s=supportAction(s,e.type,e);else throw Error('Unknown event '+e.type);trace.push(s)}return {state:s,trace};
+ function buyBaseDrone(s,id){check(s);if(!support)throw Error('Support disabled');const q=support.baseQuotes(s.support).find(x=>x.id===id);if(!q)throw Error('Base drone upgrade locked or capped');
+  const next=activeAction(state({...s,balances:ledgerDebit(s.balances,q.costs)}),q.seconds,false);return state({...next,support:support.buyBase(next.support,id)});
  }
- function actionInfo(s){check(s);return {floor:s.floor,accessibleFloors:accessible(s),floorProgress:floorProgress?{...s.floorProgress,confirmedGateThrough:floorProgress.confirmedGateThrough}:null,recipes:recipes.filter(r=>Object.hasOwn(yields,r.id)).map(r=>({...r,...recipeYield(s,r)})),mode:phaseAt(s).mode,untilBoundary:phaseAt(s).remaining,craftSeconds,switchSeconds,buySeconds,workshopQuote:quote(s),support:!!support,supportActions:support?support.actionInfo:null,suitQuotes:support?support.suitQuotes(s.support):[],contractOffer:contract?contract.offer(s.contracts):null,contractQuotes:contract?contract.quotes(s.contracts):[],regularQuotes:regular?regular.quotes(s.regular):[],regularBlockers:regular?regular.blockers(s.regular):[],gemQuotes:gems?gems.quotes(s.gemUpgrades):[],conversion:conversions?conversions.options(s.conversions,s.balances,gems?gems.ratio(s.gemUpgrades,'oreSell'):1):null,passive:passive?{banked:s.passive.banked,claimSeconds:passive.claimSeconds}:null,combat:combat?{...s.combat,fightHours:combat.fightSeconds/combat.fightSecondsPerRealSecond/3600}:null}}
- return Object.freeze({initial,production,step,advance,switchFloor,craft,quote,purchase,replay,supportAction,fight,contractAction,buyRegular,claimFreebies,buyDroneSuit,buyGem,conversionAction,quoteDronePoints:(s,count)=>{check(s);if(!conversions)throw Error('Conversions disabled');return conversions.pointQuote(s.conversions,count)},actionInfo,wallet:s=>{check(s);return walletView(s)},
+ function replay(events,s=initial){
+  check(s);const trace=[];for(const e of events){if(e.type==='wait')s=advance(s,e.hours);else if(e.type==='eventWait')s=step(s,e.maxHours,{target:e.target}).state;else if(e.type==='fight')s=fight(s);else if(e.type==='claimFreebies')s=claimFreebies(s);else if(e.type==='buyDroneSuit')s=buyDroneSuit(s,e.id);else if(e.type==='buyBaseDrone')s=buyBaseDrone(s,e.id);else if(e.type==='buyGem')s=buyGem(s,e.id);else if(['sellOre','buyDronePoints'].includes(e.type))s=conversionAction(s,e);else if(e.type==='buyRegular')s=buyRegular(s,e.id);else if(['completeContract','buyContractUpgrade'].includes(e.type))s=contractAction(s,e.type,e.id);else if(e.type==='switch')s=switchFloor(s,e.floor);else if(e.type==='craft')s=craft(s,e.recipe,e.paidCrafts);else if(e.type==='purchase')s=purchase(s);else if(['equip','refuel','makeFuel'].includes(e.type))s=supportAction(s,e.type,e);else throw Error('Unknown event '+e.type);trace.push(s)}return {state:s,trace};
+ }
+ function actionInfo(s){check(s);return {floor:s.floor,accessibleFloors:accessible(s),floorProgress:floorProgress?{...s.floorProgress,confirmedGateThrough:floorProgress.confirmedGateThrough}:null,recipes:recipes.filter(r=>Object.hasOwn(yields,r.id)).map(r=>({...r,...recipeYield(s,r)})),mode:phaseAt(s).mode,untilBoundary:phaseAt(s).remaining,craftSeconds,switchSeconds,buySeconds,workshopQuote:quote(s),support:!!support,supportActions:support?support.actionInfo:null,suitQuotes:support?support.suitQuotes(s.support):[],baseDroneQuotes:support?support.baseQuotes(s.support):[],contractOffer:contract?contract.offer(s.contracts):null,contractQuotes:contract?contract.quotes(s.contracts):[],regularQuotes:regular?regular.quotes(s.regular):[],regularBlockers:regular?regular.blockers(s.regular):[],gemQuotes:gems?gems.quotes(s.gemUpgrades):[],conversion:conversions?conversions.options(s.conversions,s.balances,gems?gems.ratio(s.gemUpgrades,'oreSell'):1):null,passive:passive?{banked:s.passive.banked,claimSeconds:passive.claimSeconds}:null,combat:combat?{...s.combat,fightHours:combat.fightSeconds/combat.fightSecondsPerRealSecond/3600}:null}}
+ return Object.freeze({initial,production,step,advance,switchFloor,craft,quote,purchase,replay,supportAction,fight,contractAction,buyRegular,claimFreebies,buyDroneSuit,buyBaseDrone,buyGem,conversionAction,quoteDronePoints:(s,count)=>{check(s);if(!conversions)throw Error('Conversions disabled');return conversions.pointQuote(s.conversions,count)},actionInfo,wallet:s=>{check(s);return walletView(s)},
   evidence:freeze({status:'expected-value-candidate',support:support?.evidence??null,priceVariant:c.priceVariant,craftRounding:c.craftRounding,rawExport:c.rawExport??null,importedWallet:c.importedWallet??null,
   limitations:['fixed speed and other stats','calculated active serial scenario or explicit fallback; no verified targeting physics','equal yield per ore node only in fallback','craft count is expected paid crafts; RNG not simulated','action timing and income assumptions supplied by scenario',...(floorProgress?['floor progression uses expected online clears and explicitly confirmed same-world gates; not guaranteed unlock']:[]),...(passive?['freebie banking clock and extra reward procs explicitly selected; offline chest quantities are expectations']:[])]})});
 }

@@ -16,4 +16,16 @@ assert.equal(plan.status,'goal-reached');assert.equal(plan.best.elapsedHours,1);
 const missing=createSliceSimulator({...base,jointProfiles:{16:[rows[0]]}});
 assert.throws(()=>missing.production(missing.buyDroneSuit(missing.initial,'midas')),/No joint profile/);
 assert.throws(()=>createSliceSimulator({...base,resourceScope:cfg.resourceScope,balances:cfg.balances}));
-console.log('P5 Midas purchase, Gold ledger and level-dependent profiles passed');
+// A base drone price is a real purchase but the effect on whole-screen
+// production is supplied by a condition-specific profile, not an invented law.
+const baseSupport={...support,suitPurchases:undefined,basePurchases:{damage:{unlocked:true,level:0,priceVariant:'source-floor',effectVariant:'profile-dependent',buySeconds:0}}};
+const baseRows=[0,1].map(level=>({mode:'active',equipped:['midas'],powered:['midas'],baseLevels:{damage:level},fireRates:{},minDamage:0,status:'synthetic',conditions:{gameSpeed:1,droneGrades:{midas:0},radius:2},prePenaltyRates:{...cfg.balances,'Topaz.ore':level===0?100:200,Gold:0,'Drone points':0}}));
+const baseConfig={...base,support:baseSupport,balances:{...wallet,'Drone points':5},jointProfiles:{16:baseRows},productionConditions:{radius:2},requiredProfileConditions:['gameSpeed','droneGrades','radius']};
+const ds=createSliceSimulator(baseConfig);assert.equal(ds.actionInfo(ds.initial).baseDroneQuotes[0].costs['Drone points'],5);
+const purchased=ds.buyBaseDrone(ds.initial,'damage');assert.equal(purchased.balances['Drone points'],0);assert.equal(purchased.support.baseLevels.damage,1);assert.equal(ds.production(purchased).rates['Topaz.ore'],200);
+const dp=planAutomatically({sim:ds,goal:{kind:'resource',resource:'Topaz.ore',target:200},depth:4,beamWidth:20,horizonHours:3});assert.equal(dp.status,'goal-reached');assert.equal(dp.best.elapsedHours,1);
+const noMatch=createSliceSimulator({...baseConfig,productionConditions:{radius:3}});assert.throws(()=>noMatch.production(noMatch.initial),/No joint profile/);
+const noRadius=createSliceSimulator({...baseConfig,jointProfiles:{16:baseRows.map(r=>({...r,conditions:{gameSpeed:1,droneGrades:{midas:0}}}))}});assert.throws(()=>noRadius.production(noRadius.initial),/No joint profile/);
+assert.throws(()=>createSliceSimulator({...baseConfig,support:{...baseSupport,confirmedObeliskUnlockThrough:0,basePurchases:{triple:{...baseSupport.basePurchases.damage}}}}),/locked/);
+const capped=createSliceSimulator({...baseConfig,support:{...baseSupport,basePurchases:{damage:{...baseSupport.basePurchases.damage,level:10}}}});assert.equal(capped.actionInfo(capped.initial).baseDroneQuotes.length,0);
+console.log('P5 Midas and base drone purchases with strict production conditions passed');
