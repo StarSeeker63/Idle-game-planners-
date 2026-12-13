@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {economyCatalog,normalizeWallet,ledgerDebit,ledgerCredit,walletView} from './economy-ledger.js';
 import {importAccount,prepareAccountSimulation} from './account-import.js';
 import {createSliceSimulator} from './event-simulator.js';
-assert.equal(economyCatalog.resources.length,203);assert.equal(economyCatalog.recipes.length,86);assert.equal(economyCatalog.floors.length,132);
+assert.equal(economyCatalog.resources.length,227);assert.equal(economyCatalog.recipes.length,86);assert.equal(economyCatalog.floors.length,132);
 assert.equal(normalizeWallet()['Gems'],null);assert.equal(normalizeWallet({'Gems':0}).Gems,0);
 assert.throws(()=>normalizeWallet({bogus:2}));assert.throws(()=>ledgerDebit({'Gems':null},{Gems:1}));
 assert.deepEqual(ledgerDebit({Gems:5,'Coal':20},{Gems:5}),{Gems:0,Coal:20});
