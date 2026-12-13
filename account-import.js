@@ -30,7 +30,7 @@ for(const stem of ['golden_floor','rainbow_floor','galactic_floor','prismatic_fl
  fields[stem+'_multi']=d('derived','multiplier; floor-local','Floors rev35180; Ores rev32641; Drones rev35036');
 }
 for(const stem of ['double','triple','5x','10x'])fields['contract_'+stem+'_points_chance']=d('probability','percentage points','Contracts rev30728');
-const suits=['bear','chain','midas','frogger','veinseeker','starburst','elixir','void','angler','prism','minotaur'];
+const suits=['bear','chain','midas','frogger','elixir','starburst','veinseeker','void','angler','prism','minotaur'];
 for(const id of suits){fields['is_drone_'+id+'_equipped']=d('flag','boolean');fields['is_drone_'+id+'_equipped_and_fueled']=d('flag','boolean');fields[id+'_fuel_grade']=d('level','grade')}
 fields.is_drone_basic_equipped=d('flag','boolean');
 for(const k of ['drones_suit_level_array','drones_suit_owned_array','challenge_rewards_array','pet_array','pet_quest_array','pet_skin_set_a_array','pet_skin_set_b_array','fishing_notices_array','fishing_upgrades_array','fishing_enhance_array','fishing_legendary_tribute_levels_array','fishing_legendary_card_levels_array','fishing_regular_card_array','skill_tree_nodes_array'])fields[k]=d('array','raw slots; version-specific mapping');
@@ -56,7 +56,7 @@ export function importAccount(input,{balances={},highestFloor=null}={}){
  const worldMax=[0,42,72,102,132][progression.worlds];
  if(highestFloor!==null&&(!int(highestFloor)||highestFloor<1||highestFloor>132||(worldMax&&highestFloor>worldMax)||(progression.currentFloor!==null&&highestFloor<progression.currentFloor)))throw Error('Highest floor conflicts with export');
  const upgrades=Object.fromEntries(mapping.map(([id,key,i,source])=>[id,{level:at(s,key,i),source,path:'stats.'+key+'['+i+']',status:'candidate mapping'}]));
- const drones=Object.fromEntries(suits.map((id,i)=>[id,{owned:at(s,'drones_suit_owned_array',i)===null?null:at(s,'drones_suit_owned_array',i)===1,level:at(s,'drones_suit_level_array',i),equipped:flag(s,'is_drone_'+id+'_equipped'),fueled:flag(s,'is_drone_'+id+'_equipped_and_fueled'),grade:read(s,id+'_fuel_grade'),fuelSeconds:null,source:wiki}]));
+ const drones=Object.fromEntries(suits.map((id,i)=>[id,{owned:[0,1].includes(at(s,'drones_suit_owned_array',i))?at(s,'drones_suit_owned_array',i)===1:null,level:at(s,'drones_suit_level_array',i),equipped:flag(s,'is_drone_'+id+'_equipped'),fueled:flag(s,'is_drone_'+id+'_equipped_and_fueled'),grade:read(s,id+'_fuel_grade'),fuelSeconds:null,source:wiki}]));
  const wallet=normalizeWallet(balances);
  const missing=[...Object.keys(wallet).filter(k=>wallet[k]===null).map(k=>'balance:'+k),...['highestFloor','damage','gameSpeed','currentFloor'].filter(k=>progression[k]===null),...['workshop level','effective workshop cap'].filter((k,i)=>i?read(s,'bomb_workshop_cap_increase')===null:upgrades['workshop.w1.pickaxe'].level===null)];
  return {raw,version,progression,upgrades,drones,wallet,coverage,summary:{fields:coverage.length,arrays:coverage.filter(x=>x.rawType==='array').length,arraySlots:coverage.reduce((a,x)=>a+(x.slots??0),0),interpretedFields:coverage.filter(x=>x.status!=='unresolved').length,unresolvedFields:coverage.filter(x=>x.status==='unresolved').length,knownBalances:Object.values(wallet).filter(known).length,missing,conflicts:['overcap probability semantics','floor-local effective game speed','gem damage pool','Midas maximum','price rounding','Obelisk reached vs defeated']},status:'partial interpretation; preserve every raw field'};
@@ -78,5 +78,5 @@ export function prepareAccountSimulation(account,scenario){
  const craftStats=Object.fromEntries(craftFields.map(k=>[k,read(s,k)]));
  if(scenario.gameSpeed!==undefined&&scenario.gameSpeed!==p.gameSpeed&&scenario.gameSpeedStatus!=='explicit-floor-normalized')throw Error('Override game speed requires explicit normalization');
  if(p.gameSpeed===null&&scenario.gameSpeed===undefined)throw Error('Missing game speed');
- return {...scenario,resourceScope:ids,accessibleFloors,floor,balances,craftStats,workshopLevel:level,workshopCap:20+bonus,pickaxeDamage:p.damage,gameSpeed:scenario.gameSpeed??p.gameSpeed,rawExport:a.raw};
+ return {...scenario,resourceScope:ids,accessibleFloors,floor,balances,craftStats,workshopLevel:level,workshopCap:20+bonus,pickaxeDamage:p.damage,gameSpeed:scenario.gameSpeed??p.gameSpeed,rawExport:a.raw,importedWallet:a.wallet};
 }

@@ -5,6 +5,7 @@ import {calculateMining} from './mining-model.js';
 import {compileStatGraph} from './stat-graph.js';
 import {createSupportClock} from './support-system.js';
 import {selectJointProfile} from './joint-production.js';
+import {expectedObeliskAttempt} from './combat-model.js';
 import {economyCatalog,normalizeWallet,ledgerDebit,walletView,supportCurrencyIds} from './economy-ledger.js';
 import {resourceIds as legacyResourceIds,sliceCatalog,validateCatalog,workshopPrices} from './simulation-catalog.js';
 const modes=['active','unattended','offline'];
@@ -40,6 +41,8 @@ export function createSliceSimulator(input){
  const floorMap=new Map((generalized?economyCatalog.floors:sliceCatalog.floors).map(f=>[f.id,f]));for(const f of c.accessibleFloors){if(!floorMap.has(f))throw Error('Unsupported floor '+f);if(Object.keys(floorMap.get(f).shares).some(k=>!resourceIds.includes(k)))throw Error('Missing tracked ore for floor '+f);}
  if(!c.accessibleFloors.includes(c.floor))throw Error('Starting floor inaccessible');
  const wallet=Object.fromEntries(resourceIds.map(k=>[k,num(c.balances?.[k],'balance '+k)]));
+ const currencyScope=resourceIds.filter(k=>!k.endsWith('.ore')&&!k.endsWith('.bar'));
+ if(c.currencyRates!==undefined&&(!c.currencyRates||typeof c.currencyRates!=='object'))throw Error('Invalid currency rates');
  // Other raw account fields remain untouched, never interpreted as zero.
  const yields=Object.fromEntries(recipes.filter(r=>!generalized||typeof c.barCards?.[r.bar]==='number').map(r=>[r.id,craftYield(c.craftStats,r.baseCost,num(c.barCards?.[r.bar],'card '+r.bar),{allowCandidate:true,rounding:c.craftRounding})]));
  // Each floor has an explicit ordered damage response; rate is BEFORE offline
@@ -50,6 +53,12 @@ export function createSliceSimulator(input){
  if(support&&transmuter&&!Object.hasOwn(c.support.bombs,'transmuter'))throw Error('Direct bar scenario requires tracked Transmuter');
  if(support&&(!jointProfiles||c.supportActionSeconds!==0))throw Error('Explicit joint profiles and zero support action duration required');
  const calculated=c.calculatedMining??{};
+ if(!support&&currencyScope.length)for(const m of modes.filter(m=>schedule[m]>0))for(const k of currencyScope)num(c.currencyRates?.[m]?.[k],'explicit real-hour currency rate '+m+'/'+k);
+ const combat=c.combat??null;
+ if(combat){if(combat.allowCandidate!==true||combat.terminalOnly!==true)throw Error('Explicit terminal expected-combat scenario required');if(support&&combat.supportClockPolicy!=='advance-paused-deployment')throw Error('Explicit combat support clock policy required');
+ integer(combat.level,'Obelisk target level');if(combat.level<1||combat.level>75)throw Error('Unsupported Obelisk level');num(combat.remainingHealth,'remaining HP');num(combat.readyAt,'initial cooldown readiness');
+ if(combat.remainingHealth>0)expectedObeliskAttempt({remainingHealth:combat.remainingHealth,elapsedHours:combat.readyAt,readyAt:combat.readyAt},{...combat,damage});
+ }
  if(support&&Object.keys(calculated).length)throw Error('Joint profiles replace calculated mining, never add to it');
  if(typeof calculated!=='object'||Array.isArray(calculated))throw Error('Invalid calculated mining map');
  if(transmuter&&Object.keys(calculated).length)throw Error('Calculated pickaxe-only mining cannot be combined with Transmuter; use explicit profiles');
@@ -78,7 +87,7 @@ export function createSliceSimulator(input){
  const firstMode=phaseAt({phase:schedule.startHour}).mode;
  const used=firstMode==='offline'?num(c.initialOfflineGameHours,'initial consumed offline game hours'):0;
  if(used>offlineCap)throw Error('Offline usage above cap');
- const initial=state({elapsedHours:0,phase:schedule.startHour,floor:c.floor,balances:wallet,workshopLevel:level,pickaxeDamage:damage,offlineUsed:used,...(support?{support:support.initial}:{})});
+ const initial=state({elapsedHours:0,phase:schedule.startHour,floor:c.floor,balances:wallet,workshopLevel:level,pickaxeDamage:damage,offlineUsed:used,...(support?{support:support.initial}:{}),...(combat?{combat:{level:combat.level,remainingHealth:combat.remainingHealth,readyAt:combat.readyAt,expectedDefeated:combat.remainingHealth===0}}:{})});
  // Cache rates by floor and damage; state wallets and time do not affect the
  // fixed-stat scenario. Keep cache bounded for long search runs.
  const rateCache=new Map();
@@ -96,7 +105,8 @@ export function createSliceSimulator(input){
   }else if(calc){for(const [k,v] of Object.entries(calcRates(s,calc))){if(!resourceIds.includes(k))throw Error('Untracked calculated ore '+k);rates[k]=v*speed;}}
   else for(const [k,share] of Object.entries(floorMap.get(s.floor).shares))rates[k]=p.orePerGameHour*share*speed*(phase.mode==='offline'?sliceCatalog.offline.ore:1);
   if(!support&&transmuter)for(const k of bars)rates[k]=p.transmuterBars[k]*speed*(phase.mode==='offline'?sliceCatalog.offline.transmuter:1);
-  if(remainingCap===0)for(const k of resourceIds)rates[k]=0;
+  if(!support)for(const k of currencyScope)rates[k]=c.currencyRates[phase.mode][k];
+  if(!income||remainingCap===0)for(const k of resourceIds)rates[k]=0;
   for(const k of resourceIds)num(rates[k],'rate '+k);
   return {mode:phase.mode,untilBoundary:phase.remaining,untilCap:remainingCap,rates,profileStatus:support?profileStatus:calc?'provisional-calculated-serial':row.status,untilSupport:supportPlan?supportPlan.until/speed:Infinity,supportPlan};
  }
@@ -151,11 +161,17 @@ export function createSliceSimulator(input){
  function supportAction(s,type,args){check(s);if(!support)throw Error('Support disabled');if(phaseAt(s).mode!=='active')throw Error('Support action requires active play');
   const next=type==='equip'?support.equip(s.support,args.ids):type==='refuel'?support.refuel(s.support,args.id,args.count):type==='makeFuel'?support.makeFuel(s.support,args.count):null;
   if(!next)throw Error('Unknown support action');return state({...s,support:next});}
- function replay(events,s=initial){
-  check(s);const trace=[];for(const e of events){if(e.type==='wait')s=advance(s,e.hours);else if(e.type==='switch')s=switchFloor(s,e.floor);else if(e.type==='craft')s=craft(s,e.recipe,e.paidCrafts);else if(e.type==='purchase')s=purchase(s);else if(['equip','refuel','makeFuel'].includes(e.type))s=supportAction(s,e.type,e);else throw Error('Unknown event '+e.type);trace.push(s)}return {state:s,trace};
+ function fight(s){check(s);if(!combat||s.combat.expectedDefeated)throw Error('No available combat target');
+  const result=expectedObeliskAttempt({...s.combat,elapsedHours:s.elapsedHours},{...combat,damage:s.pickaxeDamage});
+  if(result.damageDealt===0)throw Error('Damage cannot overcome armor');
+  const next=activeAction(s,combat.fightSeconds/combat.fightSecondsPerRealSecond,false);
+  return state({...next,combat:{level:combat.level,remainingHealth:result.remainingHealth,readyAt:result.readyAt,expectedDefeated:result.remainingHealth===0}});
  }
- function actionInfo(s){check(s);return {floor:s.floor,accessibleFloors:[...c.accessibleFloors],recipes:recipes.filter(r=>Object.hasOwn(yields,r.id)).map(r=>({...r,...yields[r.id]})),mode:phaseAt(s).mode,untilBoundary:phaseAt(s).remaining,craftSeconds,switchSeconds,buySeconds,workshopQuote:quote(s),support:!!support}}
- return Object.freeze({initial,production,step,advance,switchFloor,craft,quote,purchase,replay,supportAction,actionInfo,wallet:s=>{check(s);return walletView(s)},
-  evidence:freeze({status:'expected-value-candidate',support:support?.evidence??null,priceVariant:c.priceVariant,craftRounding:c.craftRounding,rawExport:c.rawExport??null,
+ function replay(events,s=initial){
+  check(s);const trace=[];for(const e of events){if(e.type==='wait')s=advance(s,e.hours);else if(e.type==='eventWait')s=step(s,e.maxHours,{target:e.target}).state;else if(e.type==='fight')s=fight(s);else if(e.type==='switch')s=switchFloor(s,e.floor);else if(e.type==='craft')s=craft(s,e.recipe,e.paidCrafts);else if(e.type==='purchase')s=purchase(s);else if(['equip','refuel','makeFuel'].includes(e.type))s=supportAction(s,e.type,e);else throw Error('Unknown event '+e.type);trace.push(s)}return {state:s,trace};
+ }
+ function actionInfo(s){check(s);return {floor:s.floor,accessibleFloors:[...c.accessibleFloors],recipes:recipes.filter(r=>Object.hasOwn(yields,r.id)).map(r=>({...r,...yields[r.id]})),mode:phaseAt(s).mode,untilBoundary:phaseAt(s).remaining,craftSeconds,switchSeconds,buySeconds,workshopQuote:quote(s),support:!!support,combat:combat?{...s.combat,fightHours:combat.fightSeconds/combat.fightSecondsPerRealSecond/3600}:null}}
+ return Object.freeze({initial,production,step,advance,switchFloor,craft,quote,purchase,replay,supportAction,fight,actionInfo,wallet:s=>{check(s);return walletView(s)},
+  evidence:freeze({status:'expected-value-candidate',support:support?.evidence??null,priceVariant:c.priceVariant,craftRounding:c.craftRounding,rawExport:c.rawExport??null,importedWallet:c.importedWallet??null,
   limitations:['fixed speed and other stats','calculated active serial scenario or explicit fallback; no verified targeting physics','equal yield per ore node only in fallback','craft count is expected paid crafts; RNG not simulated','action timing and income assumptions supplied by scenario']})});
 }

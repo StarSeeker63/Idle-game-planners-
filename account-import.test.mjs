@@ -21,3 +21,7 @@ const crafted=sim.craft(mined,'craft.Tin',16);assert.equal(crafted.balances['Tin
 assert.throws(()=>prepareAccountSimulation(importAccount(raw),scenario));assert.throws(()=>prepareAccountSimulation(a,{...scenario,accessibleFloors:[19]}));assert.throws(()=>createSliceSimulator({...config,resourceScope:['Tin.ore']}));
 assert.throws(()=>createSliceSimulator({...config,balances:{'Tin.ore':0}}));
 console.log('P4 generalized catalog and import passed');
+
+assert.equal(importAccount({...raw,stats:{...raw.stats,drones_suit_level_array:[0,1,2,3,4,5,6,7,8,9,10],drones_suit_owned_array:[0,0,0,0,1,0,0,0,0,0,0]}}).drones.elixir.level,4);
+assert.equal(importAccount({...raw,stats:{...raw.stats,drones_suit_level_array:[0,1,2,3,4,5,6,7,8,9,10]}}).drones.veinseeker.level,6);
+assert.equal(importAccount({...raw,stats:{...raw.stats,drones_suit_owned_array:[2]}}).drones.bear.owned,null);
