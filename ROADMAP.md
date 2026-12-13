@@ -29,3 +29,5 @@ Use local export fixtures and paired observations on selected purchases. Reconci
 
 ## P5 — Economy expansion and usable experimental planner
 Candidate on simulator-p5: improved acquisition/search, regular known-price purchases, 338/529 normalized price occurrences, isolated local browser with worker/actual Chromium smoke, expected same-world floor progress, passive freebies/chest expectations, Midas purchase/profile validity, prestige/XP references. Native 25 suites + six Python tests. See SIMULATOR_P5.md and complete standing TASKS.md. Broader executable economy, calibrated production, all gates/reset rules and real-account validation remain outstanding.
+
+P5 continuation: actual Gem pickaxe/sell/bank/bomb and six base drone purchase types, 86 approximate ore prices, explicit Gold/DP conversion, automatic demand back-chaining, strengthened production dependency matching, corrected Gem import mappings and local calibration CLI. Native 28 suites, six Python tests and Chromium passed. Continue unified support/passive wallet rewards, source-backed production purchases, real-account configuration and remaining P5 tasks. See SIMULATOR_P5.md/TASKS.md.

@@ -35,3 +35,5 @@ See [SIMULATOR_P4.md](SIMULATOR_P4.md) and [TASKS.md](TASKS.md). The local CLI s
 
 ## Experimental browser planner (P5)
 On simulator-p5, run npm run serve, then open http://127.0.0.1:8000/experimental.html. Local save/config only, worker-based automatic planning, relevant balances and explicit production profiles. Fictional demo and actual Chromium smoke pass; not deployed to main or game-validated. See SIMULATOR_P5.md and TASKS.md for scope and remaining work.
+
+P5 calibration CLI: `node tools/calibrate-account.mjs local-observation.json [local-profile-options.json]`. See observation-model.js and observation-model.test.mjs for schema/examples (tests are synthetic). All observations/configuration/derived private plans stay local. Measured profile generation requires production-only conditions and exact version/damage; unsupported mechanics remain explicit.
