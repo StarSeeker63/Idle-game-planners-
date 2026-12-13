@@ -59,6 +59,7 @@ export function buildScenario({account,rows,resources,schedule,allowCandidate,fa
   let price;
   try{price=costs(r,account);}catch(e){reject(e.message);continue;}
   const keys=Object.keys(price);
+  if(!keys.length||Object.values(price).some(v=>!valid(v))){reject('Unknown or invalid resource price');continue;}
   const missing=keys.filter(k=>!valid(read(resources[k]?.balance))||modes.some(m=>daily[m]>0&&!valid(income(k,m))));
   if(missing.length){reject('Missing balance or mode-specific rate: '+missing.join(', '));continue;}
   if(ids.has(r.id))throw Error('Duplicate upgrade ID');ids.add(r.id);
@@ -120,16 +121,24 @@ export function comparePlans(args){
  if(!initial)return {...scenario,beam:null,greedy:null,explored:0};
  const goal=s=>s.damage>=target, schedule=args.schedule;
  const transition=(s,a,d)=>scenario.routes?.length?acquireWithRoutes(s,a,d,scenario.routes):purchaseAfterWait(s,a,d);
+ const prefixPath=[];let start=initial;
+ for(const id of args.prefix??[]){
+  const a=actions.find(x=>x.id===id);
+  if(!a||!a.available(start))throw Error('Invalid prior purchase sequence');
+  const next=transition(start,a,schedule);
+  if(!next||next.elapsedHours>horizon)throw Error('Prior purchase is not feasible');
+  start=next;prefixPath.push({action:id});
+ }
  const unpack=path=>{
   let s=initial;const steps=[];
-  for(const step of path){
+  for(const step of [...prefixPath,...path]){
    const a=actions.find(x=>x.id===step.action),price=a.costs(s);
    s=transition(s,a,schedule);const r=s.rows.find(x=>x.id===a.id);
-   steps.push({name:r.name,group:r.group,level:r.level,elapsedHours:s.elapsedHours,damage:s.damage,costs:price,farms:s.lastFarms??[],productionFactor:s.farmRateFactor??1});
+   steps.push({id:r.id,name:r.name,group:r.group,level:r.level,elapsedHours:s.elapsedHours,damage:s.damage,costs:price,farms:s.lastFarms??[],productionFactor:s.farmRateFactor??1});
   }
   return {elapsedHours:s.elapsedHours,damage:s.damage,steps,reached:goal(s)};
  };
- let s=initial,path=[];
+ let s=start,path=[];
  for(let i=0;i<depth&&!goal(s);i++){
   const options=[];
   for(const a of actions)if(a.available(s)){
@@ -143,11 +152,27 @@ export function comparePlans(args){
   const chosen=options[0];s=chosen.next;path.push({action:chosen.a.id});
  }
  const greedy=unpack(path);
- const shortfall=Math.max(1e-9,Math.log(target/initial.damage));
- const scale=Number.isFinite(horizon)?Math.max(1e-9,horizon):greedy.reached?Math.max(1e-9,greedy.elapsedHours):Math.max(1,greedy.elapsedHours,24);
+ const shortfall=Math.max(1e-9,Math.log(target/start.damage));
+ const scale=Number.isFinite(horizon)?Math.max(1e-9,horizon):greedy.reached?Math.max(1e-9,greedy.elapsedHours-start.elapsedHours):Math.max(1,greedy.elapsedHours-start.elapsedHours,24);
  const bound=greedy.reached?Math.min(horizon,greedy.elapsedHours):horizon;
- const result=beamSearch({initial,actions,schedule,goal,depth,beamWidth,maxElapsedHours:bound,transition,score:s=>s.elapsedHours+Math.max(0,Math.log(target/s.damage))/shortfall*scale-Math.min(1,Math.log(s.farmRateFactor??1))*scale*.15});
+ const result=beamSearch({initial:start,actions,schedule,goal,depth,beamWidth,maxElapsedHours:bound,transition,score:s=>s.elapsedHours+Math.max(0,Math.log(target/s.damage))/shortfall*scale-Math.min(1,Math.log(s.farmRateFactor??1))*scale*.15});
  const beam=result.best?unpack(result.best.path):null;
  const recommended=beam&&(!greedy.reached||beam.elapsedHours<=greedy.elapsedHours)?beam:greedy.reached?greedy:null;
  return {...scenario,beam,greedy,recommended,recommendedStrategy:recommended===beam&&beam?'beam':recommended?'greedy':null,explored:result.explored,depthReached:result.depthReached,reason:result.reason};
+}
+
+// Compare a farther milestone with the same account, prices, and known
+// upgrades. This is deliberately a fixed-unlock what-if, not a claim that
+// the next Obelisk fight or its newly unlocked upgrades have been simulated.
+export function compareMilestones(args,nextTarget,immediateResult){
+ const immediate=immediateResult??comparePlans(args);
+ if(!immediate.recommended||!(nextTarget>args.target))return {immediate,outlook:null};
+ const futureArgs={...args,target:nextTarget,depth:Math.min(args.depth??24,16),beamWidth:Math.min(args.beamWidth??24,12)};
+ const future=comparePlans(futureArgs);
+ const continued=comparePlans({...futureArgs,prefix:immediate.recommended.steps.map(s=>s.id)});
+ const plan=future.recommended,continuation=continued.recommended;
+ if(!plan)return {immediate,outlook:{reached:false}};
+ const firstCross=plan.steps.find(s=>s.damage>=args.target)?.elapsedHours??(args.account.stats.pickaxe_damage>=args.target?0:Infinity);
+ const delay=Math.max(0,firstCross-immediate.recommended.elapsedHours);
+ return {immediate,outlook:{reached:true,nextTarget,plan,continuation,delayHours:delay,savedHours:continuation?Math.max(0,continuation.elapsedHours-plan.elapsedHours):null}};
 }
