@@ -41,6 +41,7 @@ export function discoverActions(sim,s,goal,{remainingHours=720,reserves={},allow
  for(const q of info.regularQuotes??[]){if(fit(q.seconds)&&affordable(q.costs))add('regular:'+q.id,[{type:'buyRegular',id:q.id}],'Improve regular damage pool');demand('regular:'+q.id,q.costs);}
  for(const reason of info.regularBlockers??[])blocked.push(reason);
  for(const q of info.gemQuotes??[]){if(fit(q.seconds)&&affordable(q.costs))add('gem:'+q.id,[{type:'buyGem',id:q.id}],'Invest Gems in '+q.effect);demand('gem:'+q.id,q.costs);}
+ if(allowSupport)for(const [list,type] of [[info.suitUnlockQuotes,'unlockDroneSuit'],[info.coalQuotes,'buyCoalUpgrade']])for(const q of list??[]){if(fit(q.seconds)&&affordable(q.costs))add(type+':'+q.id,[{type,id:q.id}],q.effect);demand(type+':'+q.id,q.costs);}
  if(allowSupport)for(const q of info.suitQuotes??[]){if(fit(q.seconds)&&affordable(q.costs))add('suit:'+q.id,[{type:'buyDroneSuit',id:q.id}],'Invest Drone points in '+q.effect);demand('suit:'+q.id,q.costs);}
  if(allowSupport)for(const q of info.baseDroneQuotes??[]){if(fit(q.seconds)&&affordable(q.costs))add('base-drone:'+q.id,[{type:'buyBaseDrone',id:q.id}],'Invest Drone points in '+q.effect);demand('base-drone:'+q.id,q.costs);}
  if(allowSupport&&info.support&&info.supportActions&&s.support.fuelItems<1)demand('makeFuel',info.supportActions.fuelCosts);
@@ -175,7 +176,7 @@ export function planAutomatically({sim,goal,depth=16,beamWidth=40,maxTransitions
  let incumbent=null;
  if(incumbentCommands!==null){
   if(!Array.isArray(incumbentCommands)||incumbentCommands.length>depth)throw Error('Invalid incumbent commands');
-  if(!allowSupport&&incumbentCommands.some(e=>['equip','refuel','makeFuel','buyDroneSuit','buyBaseDrone'].includes(e.type)))throw Error('Incumbent violates support policy');
+  if(!allowSupport&&incumbentCommands.some(e=>['equip','refuel','makeFuel','buyDroneSuit','buyBaseDrone','unlockDroneSuit','buyCoalUpgrade'].includes(e.type)))throw Error('Incumbent violates support policy');
   const replay=sim.replay(incumbentCommands);
   if(!reached(replay.state)||replay.state.elapsedHours>horizonHours||replay.trace.some(s=>Object.entries(reserves).some(([k,v])=>!enough(sim.wallet(s)[k],v))))throw Error('Incumbent violates current goal or constraints');
   incumbent={reached:true,elapsedHours:replay.state.elapsedHours,commands:structuredClone(incumbentCommands),trace:replay.trace.map((s,i)=>({action:incumbentCommands[i].type,reason:'Replayed prior feasible plan',elapsedHours:s.elapsedHours})),attempted:0,expanded:0,status:'goal-reached',optimality:'not proven'};
