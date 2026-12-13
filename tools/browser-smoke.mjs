@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import {chromium} from 'playwright-core';
+import {prototypeFixture} from '../prototype-fixture.js';
 const browser=await chromium.launch({executablePath:process.env.CHROME_BIN||'/usr/bin/google-chrome',headless:true,args:['--no-sandbox']});
 try{
  const page=await browser.newPage({viewport:{width:1280,height:900}}),errors=[];
@@ -10,12 +11,25 @@ try{
  await page.getByText('Plan found and replayed.',{exact:false}).waitFor({timeout:30000});
  assert.match(await page.locator('#resultMetrics').innerText(),/2\.02/);
  assert.ok(await page.locator('#steps tbody tr').count()>0);
+ await page.getByRole('button',{name:'Create blank observation template'}).click();
+ const template=JSON.parse(await page.locator('#obsData').inputValue());
+ assert.equal(template.realHours,null);assert.equal(template.constantConditions,false);
+ assert.ok(Object.values(template.wallet.after).every(x=>x===null));
+ const f=prototypeFixture(),zero=Object.fromEntries(f.scenario.resourceScope.map(k=>[k,0]));
+ await page.locator('#obsData').fill(JSON.stringify({...template,conditionId:'synthetic-browser-observation',realHours:1,constantConditions:true,wallet:{before:zero,after:{...zero,'Topaz.ore':500,'Obsidian.ore':500},adjustments:zero}}));
+ await page.locator('#obsTolerance').fill('0');
+ await page.getByRole('button',{name:'Audit observation'}).click();assert.match(await page.locator('#obsStatus').innerText(),/Observation audited/);
+ await page.getByRole('button',{name:'Prepare calibrated configuration'}).click();assert.match(await page.locator('#obsStatus').innerText(),/Calibrated configuration prepared/);
+ const c=JSON.parse(await page.locator('#config').inputValue());assert.equal(c.scenario.profiles[16].find(r=>r.mode==='active').status,'measured');
+ await page.getByRole('button',{name:'Use advanced configuration'}).click();
+ await page.getByRole('button',{name:'Calculate plan'}).click();
+ await page.getByText('Plan found and replayed.',{exact:false}).waitFor({timeout:30000});
  await page.setViewportSize({width:390,height:844});
  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
  await page.getByRole('button',{name:'Clear account'}).click();
- assert.equal(await page.locator('#result').isHidden(),true);
+ assert.equal(await page.locator('#result').isHidden(),true);assert.equal(await page.locator('#obsData').inputValue(),'');
  await page.getByRole('button',{name:'Calculate plan'}).click();
  assert.match(await page.locator('#status').innerText(),/Load an account first/);
  assert.equal(errors.length,0,errors.join('\n'));
- console.log('Experimental browser: demo, local worker, mobile viewport, clearing account and missing-input status passed');
+ console.log('Experimental browser: demo, local worker, calibrated config replay, mobile viewport, clearing account and missing-input status passed');
 }finally{await browser.close()}

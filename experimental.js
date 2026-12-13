@@ -1,6 +1,8 @@
 import {prototypeFixture} from './prototype-fixture.js';
 import {importAccount} from './account-import.js';
 import {economyCatalog} from './economy-ledger.js';
+import {auditObservation} from './observation-model.js';
+import {applyObservationToConfig} from './calibration-config.js';
 const $=id=>document.getElementById(id);
 const el=(tag,text)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=String(text);return n};
 let raw=null,account=null,worker=null,request=0,advancedConfig=null,simpleScope=[],simpleFloors=[];
@@ -12,14 +14,15 @@ const stateText=t=>{$('status').textContent=t};
 function metrics(node,items){node.replaceChildren();for(const [label,value] of items){const m=el('div');m.className='metric';m.append(el('small',label),el('strong',value));node.append(m)}}
 function invalidate(){if(worker){worker.terminate();worker=null;request++}$('run').disabled=false;$('cancel').disabled=true;$('result').hidden=true}
 function resetSimple(){simpleScope=[];simpleFloors=[];$('simpleInputs').hidden=true;$('walletInputs').replaceChildren();$('rateInputs').replaceChildren()}
+function clearObservation(){set('obsFloor','');set('obsMode','active');set('obsTolerance','');set('obsData','');$('obsFile').value='';$('obsResult').hidden=true;$('obsResult').textContent='';$('obsStatus').textContent='';}
 function renderAccount(data){
- invalidate();resetSimple();advancedConfig=null;set('config','');$('configStatus').textContent='';
+ clearObservation();invalidate();resetSimple();advancedConfig=null;set('config','');$('configStatus').textContent='';
  account=importAccount(data);raw=account.raw;
  $('accountStatus').textContent='Loaded '+(account.version??'unknown version')+' · '+account.versionStatus;
  $('coverage').hidden=false;const s=account.summary;
  metrics($('coverageMetrics'),[['Stat fields',s.fields],['Interpreted fields',s.interpretedFields],['Array slots',s.arraySlots],['Mapped array slots',s.mappedArraySlots]]);
  $('coverageDetail').textContent=JSON.stringify({issues:account.issues,conflicts:s.conflicts,unresolvedFields:account.coverage.filter(x=>x.status==='unresolved').map(x=>x.key),unresolvedArraySlots:s.unresolvedArraySlots},null,2);
- set('highest','');set('floor',account.progression.currentFloor);set('floors','');set('target',account.upgrades['workshop.w1.pickaxe'].level===null?'':account.upgrades['workshop.w1.pickaxe'].level+1);
+ set('highest','');set('floor',account.progression.currentFloor);set('obsFloor',account.progression.currentFloor);set('floors','');set('target',account.upgrades['workshop.w1.pickaxe'].level===null?'':account.upgrades['workshop.w1.pickaxe'].level+1);
  for(const id of ['active','unattended','startHour','founder','transmuter','offlineUsed','workshopUnlocked','priceVariant','craftRounding','craftSeconds','switchSeconds','buySeconds'])set(id,'');
  $('candidate').checked=false;set('goalKind','workshop');updateGoal();updateSchedule();
  stateText('Account loaded. Configure only the relevant scope, or load an advanced config.');
@@ -64,7 +67,7 @@ function prepareInputs(prefill=null){
  }
  $('simpleInputs').hidden=false;
 }
-function simpleConfig(){
+function simpleConfig(replacement=null){
  if(!account||!raw)throw Error('Load an account first');
  const fs=floorList(),g=goal();if(!simpleScope.length||JSON.stringify(fs)!==JSON.stringify(simpleFloors))throw Error('Prepare relevant inputs after changing floors or goal');
  const active=num('active',{max:24}),unattended=num('unattended',{max:24}),startHour=num('startHour',{max:23.999999999});
@@ -74,12 +77,16 @@ function simpleConfig(){
  for(const k of simpleScope){balances[k]=num('wallet:'+k);if($('card:'+k))barCards[k]=num('card:'+k,{min:Number.MIN_VALUE})}
  const damage=account.progression.damage;if(!(damage>0))throw Error('Missing positive pickaxe damage');
  for(const f of fs){
+  const selected=replacement?.floor===f?replacement.mode:null;
   const status=$('status:'+f).value;if(status==='synthetic'&&account.version!=='synthetic')throw Error('Synthetic profiles are for fictional accounts only');
   const row={minDamage:0,status};
-  if(status==='provisional')row.maxDamage=num('max:'+f,{min:damage});
-  if(status==='measured')row.measuredDamage=damage;
-  for(const [m,h] of [['active',active],['unattended',unattended],['offline',24-active-unattended]])if(h>0)row[m]={orePerGameHour:num('rate:'+f+':'+m)};
-  profiles[f]=[row];
+  const remainingModes=[['active',active],['unattended',unattended],['offline',24-active-unattended]].filter(([m,h])=>h>0&&m!==selected);
+  if(remainingModes.length){
+   if(status==='provisional')row.maxDamage=num('max:'+f,{min:damage});
+   if(status==='measured'){row.measuredDamage=damage;if(account.version)row.conditions={gameVersion:account.version};}
+   for(const [m] of remainingModes)row[m]={orePerGameHour:num('rate:'+f+':'+m)};
+  }
+  profiles[f]=remainingModes.length?[row]:[];
  }
  const priceVariant=$('priceVariant').value,craftRounding=$('craftRounding').value;if(!priceVariant||!craftRounding)throw Error('Choose explicit rounding variants');
  const initialOfflineGameHours=startHour>=active+unattended?num('offlineUsed'):0;
@@ -92,12 +99,41 @@ function applyDemo(){
  prepareInputs(f);updateSchedule();stateText('Fictional example ready. All production rates and action timing are synthetic.');
 }
 $('demo').onclick=()=>{try{applyDemo()}catch(e){stateText(e.message)}};
-$('clear').onclick=()=>{invalidate();raw=null;account=null;advancedConfig=null;resetSimple();$('coverage').hidden=true;$('accountStatus').textContent='No account loaded.';set('config','');$('configStatus').textContent='';$('exportFile').value='';$('configFile').value='';for(const id of ['highest','floor','floors','target','active','unattended','startHour','founder','transmuter','offlineUsed','workshopUnlocked','priceVariant','craftRounding','craftSeconds','switchSeconds','buySeconds'])set(id,'');$('candidate').checked=false;updateSchedule();stateText('Account cleared.')};
+$('clear').onclick=()=>{clearObservation();invalidate();raw=null;account=null;advancedConfig=null;resetSimple();$('coverage').hidden=true;$('accountStatus').textContent='No account loaded.';set('config','');$('configStatus').textContent='';$('exportFile').value='';$('configFile').value='';for(const id of ['highest','floor','floors','target','active','unattended','startHour','founder','transmuter','offlineUsed','workshopUnlocked','priceVariant','craftRounding','craftSeconds','switchSeconds','buySeconds'])set(id,'');$('candidate').checked=false;updateSchedule();stateText('Account cleared.')};
 $('exportFile').onchange=async()=>{try{const file=$('exportFile').files[0];if(file){if(file.size>10_000_000)throw Error('Export exceeds 10 MB');renderAccount(JSON.parse(await file.text()))}}catch(e){stateText('Import failed: '+e.message)}};
 $('configFile').onchange=async()=>{try{const file=$('configFile').files[0];if(file){if(file.size>10_000_000)throw Error('Config exceeds 10 MB');set('config',await file.text());$('configStatus').textContent='Review and use configuration.'}}catch(e){stateText(e.message)}};
 $('useConfig').onclick=()=>{try{const c=JSON.parse($('config').value);if(!c.accountOptions||!c.scenario||!c.goal)throw Error('Config must contain accountOptions, scenario and goal');invalidate();advancedConfig=c;$('configStatus').textContent='Advanced config selected; it overrides simple setup. Search budget below still applies.';stateText('Advanced configuration ready.')}catch(e){stateText(e.message)}};
 $('build').onclick=()=>{try{prepareInputs();stateText('Enter only the balances, rates and card multipliers in this scope.')}catch(e){stateText(e.message)}};
 $('cancel').onclick=()=>{invalidate();stateText('Search cancelled.')};
+function observationMessage(message,value){
+ $('obsStatus').textContent=message;$('obsResult').hidden=value===undefined;$('obsResult').textContent=value===undefined?'':JSON.stringify(value,null,2);
+}
+$('obsTemplate').onclick=()=>{
+ try{
+  if(!account)throw Error('Load an account first');
+  const scenario=advancedConfig?.scenario,scope=scenario?.resourceScope??simpleScope;
+  if(!scope?.length)throw Error('Prepare relevant inputs or use advanced configuration first');
+  const floor=num('obsFloor',{min:1,max:132,integer:true}),mode=$('obsMode').value;
+  const empty=()=>Object.fromEntries(scope.map(k=>[k,null]));
+  const conditions={...(scenario?.productionConditions??{})};
+  if(scenario?.support)for(const k of ['equipment','powered','fireRates','droneGrades','baseDroneLevels','suitLevels','bombCapacities','bombRechargeMultiplier'])conditions[k]=null;
+  for(const k of scenario?.requiredProfileConditions??[])if(!['floor','mode','gameSpeed','gameVersion'].includes(k)&&!Object.hasOwn(conditions,k))conditions[k]=null;
+  set('obsData',JSON.stringify({version:account.version,conditionId:'',purpose:'production-only',floor,mode,damage:account.progression.damage,gameSpeed:floor===account.progression.currentFloor?account.progression.gameSpeed:null,realHours:null,constantConditions:false,conditions,...(mode==='offline'?{founder:null,eligibleGameHours:null}:{}),wallet:{before:empty(),after:empty(),adjustments:empty()}},null,2));
+  observationMessage('Blank template created. Replace nulls with actual observations; verify damage, speed and all conditions. Adjustment = known spending minus unrelated inflow.');
+ }catch(e){observationMessage(e.message)}
+};
+$('obsFile').onchange=async()=>{try{const file=$('obsFile').files[0];if(file){if(file.size>10_000_000)throw Error('Observation exceeds 10 MB');set('obsData',await file.text());observationMessage('Local observation loaded. Review before auditing.')}}catch(e){observationMessage(e.message)}};
+$('obsAudit').onclick=()=>{try{observationMessage('Observation audited. Residuals are condition-specific, not game validation.',auditObservation(JSON.parse($('obsData').value)))}catch(e){observationMessage(e.message)}};
+$('obsApply').onclick=()=>{
+ try{
+  if(!account)throw Error('Load an account first');
+  const observation=JSON.parse($('obsData').value),config=advancedConfig??simpleConfig({floor:observation.floor,mode:observation.mode});
+  const result=applyObservationToConfig(config,observation,{version:account.version,shareTolerance:config.scenario.support?undefined:num('obsTolerance',{max:1})});
+  invalidate();set('config',JSON.stringify(result.config,null,2));$('advanced').open=true;
+  $('configStatus').textContent='Calibrated configuration prepared; review and select Use advanced configuration.';
+  observationMessage('Calibrated configuration prepared. It is not active until you select Use advanced configuration.',result.profile);
+ }catch(e){observationMessage(e.message)}
+};
 function renderResult(r){
  $('result').hidden=false;const best=r.best,search=r.search;
  metrics($('resultMetrics'),[['Status',r.status],['Best real hours',fmt(best?.elapsedHours)],['Greedy real hours',fmt(search?.greedy?.elapsedHours)],['Final damage',fmt(best?.finalDamage)]]);
