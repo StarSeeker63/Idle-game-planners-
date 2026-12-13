@@ -51,3 +51,17 @@ test('C06 independent spawn and quality rolls include Novagiant combination with
  assert.throws(()=>createSliceSimulator({...base,stars:{...rest,rolls:{...rolls,regular:{...rolls.regular,tripleChance:1.1}}}}),/probability/i);
  assert.throws(()=>createSliceSimulator({...base,stars:{...stars,rolls}}),/yield/i);
 });
+test('a future floor is not an available initial wish location',()=>{
+ const future={...base,floor:16,accessibleFloors:[16],profiles:{16:[profile],17:[profile]},schedule:{active:24,unattended:0},stars:wish,floorProgress:{allowCandidate:true,unlockPolicy:'expected-clears-then-active-switch',highestFloor:16,confirmedGateThrough:17,initialClears:0,clearMultiplier:1,rounding:'ceil',countModes:['active']}};
+ assert.throws(()=>createSliceSimulator(future),/wish/i);
+});
+test('joint production owns star currency once and requires full clear evidence',()=>{
+ const all=v=>({active:v,unattended:v,offline:v});
+ const support={allowCandidate:true,chargeModel:'fluid-expected',fixedGrades:true,rechargeMultiplier:1,autoUnlocked:false,droneSlots:0,fuelDurationMultiplier:1,fuelBurnFactorByFloor:{17:1},cherryCharges:0,bombs:{},drones:{},generator:{enabled:false,capacity:0,coal:0,gems:0,fuelItems:0,coalPerGameHour:0,runs:all(false),hephaestusDiscount:false}};
+ const row={mode:'offline',equipped:[],powered:[],fireRates:{},minDamage:0,status:'synthetic',clearsPerGameHour:100,prePenaltyRates:base.balances};
+ const c={...base,support,profiles:undefined,jointProfiles:{17:[row]},supportActionSeconds:0};
+ const sim=createSliceSimulator(c);near(sim.production(sim.initial).rates.Virgo,10.2);
+ assert.throws(()=>createSliceSimulator({...c,jointProfiles:{17:[{...row,prePenaltyRates:{...row.prePenaltyRates,'Super Star':1}}]}}),/exclude.*star/i);
+ const missing=createSliceSimulator({...c,jointProfiles:{17:[{...row,clearsPerGameHour:undefined}]}});
+ assert.throws(()=>missing.production(missing.initial),/full clears/i);
+});
