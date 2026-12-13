@@ -17,5 +17,5 @@ export function selectJointProfile(rows,{mode,damage,plan,resourceIds,allowDirec
  // Unknown extra resources may not vanish silently. Expand catalog before
  // simulating portal output or other currencies outside current P1 wallets.
  if(Object.keys(r.prePenaltyRates).some(k=>!resourceIds.includes(k)))throw Error('Unsupported joint resource');
- return {rates,status:r.status,clearsPerGameHour:r.clearsPerGameHour};
+ return {rates,status:r.status,clearsPerGameHour:r.clearsPerGameHour,veinEffects:r.veinEffects};
 }

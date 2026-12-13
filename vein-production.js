@@ -21,8 +21,8 @@ export function createVeinModel(input,floors){
  for(const f of floors){const z=ids.find(z=>f>=z.first&&f<=z.last);if(!z)throw Error('Unsupported vein floor');const d=c.zones[z.id];if(d.unlocked){const nodes=n(c.minimumNodesByFloor?.[f],'minimum nodes floor '+f);if(!Number.isSafeInteger(nodes)||nodes===0)throw Error('Explicit minimum nodes required');if(spawn/z.rarity*(d.doubleSpawn?2:1)>nodes)throw Error('Vein saturation needs a verified rule');}}
  function rate({floor,mode,speed,clearsPerGameHour,supportPlan}){
   const z=ids.find(z=>floor>=z.first&&floor<=z.last);if(!z)throw Error('Unsupported vein floor');const d=c.zones[z.id];
-  if(!d.unlocked)return {id:z.id,rate:0};
   if(supportPlan&&(supportPlan.equipped.some(id=>['void','veinseeker','elixir'].includes(id))||(supportPlan.fireRates.veinmorpher??0)>0))throw Error('Vein targeting or temporary buff not represented by natural model');
+  if(!d.unlocked)return {id:z.id,rate:0};
   const clears=n(clearsPerGameHour,'vein full clears per game hour'),s=n(speed,'game speed');if(!s)throw Error('Positive game speed required');
   return {id:z.id,rate:n(clears*spawn/z.rarity*(d.doubleSpawn?2:1)*expected*s*(mode==='offline'?.85:1),'vein rate')};
  }
