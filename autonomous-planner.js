@@ -96,8 +96,9 @@ export function discoverActions(sim,s,goal,{remainingHours=720,reserves={},allow
  }
  return {actions:sortedUnique(out),blocked:[...new Set(blocked)]};
 }
-export function planAutomatically({sim,goal,depth=16,beamWidth=40,maxTransitions=20000,horizonHours=720,reserves={},allowSupport=true}){
+export function planAutomatically({sim,goal,depth=16,beamWidth=40,maxTransitions=20000,horizonHours=720,reserves={},allowSupport=true,additionalWidths=[],incumbentCommands=null}){
  if(!Number.isInteger(depth)||depth<1||depth>200||!Number.isInteger(beamWidth)||beamWidth<1||!Number.isInteger(maxTransitions)||maxTransitions<1||!valid(horizonHours))throw Error('Invalid search budget');
+ if(!Array.isArray(additionalWidths)||additionalWidths.length>5||additionalWidths.some(w=>!Number.isInteger(w)||w<1||w>beamWidth))throw Error('Invalid additional search widths');
  const g=goalFns(sim,goal),initial=sim.initial,initialValue=g.value(initial);
  const unavailable=initialValue==null||!valid(initialValue);
  if(unavailable)return {status:'blocked-by-information',reason:'Goal not represented by the current simulation',best:null,greedy:null,beam:null};
@@ -143,6 +144,16 @@ export function planAutomatically({sim,goal,depth=16,beamWidth=40,maxTransitions
   return {reached:!!best,elapsedHours:best?.state.elapsedHours??null,commands:best?.commands??[],trace:best?.trace??[],attempted,expanded,budgetLimited:budget||depthCut||frontier.length>0,blocked:[...blocked],rejected,status:best?'goal-reached':blocked.size?'blocked-or-budget-limited':'not-reached-within-search',optimality:'not proven'};
  }
  for(const [k,v] of Object.entries(reserves))if(!enough(sim.wallet(initial)[k],v))return {status:'blocked-by-information',reason:'Initial reserve unavailable '+k,best:null,greedy:null,beam:null};
- const greedy=run(1),beam=run(beamWidth),best=[beam,greedy].filter(x=>x.reached).sort((a,b)=>a.elapsedHours-b.elapsedHours)[0]??null;
- return {status:best?'goal-reached':beam.status,best,greedy,beam,goal,evidence:sim.evidence.status,diagnostics:{budgetLimited:beam.budgetLimited,blocked:beam.blocked,impossibleProven:false}};
+ const greedy=run(1),beam=beamWidth===1?greedy:run(beamWidth);
+ const additional=[...new Set(additionalWidths)].filter(w=>w!==1&&w!==beamWidth).sort((a,b)=>a-b).map(width=>({width,result:run(width)}));
+ let incumbent=null;
+ if(incumbentCommands!==null){
+  if(!Array.isArray(incumbentCommands)||incumbentCommands.length>depth)throw Error('Invalid incumbent commands');
+  if(!allowSupport&&incumbentCommands.some(e=>['equip','refuel','makeFuel','buyDroneSuit'].includes(e.type)))throw Error('Incumbent violates support policy');
+  const replay=sim.replay(incumbentCommands);
+  if(!reached(replay.state)||replay.state.elapsedHours>horizonHours||replay.trace.some(s=>Object.entries(reserves).some(([k,v])=>!enough(sim.wallet(s)[k],v))))throw Error('Incumbent violates current goal or constraints');
+  incumbent={reached:true,elapsedHours:replay.state.elapsedHours,commands:structuredClone(incumbentCommands),trace:replay.trace.map((s,i)=>({action:incumbentCommands[i].type,reason:'Replayed prior feasible plan',elapsedHours:s.elapsedHours})),attempted:0,expanded:0,status:'goal-reached',optimality:'not proven'};
+ }
+ const best=[beam,greedy,...additional.map(x=>x.result),incumbent].filter(x=>x?.reached).sort((a,b)=>a.elapsedHours-b.elapsedHours)[0]??null;
+ return {status:best?'goal-reached':beam.status,best,greedy,beam,additional,incumbent,goal,evidence:sim.evidence.status,diagnostics:{budgetLimited:beam.budgetLimited,blocked:beam.blocked,impossibleProven:false,totalAttempted:greedy.attempted+(beamWidth===1?0:beam.attempted)+additional.reduce((a,x)=>a+x.result.attempted,0)}};
 }
