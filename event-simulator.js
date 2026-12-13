@@ -303,7 +303,7 @@ export function createSliceSimulator(input){
  }
  function buyCoalUpgrade(s,id){check(s);if(!support)throw Error('Support disabled');const q=support.coalQuotes(s.support).find(x=>x.id===id);if(!q)throw Error('Coal upgrade locked or capped');
   // Require affordability at action start; spend and apply at completion.
-  if(s.support.coal<q.costs.Coal)throw Error('Unaffordable Coal');
+  for(const [k,cost] of Object.entries(q.costs))if(walletView(s)[k]<cost)throw Error('Unaffordable '+k);
   const next=activeAction(s,q.seconds,false);return state({...next,support:support.buyCoal(next.support,id)});
  }
  function replay(events,s=initial){

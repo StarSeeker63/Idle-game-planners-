@@ -1,6 +1,8 @@
 // Drones rev35036 / Drones/Costs rev32835. C01 Drone D41/D44,
 // Statmath K76/K82: separate multiplicative pools.
 export const coalCatalog=Object.freeze({
+ coalProduction:Object.freeze({base:500,cap:25,gate:1,increment:1,source:'Drones rev35036; Drones/Costs rev32835; Stats/Drones rev31215'}),
+ coalCapacity:Object.freeze({base:1000,cap:25,gate:5,increment:.10,source:'Drones rev35036; Drones/Costs rev32835; Stats/Drones rev31215'}),
  fuelDuration:Object.freeze({base:750,cap:25,gate:3,increment:.01,source:'Drones rev35036; Drones/Costs rev32835; C01 Drone D41, Statmath K76'}),
  droneXP:Object.freeze({base:3000,cap:25,gate:12,increment:.05,source:'Drones rev35036; Drones/Costs rev32835; C01 Drone D44, Statmath K82'})
 });

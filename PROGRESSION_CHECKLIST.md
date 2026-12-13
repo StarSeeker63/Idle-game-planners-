@@ -1,0 +1,20 @@
+# Progression optimizer — completion checklist
+
+Update as work is verified. Strike through a complete item only when its full acceptance criteria are met. Partial work is noted below; this does not replace TASKS.md or imply game validation.
+
+- [ ] **Production accuracy** — Complete mining, bomb, drone, and passive resource generation formulas.
+- [ ] **Upgrade economy** — Integrate remaining upgrade costs, effects, prerequisites, caps, and production dependencies.
+- [ ] **Save interpretation** — Map remaining relevant stats and minimize manual inputs.
+- [ ] **Optimization** — Improve adaptive lookahead, farming strategies, resource allocation, and search efficiency.
+- [ ] **Progression** — Complete floor advancement, Obelisk rewards, and unlock transitions.
+- [ ] **Prestige** — Implement reset mechanics, permanent bonuses, recovery time, and multi-prestige comparisons.
+- [ ] **Remaining systems** — Integrate cards, relics, skill trees, pets, fishing, challenges, and later-world mechanics.
+- [ ] **Interface** — Simplify account setup and present actionable recommendations with acquisition instructions and estimated completion times.
+- [ ] **Validation** — Compare predictions against actual gameplay, resolve formula discrepancies, and complete regression and performance testing.
+
+Objective: import a save, choose a goal, and determine the fastest feasible progression route within the player's daily schedule, without inventing game mechanics or requiring unnecessary manual calculations.
+
+## Production accuracy: in progress
+- Existing: schedule-aware production, ore/bar ledger, candidate mining, explicit joint bomb/drone profiles, expected passive freebies/chests.
+- Current increment: source-cycle candidate generator output, coal timer and capacity upgrades, literal generator level price alternatives, preserve additive capacity; test before declaring verified.
+- Remaining: discrete generator cycle/timing and price indexing validation, further generator prices and new unlock gates, fuel-save RNG, actual screen targeting/clear physics, remaining passive generation, observation-based validation.
