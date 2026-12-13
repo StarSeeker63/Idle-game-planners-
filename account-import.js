@@ -74,6 +74,9 @@ export function prepareAccountSimulation(account,scenario){
  if(level===null||bonus===null||p.damage===null)throw Error('Missing imported Workshop stats');
  const ids=scenario.resourceScope;if(!Array.isArray(ids)||!ids.length)throw Error('Explicit tracked resource scope required');
  const balances=Object.fromEntries(ids.map(k=>[k,a.wallet[k]??null]));
+ if(scenario.support){for(const [resource,key] of [['Gems','gems'],['Coal','coal'],['Fuel','fuelItems']]){const known=a.wallet[resource];if(known!==null&&scenario.support.generator?.[key]!==known)throw Error('Support balance conflicts with imported wallet '+resource);}}
+ if(scenario.contracts){for(const [id,importId] of [['damage','contract.w1.damage'],['completedDamage','contract.w1.completedDamage'],['tripleCraft','contract.w1.tripleCraft'],['tenCraft','contract.w1.tenCraft']]){const level=a.upgrades[importId]?.level;if(level!==null&&level!==undefined&&scenario.contracts.levels?.[id]!==level)throw Error('Contract level conflicts with export '+id);}
+  const bonus=read(s,'contract_cap_increase'),mult=read(s,'contract_upgrade_cost_reduction');if(bonus!==null&&scenario.contracts.capBonus!==bonus)throw Error('Contract cap conflicts with export');if(mult!==null&&scenario.contracts.upgradePriceMultiplier!==mult)throw Error('Contract price multiplier conflicts with export');}
  const craftFields=['bar_craft_cost_multi','bar_output_multi','free_craft_chance','double_craft_chance','triple_craft_chance','craft_5x_chance','craft_10x_chance','craft_20x_chance','craft_100x_chance'];
  const craftStats=Object.fromEntries(craftFields.map(k=>[k,read(s,k)]));
  if(scenario.gameSpeed!==undefined&&scenario.gameSpeed!==p.gameSpeed&&scenario.gameSpeedStatus!=='explicit-floor-normalized')throw Error('Override game speed requires explicit normalization');

@@ -6,6 +6,7 @@ import {compileStatGraph} from './stat-graph.js';
 import {createSupportClock} from './support-system.js';
 import {selectJointProfile} from './joint-production.js';
 import {expectedObeliskAttempt} from './combat-model.js';
+import {createContractEngine} from './contract-system.js';
 import {economyCatalog,normalizeWallet,ledgerDebit,walletView,supportCurrencyIds} from './economy-ledger.js';
 import {resourceIds as legacyResourceIds,sliceCatalog,validateCatalog,workshopPrices} from './simulation-catalog.js';
 const modes=['active','unattended','offline'];
@@ -42,6 +43,9 @@ export function createSliceSimulator(input){
  if(!c.accessibleFloors.includes(c.floor))throw Error('Starting floor inaccessible');
  const wallet=Object.fromEntries(resourceIds.map(k=>[k,num(c.balances?.[k],'balance '+k)]));
  const currencyScope=resourceIds.filter(k=>!k.endsWith('.ore')&&!k.endsWith('.bar'));
+ const contract=c.contracts===undefined?null:createContractEngine(c.contracts);
+ if(contract&&!resourceIds.includes('Contract points'))throw Error('Contract point wallet must be tracked');
+ const damageAt=(level,cs)=>derive({workshopDamageLevel:level,otherDamage}).pickaxeDamage*(contract?contract.damageFactor(cs)/contract.damageFactor(contract.initial):1);
  if(c.currencyRates!==undefined&&(!c.currencyRates||typeof c.currencyRates!=='object'))throw Error('Invalid currency rates');
  // Other raw account fields remain untouched, never interpreted as zero.
  const yields=Object.fromEntries(recipes.filter(r=>!generalized||typeof c.barCards?.[r.bar]==='number').map(r=>[r.id,craftYield(c.craftStats,r.baseCost,num(c.barCards?.[r.bar],'card '+r.bar),{allowCandidate:true,rounding:c.craftRounding})]));
@@ -87,7 +91,7 @@ export function createSliceSimulator(input){
  const firstMode=phaseAt({phase:schedule.startHour}).mode;
  const used=firstMode==='offline'?num(c.initialOfflineGameHours,'initial consumed offline game hours'):0;
  if(used>offlineCap)throw Error('Offline usage above cap');
- const initial=state({elapsedHours:0,phase:schedule.startHour,floor:c.floor,balances:wallet,workshopLevel:level,pickaxeDamage:damage,offlineUsed:used,...(support?{support:support.initial}:{}),...(combat?{combat:{level:combat.level,remainingHealth:combat.remainingHealth,readyAt:combat.readyAt,expectedDefeated:combat.remainingHealth===0}}:{})});
+ const initial=state({elapsedHours:0,phase:schedule.startHour,floor:c.floor,balances:wallet,workshopLevel:level,pickaxeDamage:damage,offlineUsed:used,...(support?{support:support.initial}:{}),...(combat?{combat:{level:combat.level,remainingHealth:combat.remainingHealth,readyAt:combat.readyAt,expectedDefeated:combat.remainingHealth===0}}:{}),...(contract?{contracts:contract.initial}:{})});
  // Cache rates by floor and damage; state wallets and time do not affect the
  // fixed-stat scenario. Keep cache bounded for long search runs.
  const rateCache=new Map();
@@ -145,10 +149,11 @@ export function createSliceSimulator(input){
   check(s);if(!c.accessibleFloors.includes(floor))throw Error('Floor not accessible');
   const next=activeAction(s,switchSeconds,false);return state({...next,floor});
  }
+ function recipeYield(s,r){return contract?craftYield(contract.craftStats(s.contracts,c.craftStats),r.baseCost,num(c.barCards?.[r.bar],'card '+r.bar),{allowCandidate:true,rounding:c.craftRounding}):yields[r.id]}
  function craft(s,id,paidCrafts){
   check(s);integer(paidCrafts,'paid crafts');if(paidCrafts===0)throw Error('Positive paid crafts required');
   const r=recipes.find(r=>r.id===id);if(!r||!Object.hasOwn(yields,id))throw Error('Unknown recipe or missing card multiplier');
-  const y=yields[id],balances=debit(s.balances,{[r.ore]:y.cost*paidCrafts});
+  const y=recipeYield(s,r),balances=debit(s.balances,{[r.ore]:y.cost*paidCrafts});
   const next=activeAction(state({...s,balances}),craftSeconds*paidCrafts,craftIncome);
   return state({...next,balances:{...next.balances,[r.bar]:next.balances[r.bar]+y.barsPerPaidCraft*paidCrafts}});
  }
@@ -156,7 +161,7 @@ export function createSliceSimulator(input){
  function purchase(s){
   check(s);const prices=quote(s);if(!prices)throw Error('Workshop locked or capped');
   const next=activeAction(state({...s,balances:debit(s.balances,prices)}),buySeconds,false),l=s.workshopLevel+1;
-  return state({...next,workshopLevel:l,pickaxeDamage:derive({workshopDamageLevel:l,otherDamage}).pickaxeDamage});
+  return state({...next,workshopLevel:l,pickaxeDamage:damageAt(l,next.contracts)});
  }
  function supportAction(s,type,args){check(s);if(!support)throw Error('Support disabled');if(phaseAt(s).mode!=='active')throw Error('Support action requires active play');
   const next=type==='equip'?support.equip(s.support,args.ids):type==='refuel'?support.refuel(s.support,args.id,args.count):type==='makeFuel'?support.makeFuel(s.support,args.count):null;
@@ -167,11 +172,22 @@ export function createSliceSimulator(input){
   const next=activeAction(s,combat.fightSeconds/combat.fightSecondsPerRealSecond,false);
   return state({...next,combat:{level:combat.level,remainingHealth:result.remainingHealth,readyAt:result.readyAt,expectedDefeated:result.remainingHealth===0}});
  }
- function replay(events,s=initial){
-  check(s);const trace=[];for(const e of events){if(e.type==='wait')s=advance(s,e.hours);else if(e.type==='eventWait')s=step(s,e.maxHours,{target:e.target}).state;else if(e.type==='fight')s=fight(s);else if(e.type==='switch')s=switchFloor(s,e.floor);else if(e.type==='craft')s=craft(s,e.recipe,e.paidCrafts);else if(e.type==='purchase')s=purchase(s);else if(['equip','refuel','makeFuel'].includes(e.type))s=supportAction(s,e.type,e);else throw Error('Unknown event '+e.type);trace.push(s)}return {state:s,trace};
+ function contractAction(s,type,id){check(s);if(!contract)throw Error('Contracts disabled');
+  const tr=type==='completeContract'?contract.complete(s.contracts,s.balances,id):type==='buyContractUpgrade'?contract.buy(s.contracts,s.balances,id):null;
+  if(!tr)throw Error('Unknown contract action');
+  // Apply payment before action time, credit the reward at completion. With
+  // income paused the transition is atomic and does not duplicate production.
+  const next=activeAction(s,tr.seconds,false);
+  const candidate=state({...next,balances:tr.wallet,contracts:tr.state,pickaxeDamage:damageAt(next.workshopLevel,tr.state)});
+  // Reject transitions into unknown overcap crafting behavior immediately.
+  if(Object.keys(yields).length)contract.craftStats(tr.state,c.craftStats);
+  return candidate;
  }
- function actionInfo(s){check(s);return {floor:s.floor,accessibleFloors:[...c.accessibleFloors],recipes:recipes.filter(r=>Object.hasOwn(yields,r.id)).map(r=>({...r,...yields[r.id]})),mode:phaseAt(s).mode,untilBoundary:phaseAt(s).remaining,craftSeconds,switchSeconds,buySeconds,workshopQuote:quote(s),support:!!support,combat:combat?{...s.combat,fightHours:combat.fightSeconds/combat.fightSecondsPerRealSecond/3600}:null}}
- return Object.freeze({initial,production,step,advance,switchFloor,craft,quote,purchase,replay,supportAction,fight,actionInfo,wallet:s=>{check(s);return walletView(s)},
+ function replay(events,s=initial){
+  check(s);const trace=[];for(const e of events){if(e.type==='wait')s=advance(s,e.hours);else if(e.type==='eventWait')s=step(s,e.maxHours,{target:e.target}).state;else if(e.type==='fight')s=fight(s);else if(['completeContract','buyContractUpgrade'].includes(e.type))s=contractAction(s,e.type,e.id);else if(e.type==='switch')s=switchFloor(s,e.floor);else if(e.type==='craft')s=craft(s,e.recipe,e.paidCrafts);else if(e.type==='purchase')s=purchase(s);else if(['equip','refuel','makeFuel'].includes(e.type))s=supportAction(s,e.type,e);else throw Error('Unknown event '+e.type);trace.push(s)}return {state:s,trace};
+ }
+ function actionInfo(s){check(s);return {floor:s.floor,accessibleFloors:[...c.accessibleFloors],recipes:recipes.filter(r=>Object.hasOwn(yields,r.id)).map(r=>({...r,...recipeYield(s,r)})),mode:phaseAt(s).mode,untilBoundary:phaseAt(s).remaining,craftSeconds,switchSeconds,buySeconds,workshopQuote:quote(s),support:!!support,contractOffer:contract?contract.offer(s.contracts):null,contractQuotes:contract?contract.quotes(s.contracts):[],combat:combat?{...s.combat,fightHours:combat.fightSeconds/combat.fightSecondsPerRealSecond/3600}:null}}
+ return Object.freeze({initial,production,step,advance,switchFloor,craft,quote,purchase,replay,supportAction,fight,contractAction,actionInfo,wallet:s=>{check(s);return walletView(s)},
   evidence:freeze({status:'expected-value-candidate',support:support?.evidence??null,priceVariant:c.priceVariant,craftRounding:c.craftRounding,rawExport:c.rawExport??null,importedWallet:c.importedWallet??null,
   limitations:['fixed speed and other stats','calculated active serial scenario or explicit fallback; no verified targeting physics','equal yield per ore node only in fallback','craft count is expected paid crafts; RNG not simulated','action timing and income assumptions supplied by scenario']})});
 }

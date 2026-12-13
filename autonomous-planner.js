@@ -7,6 +7,7 @@ function goalFns(goal){
  if(!goal||!valid(goal.target))throw Error('Explicit goal required');
  if(goal.kind==='resource'&&typeof goal.resource==='string')return {value:s=>s.balances[goal.resource],target:goal.target};
  if(goal.kind==='damage')return {value:s=>s.pickaxeDamage,target:goal.target};
+ if(goal.kind==='contracts')return {value:s=>s.contracts?.completed,target:goal.target};
  if(goal.kind==='workshop')return {value:s=>s.workshopLevel,target:goal.target};
  if(goal.kind==='obelisk'&&Number.isInteger(goal.target)&&goal.target>0)return {value:s=>s.combat?.level===goal.target?(s.combat.expectedDefeated?1:0):null,target:1};
  throw Error('Unsupported goal');
@@ -31,6 +32,8 @@ export function discoverActions(sim,s,goal,{remainingHours=720,reserves={},allow
   if(fit(info.buySeconds)&&affordable(info.workshopQuote))add('purchase:workshop',[{type:'purchase'}],'Increase pickaxe damage using current quote');
   for(const [k,v] of Object.entries(info.workshopQuote))needed[k]=Math.max(needed[k]??0,v+(reserves[k]??0));
  }
+ if(info.contractOffer){const o=info.contractOffer;if(fit(o.seconds)&&affordable(o.costs))add('contract:'+o.id,[{type:'completeContract',id:o.id}],'Complete known contract for points and completion bonus');for(const [k,v] of Object.entries(o.costs))needed[k]=Math.max(needed[k]??0,v+(reserves[k]??0));}
+ for(const q of info.contractQuotes??[]){if(fit(q.seconds)&&affordable(q.costs))add('contract-upgrade:'+q.id,[{type:'buyContractUpgrade',id:q.id}],'Reinvest points in '+q.effect);for(const [k,v] of Object.entries(q.costs))needed[k]=Math.max(needed[k]??0,v+(reserves[k]??0));}
  for(const [k,v] of Object.entries(needed)){
   if(!valid(wallet[k])){blocked.push('Unknown balance '+k);continue}
   if(enough(wallet[k],v))continue;
@@ -84,6 +87,7 @@ export function planAutomatically({sim,goal,depth=16,beamWidth=40,maxTransitions
  // Secondary score accounts for progress toward the next Workshop quote,
  // not just immediate damage. It is a ranking heuristic, NOT a lower bound.
  function rank(s){
+  if(goal.kind==='contracts'&&s.contracts){const o=sim.actionInfo(s).contractOffer;let short=0;if(o)for(const [k,v] of Object.entries(o.costs))short+=valid(s.balances[k])?Math.max(0,v-s.balances[k])/Math.max(1,v):1;return [remaining(s),short,s.elapsedHours];}
   if(goal.kind==='obelisk'&&s.combat)return [s.combat.remainingHealth,s.elapsedHours];
   let q=sim.actionInfo(s).workshopQuote,short=0;
   if(q)for(const [k,v] of Object.entries(q))short+=valid(s.balances[k])?Math.max(0,v-s.balances[k])/Math.max(1,v):1;
