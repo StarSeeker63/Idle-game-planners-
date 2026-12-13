@@ -1,0 +1,11 @@
+import {comparePlans} from './planner-search.js';
+import {obeliskObjective} from './obelisk-objective.js';
+import assert from 'node:assert/strict';
+const stats={obelisk_level:25,obelisk_armor_reduction:.8,pickaxe_damage:1e12,obelisk_timer_add:0,pickaxe_attack_speed_per_second:5,pickaxe_crit_chance:0,pickaxe_crit_damage:2,pickaxe_super_crit_chance:0,pickaxe_super_crit_damage:2,pickaxe_ultra_crit_chance:0,pickaxe_ultra_crit_damage:2,pickaxe_omega_crit_chance:0,pickaxe_omega_crit_damage:2};
+assert.equal(obeliskObjective(stats).level,26);assert.equal(obeliskObjective(stats).kind,'armor-breakpoint');assert.equal(obeliskObjective(stats,{remainingHealth:1.5e13}).target,1.3e12);
+const modes=['active','unattended','offline'],rates=(a,b)=>Object.fromEntries(modes.map(m=>[m,{'A bars':a,'B bars':b}]));
+const rows=[{id:'a',name:'A',currency:'A bars',level:0,cap:1,mode:'mult',bonus:.2,cost:10,growth:1,enabled:true,unlock:'known'},{id:'b',name:'B',currency:'B bars',level:0,cap:1,mode:'mult',bonus:.2,cost:10,growth:1,enabled:true,unlock:'known'}];
+const args={account:{stats},rows,resources:{'A bars':{balance:0},'B bars':{balance:0}},schedule:{active:24,unattended:0},target:1.4e12,allowCandidate:true,farmRoutes:[{id:'a-floor',floor:1,rates:rates(10,0)},{id:'b-floor',floor:2,rates:rates(0,10)}]};
+const r=comparePlans(args);assert.equal(r.beam.reached,true);assert.equal(r.beam.elapsedHours,2);assert.equal(r.beam.steps.length,2);assert.equal(r.beam.steps.flatMap(x=>x.farms).length,2);
+assert.equal(comparePlans({...args,farmRoutes:[{id:'slow',floor:1,rates:rates(.1,.1)}]}).beam.elapsedHours,100);
+console.log('Objective and integrated farming tests passed');
