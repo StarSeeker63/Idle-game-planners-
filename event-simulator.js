@@ -5,22 +5,27 @@ import {calculateMining} from './mining-model.js';
 import {compileStatGraph} from './stat-graph.js';
 import {createSupportClock} from './support-system.js';
 import {selectJointProfile} from './joint-production.js';
-import {resourceIds,sliceCatalog,validateCatalog,workshopPrices} from './simulation-catalog.js';
+import {economyCatalog,normalizeWallet,ledgerDebit,walletView,supportCurrencyIds} from './economy-ledger.js';
+import {resourceIds as legacyResourceIds,sliceCatalog,validateCatalog,workshopPrices} from './simulation-catalog.js';
 const modes=['active','unattended','offline'];
 const num=(x,label)=>{if(typeof x!=='number'||!Number.isFinite(x)||x<0)throw Error('Unknown/invalid '+label);return x};
 const integer=(x,label)=>{num(x,label);if(!Number.isInteger(x))throw Error('Expected integer '+label);return x};
 const bool=(x,label)=>{if(typeof x!=='boolean')throw Error('Explicit '+label+' required');return x};
 const freeze=x=>{if(x&&typeof x==='object'&&!Object.isFrozen(x)){for(const v of Object.values(x))freeze(v);Object.freeze(x)}return x};
 const clone=x=>structuredClone(x);
-const ores=resourceIds.filter(k=>k.endsWith('.ore')),bars=resourceIds.filter(k=>k.endsWith('.bar'));
-const zero=()=>Object.fromEntries(resourceIds.map(k=>[k,0]));
+
 const tol=(a,b)=>8*Number.EPSILON*Math.max(Math.abs(a),Math.abs(b));
 function debit(wallet,costs){
- const out={...wallet};for(const [k,v] of Object.entries(costs)){num(v,'cost '+k);if(!Object.hasOwn(out,k)||v-out[k]>tol(v,out[k]))throw Error('Unaffordable '+k);out[k]=Math.max(0,out[k]-v)}return out;
+ return ledgerDebit(wallet,costs);
 }
 export function createSliceSimulator(input){
  validateCatalog(sliceCatalog);
  const c=clone(input);if(c.allowCandidate!==true)throw Error('Explicit candidate consent required');
+ const generalized=c.resourceScope!==undefined,resourceIds=generalized?c.resourceScope:legacyResourceIds;
+ if(!Array.isArray(resourceIds)||!resourceIds.length||new Set(resourceIds).size!==resourceIds.length||resourceIds.some(k=>!economyCatalog.resources.some(r=>r.id===k)))throw Error('Invalid resource scope');
+ if(generalized&&c.support!==undefined&&resourceIds.some(k=>supportCurrencyIds.includes(k)))throw Error('Duplicate support currency');
+ const bars=resourceIds.filter(k=>k.endsWith('.bar')),zero=()=>Object.fromEntries(resourceIds.map(k=>[k,0]));
+ const recipes=(generalized?economyCatalog.recipes:sliceCatalog.recipes).filter(r=>resourceIds.includes(r.ore)&&resourceIds.includes(r.bar));
  const schedule=validateSchedule(c.schedule),speed=num(c.gameSpeed,'game speed');if(!speed)throw Error('Positive game speed required');
  const founder=bool(c.founder,'Founder state'),transmuter=bool(c.transmuterEnabled,'Transmuter state');
  const craftIncome=bool(c.mineWhileCrafting,'craft mining assumption'),craftSeconds=num(c.secondsPerPaidCraft,'craft seconds/paid craft'),switchSeconds=num(c.floorSwitchSeconds,'switch seconds'),buySeconds=num(c.purchaseSeconds,'purchase seconds');
@@ -32,11 +37,11 @@ export function createSliceSimulator(input){
  const coefficient=sliceCatalog.upgrade.bonusPerLevel,derive=compileStatGraph(['workshopDamageLevel','otherDamage'],[{output:'pickaxeDamage',inputs:['workshopDamageLevel','otherDamage'],operator:'multiply-by-linear-pool',parameters:{coefficient}}]);
  const otherDamage=damage/(1+coefficient*level),offlineCap=founder?sliceCatalog.offline.founderCapGameHours:sliceCatalog.offline.capGameHours;
  if(!Array.isArray(c.accessibleFloors)||!c.accessibleFloors.length||new Set(c.accessibleFloors).size!==c.accessibleFloors.length)throw Error('Explicit accessible floor IDs required');
- const floorMap=new Map(sliceCatalog.floors.map(f=>[f.id,f]));for(const f of c.accessibleFloors)if(!floorMap.has(f))throw Error('Unsupported floor '+f);
+ const floorMap=new Map((generalized?economyCatalog.floors:sliceCatalog.floors).map(f=>[f.id,f]));for(const f of c.accessibleFloors){if(!floorMap.has(f))throw Error('Unsupported floor '+f);if(Object.keys(floorMap.get(f).shares).some(k=>!resourceIds.includes(k)))throw Error('Missing tracked ore for floor '+f);}
  if(!c.accessibleFloors.includes(c.floor))throw Error('Starting floor inaccessible');
  const wallet=Object.fromEntries(resourceIds.map(k=>[k,num(c.balances?.[k],'balance '+k)]));
  // Other raw account fields remain untouched, never interpreted as zero.
- const yields=Object.fromEntries(sliceCatalog.recipes.map(r=>[r.id,craftYield(c.craftStats,r.baseCost,num(c.barCards?.[r.bar],'card '+r.bar),{allowCandidate:true,rounding:c.craftRounding})]));
+ const yields=Object.fromEntries(recipes.filter(r=>!generalized||typeof c.barCards?.[r.bar]==='number').map(r=>[r.id,craftYield(c.craftStats,r.baseCost,num(c.barCards?.[r.bar],'card '+r.bar),{allowCandidate:true,rounding:c.craftRounding})]));
  // Each floor has an explicit ordered damage response; rate is BEFORE offline
  // modifier and per simulated game hour. Shares assume equal expected yield per node;
  // direct Transmuter rates are separate and never inferred from mined ore.
@@ -85,10 +90,10 @@ export function createSliceSimulator(input){
   let profileStatus;
   if(support){
    if(income&&remainingCap>0){const joint=selectJointProfile(jointProfiles[s.floor],{mode:phase.mode,damage:s.pickaxeDamage,plan:supportPlan,resourceIds,allowDirectBars:transmuter});
-    for(const k of resourceIds)rates[k]=joint.rates[k]*speed*(phase.mode==='offline'?(k.endsWith('.bar')?sliceCatalog.offline.transmuter:sliceCatalog.offline.ore):1);
+    for(const k of resourceIds)rates[k]=joint.rates[k]*speed*(phase.mode==='offline'?(k.endsWith('.bar')?sliceCatalog.offline.transmuter:k.endsWith('.ore')?sliceCatalog.offline.ore:1):1);
     profileStatus='joint-'+joint.status;
    }else profileStatus='joint-paused';
-  }else if(calc){for(const [k,v] of Object.entries(calcRates(s,calc)))rates[k]=v*speed;}
+  }else if(calc){for(const [k,v] of Object.entries(calcRates(s,calc))){if(!resourceIds.includes(k))throw Error('Untracked calculated ore '+k);rates[k]=v*speed;}}
   else for(const [k,share] of Object.entries(floorMap.get(s.floor).shares))rates[k]=p.orePerGameHour*share*speed*(phase.mode==='offline'?sliceCatalog.offline.ore:1);
   if(!support&&transmuter)for(const k of bars)rates[k]=p.transmuterBars[k]*speed*(phase.mode==='offline'?sliceCatalog.offline.transmuter:1);
   if(remainingCap===0)for(const k of resourceIds)rates[k]=0;
@@ -132,7 +137,7 @@ export function createSliceSimulator(input){
  }
  function craft(s,id,paidCrafts){
   check(s);integer(paidCrafts,'paid crafts');if(paidCrafts===0)throw Error('Positive paid crafts required');
-  const r=sliceCatalog.recipes.find(r=>r.id===id);if(!r)throw Error('Unknown recipe');
+  const r=recipes.find(r=>r.id===id);if(!r||!Object.hasOwn(yields,id))throw Error('Unknown recipe or missing card multiplier');
   const y=yields[id],balances=debit(s.balances,{[r.ore]:y.cost*paidCrafts});
   const next=activeAction(state({...s,balances}),craftSeconds*paidCrafts,craftIncome);
   return state({...next,balances:{...next.balances,[r.bar]:next.balances[r.bar]+y.barsPerPaidCraft*paidCrafts}});
@@ -149,7 +154,8 @@ export function createSliceSimulator(input){
  function replay(events,s=initial){
   check(s);const trace=[];for(const e of events){if(e.type==='wait')s=advance(s,e.hours);else if(e.type==='switch')s=switchFloor(s,e.floor);else if(e.type==='craft')s=craft(s,e.recipe,e.paidCrafts);else if(e.type==='purchase')s=purchase(s);else if(['equip','refuel','makeFuel'].includes(e.type))s=supportAction(s,e.type,e);else throw Error('Unknown event '+e.type);trace.push(s)}return {state:s,trace};
  }
- return Object.freeze({initial,production,step,advance,switchFloor,craft,quote,purchase,replay,supportAction,
+ function actionInfo(s){check(s);return {floor:s.floor,accessibleFloors:[...c.accessibleFloors],recipes:recipes.filter(r=>Object.hasOwn(yields,r.id)).map(r=>({...r,...yields[r.id]})),mode:phaseAt(s).mode,untilBoundary:phaseAt(s).remaining,craftSeconds,switchSeconds,buySeconds,workshopQuote:quote(s),support:!!support}}
+ return Object.freeze({initial,production,step,advance,switchFloor,craft,quote,purchase,replay,supportAction,actionInfo,wallet:s=>{check(s);return walletView(s)},
   evidence:freeze({status:'expected-value-candidate',support:support?.evidence??null,priceVariant:c.priceVariant,craftRounding:c.craftRounding,rawExport:c.rawExport??null,
   limitations:['fixed speed and other stats','calculated active serial scenario or explicit fallback; no verified targeting physics','equal yield per ore node only in fallback','craft count is expected paid crafts; RNG not simulated','action timing and income assumptions supplied by scenario']})});
 }

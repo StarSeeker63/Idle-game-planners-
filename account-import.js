@@ -1,0 +1,82 @@
+// Export guide rev35366 (WIP); existing workbook-audited planner mappings.
+// A descriptor is an interpretation, not proof of current-game semantics.
+import {economyCatalog,normalizeWallet} from './economy-ledger.js';
+const known=(v)=>typeof v==='number'&&Number.isFinite(v)&&v>=0;
+const int=v=>known(v)&&Number.isInteger(v);
+const wiki='Guides/Working With ExportStats rev35366';
+const d=(kind,unit,source=wiki)=>({kind,unit,source});
+const fields={
+ pickaxe_damage:d('derived','damage','Stats/Pickaxe rev29802'),
+ current_floor:d('progress','floor'),worlds_unlocked:d('progress','world count'),obelisk_level:d('progress','level (reached; defeat semantics unresolved)'),black_hole_level:d('progress','level'),world_4_quest_progress:d('progress','count'),
+ game_speed_multi:d('derived','effective multiplier; floor-local','Stats/Pickaxe rev29802; Floors rev35180'),
+ ores_per_screen:d('derived','nodes/screen','Stats/Ore rev34923'),ore_income_multi:d('derived','multiplier','Stats/Ore rev34923'),multi_rock_chance:d('probability','percentage points; overcap unresolved','Stats/Ore rev34923'),
+ pickaxe_attack_speed_per_second:d('derived','attacks/second; game/real clock unresolved','Stats/Pickaxe rev29802'),pickaxe_radius_percent:d('derived','percent','Stats/Pickaxe rev29802'),
+ bar_craft_cost_multi:d('derived','multiplier','Craft rev29052'),bar_output_multi:d('derived','multiplier','Craft rev29052'),bar_upgrade_cost_reduction:d('derived','multiplier; scope unresolved','Stats/Crafting rev30815'),
+ floor_clear_requirement_multi:d('derived','multiplier','Floors rev35180'),bomb_capacity:d('derived','charges','Stats/Bombs rev30608'),bomb_recharge_speed:d('derived','multiplier','Stats/Bombs rev30608'),bomb_damage:d('derived','damage','Stats/Bombs rev30608'),
+ bomb_free_chance:d('probability','percentage points','Stats/Bombs rev30608'),bomb_workshop_cap_increase:d('derived','levels','Workshop rev34956'),gem_upgrade_cap_increase:d('derived','levels','existing planner; C01 Store'),contract_cap_increase:d('derived','levels','Contracts rev30728'),
+ contract_cost_reduction:d('derived','reduction score','Contracts rev30728; F04'),contract_upgrade_cost_reduction:d('derived','price multiplier candidate','C01 Contracts A3; F06'),contract_points_rewarded:d('derived','points per completion','Contracts rev30728'),
+ obelisk_armor_reduction:d('derived','effective armor multiplier candidate','Obelisk rev34089'),obelisk_timer_add:d('derived','seconds','Obelisk rev34089'),obelisk_cooldown_multi:d('derived','cooldown multiplier','Obelisk rev34089'),
+ drone_count:d('derived','slots','Drones rev35036'),drone_suit_cap:d('derived','levels; semantics need confirmation','Drones rev35036'),
+ coal_fuel_duration_multi:d('derived','multiplier','Stats/Drones rev31215'),coal_generation_seconds:d('derived','seconds; clock unresolved','Stats/Drones rev31215'),coal_capacity_multi:d('derived','multiplier','Stats/Drones rev31215'),
+ vein_researched_array:d('progress','highest index'),vein_2x_spawn_array:d('progress','highest index')
+};
+for(const stem of ['pickaxe_','bomb_'])for(const tier of ['','super_','ultra_','omega_']){
+ fields[stem+tier+'crit_chance']=d('probability','percentage points; overcap unresolved',stem==='pickaxe_'?'Stats/Pickaxe rev29802':'Stats/Bombs rev30608');
+ fields[stem+tier+'crit_damage']=d('derived','multiplier',stem==='pickaxe_'?'Stats/Pickaxe rev29802':'Stats/Bombs rev30608');
+}
+for(const stem of ['free_craft','double_craft','triple_craft','craft_5x','craft_10x','craft_20x','craft_100x'])fields[stem+'_chance']=d('probability','percentage points; overcap unresolved','Craft rev29052');
+for(const stem of ['golden_floor','rainbow_floor','galactic_floor','prismatic_floor','golden_ore','rainbow_ore','void_portal','golden_void_portal','rainbow_void_portal','galactic_void_portal']){
+ fields[stem+'_chance']=d('probability','percentage points; floor-local/overcap unresolved','Floors rev35180; Ores rev32641; Drones rev35036');
+ fields[stem+'_multi']=d('derived','multiplier; floor-local','Floors rev35180; Ores rev32641; Drones rev35036');
+}
+for(const stem of ['double','triple','5x','10x'])fields['contract_'+stem+'_points_chance']=d('probability','percentage points','Contracts rev30728');
+const suits=['bear','chain','midas','frogger','veinseeker','starburst','elixir','void','angler','prism','minotaur'];
+for(const id of suits){fields['is_drone_'+id+'_equipped']=d('flag','boolean');fields['is_drone_'+id+'_equipped_and_fueled']=d('flag','boolean');fields[id+'_fuel_grade']=d('level','grade')}
+fields.is_drone_basic_equipped=d('flag','boolean');
+for(const k of ['drones_suit_level_array','drones_suit_owned_array','challenge_rewards_array','pet_array','pet_quest_array','pet_skin_set_a_array','pet_skin_set_b_array','fishing_notices_array','fishing_upgrades_array','fishing_enhance_array','fishing_legendary_tribute_levels_array','fishing_legendary_card_levels_array','fishing_regular_card_array','skill_tree_nodes_array'])fields[k]=d('array','raw slots; version-specific mapping');
+for(const k of ['workshop_array','contracts_array','regular_upgrades_array','gem_upgrades_array'])fields[k]=d('array','raw level slots; selected mappings only','existing planner audit; C01/C04; guide TODO for Workshop');
+const read=(s,k)=>Object.hasOwn(s,k)&&known(s[k])?s[k]:null;
+const at=(s,k,i)=>Array.isArray(s[k])&&int(s[k][i])?s[k][i]:null;
+const flag=(s,k)=>typeof s[k]==='boolean'?s[k]:null;
+const mapping=[
+ ['workshop.w1.pickaxe','workshop_array',7,'C01 Workshop F25; C04 H21; existing planner slot mapping'],
+ ['contract.w1.completedDamage','contracts_array',0,'C01 Contracts D7; existing planner'],
+ ['contract.w1.tripleCraft','contracts_array',1,'C01 Contracts D8; existing planner'],
+ ['contract.w1.damage','contracts_array',6,'C01 Contracts D13; existing planner'],
+ ['contract.w1.tenCraft','contracts_array',9,'C01 Contracts D16; existing planner'],
+ ['gem.pickaxe','gem_upgrades_array',0,'C01 Store; existing planner; effect conflict'],
+ ...[8,12,16,22,26].map((i,j)=>['regular.damage.'+(j+1),'regular_upgrades_array',i,'existing planner audited mapping; verify current version'])
+];
+export function importAccount(input,{balances={},highestFloor=null}={}){
+ const p=typeof input==='string'?JSON.parse(input):input;
+ if(!p||typeof p!=='object'||!p.stats||typeof p.stats!=='object'||Array.isArray(p.stats))throw Error('Expected EXPORTSTATS stats object');
+ const raw=structuredClone(p),s=raw.stats,version=typeof raw.version==='string'?raw.version:null;
+ const coverage=Object.entries(s).map(([key,v])=>({id:'stats.'+key,key,rawType:Array.isArray(v)?'array':typeof v,slots:Array.isArray(v)?v.length:undefined,...(fields[key]??d('unresolved','unknown',null)),version,status:fields[key]?'interpreted; not game-validated':'unresolved'}));
+ const progression={currentFloor:read(s,'current_floor'),highestFloor,worlds:read(s,'worlds_unlocked'),obeliskReached:read(s,'obelisk_level'),damage:read(s,'pickaxe_damage'),gameSpeed:read(s,'game_speed_multi')};
+ const worldMax=[0,42,72,102,132][progression.worlds];
+ if(highestFloor!==null&&(!int(highestFloor)||highestFloor<1||highestFloor>132||(worldMax&&highestFloor>worldMax)||(progression.currentFloor!==null&&highestFloor<progression.currentFloor)))throw Error('Highest floor conflicts with export');
+ const upgrades=Object.fromEntries(mapping.map(([id,key,i,source])=>[id,{level:at(s,key,i),source,path:'stats.'+key+'['+i+']',status:'candidate mapping'}]));
+ const drones=Object.fromEntries(suits.map((id,i)=>[id,{owned:at(s,'drones_suit_owned_array',i)===null?null:at(s,'drones_suit_owned_array',i)===1,level:at(s,'drones_suit_level_array',i),equipped:flag(s,'is_drone_'+id+'_equipped'),fueled:flag(s,'is_drone_'+id+'_equipped_and_fueled'),grade:read(s,id+'_fuel_grade'),fuelSeconds:null,source:wiki}]));
+ const wallet=normalizeWallet(balances);
+ const missing=[...Object.keys(wallet).filter(k=>wallet[k]===null).map(k=>'balance:'+k),...['highestFloor','damage','gameSpeed','currentFloor'].filter(k=>progression[k]===null),...['workshop level','effective workshop cap'].filter((k,i)=>i?read(s,'bomb_workshop_cap_increase')===null:upgrades['workshop.w1.pickaxe'].level===null)];
+ return {raw,version,progression,upgrades,drones,wallet,coverage,summary:{fields:coverage.length,arrays:coverage.filter(x=>x.rawType==='array').length,arraySlots:coverage.reduce((a,x)=>a+(x.slots??0),0),interpretedFields:coverage.filter(x=>x.status!=='unresolved').length,unresolvedFields:coverage.filter(x=>x.status==='unresolved').length,knownBalances:Object.values(wallet).filter(known).length,missing,conflicts:['overcap probability semantics','floor-local effective game speed','gem damage pool','Midas maximum','price rounding','Obelisk reached vs defeated']},status:'partial interpretation; preserve every raw field'};
+}
+// Only import the fields needed by the supported Workshop slice. Additional
+// scenario choices are supplied explicitly; no caller override of save stats.
+export function prepareAccountSimulation(account,scenario){
+ const a=account,p=a.progression,s=a.raw.stats;
+ const floor=scenario.floor??p.currentFloor;
+ if(p.highestFloor===null)throw Error('Highest reached floor required');
+ if(!int(floor)||floor<1||floor>p.highestFloor)throw Error('Inaccessible starting floor');
+ const accessibleFloors=scenario.accessibleFloors??economyCatalog.floors.filter(f=>f.id<=p.highestFloor&&scenario.profiles?.[f.id]).map(f=>f.id);
+ if(!accessibleFloors.length||accessibleFloors.some(f=>!int(f)||f<1||f>p.highestFloor))throw Error('Confirmed profiled accessible floors required');
+ const level=a.upgrades['workshop.w1.pickaxe'].level,bonus=read(s,'bomb_workshop_cap_increase');
+ if(level===null||bonus===null||p.damage===null)throw Error('Missing imported Workshop stats');
+ const ids=scenario.resourceScope;if(!Array.isArray(ids)||!ids.length)throw Error('Explicit tracked resource scope required');
+ const balances=Object.fromEntries(ids.map(k=>[k,a.wallet[k]??null]));
+ const craftFields=['bar_craft_cost_multi','bar_output_multi','free_craft_chance','double_craft_chance','triple_craft_chance','craft_5x_chance','craft_10x_chance','craft_20x_chance','craft_100x_chance'];
+ const craftStats=Object.fromEntries(craftFields.map(k=>[k,read(s,k)]));
+ if(scenario.gameSpeed!==undefined&&scenario.gameSpeed!==p.gameSpeed&&scenario.gameSpeedStatus!=='explicit-floor-normalized')throw Error('Override game speed requires explicit normalization');
+ if(p.gameSpeed===null&&scenario.gameSpeed===undefined)throw Error('Missing game speed');
+ return {...scenario,resourceScope:ids,accessibleFloors,floor,balances,craftStats,workshopLevel:level,workshopCap:20+bonus,pickaxeDamage:p.damage,gameSpeed:scenario.gameSpeed??p.gameSpeed,rawExport:a.raw};
+}
