@@ -44,7 +44,36 @@ export function discoverActions(sim,s,goal,{remainingHours=720,reserves={},allow
  if(allowSupport)for(const [list,type] of [[info.suitUnlockQuotes,'unlockDroneSuit'],[info.coalQuotes,'buyCoalUpgrade']])for(const q of list??[]){if(fit(q.seconds)&&affordable(q.costs))add(type+':'+q.id,[{type,id:q.id}],q.effect);demand(type+':'+q.id,q.costs);}
  if(allowSupport)for(const q of info.suitQuotes??[]){if(fit(q.seconds)&&affordable(q.costs))add('suit:'+q.id,[{type:'buyDroneSuit',id:q.id}],'Invest Drone points in '+q.effect);demand('suit:'+q.id,q.costs);}
  if(allowSupport)for(const q of info.baseDroneQuotes??[]){if(fit(q.seconds)&&affordable(q.costs))add('base-drone:'+q.id,[{type:'buyBaseDrone',id:q.id}],'Invest Drone points in '+q.effect);demand('base-drone:'+q.id,q.costs);}
- if(allowSupport&&info.support&&info.supportActions&&s.support.fuelItems<1)demand('makeFuel',info.supportActions.fuelCosts);
+ // Limited, useful batches: one item, the next grade threshold, and the
+ // available active window. They remain alternative actions, not compulsory
+ // spending. A batch may cross a grade, so one-item and deferred refill stay
+ // eligible. Fuel duration uses the grade at purchase time.
+ const fuelBatches=new Set();
+ const fuelPlans=new Map();
+ if(allowSupport&&info.support&&info.supportActions){
+  const costs=info.supportActions.fuelCosts;
+  const maxMake=Math.floor(Math.min(...Object.entries(costs).map(([k,v])=>v>0?(spendable(k)??0)/v:Infinity),Number.MAX_SAFE_INTEGER));
+  const available=Math.floor(spendable('Fuel')??0);
+  const demandFuel=count=>{
+   if(!Number.isSafeInteger(count)||count<1)return;
+   const missing=Math.max(0,count-available);
+   if(missing){fuelBatches.add(missing);demand('fuel:'+missing,Object.fromEntries(Object.entries(costs).map(([k,v])=>[k,v*missing])));}
+  };
+  if(goal.kind==='resource'&&goal.resource==='Fuel')demandFuel(Math.max(0,Math.ceil(Math.max(goal.target,reserves.Fuel??0)-wallet.Fuel)+available));
+  for(const [id,d] of Object.entries(s.support.drones))if(d.equipped){
+   const quote=info.supportActions.refuelInfo?.[id],counts=new Set();
+   if(d.fuelSeconds===0)counts.add(1);
+   if(quote&&quote.gradeFuelSeconds!==null&&quote.gradeFuelSeconds>d.fuelSeconds){const n=Math.ceil((quote.gradeFuelSeconds-d.fuelSeconds)/quote.secondsPerItem);if(Number.isSafeInteger(n)&&n>0)counts.add(n);}
+   // Fill only to the next meaningful event, not arbitrarily to the
+   // entire horizon. Grade-free production retains the previous one-item
+   // policy until an explicit additional burn model is supplied.
+   if(counts.size){fuelPlans.set(id,counts);for(const n of counts)demandFuel(n);}
+  }
+  if(s.support.fuelItems<1)demandFuel(1);
+  for(const n of fuelBatches){
+   if(active&&maxMake>0){const count=Math.min(n,maxMake);if(count>0)add('makeFuel:'+count,[{type:'makeFuel',count}],'Acquire a useful fuel batch');}
+  }
+ }
  // Back-chain needed Drone points into Gold, then needed Gold into ore.
  // Each conversion has an explicit price and active action cost.
  if(info.conversion?.dronePoints)for(const d of [...demands]){
@@ -91,7 +120,9 @@ export function discoverActions(sim,s,goal,{remainingHours=720,reserves={},allow
  if(fit(info.switchSeconds))for(const f of info.accessibleFloors)if(f!==s.floor)add('floor:'+f,[{type:'switch',floor:f}],'Compare another confirmed accessible floor');
  if(info.combat&&!info.combat.expectedDefeated&&info.combat.readyAt<=s.elapsedHours&&info.combat.fightHours<=Math.min(info.untilBoundary,remainingHours)&&active)add('combat:attempt',[{type:'fight'}],'Attempt current Obelisk; HP persists');
  if(active&&allowSupport&&info.support){
-  if(s.support.fuelItems>0)for(const [id,d] of Object.entries(s.support.drones))if(d.equipped&&d.fuelSeconds===0&&spendable('Fuel')>=1)add('refuel:'+id,[{type:'refuel',id,count:1}],'Restore equipped drone fuel');
+  if(s.support.fuelItems>0)for(const [id,counts] of fuelPlans)for(const want of counts){
+   const count=Math.min(want,Math.floor(spendable('Fuel')??0));if(count>0)add('refuel:'+id+':'+count,[{type:'refuel',id,count}],'Refuel toward next supported milestone');
+  }
   // The simulator validates actual fuel price and equipment limits.
   if(s.support.fuelItems===0&&info.supportActions&&affordable(info.supportActions.fuelCosts))add('makeFuel',[{type:'makeFuel',count:1}],'Craft fuel for equipped drones');
   const equipped=Object.entries(s.support.drones).filter(([,d])=>d.equipped).map(([id])=>id).sort();
@@ -122,9 +153,10 @@ export function discoverActions(sim,s,goal,{remainingHours=720,reserves={},allow
  }
  return {actions:sortedUnique(out),blocked:[...new Set(blocked)]};
 }
-export function planAutomatically({sim,goal,depth=16,beamWidth=40,maxTransitions=20000,horizonHours=720,reserves={},allowSupport=true,additionalWidths=[],incumbentCommands=null}){
+export function planAutomatically({sim,goal,depth=16,beamWidth=40,maxTransitions=20000,maxTotalTransitions=null,horizonHours=720,reserves={},allowSupport=true,additionalWidths=[],incumbentCommands=null}){
  if(!Number.isInteger(depth)||depth<1||depth>200||!Number.isInteger(beamWidth)||beamWidth<1||!Number.isInteger(maxTransitions)||maxTransitions<1||!valid(horizonHours))throw Error('Invalid search budget');
  if(!Array.isArray(additionalWidths)||additionalWidths.length>5||additionalWidths.some(w=>!Number.isInteger(w)||w<1||w>beamWidth))throw Error('Invalid additional search widths');
+ if(maxTotalTransitions!==null&&(!Number.isSafeInteger(maxTotalTransitions)||maxTotalTransitions<1))throw Error('Invalid total transition budget');
  const g=goalFns(sim,goal),initial=sim.initial,initialValue=g.value(initial);
  const unavailable=initialValue==null||!valid(initialValue);
  if(unavailable)return {status:'blocked-by-information',reason:'Goal not represented by the current simulation',best:null,greedy:null,beam:null};
@@ -142,7 +174,7 @@ export function planAutomatically({sim,goal,depth=16,beamWidth=40,maxTransitions
   return [remaining(s),short,s.elapsedHours];
  }
  const cmp=(a,b)=>{const x=rank(a.state),y=rank(b.state);for(let i=0;i<x.length;i++){const v=x[i]-y[i];if(v)return v}return a.order-b.order};
- function run(width){
+ function run(width,limit=maxTransitions){
   let frontier=[{state:initial,commands:[],trace:[],order:0}],best=null,attempted=0,expanded=0,order=0,budget=false,depthCut=false;const visited=new Set(),blocked=new Set(),rejected=Object.create(null);
   if(reached(initial))best=frontier[0];
   for(let d=0;d<depth&&frontier.length&&!budget;d++){
@@ -153,7 +185,7 @@ export function planAutomatically({sim,goal,depth=16,beamWidth=40,maxTransitions
     const options=discoverActions(sim,node.state,goal,{remainingHours:Math.max(0,horizonHours-node.state.elapsedHours),reserves,allowSupport});
     options.blocked.forEach(x=>blocked.add(x));
     for(const a of options.actions){
-     if(attempted>=maxTransitions){budget=true;break}attempted++;
+     if(attempted>=limit){budget=true;break}attempted++;
      let s;
      try{s=sim.replay(a.events,node.state).state;const w=sim.wallet(s);
       for(const [k,v] of Object.entries(reserves))if(!enough(w[k],v))throw Error('Resource reserve '+k);
@@ -171,8 +203,16 @@ export function planAutomatically({sim,goal,depth=16,beamWidth=40,maxTransitions
   return {reached:!!best,elapsedHours:best?.state.elapsedHours??null,commands:best?.commands??[],trace:best?.trace??[],attempted,expanded,budgetLimited:budget||depthCut||frontier.length>0,blocked:[...blocked],rejected,status:best?'goal-reached':blocked.size?'blocked-or-budget-limited':'not-reached-within-search',optimality:'not proven'};
  }
  for(const [k,v] of Object.entries(reserves))if(!enough(sim.wallet(initial)[k],v))return {status:'blocked-by-information',reason:'Initial reserve unavailable '+k,best:null,greedy:null,beam:null};
- const greedy=run(1),beam=beamWidth===1?greedy:run(beamWidth);
- const additional=[...new Set(additionalWidths)].filter(w=>w!==1&&w!==beamWidth).sort((a,b)=>a-b).map(width=>({width,result:run(width)}));
+ const widths=[1,...(beamWidth===1?[]:[beamWidth]),...[...new Set(additionalWidths)].filter(w=>w!==1&&w!==beamWidth).sort((a,b)=>a-b)];
+ // Allocate the optional total budget across runs, carrying unused
+ // transitions forward. The default per-run contract is unchanged.
+ let remainingBudget=maxTotalTransitions;
+ const runs=widths.map((width,i)=>{
+  const limit=remainingBudget===null?maxTransitions:Math.min(maxTransitions,Math.floor(remainingBudget/(widths.length-i)));
+  const result=run(width,limit);if(remainingBudget!==null)remainingBudget-=result.attempted;
+  return {width,result};
+ });
+ const greedy=runs[0].result,beam=beamWidth===1?greedy:runs[1].result,additional=runs.slice(beamWidth===1?1:2);
  let incumbent=null;
  if(incumbentCommands!==null){
   if(!Array.isArray(incumbentCommands)||incumbentCommands.length>depth)throw Error('Invalid incumbent commands');
@@ -182,5 +222,5 @@ export function planAutomatically({sim,goal,depth=16,beamWidth=40,maxTransitions
   incumbent={reached:true,elapsedHours:replay.state.elapsedHours,commands:structuredClone(incumbentCommands),trace:replay.trace.map((s,i)=>({action:incumbentCommands[i].type,reason:'Replayed prior feasible plan',elapsedHours:s.elapsedHours})),attempted:0,expanded:0,status:'goal-reached',optimality:'not proven'};
  }
  const best=[beam,greedy,...additional.map(x=>x.result),incumbent].filter(x=>x?.reached).sort((a,b)=>a.elapsedHours-b.elapsedHours)[0]??null;
- return {status:best?'goal-reached':beam.status,best,greedy,beam,additional,incumbent,goal,evidence:sim.evidence.status,diagnostics:{budgetLimited:beam.budgetLimited,blocked:beam.blocked,impossibleProven:false,totalAttempted:greedy.attempted+(beamWidth===1?0:beam.attempted)+additional.reduce((a,x)=>a+x.result.attempted,0)}};
+ return {status:best?'goal-reached':beam.status,best,greedy,beam,additional,incumbent,goal,evidence:sim.evidence.status,diagnostics:{budgetLimited:beam.budgetLimited,blocked:beam.blocked,impossibleProven:false,totalBudget:maxTotalTransitions,totalAttempted:greedy.attempted+(beamWidth===1?0:beam.attempted)+additional.reduce((a,x)=>a+x.result.attempted,0)}};
 }
