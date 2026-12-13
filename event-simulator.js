@@ -12,6 +12,7 @@ import {createContractEngine} from './contract-system.js';
 import {createRegularEngine} from './regular-upgrades.js';
 import {createPassiveEngine,passiveResourceIds} from './passive-system.js';
 import {createVeinModel} from './vein-production.js';
+import {createStarModel,starResourceIds} from './star-production.js';
 import {createGemEngine} from './gem-upgrades.js';
 import {createConversionEngine} from './currency-conversion.js';
 import {createWorkshopProductionEngine,workshopProductionCatalog} from './workshop-production.js';
@@ -81,6 +82,14 @@ export function createSliceSimulator(input){
  const passive=c.passive===undefined?null:createPassiveEngine(c.passive);
  const veins=c.veins===undefined?null:createVeinModel(c.veins,possibleFloors);
  if(veins){for(const id of veins.resourceIds){if(!resourceIds.includes(id))throw Error('Missing tracked vein currency '+id);if(support){for(const rows of Object.values(c.jointProfiles??{}))for(const r of rows)if(r.prePenaltyRates?.[id]!==0)throw Error('Joint profile must explicitly exclude natural vein income '+id);}else for(const m of modes.filter(m=>schedule[m]>0))if(c.currencyRates?.[m]?.[id]!==0)throw Error('External currency rate must explicitly exclude natural vein income '+id);}}
+ const stars=c.stars===undefined?null:createStarModel(c.stars,possibleFloors);
+ if(stars){
+  for(const id of stars.resourceIds)if(!resourceIds.includes(id))throw Error('Missing tracked star currency '+id);
+  for(const id of starResourceIds.filter(k=>resourceIds.includes(k))){
+   if(support){for(const rows of Object.values(c.jointProfiles??{}))for(const r of rows)if(stars.ownsMode(r.mode)&&r.prePenaltyRates?.[id]!==0)throw Error('Joint profile must explicitly exclude modeled star income '+id);}
+   else for(const m of modes.filter(m=>schedule[m]>0&&stars.ownsMode(m)))if(c.currencyRates?.[m]?.[id]!==0)throw Error('External currency rate must explicitly exclude modeled star income '+id);
+  }
+ }
  const workshopProduction=c.workshopProduction===undefined?null:createWorkshopProductionEngine(c.workshopProduction);
  if(contract?.rechargeEnabled&&!support)throw Error('Contract recharge requires support clock');
  if(workshopProduction){if(!support)throw Error('Workshop production requires joint support profiles');for(const id of Object.keys(workshopProduction.initial.levels)){const d=workshopProductionCatalog[id];if(!Object.hasOwn(c.support.bombs,d.bomb)||id==='transmuter'&&!transmuter)throw Error('Workshop production requires tracked bomb '+d.bomb);for(const k of Object.keys(d.prices))if(!resourceIds.includes(k))throw Error('Missing Workshop production wallet '+k);}}
@@ -179,7 +188,8 @@ export function createSliceSimulator(input){
   if(income&&remainingCap>0&&!support&&transmuter)for(const k of bars)rates[k]=p.transmuterBars[k]*speed*(phase.mode==='offline'?sliceCatalog.offline.transmuter:1);
   if(!support)for(const k of currencyScope)rates[k]=c.currencyRates[phase.mode][k];
   if(veins&&income&&remainingCap>0){const v=veins.rate({floor:s.floor,mode:phase.mode,speed,clearsPerGameHour:support?jointClears:calc?calcRates(s,calc).clearsPerGameHour:p?.clearsPerGameHour,supportPlan});if(veins.resourceIds.includes(v.id))rates[v.id]+=v.rate;}
-  const passivePlan=passive?passive.plan(s.passive,phase.mode,speed,remainingCap>0):null;
+  if(stars&&income&&remainingCap>0&&stars.ownsMode(phase.mode))for(const [id,rate] of Object.entries(stars.rates({floor:s.floor,mode:phase.mode,speed,clearsPerGameHour:support?jointClears:calc?calcRates(s,calc).clearsPerGameHour:p?.clearsPerGameHour,supportPlan,accessibleFloors:accessible(s)})))rates[id]+=rate;
+   const passivePlan=passive?passive.plan(s.passive,phase.mode,speed,remainingCap>0):null;
   if(passivePlan&&income)for(const [k,v] of Object.entries(passivePlan.rates))rates[k]+=v;
   if(!income||remainingCap===0)for(const k of resourceIds)rates[k]=0;
   for(const k of resourceIds)num(rates[k],'rate '+k);
@@ -318,5 +328,5 @@ export function createSliceSimulator(input){
  function actionInfo(s){check(s);return {floor:s.floor,accessibleFloors:accessible(s),floorProgress:floorProgress?{...s.floorProgress,confirmedGateThrough:floorProgress.confirmedGateThrough}:null,recipes:recipes.filter(r=>Object.hasOwn(yields,r.id)).map(r=>({...r,...recipeYield(s,r)})),mode:phaseAt(s).mode,untilBoundary:phaseAt(s).remaining,craftSeconds,switchSeconds,buySeconds,workshopQuote:quote(s),workshopProductionQuotes:workshopProduction?workshopProduction.quotes(s.workshopProduction):[],support:!!support,supportActions:support?{...support.actionInfo,refuelInfo:Object.fromEntries(Object.keys(s.support.drones).map(id=>[id,support.refuelInfo(s.support,id)]))}:null,suitQuotes:support?support.suitQuotes(s.support):[],suitUnlockQuotes:support?support.unlockQuotes(s.support):[],coalQuotes:support?support.coalQuotes(s.support):[],baseDroneQuotes:support?support.baseQuotes(s.support):[],contractOffer:contract?contract.offer(s.contracts):null,contractQuotes:contract?contract.quotes(s.contracts):[],regularQuotes:regular?regular.quotes(s.regular,contract?.worldBarMultiplier(s.contracts)):[],regularBlockers:regular?regular.blockers(s.regular):[],gemQuotes:gems?gems.quotes(s.gemUpgrades):[],conversion:conversions?conversions.options(s.conversions,s.balances,gems?gems.ratio(s.gemUpgrades,'oreSell'):1):null,passive:passive?{banked:s.passive.banked,claimSeconds:passive.claimSeconds}:null,combat:combat?{...s.combat,fightHours:combat.fightSeconds/combat.fightSecondsPerRealSecond/3600}:null}}
  return Object.freeze({initial,production,step,advance,switchFloor,craft,quote,purchase,replay,supportAction,fight,contractAction,buyRegular,claimFreebies,buyDroneSuit,unlockDroneSuit,buyCoalUpgrade,buyBaseDrone,buyGem,buyWorkshopProduction,conversionAction,quoteDronePoints:(s,count)=>{check(s);if(!conversions)throw Error('Conversions disabled');return conversions.pointQuote(s.conversions,count)},actionInfo,wallet:s=>{check(s);return walletView(s)},
   evidence:freeze({status:'expected-value-candidate',support:support?.evidence??null,priceVariant:c.priceVariant,craftRounding:c.craftRounding,rawExport:c.rawExport??null,importedWallet:c.importedWallet??null,
-  limitations:['fixed speed and other stats','calculated active serial scenario or explicit fallback; no verified targeting physics','equal yield per ore node only in fallback','craft count is expected paid crafts; RNG not simulated','action timing and income assumptions supplied by scenario',...(floorProgress?['floor progression uses expected online clears and explicitly confirmed same-world gates; not guaranteed unlock']:[]),...(passive?['freebie banking clock and extra reward procs explicitly selected; offline chest quantities are expectations']:[]),...(veins?['natural vein income only; explicit full-clear rates, yield and fixed effective stats; no portal, Veinseeker, Elixir or saturation model']:[])]})});
+  limitations:['fixed speed and other stats','calculated active serial scenario or explicit fallback; no verified targeting physics','equal yield per ore node only in fallback','craft count is expected paid crafts; RNG not simulated','action timing and income assumptions supplied by scenario',...(floorProgress?['floor progression uses expected online clears and explicitly confirmed same-world gates; not guaranteed unlock']:[]),...(passive?['freebie banking clock and extra reward procs explicitly selected; offline chest quantities are expectations']:[]),...(veins?['natural vein income only; explicit full-clear rates, yield and fixed effective stats; no portal, Veinseeker, Elixir or saturation model']:[]),...(stars?['expected star production uses fixed wish or explicit external online rates, offline camp/follow/wish, supplied fixed effective stats and no temporary effects or spawn saturation; off-target follow/wish income excluded']:[])]})});
 }
