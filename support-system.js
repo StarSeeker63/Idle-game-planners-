@@ -10,7 +10,7 @@ const positive=(x,k)=>{n(x,k);if(!x)throw Error('Positive '+k+' required');retur
 const modes=['active','unattended','offline'];
 const freeze=x=>{if(x&&typeof x==='object'&&!Object.isFrozen(x)){Object.values(x).forEach(freeze);Object.freeze(x)}return x};
 const copy=x=>structuredClone(x);
-const eq=(a,b)=>Math.abs(a-b)<=16*Number.EPSILON*Math.max(Math.abs(a),Math.abs(b));
+const eq=(a,b)=>a===b||(Number.isFinite(a)&&Number.isFinite(b)&&Math.abs(a-b)<=16*Number.EPSILON*Math.max(Math.abs(a),Math.abs(b)));
 const bombRows=[
  ['basic',30,'default','all-rock damage',3],['chain',60,'default','repeated hits',4],
  ['plenty',110,'workshop','ore mark',5],['exp',120,'workshop','XP mark',7],
@@ -85,6 +85,8 @@ export function createSupportClock(input){
  const g=c.generator;if(!g)throw Error('Explicit generator configuration required');const gen=bool(g.enabled,'generator enabled');
  const coalCap=n(g.capacity,'coal capacity'),coal=n(g.coal,'coal');if(coal>coalCap)throw Error('Coal above cap');
  n(g.coalPerGameHour,'coal rate');for(const m of modes)bool(g.runs?.[m],'generator mode '+m);
+ const automatic=Object.values(bombDefs).some(b=>Object.values(b.autoPerGameHour).some(v=>v>0));
+ if(automatic&&c.cherryCharges!==0)throw Error('Automatic Cherry consumption not modeled');
  const owned=new WeakSet();
  function state(s){for(const [id,v] of Object.entries(s.charges)){n(v,'charges '+id);if(v>bombDefs[id].capacity)throw Error('Charge overflow')}
   for(const d of Object.values(s.drones))n(d.fuelSeconds,'fuel');n(s.coal,'coal');n(s.gems,'gems');integer(s.fuelItems,'fuel items');n(s.cherryCharges,'cherry charges');
@@ -99,7 +101,7 @@ export function createSupportClock(input){
    const r=eligible&&b.rechargeEnabled[mode]?bombRechargePerGameHour(id,recharge):0;
    const wanted=eligible&&deploy?b.autoPerGameHour[mode]:0,paidFraction=1-b.freeChance,charge=s.charges[id];
    const fire=charge===0?Math.min(wanted,r/paidFraction):wanted;
-   let net=r-fire*paidFraction;if(eq(net,0))net=0;
+   let net=r-fire*paidFraction;if(eq(r,fire*paidFraction))net=0;
    const rawNet=net;if(charge===b.capacity&&net>0)net=0;
    if(charge===0&&net<0)net=0;
    rates[id]={net,recharge:r,fire,paidFraction,overflow:Math.max(0,rawNet-net)};
@@ -142,6 +144,9 @@ export function createSupportClock(input){
  function recordFire(s,id,{payment,cherryAward=0,extraCharges={}}={}){
   check(s);if(!Object.hasOwn(bombDefs,id)||!['paid','free','cherry'].includes(payment))throw Error('Unknown firing outcome');
   if(s.charges[id]<1)throw Error('No available bomb charge');
+  if(automatic)throw Error('Discrete firing outcomes cannot be mixed with automatic fluid deployment');
+  if(id!=='cherry'&&s.cherryCharges>=1&&payment!=='cherry')throw Error('Cherry charge must be consumed first');
+  if(id==='d20')throw Error('D20 award count and unlock rules not modeled');
   if(payment==='free'&&bombDefs[id].freeChance===0)throw Error('Free outcome impossible');
   if(payment==='cherry'&&(id==='cherry'||s.cherryCharges<1))throw Error('No usable Cherry charge');
   if(id==='cherry'?![1,3].includes(cherryAward):cherryAward!==0)throw Error('Invalid Cherry award');

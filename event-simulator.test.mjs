@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {compareEventPlans} from './event-search.js';
 import {sliceCatalog,validateCatalog,workshopPrices} from './simulation-catalog.js';
 import {createSliceSimulator} from './event-simulator.js';
 const close=(a,b)=>assert.ok(Math.abs(a-b)<=1e-9*Math.max(1,Math.abs(b)),a+' != '+b);
@@ -85,26 +86,40 @@ console.log('Event simulator P1/P2 fixture passed');
 
 const supportModes=['active','unattended','offline'],sv=v=>Object.fromEntries(supportModes.map(m=>[m,v]));
 const supportConfig={allowCandidate:true,chargeModel:'fluid-expected',fixedGrades:true,rechargeMultiplier:1,autoUnlocked:true,droneSlots:1,fuelDurationMultiplier:1,fuelBurnFactorByFloor:{16:1},cherryCharges:0,
- bombs:{basic:{unlocked:true,charges:20,capacity:20,freeChance:0,rechargeEnabled:sv(true),autoPerGameHour:sv(240)}},
+ bombs:{transmuter:{unlocked:true,charges:2.4,capacity:20,freeChance:0,rechargeEnabled:sv(true),autoPerGameHour:sv(28.8)}},
  drones:{midas:{unlocked:true,equipped:true,grade:0,fuelSeconds:600}},
  generator:{enabled:false,capacity:100,coal:100,gems:10,fuelItems:1,coalPerGameHour:0,runs:sv(false),hephaestusDiscount:false}};
 const jointRows=[];
-for(const mode of supportModes)for(const powered of [[],['midas']])for(const fire of [120,240]){
- const ore=fire+(powered.length?60:0);
- jointRows.push({mode,equipped:['midas'],powered,fireRates:{basic:fire},minDamage:0,status:'synthetic',prePenaltyRates:{...wallet,'Topaz.ore':ore,'Topaz.bar':fire/10}});
+for(const mode of supportModes)for(const powered of [[],['midas']])for(const fire of [14.4,28.8]){
+ const ore=(fire===28.8?240:120)+(powered.length?60:0);
+ jointRows.push({mode,equipped:['midas'],powered,fireRates:{transmuter:fire},minDamage:0,status:'synthetic',prePenaltyRates:{...wallet,'Topaz.ore':ore,'Topaz.bar':fire===28.8?24:12}});
 }
-const jointSim=createSliceSimulator({...config,accessibleFloors:[16],profiles:undefined,equalExpectedOreYield:false,support:supportConfig,jointProfiles:{16:jointRows},supportActionSeconds:0});
+const jointSim=createSliceSimulator({...config,accessibleFloors:[16],profiles:undefined,equalExpectedOreYield:false,transmuterEnabled:true,support:supportConfig,jointProfiles:{16:jointRows},supportActionSeconds:0});
 const js0=jointSim.initial;
-const je=jointSim.step(js0,1);assert.equal(je.event,'support-boundary');close(je.state.elapsedHours,1/6);close(je.state.support.charges.basic,0);close(je.state.support.drones.midas.fuelSeconds,0);
-const js1=jointSim.advance(js0,1);close(js1.balances['Topaz.ore'],150);close(js1.balances['Topaz.bar'],14);close(js1.support.charges.basic,0);
+const je=jointSim.step(js0,1);assert.equal(je.event,'support-boundary');close(je.state.elapsedHours,1/6);close(je.state.support.charges.transmuter,0);close(je.state.support.drones.midas.fuelSeconds,0);
+const js1=jointSim.advance(js0,1);close(js1.balances['Topaz.ore'],150);close(js1.balances['Topaz.bar'],14);close(js1.support.charges.transmuter,0);
 const js2=jointSim.replay([{type:'wait',hours:1},{type:'makeFuel',count:1},{type:'refuel',id:'midas',count:1}]).state;
 assert.equal(js2.support.coal,50);assert.equal(js2.support.gems,5);assert.equal(js2.support.fuelItems,1);assert.equal(js2.support.drones.midas.fuelSeconds,200);
 assert.deepEqual(jointSim.replay([{type:'wait',hours:1}]).state,js1);
-const joff=createSliceSimulator({...config,accessibleFloors:[16],profiles:undefined,schedule:{active:0,unattended:0},initialOfflineGameHours:0,gameSpeed:2,support:supportConfig,jointProfiles:{16:jointRows},supportActionSeconds:0});
+const joff=createSliceSimulator({...config,accessibleFloors:[16],profiles:undefined,schedule:{active:0,unattended:0},initialOfflineGameHours:0,gameSpeed:2,transmuterEnabled:true,support:supportConfig,jointProfiles:{16:jointRows},supportActionSeconds:0});
 const jo=joff.advance(joff.initial,24);
 close(jo.balances['Topaz.ore'],(.16666666666666666*300+(12-1/6)*120)*.92);
 close(jo.balances['Topaz.bar'],(1/6*24+(12-1/6)*12)*.92**2);
 assert.equal(jo.support.drones.midas.fuelSeconds,0);assert.throws(()=>joff.supportAction(jo,'makeFuel',{count:1}));
-assert.throws(()=>createSliceSimulator({...config,accessibleFloors:[16],calculatedMining:{16:calculated},support:supportConfig,jointProfiles:{16:jointRows},supportActionSeconds:0}));
+assert.throws(()=>createSliceSimulator({...config,accessibleFloors:[16],calculatedMining:{16:calculated},transmuterEnabled:true,support:supportConfig,jointProfiles:{16:jointRows},supportActionSeconds:0}));
 
 console.log('P3 joint simulator integration passed');
+
+const investConfig={...supportConfig,bombs:{},drones:{midas:{unlocked:true,equipped:true,grade:0,fuelSeconds:0}},fuelDurationMultiplier:36};
+const investRows=[{mode:'active',equipped:['midas'],powered:[],fireRates:{},minDamage:0,status:'synthetic',prePenaltyRates:{...wallet,'Topaz.ore':100}},{mode:'active',equipped:['midas'],powered:['midas'],fireRates:{},minDamage:0,status:'synthetic',prePenaltyRates:{...wallet,'Topaz.ore':200}}];
+const investSim=createSliceSimulator({...config,accessibleFloors:[16],profiles:undefined,support:investConfig,jointProfiles:{16:investRows},supportActionSeconds:0});
+const goal=s=>s.balances['Topaz.ore']>=100,remaining=s=>Math.max(0,100-s.balances['Topaz.ore']);
+const macro=[{id:'wait-hour',events:[{type:'wait',hours:1}]},{id:'wait-half',events:[{type:'wait',hours:.5}]},{id:'invest',events:[{type:'refuel',id:'midas',count:1}]}];
+const compared=compareEventPlans({sim:investSim,macros:macro,goal,remaining,depth:2,beamWidth:10});
+close(compared.greedy.elapsedHours,1);close(compared.beam.elapsedHours,.5);assert.equal(compared.best.commands[0].type,'refuel');assert.equal(investSim.replay(compared.best.commands).state.balances['Topaz.ore'],100);
+const savingSim=createSliceSimulator({...config,balances:{...wallet,'Topaz.bar':60,'Obsidian.bar':50,'Demonite.bar':40,'Topaz.ore':480}});
+const saving=compareEventPlans({sim:savingSim,macros:[{id:'buy',events:[{type:'purchase'}]},{id:'craft',events:[{type:'craft',recipe:'craft.Topaz',paidCrafts:40}]}],goal:s=>s.balances['Topaz.bar']>=100,remaining:s=>Math.max(0,100-s.balances['Topaz.bar']),depth:2});
+assert.equal(saving.best.commands.length,1);assert.equal(saving.best.commands[0].type,'craft');assert.equal(savingSim.replay(saving.best.commands).state.workshopLevel,0);
+const limited=compareEventPlans({sim:investSim,macros:macro,goal,remaining,depth:2,maxTransitions:1});
+assert.equal(limited.beam.truncated,true);
+console.log('P3 bounded replay search passed');

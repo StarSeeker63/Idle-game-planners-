@@ -42,6 +42,7 @@ export function createSliceSimulator(input){
  // direct Transmuter rates are separate and never inferred from mined ore.
  const support=c.support===undefined?null:createSupportClock(c.support);
  const jointProfiles=c.jointProfiles;
+ if(support&&transmuter&&!Object.hasOwn(c.support.bombs,'transmuter'))throw Error('Direct bar scenario requires tracked Transmuter');
  if(support&&(!jointProfiles||c.supportActionSeconds!==0))throw Error('Explicit joint profiles and zero support action duration required');
  const calculated=c.calculatedMining??{};
  if(support&&Object.keys(calculated).length)throw Error('Joint profiles replace calculated mining, never add to it');
@@ -83,7 +84,7 @@ export function createSliceSimulator(input){
   const supportPlan=support?support.plan(s.support,phase.mode,s.floor,{deploy:income,eligible:remainingCap>0}):null;
   let profileStatus;
   if(support){
-   if(income&&remainingCap>0){const joint=selectJointProfile(jointProfiles[s.floor],{mode:phase.mode,damage:s.pickaxeDamage,plan:supportPlan,resourceIds});
+   if(income&&remainingCap>0){const joint=selectJointProfile(jointProfiles[s.floor],{mode:phase.mode,damage:s.pickaxeDamage,plan:supportPlan,resourceIds,allowDirectBars:transmuter});
     for(const k of resourceIds)rates[k]=joint.rates[k]*speed*(phase.mode==='offline'?(k.endsWith('.bar')?sliceCatalog.offline.transmuter:sliceCatalog.offline.ore):1);
     profileStatus='joint-'+joint.status;
    }else profileStatus='joint-paused';
@@ -121,7 +122,7 @@ export function createSliceSimulator(input){
   return cur;
  }
  function activeAction(s,seconds,income){
-  check(s);const p=production(s),hours=seconds/3600;
+  check(s);const p=production(s,{income:false}),hours=seconds/3600;
   if(p.mode!=='active'||hours>p.untilBoundary)throw Error('Action requires sufficient active time');
   return advance(s,hours,{income});
  }

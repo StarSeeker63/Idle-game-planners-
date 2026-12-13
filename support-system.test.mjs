@@ -29,11 +29,14 @@ const ref=e.refuel(b,'void',1);assert.equal(ref.fuelItems,0);assert.equal(ref.dr
 const selected=e.equip(ref,['void']);assert.deepEqual(e.plan(selected,'offline',18).powered,['void']);close(e.plan(selected,'offline',18).fuelRates.void,7200);
 const fuel=e.makeFuel(s,2);assert.equal(fuel.coal,0);assert.equal(fuel.gems,10);assert.equal(fuel.fuelItems,3);
 assert.throws(()=>e.makeFuel(s,3));assert.throws(()=>e.equip(s,['midas','void','extra']));
-const fired=e.recordFire(s,'battery',{payment:'paid',extraCharges:{basic:2}});
+const manual=createSupportClock({...config,bombs:Object.fromEntries(Object.entries(config.bombs).map(([id,b])=>[id,{...b,autoPerGameHour:all(0)}]))});
+const ms=manual.initial;
+assert.throws(()=>e.recordFire(s,'battery',{payment:'paid',extraCharges:{basic:2}}));
+const fired=manual.recordFire(ms,'battery',{payment:'paid',extraCharges:{basic:2}});
 assert.equal(fired.state.charges.battery,0);assert.equal(fired.state.charges.basic,20);assert.equal(fired.lost,2);
-const cherry=e.recordFire(s,'cherry',{payment:'paid',cherryAward:3}).state;
-const free=e.recordFire(cherry,'basic',{payment:'cherry'}).state;assert.equal(free.charges.basic,20);assert.equal(free.cherryCharges,2);
-assert.throws(()=>e.recordFire(s,'basic',{payment:'cherry'}));assert.throws(()=>e.recordFire(s,'chain',{payment:'paid'}));
+const cherry=manual.recordFire(ms,'cherry',{payment:'paid',cherryAward:3}).state;
+const free=manual.recordFire(cherry,'basic',{payment:'cherry'}).state;assert.equal(free.charges.basic,20);assert.equal(free.cherryCharges,2);
+assert.throws(()=>manual.recordFire(ms,'basic',{payment:'cherry'}));assert.throws(()=>manual.recordFire(ms,'chain',{payment:'paid'}));assert.throws(()=>manual.recordFire(cherry,'basic',{payment:'paid'}));assert.throws(()=>createSupportClock({...config,cherryCharges:1}));
 assert.equal(s.charges.basic,20);assert.ok(Object.isFrozen(s.drones.midas));
 assert.throws(()=>createSupportClock({...config,autoUnlocked:false}));
 assert.throws(()=>createSupportClock({...config,droneSlots:0}));
