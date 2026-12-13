@@ -15,7 +15,7 @@ function select(s,route,schedule){
  const n=s.farmId===route.id?cl(s):switchAtActive(s,schedule);
  if(!n)return null;
  n.farmId=route.id;
- n.rates=Object.fromEntries(modes.map(m=>[m,Object.fromEntries(Object.keys(n.resources).map(k=>[k,(n.passiveRates[m][k]??0)+(route.rates[m][k]??0)]))]));
+ n.rates=Object.fromEntries(modes.map(m=>[m,Object.fromEntries(Object.keys(n.resources).map(k=>[k,(n.passiveRates[m][k]??0)+(route.rates[m][k]??0)*(n.farmRateFactor??1)]))]));
  return n;
 }
 function waitFor(s,costs,schedule){
