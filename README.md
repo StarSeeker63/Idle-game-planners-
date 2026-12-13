@@ -29,3 +29,6 @@ Open http://localhost:8000/demo.html for the fictional account or http://localho
 - mining-model.js / stat-graph.js / combat-model.js: P2 source-backed reference health, conditional crits, candidate serial mining rates and isolated multi-attempt Obelisk model. See [SIMULATOR_P2.md](SIMULATOR_P2.md). Not game-validated.
 
 - support-system.js / joint-production.js / event-search.js: P3 bomb/fuel/coal budgets, whole-production profiles, source-backed cost quotes and bounded replayable macro search; see [SIMULATOR_P3.md](SIMULATOR_P3.md). Experimental, not game-validated.
+
+## Experimental account planner (P4)
+See [SIMULATOR_P4.md](SIMULATOR_P4.md) and [TASKS.md](TASKS.md). The local CLI supports a synthetic automatic plan demonstration: `node tools/plan-account.mjs --demo`. For private saves, `node tools/audit-account.mjs path/to/export.json` reports coverage; `node tools/plan-account.mjs path/to/export.json path/to/config.json` runs a supported account scenario. Keep private configuration and reports local. The browser planner is unchanged, and the simulator is not game-validated.

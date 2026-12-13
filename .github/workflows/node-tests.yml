@@ -17,3 +17,7 @@ jobs:
         with:
           node-version: '22'
       - run: npm test
+      - name: Run synthetic account CLI smoke test
+        run: |
+          node tools/plan-account.mjs --demo > /tmp/obelisk-demo.json
+          node --input-type=module -e 'import {readFileSync} from "node:fs"; const r=JSON.parse(readFileSync("/tmp/obelisk-demo.json","utf8")); if(r.status!=="goal-reached")process.exit(1); console.log(JSON.stringify({status:r.status,bestHours:r.best.elapsedHours,greedyHours:r.search.greedy.elapsedHours,beamHours:r.search.beam.elapsedHours,finalDamage:r.best.finalDamage,steps:r.best.steps.length}))'
