@@ -1,0 +1,427 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Obelisk Optimizer | Demo sandbox</title><style>
+:root{color-scheme:dark;--bg:#101419;--panel:#192128;--line:#34424c;--muted:#a8b5bf;--accent:#82d9b8;--gold:#e7be78}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#edf3f5;font:15px/1.5 system-ui,sans-serif}main{max-width:1200px;margin:auto;padding:24px 16px 50px}h1,h2,h3,p{margin:0 0 12px}h1{font-size:clamp(26px,5vw,42px);letter-spacing:-1.5px}h2{font-size:20px}h3{font-size:16px}.eyebrow{color:var(--accent);letter-spacing:2px;font-size:11px;font-weight:800}header{margin-bottom:22px}.muted,small{color:var(--muted)}.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:17px;margin-bottom:16px}.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:16px}.metric{background:var(--panel);padding:14px;border-radius:12px;border:1px solid var(--line)}.metric strong{font-size:25px;display:block;font-variant-numeric:tabular-nums}.metric small{display:block}.flex{display:flex;gap:9px;flex-wrap:wrap;align-items:end}.field{flex:1;min-width:130px}label{display:block;font-size:12px;color:var(--muted);margin-bottom:4px}input,select,textarea,button{font:inherit;color:inherit;border:1px solid var(--line);border-radius:7px;background:#11191f;padding:8px;max-width:100%}input,select,textarea{width:100%}input:focus,select:focus,textarea:focus{outline:2px solid var(--accent)}button{cursor:pointer;white-space:nowrap}button.primary{background:var(--accent);color:#10241d;border-color:var(--accent);font-weight:750}button:hover{border-color:var(--accent)}textarea{min-height:85px}details summary{cursor:pointer;color:var(--accent);font-weight:650}details[open] summary{margin-bottom:12px}.tablewrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{text-align:left;border-bottom:1px solid var(--line);padding:10px 8px;vertical-align:top}th{color:var(--muted);font-size:12px;white-space:nowrap}td input,td select{min-width:85px}.upname{min-width:180px}td small{display:block;max-width:310px}.positive{color:var(--accent);font-weight:700}.warning{color:var(--gold)}.status{padding:10px 0;color:var(--gold)}.bar{height:6px;background:#35434c;border-radius:6px;overflow:hidden;margin-top:6px;min-width:80px}.bar span{display:block;background:var(--accent);height:100%}a{color:var(--accent)}.rowcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}.upgrade{padding:13px;border:1px solid var(--line);border-radius:10px;background:#151d23}.upgrade .flex{margin:8px 0}.upgrade input{min-width:0}.upgrade .field{min-width:95px}.tag{font-size:11px;color:var(--gold);margin-left:5px}.right{margin-left:auto}.step{padding:9px 0;border-bottom:1px solid var(--line)}.step:last-child{border:0}code{color:var(--accent)}@media(max-width:600px){main{padding:16px 10px}.panel{padding:13px}.metrics{grid-template-columns:repeat(2,1fr)}.metric strong{font-size:21px}}
+[hidden]{display:none!important}.tabs{display:flex;gap:7px;overflow-x:auto;position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0;margin-bottom:14px;scrollbar-width:thin}.tabs button{font-size:13px;border-radius:9px;flex-shrink:0}.tabs button[aria-current=true]{background:var(--accent);color:#10241d;font-weight:750}.chart{width:100%;height:auto;display:block;background:#11191f;border-radius:10px;margin-top:10px}.chart text{fill:var(--muted);font:11px system-ui}.chart line{stroke:var(--line)}.chart path{fill:none;stroke:var(--accent);stroke-width:2.5;stroke-linejoin:round}.chart .baseline{stroke:var(--gold);stroke-dasharray:5 5}.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--muted)}.legend b{color:var(--accent)}.legend em{color:var(--gold);font-style:normal}.tabhead{margin-bottom:12px}.tabhead h2{font-size:24px;margin-bottom:4px}/* Original main-game theme, inspired by the Event Upgrade Planner's game-like panels and navigation. */
+:root{--bg:#31284b;--panel:#211b30;--line:#514467;--muted:#c1b6d6;--accent:#64dc83;--gold:#f4ca57;--well:#151020;--border:#100b19;--ink:#f6f1ff;--head:#181322}
+body{background:repeating-linear-gradient(135deg,transparent 0 24px,rgba(0,0,0,.055) 24px 48px),var(--bg);color:var(--ink);font:15px/1.48 system-ui,sans-serif}
+main{max-width:1240px;padding:16px 16px 60px}header{position:relative;margin:0;padding:12px 0 10px;display:flex;align-items:center;justify-content:space-between;gap:10px}header h1{font-size:clamp(25px,4vw,37px);letter-spacing:0;margin:0 0 4px}header p{margin:0;font-size:13px}.eyebrow{color:var(--gold);letter-spacing:1.5px}
+.top{background:var(--head);border-bottom:3px solid var(--border);position:sticky;top:0;z-index:10;padding:0 max(12px,calc((100vw - 1208px)/2));}.tabs{position:static;display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:5px;background:none;overflow:visible;margin:0;padding:0 0 8px}.tabs button{border:2px solid var(--border);background:#2d2541;color:var(--ink);border-radius:7px;padding:7px 3px;white-space:normal;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:4px;min-height:63px;font-size:12px;line-height:1.16}.tabs button[aria-current=true]{background:#44355d;color:var(--gold);outline:2px solid var(--gold);outline-offset:-2px}.sprite{width:28px;height:28px;object-fit:contain;image-rendering:pixelated;vertical-align:middle;flex:none}.sprite-fallback{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;font-size:22px;flex:none}.iconline{display:flex;align-items:center;gap:8px}.topactions{display:flex;gap:7px;align-items:center}.topactions button{padding:8px 10px;min-height:42px}.navtoggle{display:none}.panel,.metric{border:2px solid var(--border);border-radius:9px;box-shadow:0 3px 0 #130e2166;background:var(--panel)}.panel{padding:15px}.metric{background:#302640;padding:10px 12px;box-shadow:none}.metric strong{font-size:22px;overflow-wrap:anywhere}.metric small{font-size:12px}.metrics{gap:8px;margin-bottom:12px}.tabhead h2{font-size:26px;letter-spacing:0}.tabhead p{color:#e1d8f0}.upgrade{background:#302640;border:2px solid var(--border);border-radius:7px}.upgrade h3{margin-bottom:8px}input,select,textarea,button{background:var(--well);border:1px solid #615275;border-radius:5px}button{min-height:38px}button.primary{background:#39bb60;border:2px solid #14281a;color:#071b0e}.positive{color:var(--accent)}.warning,.status{color:var(--gold)}.chart{background:var(--well);border:2px solid var(--border);border-radius:7px}.chart .alt{stroke:#78b8ff;stroke-dasharray:3 3}.chart .baseline{stroke:#ad9bbd;stroke-dasharray:5 5}.chart .target{stroke:var(--gold);stroke-dasharray:6 4}.legend em{color:#ad9bbd}.legend .blue{color:#78b8ff}.legend .gold{color:var(--gold)}
+.layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:14px;align-items:start}.layout .panel{margin:0 0 14px}.layout.single{grid-template-columns:minmax(0,1fr)}.layout.single .side:empty{display:none}.layout .side:has(>section:not([hidden])){min-width:0}.layout .side:not(:has(>section:not([hidden]))){display:none}.goalcontrol{display:flex;gap:8px;flex-wrap:wrap;align-items:end;margin-bottom:12px}.goalcontrol .field{min-width:110px}.goalcontrol button{min-width:52px}.priority{background:#302640;border:2px solid var(--border);border-radius:7px;padding:9px;margin:9px 0}.priority h3{margin:0 0 6px}.buyrow{display:grid;grid-template-columns:25px 32px minmax(0,1fr) auto;gap:8px;align-items:center;padding:9px 5px;border-top:1px solid var(--line)}.buyrow.first{border:2px solid var(--gold);border-radius:6px;background:#47392455;margin:5px 0}.buyrow .number{display:grid;place-items:center;background:#504463;color:var(--ink);border-radius:50%;width:24px;height:24px;font-weight:700}.buyrow.first .number{background:var(--gold);color:#21160a}.buyrow strong{display:block;line-height:1.25}.buyrow small{display:block}.buyrow .amount{text-align:right;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums}.purchase-list{margin-top:12px}.purchase-list summary{color:var(--muted)}.targetnote{color:var(--gold);font-size:14px}.tabs button:focus-visible,button:focus-visible{outline:2px solid var(--gold)}.packnote{font-size:12px;color:var(--muted)}.chip{font-size:12px;border:1px solid var(--line);background:#2c243d;border-radius:5px;padding:6px 8px;color:var(--gold)}
+@media(max-width:900px){.layout{grid-template-columns:minmax(0,1fr)}.tabs{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media(max-width:600px){main{padding:12px 10px 48px}.top{padding:0 10px}.topactions .chip{display:none}.navtoggle{display:block}.tabs{display:none;grid-template-columns:repeat(4,minmax(0,1fr));max-height:55vh;overflow:auto}.tabs.expanded{display:grid}.tabs button{font-size:12px;min-height:59px}.topactions button{font-size:13px}header h1{font-size:25px}.metric strong{font-size:20px}.buyrow{grid-template-columns:22px 28px minmax(0,1fr) auto;gap:5px}.panel{padding:12px}.goalcontrol .field{min-width:95px}.rowcards{grid-template-columns:minmax(0,1fr)}}
+.upgrade-heading{display:flex;align-items:center;gap:9px}.upgrade-heading>div{flex:1;min-width:0}.upgrade-heading strong{display:block;line-height:1.3;font-size:16px}.upgrade-heading small{display:block;font-size:12px;line-height:1.3;margin-top:3px}.levelchip{flex:none;font-size:12px;font-weight:750;padding:5px 7px;border-radius:5px;background:#171221;border:1px solid var(--line);white-space:nowrap}.levelchip.maxed{background:#183923;border-color:#397c49;color:#8bea9e}.upgrade-info{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:10px;color:var(--muted);font-size:13px}.advanced{margin-top:9px;border-top:1px solid var(--line);padding-top:7px}.advanced summary{font-size:13px}.maxedlist{margin-top:12px}.maxedrow{padding:9px 0;border-top:1px solid var(--line)}.maxedrow>div{flex:1}.maxedrow small{display:block}.upgrade-card .flex{margin:8px 0}.upgrade-card .advanced input,.upgrade-card .advanced select{font-size:16px}
+</style></head><body><div class="top"><header><div><div class="eyebrow">IDLE OBELISK MINER / COMMUNITY TOOL</div><h1>Obelisk Optimizer Demo</h1><p class="muted">v0.5.0 · Experimental schedule-aware search</p></div><div class="topactions"><span class="chip" id="accountChip">No export</span><button type="button" id="quickSettings">Check in</button><button type="button" class="navtoggle" id="navtoggle" aria-expanded="false" aria-controls="tabs">☰</button></div></header><nav class="tabs" id="tabs" aria-label="Planner sections"></nav></div><main><section class="panel" style="border-color:var(--gold)"><h2>Demo sandbox</h2><p>Preloaded fictional account, sample balances, rates and upgrade costs. These are for testing the interface, not measured game data. Changes here are isolated from your main planner.</p><div class="flex"><button id="demoReset" type="button">Reset demo</button><button id="demoGoPlan" type="button">Plan</button><button id="demoGoMining" type="button">Mining &amp; Crafting</button><button id="demoGoResources" type="button">Resources</button><a href="./index.html">Main planner</a></div><label style="margin-top:10px;color:inherit"><input id="demoAuto" type="checkbox" checked style="width:auto"> Automatically recalculate the plan when inputs change</label><p class="packnote">Try changing the target damage, active hours, Gem balance or Runite rate. The demo starts with a working plan below. Unimplemented mechanics are still marked as such.</p></section><div class="tabhead" id="tabhead"></div><div class="metrics" id="metrics"></div><section class="panel" id="mechanicStats" hidden></section>
+<section class="panel" data-pane="schedule"><h2>Daily playtime constraints (new)</h2><p class="muted">Daily blocks repeat in active, unattended, offline order. Set the current position in that cycle (0 = start of active block). These settings drive the experimental account search and smoke test; legacy damage rankings do not use them. Purchases in the account search occur during active play only.</p><div class="flex"><div class="field"><label for="activeDaily">Active hours/day</label><input id="activeDaily" type="number" min="0" max="24" step=".5" value="2"></div><div class="field"><label for="idleDaily">Unattended running hours/day</label><input id="idleDaily" type="number" min="0" max="24" step=".5" value="6"></div><div class="field"><label>Offline/closed hours/day</label><strong id="offlineDaily">16</strong></div><div class="field"><label for="schedulePhase">Current cycle hour (0–24, exclusive)</label><input id="schedulePhase" type="number" min="0" max="23.99" step="any" value="0"></div></div><p id="scheduleStatus" class="status" aria-live="polite"></p></section>
+<section class="panel" data-pane="production">
+<h2>Ore &amp; bar production</h2><p class="muted">Compare two fixed farming-floor scenarios using your imported craft stats. Enter observed real-minute clears and average target ore per clear (including floor, ore, card and bomb effects). No extra game-speed or ore-income multiplier is applied twice. Optional Void and direct Transmuter income must not already be counted.</p>
+<div class="flex"><div class="field"><label for="prodOre">Target material</label><select id="prodOre"></select></div><div class="field"><label for="prodBase">Base ore per craft</label><input id="prodBase" type="number" min="1" step="1"></div><div class="field"><label for="prodCard">Bar card multiplier</label><input id="prodCard" type="number" min="0" step="any" placeholder="1 if no card"></div><div class="field"><label for="prodGoal">Required total bars</label><input id="prodGoal" type="number" min="0" step="any"></div></div>
+<p class="muted" id="prodSource"></p><p class="muted">Uses your balance in Resources and your schedule and horizon in Plan. Choose only floors you have unlocked. Unused sources can be zero.</p>
+<div id="prodProfiles" class="rowcards"></div>
+<label style="font-size:14px;color:inherit"><input id="prodAccept" checked type="checkbox" style="width:auto"> Accept source-candidate crafting expectations, and assume mined ore is available to craft by the next active purchase. Crafting time, variance, stock caps and fuel consumption are not modeled.</label>
+<div class="flex"><button id="prodRun" class="primary" type="button">Compare farming scenarios</button><button id="prodSettings" type="button">Set balances</button></div>
+<div id="prodOutput" aria-live="polite"></div><p class="packnote">Sources: <a href="https://gameutils.app/idle-obelisk-miner/ore-bar-income">Game Utilities</a>; <a href="https://obeliskminer.fandom.com/wiki/Craft">Obelisk Miner Wiki craft table</a>; recovered master reference F02/F03. Not an exact game simulation.</p></section>
+<section class="panel" data-pane="acquisition" hidden><h2>Upgrade acquisition</h2><div id="acquisitionDetail"><p class="muted">Select an upgrade in the Plan tab for its costs and acquisition options.</p></div></section>
+<section class="panel" data-pane="optimizer"><h2>Multi-step optimizer (experimental)</h2><p class="muted">Uses your imported damage, eligible upgrade rows, resource balances and explicit hourly income for each play mode. Compares bounded multi-step search against gain-per-hour greedy using the same assumptions.</p>
+<p class="muted">Set a positive target damage and planning horizon in Forecast. Enter known balances in Resources. Only selected farming and optional Void Drone sources produce income; unselected sources contribute zero in this scenario. Enabled sources require explicit rates (zero is allowed). Unknown balances remain unknown. Legacy hourly rates are not reused automatically.</p>
+<div class="flex"><div class="field"><label for="searchDepth">Maximum purchases (1–30)</label><input id="searchDepth" type="number" min="1" max="30" step="1" value="12"></div><div class="field"><label for="searchWidth">Beam width (1–80)</label><input id="searchWidth" type="number" min="1" max="80" step="1" value="40"></div></div>
+<p><label style="color:inherit;font-size:14px"><input id="acceptSearchModel" checked type="checkbox" style="width:auto"> Use calculator-derived and manually configured upgrade assumptions, zero income for unselected sources, constant parallel net income for selected sources, and active-only purchases for this scenario.</label></p>
+<div class="flex"><button id="runAccountSearch" class="primary" type="button">Recalculate demo plan</button><button id="openSearchResources" type="button">Enter resource rates</button></div>
+<div id="accountSearchResult" aria-live="polite" style="margin-top:12px">Not run. Import a save and configure inputs first.</div>
+<details style="margin-top:12px"><summary>Engine diagnostic (synthetic)</summary><button id="runEngineTest" type="button">Run engine smoke test</button><pre id="engineTestResult" aria-live="polite" style="white-space:pre-wrap">Not run.</pre></details></section><section class="panel" data-pane="settings"><details open><summary>Import EXPORTSTATS / update account</summary><p class="muted">Import your combat stats and relevant upgrade arrays from an EXPORTSTATS JSON file or paste the export below. Import resets the upgrade assumptions and custom entries. Your data stays in this browser. Save settings to retain it; Reset demo restores the fictional example.</p><textarea id="raw" placeholder='{"version":"…","stats":{…}}'></textarea><div class="flex"><button class="primary" id="import">Import stats</button><input type="file" id="file" accept=".json,.txt" style="max-width:300px"><button id="reset">Reset account</button></div><div id="importStatus" class="status"></div></details><hr style="border:0;border-top:1px solid var(--line)"><h3>Game artwork</h3><p class="muted">Import the companion icon pack once. Original sprites are kept on your device, not uploaded to GitHub. The pack is optional.</p><div class="flex"><input id="iconfile" type="file" accept=".json,application/json" aria-label="Import icon pack"><button id="clearIcons">Remove icon pack</button></div><p class="packnote" id="iconStatus"></p></section>
+<section class="panel" data-pane="resources"><h2>1 / Farming inputs</h2><p class="muted">Legacy ranking uses its own sustained income field. Experimental search assumes zero income for unselected sources; select the currencies you farm and optionally enter separate Void Drone-derived income. All rates are per real-world hour. Blank balances and enabled-source rates remain unknown. Known multi-bar workshop costs use sequential farming time for each ingredient; no simultaneous passive accrual is assumed. Unknown regular costs can use measured ETA.</p><div id="resources" class="rowcards"></div><h3 style="margin-top:16px">Account details not in EXPORTSTATS</h3><p class="muted">Only enter counts you know. Missing counts are never treated as zero.</p><div class="rowcards" id="auxFields"></div><div class="flex" style="margin-top:12px"><div class="field"><label>Planning horizon (hours)</label><input id="horizon" type="number" min="0" step="any" value="24"></div><div class="field"><label>Rank by</label><select id="sort"><option value="eff">Log damage gain / hour</option><option value="gain">Damage gain (next level)</option><option value="time">Time to acquire</option></select></div><button id="save">Save settings</button></div><p id="saveStatus" class="muted" style="margin-top:8px"></p></section>
+<section class="panel" data-pane="ranking"><h2>Upgrade priority</h2><p class="muted">Green figures are modeled relative to your exported pickaxe damage. Nine existing damage definitions audited against Total Resources v7.3 (game 2.2.52); later version differences remain possible. Missing costs, caps and additive pools remain editable. Candidates with missing unlock, cap, full damage pool or acquisition time are not recommended.</p><div id="priority"></div><details><summary>Full comparison table</summary><div id="ranking" class="tablewrap"></div></details></section>
+<section class="panel" data-pane="plan"><h2>Forecast</h2><div class="goalcontrol"><div class="field"><label for="planHours">Planning horizon (hours)</label><input type="number" id="planHours" min="0" step="any" value="24"></div><div class="field"><label for="targetDamage">Target damage (optional)</label><input type="number" id="targetDamage" min="0" step="any" placeholder="e.g. 1e15"></div><button type="button" id="day">24h</button><button type="button" id="week">7d</button></div><p class="muted">Greedy simulation: chooses the highest marginal log gain per hour, updates levels, spends balances, and recalculates. Only repeats an upgrade when you supply a cap and cost/time growth factor. Single sequential farming queue; no passive parallel accrual or income upgrades modeled.</p><div id="forecastSummary"></div><div id="projection"></div><div id="plan"></div></section>
+<section class="panel" data-pane="setup"><div class="flex" style="align-items:center"><h2 style="margin:0">4 / Upgrade setup</h2><button id="custom" class="right">+ Custom upgrade</button></div><p class="muted" style="margin-top:10px">For additive bonuses, the pool is the current whole multiplier (e.g. 4.0 for +300% from that category). A per-upgrade pool estimate is not safe when other bonuses share it. Use measured mode with a before/after damage ratio whenever possible. Set current cap to enable purchase and future simulation.</p><div id="upgrades" class="rowcards"></div></section>
+<section class="panel" data-pane="combat"><details><summary>Combat what-if and armor gate</summary><p class="muted">This is an illustrative model, not a verified fight simulator. Base damage must exceed effective armor before criticals. Raw armor is multiplied by the exported remaining-armor factor (Statmath C164). Enter the armor displayed in-game after reductions (or raw armor and select raw). Expected crits are modeled as independent multiplicative tiers, capped at 100%.</p><div class="flex"><div class="field"><label>Obelisk armor</label><input id="armor" type="number" min="0" step="any" placeholder="Unknown"></div><div class="field"><label>Armor value type</label><select id="armorType"><option value="effective">Already reduced</option><option value="raw">Before armor reduction</option></select></div><div class="field"><label>Obelisk health</label><input id="hp" type="number" min="0" step="any" placeholder="Unknown"></div><div class="field"><label>Fight duration (real sec)</label><input id="duration" type="number" min="0" step="any" placeholder="Unknown"></div><div class="field"><label>Additional damage multiplier</label><input id="buff" type="number" min="0" step="any" value="1"></div></div><div id="combat" style="margin-top:12px"></div></details></section>
+<section class="panel" data-pane="sources"><details><summary>Sources, assumptions and stat mapping</summary><p>Baseline is the <code>pickaxe_damage</code> already calculated by the game; the tool applies only marginal changes. It does not reconstruct every hidden damage multiplier. Rank uses ln(new damage / current damage) / hours, not nominal bonus divided by time. A zero-time purchase ranks before farming purchases. Unknown times are never assigned a rank by efficiency.</p><p>Primary source: Stonestriker and contributors, Total Resources Calculator v7.3, Version History row 2 (game 2.2.52, 2026-11-15). Upgrade and JSON mappings: Store B10:E10 / Jason 123; Workshop B25:H27 / Jason 138; Contracts B13:F13 / Jason 176 / n row 9 and 116; Upgrades B4:E30 / Jason 217–243; Statmath E2, F2, J2, M2, C164, C256. Cross-check: Public Pickaxe Damage Calculator Sheet1 H17:H24, G65:H86 (dynamic caps and stacking; its base pickaxe cap 155 is older than 171). Specialized Bar Calc v1.1.1, Star Gain Checklist v2.0.4 and Skill Point Calculator were reviewed for scope; their models are not implemented here. No assumption that these sheets fully cover v2.2.62. The authors' worksheets are not republished.</p><p>Missing coverage: artifact, star, idol, pet, card, relic, skill tree, and challenge formulas; base and regular pickaxe purchase cost curves; actual ore and bar farming rates; required card, statue and contract counts; prerequisites, prestige resets, shared currencies from multi-resource recipes, and indirect production benefits. Add these as measured custom rows. Game data is processed in your browser; this planner does not upload it.</p><p>Layout reference: <a href="https://thexdutch2.github.io/IOM-EventUpgradePlanner/">Event Upgrade Planner by TheXDutch2</a>. Optional local artwork pack extracted from Stonestriker’s Total Resources Calculator v7.3; original game artwork belongs to its respective rights holders. Public redistribution permission has not been established. This site is an unofficial fan project.</p><div id="statview" class="tablewrap"></div></details></section></main><script>
+'use strict';
+const snapshot={"version":"DEMO (synthetic example)","stats":{"pickaxe_damage":1000000000000,"obelisk_level":15,"worlds_unlocked":1,"current_floor":35,"xp_level_cap":100,"pickaxe_attack_speed_per_second":5,"pickaxe_crit_chance":65,"pickaxe_crit_damage":3,"pickaxe_super_crit_chance":20,"pickaxe_super_crit_damage":2,"pickaxe_ultra_crit_chance":0,"pickaxe_ultra_crit_damage":3,"pickaxe_omega_crit_chance":0,"pickaxe_omega_crit_damage":3,"pickaxe_radius_percent":150,"bomb_damage":1000000000,"bomb_recharge_speed":2,"bomb_capacity":100,"bomb_of_plenty_multi":5,"bomb_transmuter_multi":6,"bomb_trans_apply_bop_chance":10,"obelisk_armor_reduction":0.8,"obelisk_timer_add":0,"game_speed_multi":1.5,"ore_income_multi":2,"ore_sell_price_multi":3,"ores_per_screen":10,"bar_craft_cost_multi":0.8,"bar_output_multi":1.5,"bar_upgrade_cost_reduction":0.9,"double_craft_chance":30,"triple_craft_chance":15,"craft_5x_chance":10,"craft_10x_chance":0,"craft_20x_chance":0,"craft_100x_chance":0,"free_craft_chance":10,"contract_upgrade_cost_reduction":0.82,"contract_cost_reduction":100,"contract_points_rewarded":5,"contract_cap_increase":1,"gem_upgrade_cap_increase":0,"bomb_workshop_cap_increase":0,"gem_upgrades_array":[4,null,null,null,null,null],"workshop_array":[null,null,null,null,null,null,null,2],"contracts_array":[1,null,null,null,null,null,1],"regular_upgrades_array":[30,null,null,null,null,null,null,null,4,null,null,null,3,null,null,null,2,null,null,null,null,1,1,null,null,null,1,null,null,null,null,null,1,null,null,null,1,null,null,null,null,null,null,0,1,null,null,null,null,null,0],"drone_count":2,"is_drone_void_equipped":false,"void_portal_chance":0,"star_spawn_rate":1,"star_auto_catch_chance":0,"prestige_point_multi":2}};
+const clone=x=>JSON.parse(JSON.stringify(x)), $=id=>document.getElementById(id), esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])), num=x=>x===null||x===undefined||String(x).trim()===''?NaN:Number(x), finite=x=>Number.isFinite(x), fmt=x=>!finite(x)?'—':x===0?'0':Math.abs(x)>=1e5||Math.abs(x)<.001?x.toExponential(3):Number(x.toPrecision(5)).toLocaleString('en-US',{maximumFractionDigits:5}), pct=x=>finite(x)?(100*x).toFixed(2)+'%':'—', dur=x=>!finite(x)?'Unknown':x===0?'Ready':x<1?fmt(x*60)+' min':fmt(x)+' h';
+let state=clone(snapshot), rows=[], resources={}, seq=0;const currencies=['Gems','Contract points','Gold','Prestige points','Other','Bars','Runite bars','Amethyst bars','Demonite bars','Earth-C-137 bars','Blasphemite bars','Topaz bars','Obsidian bars'];
+function level(k,i){const v=state.stats[k]?.[i];return finite(v)?v:''}
+
+let aux={xp:'',cards:'',statues:'',poly:'',contracts:''};
+const regularDefs=[['I',8,.10,'Runite',10,32,12],['II',12,.15,'Amethyst',10,48,16],['III',16,.20,'Demonite',10,62,20],['IV',22,.28,'Earth-C-137',10,78,26],['V',26,.35,'Blasphemite',15,88,30]];
+const capPlus=(base,key)=>finite(state.stats[key])?base+state.stats[key]:'';
+function regularCap(base){const a=level('regular_upgrades_array',21),b=level('regular_upgrades_array',44);return finite(a)&&finite(b)?base+a+b:''}
+function regularPool(){
+ let p=1;for(const [i,k] of [[8,.10],[12,.15],[16,.20],[22,.28],[26,.35]]){const l=level('regular_upgrades_array',i);if(!finite(l))return '';p+=l*k}
+ for(const [i,k,key] of [[32,.01,'cards'],[36,.05,'statues'],[43,.08,'statues'],[50,.02,'poly']]){const l=level('regular_upgrades_array',i),n=num(aux[key]);if(!finite(l))return '';if(l!==0&&(!finite(n)||n<0))return '';p+=l===0?0:l*k*n}
+ return p;
+}
+function contractPool(){const a=level('contracts_array',0),b=level('contracts_array',6),n=num(aux.contracts);return finite(a)&&finite(b)&&(a===0||(finite(n)&&n>=0))?1+.15*b+(a===0?0:.01*a*n):''}
+function seed(){
+ seq=0;aux={xp:'',cards:'',statues:'',poly:'',contracts:''};
+ const mk=(name,group,key,i,mode,bonus,pool,currency,cost,cap,note,extra={})=>({id:'u'+(++seq),name,group,level:level(key,i),mode,bonus,pool,currency,cost,cap,eta:'',growth:'',enabled:true,note,audit:true,...extra});
+ const g=level('gem_upgrades_array',0),w=level('workshop_array',7),ct=level('contracts_array',6);
+ rows=[
+ mk('Gem pickaxe damage','Gem','gem_upgrades_array',0,'add',.2,finite(g)?1+.2*g:'','Gems',200,capPlus(10,'gem_upgrade_cap_increase'),'v7.3 Store B10:E10, Jason row 123, Statmath J2; Public Damage H17:H19. Fixed price; additive in its own factor.',{growth:1,poolKey:'gem',costModel:'gem'}),
+ mk('Workshop pickaxe damage','Workshop','workshop_array',7,'add',.03,finite(w)?1+.03*w:'','Other','',capPlus(20,'bomb_workshop_cap_increase'),'v7.3 Workshop B25:H27, Jason row 138, Statmath M2; Public Damage H21:H24. Three bar costs scale 1.3×. Per-level amounts estimated from cumulative rounded totals.',{growth:1.3,poolKey:'workshop',costModel:'workshop',obGate:6}),
+ mk('Contract pickaxe damage','Contracts','contracts_array',6,'add',.15,contractPool(),'Contract points','',capPlus(3,'contract_cap_increase'),'v7.3 Contracts B13:F13, n Z9:AB9/row 116, Jason row 176, Statmath F2/C256. 34×1.3^level×exported remaining cost factor, rounded. Shares a pool with damage per completed contract.',{growth:1.3,poolKey:'contract',costModel:'contract',obGate:12}),
+ ...regularDefs.map(([roman,i,k,mat,base,xp,cell])=>mk('Regular pickaxe damage '+roman,'Regular','regular_upgrades_array',i,'add',k,regularPool(),mat+' bars','',regularCap(base),'v7.3 Upgrades B'+cell+':E'+cell+', Jason row '+(217+i)+', Statmath E2; Public Damage G65:H81 supplies dynamic cap formula. Purchase quantity is not documented; enter actual next cost or measured ETA.',{poolKey:'regular',xpGate:xp,capModel:'regular'})),
+ mk('Base pickaxe upgrade','Regular','regular_upgrades_array',0,'base','','','Bars','',171,'v7.3 Upgrades B4:D4, Jason row 217. Triangular damage formula checked in v2.2.62 at levels 0–5. 171 reference cap also observed; next material and quantity not documented.',{xpGate:1})
+ ];
+ resources=Object.fromEntries(currencies.map(k=>[k,{balance:'',rate:''}]));
+ for(const r of rows)if(r.costModel==='contract'){const p=num(state.stats.contract_upgrade_cost_reduction);r.cost=finite(ct)&&finite(p)&&p>=0?Math.round(34*1.3**ct*p):''}
+}
+function resetDemo(){for(const key of ['obeliskDemoPlannerV1','obeliskDemoDailyScheduleV1','obeliskDemoIconsV1'])try{localStorage.removeItem(key)}catch(e){}location.reload();}
+function seedDemo(){
+ state=clone(snapshot);seed();
+ aux={xp:90,cards:10,statues:4,poly:0,contracts:20};refreshPools();
+ const example={
+  'Gems':[40,100,30,0], 'Contract points':[5,12,0,0], 'Bars':[120,0,0,0],
+  'Runite bars':[20,60,35,0], 'Amethyst bars':[90,0,0,0], 'Demonite bars':[160,0,0,0],
+  'Earth-C-137 bars':[120,0,0,0], 'Blasphemite bars':[180,0,0,0], 'Topaz bars':[150,0,0,0], 'Obsidian bars':[150,0,0,0]
+ };
+ for(const k of currencies){
+  const [balance,activeRate,unattendedRate,offlineRate]=example[k]||[0,0,0,0];
+  resources[k]={balance,rate:(2*activeRate+6*unattendedRate+16*offlineRate)/24,farming:activeRate+unattendedRate+offlineRate>0,activeRate,unattendedRate,offlineRate,voidIncome:false,void_activeRate:0,void_unattendedRate:0,void_offlineRate:0};
+ }
+ const costs={'Regular pickaxe damage I':80,'Regular pickaxe damage II':120,'Regular pickaxe damage III':180,'Regular pickaxe damage IV':250,'Regular pickaxe damage V':350,'Base pickaxe upgrade':100};
+ for(const r of rows)if(Object.hasOwn(costs,r.name)){r.cost=costs[r.name];r.growth=1.25;r.note+=' DEMO: manual next price and growth are fictional test inputs, not game values.';}
+}
+function refreshPools(){for(const r of rows){if(r.audit&&r.poolKey==='regular')r.pool=regularPool();if(r.audit&&r.poolKey==='contract')r.pool=contractPool();}}
+function costsOf(r){
+ const l=num(r.level),f=num(state.stats.contract_upgrade_cost_reduction);
+ if(r.costModel==='workshop'&&finite(l)&&l>=0){
+  // v7.3 stores rounded cumulative totals. Their difference is the next modeled purchase.
+  const total=(b,n)=>Math.round(b*(1.3**n-1)/.3);
+  return [[60,'Topaz bars'],[50,'Obsidian bars'],[40,'Demonite bars']].map(([b,currency])=>({currency,cost:total(b,l+1)-total(b,l)}));
+ }
+ if(r.costModel==='contract'&&finite(l)&&finite(f)&&f>=0)return [{currency:'Contract points',cost:Math.round(34*1.3**l*f)}];
+ if(r.costModel==='gem')return [{currency:'Gems',cost:200}];
+ const cost=num(r.cost);return finite(cost)&&cost>=0?[{currency:r.currency,cost}]:[];
+}
+function unlockState(r){const l=num(r.level);if(finite(l)&&l>0)return 'known';if(r.obGate){const ob=num(state.stats.obelisk_level);if(!finite(ob))return 'unknown';if(ob<r.obGate)return 'locked'}
+ if(r.xpGate>1){const xp=num(aux.xp);if(!finite(xp))return 'unknown';if(xp<r.xpGate)return 'locked'}
+ return 'known';
+}
+function metric(label,val,sub=''){return `<div class="metric"><small>${esc(label)}</small><strong>${esc(val)}</strong><small>${esc(sub)}</small></div>`}
+function renderMetrics(){const s=state.stats;$('metrics').innerHTML=metric('Pickaxe damage',fmt(s.pickaxe_damage),'Exported baseline')+metric('Obelisk',fmt(s.obelisk_level),'World '+fmt(s.worlds_unlocked))+metric('Current floor',fmt(s.current_floor),'XP cap '+fmt(s.xp_level_cap))+metric('Attack speed',fmt(s.pickaxe_attack_speed_per_second)+'/s','Exported stat')+metric('Bomb damage',fmt(s.bomb_damage),'Not ranked')+metric('Armor reduction',pct(1-s.obelisk_armor_reduction),'Export '+state.version);$('statview').innerHTML='<table><tbody>'+Object.entries(s).filter(([k,v])=>Array.isArray(v)).map(([k,v])=>`<tr><td>${esc(k)}</td><td>${esc(v.join(', '))}</td></tr>`).join('')+'</tbody></table>'}
+function renderResources(){$('auxFields').innerHTML=[['xp','Current XP level'],['cards','Cards owned'],['statues','Statues owned'],['poly','Polychrome cards owned'],['contracts','Contracts completed (current run)']].map(([k,label])=>'<div class="field"><label>'+label+'</label><input data-aux="'+k+'" type="number" min="0" step="1" value="'+esc(aux[k])+'" placeholder="Unknown"></div>').join('');$('resources').innerHTML=currencies.map(k=>`<div class="upgrade"><h3 class="iconline">${sprite(k)}${esc(k)}</h3><div class="flex"><div class="field"><label>Balance</label><input data-res="${esc(k)}" data-rkey="balance" type="number" min="0" step="any" value="${esc(resources[k].balance)}" placeholder="Unknown"></div><div class="field"><label>Income / hour</label><input data-res="${esc(k)}" data-rkey="rate" type="number" min="0" step="any" value="${esc(resources[k].rate)}" placeholder="Unknown"></div></div><details class="advanced"><summary>Experimental farming &amp; Void Drone</summary><label style="color:inherit;font-size:14px"><input type="checkbox" style="width:auto" data-res="${esc(k)}" data-rkey="farming" ${(resources[k].farming??['activeRate','unattendedRate','offlineRate'].some(m=>String(resources[k][m]??'').trim()!==''))?'checked':''}> Farm this resource</label><p class="muted">Net income from farming, excluding any separately entered Void Drone income.</p><div class="flex">${[['activeRate','Active'],['unattendedRate','Unattended online'],['offlineRate','Offline']].map(([key,label])=>`<div class="field"><label>${label}</label><input data-res="${esc(k)}" data-rkey="${key}" type="number" min="0" step="any" value="${esc(resources[k][key]??'')}" placeholder="Unknown"></div>`).join('')}</div><label style="color:inherit;font-size:14px"><input type="checkbox" style="width:auto" data-res="${esc(k)}" data-rkey="voidIncome" ${resources[k].voidIncome===true?'checked':''}> Add Void Drone-derived income</label><p class="muted">Optional net contribution in this currency after conversion, if applicable. Only enter measured or scenario rates; no automatic portal, fuel or offline formula yet.</p><div class="flex">${[['void_activeRate','Active'],['void_unattendedRate','Unattended online'],['void_offlineRate','Offline']].map(([key,label])=>`<div class="field"><label>${label}</label><input data-res="${esc(k)}" data-rkey="${key}" type="number" min="0" step="any" value="${esc(resources[k][key]??'')}" placeholder="Unknown"></div>`).join('')}</div></details></div>`).join('')}
+function input(r,key,label,placeholder='',type='number'){return `<div class="field"><label>${esc(label)}</label><input data-id="${r.id}" data-key="${key}" type="${type}" ${type==='number'?'step="any" min="0"':''} value="${esc(r[key])}" placeholder="${esc(placeholder)}"></div>`}
+function select(r,key,label,choices){return `<div class="field"><label>${esc(label)}</label><select data-id="${r.id}" data-key="${key}">${choices.map(([v,t])=>`<option value="${esc(v)}" ${r[key]===v?'selected':''}>${esc(t)}</option>`).join('')}</select></div>`}
+function renderRows(){$('upgrades').innerHTML=visibleRows().map(r=>`<article class="upgrade upgrade-card"><div class="upgrade-heading">${sprite(r.group)}<div><strong>${esc(r.name)}</strong><small>${esc(locationOf(r))}</small></div><span class="levelchip ${isMaxed(r)?'maxed':''}">${isMaxed(r)?'Maxed':finite(num(r.level))?esc(r.level)+' / '+(finite(num(r.cap))?esc(r.cap):'?'):'Unknown'}</span></div><div class="upgrade-info"><span>${isMaxed(r)?'No further levels':unlockState(r)==='locked'?'Locked':unlockState(r)==='unknown'?'Unlock unconfirmed':finite(evaluate(r).gain)?'Next gain: '+pct(evaluate(r).gain):'Next gain unknown'}</span><span>${isMaxed(r)?'':esc(costLabel(r))}</span></div><details class="advanced"><summary>Advanced settings</summary><div class="flex" style="align-items:center"><label style="font-size:14px;color:inherit"><input style="width:auto" type="checkbox" data-id="${r.id}" data-key="enabled" ${r.enabled?'checked':''}> Include</label><span class="tag iconline">${sprite(r.group)}${esc(r.group)}</span><button class="right" data-del="${r.id}" aria-label="Remove upgrade">×</button></div>${input(r,'name','Upgrade name','','text')}<div class="flex">${input(r,'level','Current level','Unknown')}${input(r,'cap','Current cap','Verify')}</div>${select(r,'mode','Damage model',[['mult','Multiplicative per level'],['add','Additive to pool'],['measured','Measured relative gain'],['base','Base pickaxe curve (automatic)']])}<div class="flex">${r.mode==='base'?'<div class="field"><label>Next gain (automatic)</label><strong>'+pct(2/(num(r.level)+1))+'</strong></div>':input(r,'bonus',r.mode==='add'?'Pool increment (0.03 = +3%)':'Gain fraction (0.2 = +20%)','Unknown')}${r.mode==='add'?input(r,'pool','Current full damage pool','Unknown'):''}</div><div class="flex">${select(r,'currency','Currency',currencies.map(c=>[c,c]))}${input(r,'cost','Next cost','Unknown')}</div><div class="flex">${input(r,'eta','Override hours to buy','Optional')}${input(r,'growth','Next cost/time ×','Optional')}</div><small>${esc(r.note||'User-entered; validate gain and cost in game.')}</small>${r.costModel?'<small>Audited costs are calculated automatically. Manual ETA and cost inputs are not used for these rows.</small>':''}</details></article>`).join('')}
+function locationOf(r){return ({'Gem pickaxe damage':'Store → Gem Upgrades','Workshop pickaxe damage':'Workshop → World 1 (Obelisk 6)','Contract pickaxe damage':'Contracts → World 1 (unlocks at Obelisk 12)','Base pickaxe upgrade':'Upgrades → World 1 → Upgrade Pickaxe','Regular pickaxe damage I':'Upgrades → World 1 → Runite','Regular pickaxe damage II':'Upgrades → World 1 → Amethyst','Regular pickaxe damage III':'Upgrades → World 1 → Demonite','Regular pickaxe damage IV':'Upgrades → World 1 → Earth-C-137','Regular pickaxe damage V':'Upgrades → World 1 → Blasphemite'}[r.name]||'Custom / location not mapped')}
+function isMaxed(r){return finite(num(r.level))&&finite(num(r.cap))&&num(r.level)>=num(r.cap)}
+function costLabel(r){const costs=costsOf(r);return costs.length?costs.map(x=>fmt(x.cost)+' '+x.currency).join(' + ')+(r.costModel==='workshop'?' (est.)':''):'Cost unknown · '+r.currency}
+function evaluate(r,balances=resources){
+ const l=num(r.level),cap=num(r.cap),b=num(r.bonus),p=num(r.pool),eta=num(r.eta),costs=costsOf(r);let gain=NaN,t=NaN;
+ if(r.mode==='base'){if(finite(l)&&l>=0&&Number.isInteger(l))gain=2/(l+1)}else if(finite(b)&&b>=0){if(r.mode==='add'){if(finite(p)&&p>0)gain=b/p}else gain=b}
+ if(costs.length){let ts=[];for(const x of costs){const bal=num(balances[x.currency]?.balance),rate=num(balances[x.currency]?.rate);ts.push(!finite(bal)||bal<0?NaN:x.cost<=bal?0:finite(rate)&&rate>0?(x.cost-bal)/rate:NaN)}if(ts.every(finite))t=ts.reduce((a,b)=>a+b,0)}
+ if(!r.costModel&&finite(eta)&&eta>=0)t=eta;
+ const unlock=unlockState(r),eligible=r.enabled&&finite(l)&&l>=0&&(!finite(cap)||l<cap),confirmed=eligible&&finite(cap)&&cap>=0&&unlock==='known';
+ return {r,gain,t,costs,eligible,confirmed,unlock,eff:finite(gain)&&gain>0&&finite(t)?t===0?Infinity:Math.log1p(gain)/t:NaN}
+}
+function sortEval(a,b,mode){if(mode==='gain')return (finite(b.gain)?b.gain:-Infinity)-(finite(a.gain)?a.gain:-Infinity)||0;if(mode==='time')return (finite(a.t)?a.t:Infinity)-(finite(b.t)?b.t:Infinity)||0;return (Number.isNaN(b.eff)?-Infinity:b.eff)-(Number.isNaN(a.eff)?-Infinity:a.eff)||0}
+function ranking(){const mode=$('sort').value;const all=visibleRows().map(r=>evaluate(r)).filter(x=>x.eligible).sort((a,b)=>sortEval(a,b,mode));let rank=0;const maxGain=Math.max(0,...all.map(x=>finite(x.gain)?x.gain:0));$('ranking').innerHTML=all.length?'<table><thead><tr><th># / Upgrade</th><th>Level</th><th>Next gain</th><th>New damage</th><th>Time</th><th>Log gain/h</th></tr></thead><tbody>'+all.map(x=>{const valid=x.confirmed&&(mode==='gain'?finite(x.gain):mode==='time'?finite(x.t):!Number.isNaN(x.eff));return `<tr><td class="upname">${valid?++rank:'—'} · ${sprite(x.r.group)} ${esc(x.r.name)}<small>${esc(locationOf(x.r))}</small><small>${x.unlock==='locked'?'Locked':x.unlock==='unknown'?'Unlock unconfirmed':!x.confirmed?'Cap unconfirmed':Number.isNaN(x.eff)?'Inputs incomplete':'Modeled estimate'}</small></td><td>${esc(x.r.level)} → ${num(x.r.level)+1}</td><td class="positive">${pct(x.gain)}${finite(x.gain)&&maxGain>0?`<div class="bar"><span style="width:${100*x.gain/maxGain}%"></span></div>`:''}</td><td>${fmt(state.stats.pickaxe_damage*(1+x.gain))}</td><td>${dur(x.t)}</td><td>${x.eff===Infinity?'Ready':pct(x.eff)}</td></tr>`}).join('')+'</tbody></table>':'<p class="muted">No enabled, uncapped candidates.</p>';}
+function simulate(strategy='eff'){const rs=clone(rows), balances=clone(resources), horizon=num($('horizon').value);let total=0, factor=1, steps=[];if(!finite(horizon)||horizon<0)return {total,factor,steps};for(let i=0;i<500;i++){let options=rs.map(r=>evaluate(r,balances)).filter(x=>x.confirmed&&finite(x.t)&&x.t>=0&&finite(x.gain)&&x.gain>0&&total+x.t<=horizon+1e-9).sort((a,b)=>sortEval(a,b,strategy));if(!options.length)break;const x=options[0],r=x.r;total+=x.t;factor*=1+x.gain;steps.push({name:r.name,group:r.group,location:locationOf(r),currency:x.costs.length?costLabel(r):r.currency,level:num(r.level)+1,t:x.t,total,factor,gain:x.gain});const hasEta=!r.costModel&&finite(num(r.eta));
+ for(const a of x.costs){const account=balances[a.currency];if(!account)continue;const old=num(account.balance),rate=num(account.rate);if(!finite(old))continue;account.balance=hasEta?Math.max(0,old-a.cost):Math.max(0,old-a.cost);}
+ r.level=num(r.level)+1;
+ if(r.mode==='add'){const oldPool=num(r.pool);for(const a of rs)if(a.mode==='add'&&((r.poolKey&&a.poolKey===r.poolKey)||(!r.poolKey&&a.group===r.group&&num(a.pool)===oldPool)))a.pool=oldPool+num(r.bonus);}
+ const g=num(r.growth);if(!finite(g)||g<1||r.mode==='measured'){r.enabled=false}else if(!r.costModel){if(hasEta)r.eta=num(r.eta)*g;if(finite(num(r.cost)))r.cost=num(r.cost)*g;}
+ }return {total,factor,steps};}
+function renderPlan(){const p=simulate();$('plan').innerHTML='<details class="purchase-list"><summary>Complete purchase sequence ('+p.steps.length+' purchases)</summary>'+(p.steps.length?'<div class="tablewrap"><table><thead><tr><th>Upgrade</th><th>Time</th><th>Elapsed</th><th>Cumulative damage</th></tr></thead><tbody>'+p.steps.map((s,i)=>`<tr><td>${i+1}. ${esc(s.name)} → ${s.level}<small>${esc(s.location)}</small></td><td>${dur(s.t)}</td><td>${dur(s.total)}</td><td>${fmt(state.stats.pickaxe_damage*s.factor)}</td></tr>`).join('')+'</tbody></table></div>':'<p class="warning">No eligible purchases with known cap, damage gain and farming time within this horizon.</p>')+(p.steps.length===500?'<p class="warning">Simulation stopped at 500 purchases.</p>':'')+'</details>';}
+function combat(){let s=state.stats, armor=num($('armor').value), hp=num($('hp').value), secs=num($('duration').value), buff=num($('buff').value);if($('armorType').value==='raw')armor*=s.obelisk_armor_reduction;const d=s.pickaxe_damage*buff;const cm=['','super_','ultra_','omega_'].reduce((v,k)=>{let c=s['pickaxe_'+k+'crit_chance'],m=s['pickaxe_'+k+'crit_damage'];return v*(1+Math.max(0,Math.min(1,c/100))*(m-1));},1);const post=simulate().factor*d;function calc(d){return finite(armor)&&finite(d)&&finite(cm)?Math.max(0,d-armor)*cm*s.pickaxe_attack_speed_per_second:NaN}const dps=calc(d),next=calc(post);$('combat').innerHTML=`<p>Illustrative mean critical multiplier: <strong>${fmt(cm)}×</strong></p><p>Effective armor: <strong>${fmt(armor)}</strong> · Base damage with entered buff: <strong>${fmt(d)}</strong></p><p>Armor gate: <strong>${!finite(armor)||!finite(d)?'Enter armor':d>armor?'Passed':'Not passed'}</strong> · After planned upgrades: <strong>${!finite(armor)||!finite(post)?'Unknown':post>armor?'Passed':'Not passed'}</strong></p><p>Estimated DPS now: ${fmt(dps)} · After plan: ${fmt(next)}${finite(hp)&&hp>0&&finite(dps)&&dps>0?' · Time to defeat: '+fmt(hp/dps)+' s':''}${finite(hp)&&hp>0&&finite(secs)&&finite(next)?' · Planned fight: '+(next*secs>=hp?'within timer':'outside timer'):''}</p><small>Assumes armor is subtracted before crits and exported attacks/sec is real-time; game speed is not multiplied again. Actual crit stacking, attack timing and armor behavior are unverified.</small>`;}
+function update(){ranking();renderPlan();combat();drawProjection();renderMechanic();renderPriority();renderHeader()}
+function render(){renderMetrics();renderResources();renderRows();update();applyTab()}
+function importStats(raw){const p=JSON.parse(raw);if(!p||!p.stats||!finite(p.stats.pickaxe_damage)||p.stats.pickaxe_damage<=0)throw Error('Expected EXPORTSTATS JSON with positive numeric stats.pickaxe_damage.');state=p;seed();render();$('importStatus').textContent='Imported '+(p.version||'unknown version')+'. Verify upgrade mappings and refill farming inputs.';}
+
+const tabsData=[
+['plan','Plan','▤','Combined purchase path and forecast. Current engine: direct pickaxe damage only.'],
+['stats','Stats','◈','Imported account and combat reference.'],
+['pickaxe','Pickaxe','⛏','Regular damage upgrades; other pickaxe effects are pending.'],
+['bombs','Bombs','✹','Bomb statistics; upgrade model pending.'],
+['mining','Mining','◆','Mining and vein statistics; income model pending.'],
+['crafting','Crafting','▰','Crafting multipliers and probabilities; production model pending.'],
+['contracts','Contracts','▧','Contract damage candidates and imported contract stats.'],
+['prestige','Prestige','⟳','Prestige statistics; reset and artifact model pending.'],
+['workshop','Workshop','⚒','Workshop damage candidates.'],
+['gems','Gems','♦','Gem damage candidates.'],
+['stars','Stargazing','★','Star and super star statistics; model pending.'],
+['drones','Drones','⌘','Drone statistics; model pending.'],
+['relics','Relics & Pets','♜','Relic and pet statistics; model pending.'],
+['skills','Skill Tree','✦','Skill tree status; model pending.'],
+['fishing','Fishing & Archaeology','♒','Fishing statistics; archaeology and upgrade model pending.'],
+['resources','Resources','▦','Enter resource balances and sustained real-world income.'],
+['settings','Data & Settings','⚙','Import data, edit assumptions and save locally.']];
+const tabGroups={pickaxe:'Regular',contracts:'Contracts',workshop:'Workshop',gems:'Gem'};
+const tabStats={pickaxe:/^pickaxe_/,bombs:/^bomb_/,mining:/^(ore_|ores_|vein_|golden_vein_|floor_|multi_rock)/,crafting:/^(bar_|craft_|double_craft|triple_craft|free_craft)/,contracts:/^contract/,prestige:/^(prestige_|artifact_|obelisk_)/,workshop:/^workshop_/,gems:/^gem_/,stars:/^(star_|stars_|super_star_)/,drones:/^(drone_|drones_|is_drone_|coal_)/,relics:/^(relics_|pet_)/,skills:/^skill_tree_/,fishing:/^(fishing_|archaeology_)/};
+let activeTab='plan';
+function visibleRows(){return tabGroups[activeTab]?rows.filter(r=>r.group===tabGroups[activeTab]):rows}
+function applyTab(){
+ const spec=tabsData.find(t=>t[0]===activeTab)||tabsData[0];
+ $('tabhead').innerHTML='<h2 class="iconline">'+sprite(spec[0],spec[2])+esc(spec[1])+'</h2><p class="muted">'+esc(spec[3])+'</p>';
+ $('tabs').querySelectorAll('button').forEach(b=>b.setAttribute('aria-current',String(b.dataset.tab===activeTab)));
+ $('metrics').hidden=!['plan','stats'].includes(activeTab);
+ const panes={plan:['plan','ranking','schedule','optimizer'],stats:['combat'],mining:['production'],crafting:['production'],resources:['resources'],settings:['settings','sources','setup','resources','schedule','acquisition']};
+ const show=panes[activeTab]||(tabGroups[activeTab]?['acquisition','ranking','setup']:[]);$('layout').classList.toggle('single',!['plan','settings'].includes(activeTab)&&!tabGroups[activeTab]);
+ document.querySelectorAll('[data-pane]').forEach(n=>n.hidden=!show.includes(n.dataset.pane));
+ $('custom').hidden=activeTab!=='settings';
+ renderMechanic();
+}
+function renderMechanic(){
+ const e=$('mechanicStats'), re=tabStats[activeTab];
+ e.hidden=!re;
+ if(!re)return;
+ const entries=Object.entries(state.stats||{}).filter(([k])=>re.test(k));
+ e.innerHTML='<h2>Imported mechanic stats</h2>'+(!tabGroups[activeTab]?'<p class="warning">'+(['mining','crafting'].includes(activeTab)?'Use the production calculator below; floor-level inputs still require measurement.':'Recommendations and projections for this mechanic are not implemented yet.')+'</p>':'<p class="muted">Only candidates with sufficient inputs can enter the master plan.</p>')+(entries.length?'<div class="metrics">'+entries.filter(([k,v])=>!Array.isArray(v)&&typeof v==='number').map(([k,v])=>metric(k.replaceAll('_',' '),fmt(v),'Raw exported value')).join('')+'</div>'+entries.filter(([k,v])=>Array.isArray(v)).map(([k,v])=>'<p><small>'+esc(k)+'</small><br>'+esc(v.join(', '))+'</p>').join(''):'<p class="muted">Import EXPORTSTATS to populate this section.</p>');
+}
+function drawProjectionOld(){
+ const p=simulate(), h=num($('horizon').value), e=$('projection');
+ if(!finite(state.stats.pickaxe_damage)||!finite(h)||h<0||!p.steps.length||!finite(p.factor)){e.innerHTML='<p class="muted">A projection appears when at least one eligible modeled purchase has known inputs.</p>';return}
+ const end=Math.max(h,p.total,0.01), max=Math.max(Math.log(p.factor),Math.log(1.05)), x=t=>52+560*t/end, y=f=>188-152*Math.log(f)/max;
+ let path='M '+x(0)+' '+y(1), old=1;
+ for(const s of p.steps){path+=' H '+x(s.total)+' V '+y(s.factor);old=s.factor}
+ path+=' H '+x(end);
+ let ticks='';for(let i=0;i<=4;i++){let xx=x(end*i/4), yy=188-152*i/4;ticks+='<line x1="52" y1="'+yy+'" x2="612" y2="'+yy+'"/><text x="46" y="'+(yy+4)+'" text-anchor="end">'+esc(fmt(Math.exp(max*i/4)))+'×</text><text x="'+xx+'" y="210" text-anchor="middle">'+esc(fmt(end*i/4))+'h</text>'}
+ e.innerHTML='<h2>Projected damage improvement</h2><p class="muted">Logarithmic relative damage scale. The flat comparison assumes no purchases; the green line follows the current greedy plan.</p><svg class="chart" viewBox="0 0 650 225" role="img" aria-label="Projected pickaxe damage multiplier over time">'+ticks+'<path class="baseline" d="M 52 188 H 612"/><path d="'+path+'"/></svg><div class="legend"><span><b>━</b> Modeled plan</span><span><em>┄</em> No purchases</span></div>';
+}
+
+const ICON_KEY='obeliskDemoIconsV1';
+let iconPack={};
+function validatedIcons(p){
+ if(!p||p.format!=='obelisk-icons-v1'||!p.icons||typeof p.icons!=='object')throw Error('Choose a valid Obelisk icon pack.');
+ const out={};const allowed=new Set([...tabsData.map(t=>t[0]),...Object.values(tabGroups),...currencies,'Custom']);
+ for(const [k,v] of Object.entries(p.icons))if(allowed.has(k)&&typeof v==='string'&&v.length<=100000&&/^data:image\/png;base64,[A-Za-z0-9+/]+={0,2}$/.test(v))out[k]=v;
+ if(!Object.keys(out).length)throw Error('No supported PNG icons in the pack.');return out;
+}
+try{const p=JSON.parse(localStorage.getItem(ICON_KEY));if(p)iconPack=validatedIcons(p)}catch(e){}
+function sprite(key,fallback){
+ const k=String(key).startsWith('Custom')?'Custom':key;
+ return iconPack[k]?'<img class="sprite" src="'+esc(iconPack[k])+'" alt="">':'<span class="sprite-fallback" aria-hidden="true">'+esc(fallback||({Regular:'⛏',Contracts:'▧',Workshop:'⚒',Gem:'♦',Gold:'●',Bars:'▰'}[key]||'◆'))+'</span>';
+}
+function renderNav(){
+ $('tabs').innerHTML=tabsData.map(([id,label,icon])=>'<button type="button" data-tab="'+id+'" aria-current="'+String(id===activeTab)+'">'+sprite(id,icon)+'<span>'+esc(label)+'</span></button>').join('');
+ $('iconStatus').textContent=Object.keys(iconPack).length?Object.keys(iconPack).length+' icon mappings loaded locally.':'Using fallback symbols. Import the optional game artwork pack.';
+}
+function renderHeader(){const s=state.stats;$('accountChip').textContent=finite(s.pickaxe_damage)?'OB '+fmt(s.obelisk_level)+' · '+fmt(s.pickaxe_damage):'No export';}
+function goTab(id){activeTab=id;renderRows();ranking();renderPriority();applyTab();$('tabs').classList.remove('expanded');$('navtoggle').setAttribute('aria-expanded','false');window.scrollTo(0,0);}
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button[data-tab]');if(b)goTab(b.dataset.tab)});
+$('quickSettings').onclick=()=>goTab('settings');
+$('navtoggle').onclick=()=>{const open=$('tabs').classList.toggle('expanded');$('navtoggle').setAttribute('aria-expanded',String(open))};
+$('iconfile').onchange=async e=>{try{const f=e.target.files[0];if(!f)return;if(f.size>2000000)throw Error('Icon pack exceeds 2 MB.');const p=JSON.parse(await f.text());iconPack=validatedIcons(p);let saved=true;try{localStorage.setItem(ICON_KEY,JSON.stringify({format:'obelisk-icons-v1',icons:iconPack}))}catch(e){saved=false}renderNav();render();if(!saved)$('iconStatus').textContent='Loaded for this session; local storage unavailable.'}catch(err){$('iconStatus').textContent=err.message}};
+$('clearIcons').onclick=()=>{iconPack={};try{localStorage.removeItem(ICON_KEY)}catch(e){}$('iconfile').value='';renderNav();render()};
+function renderPriority(){
+ const p=simulate(), groups=activeTab==='plan'?[...new Set(p.steps.map(s=>s.group))]:tabGroups[activeTab]?[tabGroups[activeTab]]:[];
+ const cards=groups.map(g=>{
+ const list=p.steps.filter(s=>s.group===g).slice(0,activeTab==='plan'?3:10);
+ if(!list.length)return '';
+ return '<div class="priority"><h3 class="iconline">'+sprite(g)+esc(g)+'</h3>'+list.map((s,i)=>'<div class="buyrow '+(!i?'first':'')+'"><span class="number">'+(i+1)+'</span>'+sprite(s.group)+'<div><strong>'+esc(s.name)+' → '+s.level+'</strong><small>'+esc(s.location)+' · '+esc(s.currency)+' · elapsed '+esc(dur(s.total))+'</small></div><div class="amount">+'+pct(s.gain)+'</div></div>').join('')+'</div>';
+ }).join('');
+ const maxed=visibleRows().filter(isMaxed);$('priority').innerHTML=(cards||'<p class="muted">No modeled purchases within the horizon for this section. Add known costs, caps and income in Resources / upgrade setup.</p>')+(maxed.length?'<details class="maxedlist"><summary>'+maxed.length+' maxed upgrade'+(maxed.length===1?'':'s')+' — excluded from recommendations</summary>'+maxed.map(r=>'<div class="iconline maxedrow">'+sprite(r.group)+'<div><strong>'+esc(r.name)+'</strong><small>'+esc(locationOf(r))+'</small></div><span class="levelchip maxed">'+esc(r.level)+' / '+esc(r.cap)+'</span></div>').join('')+'</details>':'');
+}
+function drawProjection(){
+ const p=simulate(), alt=simulate('gain'), h=num($('horizon').value), goal=num($('targetDamage').value), d=state.stats.pickaxe_damage, e=$('projection');
+ const valid=finite(d)&&d>0&&finite(h)&&h>=0&&finite(p.factor)&&finite(alt.factor);
+ if(!valid){$('forecastSummary').innerHTML='<p class="warning">Import stats and enter a valid planning horizon.</p>';e.innerHTML='';return}
+ const hasGoal=finite(goal)&&goal>0, target=hasGoal?goal/d:NaN, reached=hasGoal?(target<=1?0:p.steps.find(s=>s.factor>=target)?.total):undefined;
+ $('forecastSummary').innerHTML='<div class="metrics">'+metric('Projected damage',fmt(d*p.factor),pct(p.factor-1)+' gain')+metric('Damage multiplier',fmt(p.factor)+'×',p.steps.length+' modeled buys')+'</div>'+(hasGoal?'<p class="targetnote">'+(reached===0?'Target already reached / ready now':finite(reached)?'Target reached in '+esc(dur(reached)):'Target not reached within modeled horizon')+'</p>':'')+'<p class="muted">Partial model: direct pickaxe gains only. No production feedback or prestige resets yet.</p>';
+ const end=Math.max(h,.01), max=Math.max(Math.log(p.factor),Math.log(alt.factor),finite(target)&&target>1?Math.log(target):0,Math.log(1.1)), x=t=>65+550*t/end,y=f=>190-150*Math.log(f)/max;
+ const pathFor=sim=>{let path='M '+x(0)+' '+y(1);for(const s of sim.steps)path+=' H '+x(s.total)+' V '+y(s.factor);return path+' H '+x(end)};
+ let ticks='';for(let i=0;i<=4;i++){const xx=x(end*i/4),yy=190-150*i/4;ticks+='<line x1="65" y1="'+yy+'" x2="615" y2="'+yy+'"/><text x="60" y="'+(yy+4)+'" text-anchor="end">'+esc(fmt(Math.exp(max*i/4)))+'×</text><text x="'+xx+'" y="214" text-anchor="middle">'+esc(fmt(end*i/4))+'h</text>'}
+ const targetLine=finite(target)&&target>=1?'<path class="target" d="M 65 '+y(target)+' H 615"/>':'';
+ e.innerHTML='<svg class="chart" viewBox="0 0 650 230" role="img" aria-label="Modeled damage multiplier by elapsed hour">'+ticks+'<path class="baseline" d="M 65 190 H 615"/>'+targetLine+'<path class="alt" d="'+pathFor(alt)+'"/><path d="'+pathFor(p)+'"/></svg><div class="legend"><span><b>━</b> Gain per hour</span><span class="blue">┄ Largest immediate gain</span><span><em>┄</em> No purchases</span>'+(targetLine?'<span class="gold">┄ Target</span>':'')+'</div><p class="packnote">Logarithmic damage scale · '+(p.steps.length?'Recalculates after each modeled purchase.':'No eligible purchases yet; the lines stay flat.')+'</p>';
+}
+// Daily schedule inputs drive the synthetic search, not the legacy rankings.
+function initDailySchedule(){
+ const a=document.getElementById('activeDaily'),b=document.getElementById('idleDaily'),p=document.getElementById('schedulePhase'),o=document.getElementById('offlineDaily'),status=document.getElementById('scheduleStatus');
+ try{const saved=JSON.parse(localStorage.getItem('obeliskDemoDailyScheduleV1')||'null');if(saved){a.value=saved.active;b.value=saved.idle;p.value=saved.startHour??0}}catch(e){}
+ function updateSchedule(){
+  const x=Number(a.value),y=Number(b.value),z=Number(p.value),valid=[a,b,p].every(el=>el.value!=='')&&[x,y,z].every(Number.isFinite)&&x>=0&&y>=0&&x+y<=24&&z>=0&&z<24;
+  o.textContent=valid?(24-x-y).toFixed(1):'Invalid';
+  status.textContent=valid?'Saved schedule and current cycle position. Applied to experimental search only.':'Active + unattended must be between 0 and 24 hours; cycle position must be at least 0 and below 24.';
+  status.style.color=valid?'var(--muted)':'var(--gold)';
+  if(valid)try{localStorage.setItem('obeliskDemoDailyScheduleV1',JSON.stringify({active:x,idle:y,startHour:z}))}catch(e){}
+ }
+ for(const el of [a,b,p])el.addEventListener('input',updateSchedule);
+ updateSchedule();
+}
+initDailySchedule();
+const layout=document.createElement('div');layout.id='layout';layout.className='layout';const left=document.createElement('div'),right=document.createElement('div');left.className='side';right.className='side';layout.append(left,right);
+const panesByName=Object.fromEntries([...document.querySelectorAll('[data-pane]')].map(n=>[n.dataset.pane,n]));
+$('mechanicStats').after(layout);
+for(const k of ['settings','plan','schedule','optimizer','production','acquisition','setup','combat'])left.append(panesByName[k]);
+for(const k of ['ranking','resources','sources'])right.append(panesByName[k]);
+$('planHours').oninput=()=>{$('horizon').value=$('planHours').value;update()};
+$('horizon').addEventListener('input',()=>{$('planHours').value=$('horizon').value});
+$('targetDamage').oninput=update;
+for(const [id,hours] of [['day',24],['week',168]])$(id).onclick=()=>{$('horizon').value=hours;$('planHours').value=hours;update()};
+renderNav();
+
+
+$('import').onclick=()=>{try{importStats($('raw').value)}catch(e){$('importStatus').textContent=e.message}};$('file').onchange=async e=>{try{let f=e.target.files[0];if(f){$('raw').value=await f.text();importStats($('raw').value)}}catch(err){$('importStatus').textContent=err.message}};$('reset').onclick=()=>resetDemo();
+$('custom').onclick=()=>{rows.push({id:'u'+(++seq),name:'Custom upgrade',group:'Custom '+seq,level:0,cap:'',mode:'measured',bonus:'',pool:'',currency:'Other',cost:'',eta:'',growth:'',enabled:true,note:'Measure damage before and after one level, keeping temporary buffs unchanged.'});renderRows();update()};
+$('upgrades').addEventListener('input',e=>{const el=e.target,r=rows.find(x=>x.id===el.dataset.id);if(!r||!el.dataset.key)return;const key=el.dataset.key;r[key]=el.type==='checkbox'?el.checked:el.value;if(key==='mode'||(r.mode==='base'&&key==='level'&&e.type==='change'))renderRows();update()});$('upgrades').addEventListener('click',e=>{if(e.target.dataset.del){rows=rows.filter(r=>r.id!==e.target.dataset.del);renderRows();update()}});$('auxFields').addEventListener('input',e=>{const k=e.target.dataset.aux;if(k){aux[k]=e.target.value;refreshPools();renderRows();update()}});$('resources').addEventListener('input',e=>{const k=e.target.dataset.res;if(k){const field=e.target.dataset.rkey;resources[k][field]=e.target.type==='checkbox'?e.target.checked:e.target.value;if(['activeRate','unattendedRate','offlineRate'].includes(field)&&resources[k].farming===undefined){resources[k].farming=true;const box=e.target.closest('.upgrade')?.querySelector('[data-rkey="farming"]');if(box)box.checked=true;}update()}});['horizon','sort','armor','armorType','hp','duration','buff'].forEach(k=>$(k).addEventListener('input',update));
+$('save').onclick=()=>{try{localStorage.setItem('obeliskDemoPlannerV1',JSON.stringify({modelRevision:2,state,rows,resources,seq,aux,horizon:$('horizon').value,targetDamage:$('targetDamage').value}));$('saveStatus').textContent='Saved in this browser.'}catch(e){$('saveStatus').textContent='Browser storage unavailable; keep this tab open.'}};seedDemo();$('horizon').value=48;$('targetDamage').value=1.35e12;try{const saved=JSON.parse(localStorage.getItem('obeliskDemoPlannerV1'));if(saved?.state?.stats?.pickaxe_damage&&Array.isArray(saved.rows)&&saved.resources){
+ state=saved.state;seed();aux={...aux,...saved.aux};resources={...resources,...saved.resources};refreshPools();
+ if(saved.modelRevision===2){rows=saved.rows;seq=Math.max(saved.seq||0,...rows.map(r=>Number(String(r.id).slice(1))||0))}
+ else{
+  const prior=saved.rows;for(const r of rows){const old=prior.find(x=>x.name===r.name&&x.group===r.group);if(old){r.enabled=old.enabled!==false;if(!r.costModel&&old.currency===r.currency){r.cost=old.cost??'';r.eta=old.eta??'';r.growth=old.growth??''}}}
+  for(const old of prior.filter(x=>String(x.group).startsWith('Custom'))){rows.push({...old,id:'u'+(++seq)})}
+  $('saveStatus').textContent='Updated built-in formulas to the audited model. Check saved manual costs and save settings.';
+ }
+ $('horizon').value=saved.horizon??24;$('targetDamage').value=saved.targetDamage??'';
+}}catch(e){}
+$('planHours').value=$('horizon').value;render();
+</script><script type="module">
+import {beamSearch,validateSchedule,timeToAfford} from './optimizer-core.js';
+import {comparePlans} from './planner-search.js';
+import {recipes,projectFloor} from './production-model.js';
+document.getElementById('runEngineTest').onclick=()=>{
+ const out=document.getElementById('engineTestResult');
+ try {
+  const ids=['activeDaily','idleDaily','schedulePhase'];
+  if(ids.some(id=>document.getElementById(id).value===''))throw Error('Complete all schedule inputs');
+  const schedule=validateSchedule({active:Number(document.getElementById('activeDaily').value),unattended:Number(document.getElementById('idleDaily').value),startHour:Number(document.getElementById('schedulePhase').value)});
+  const initial={elapsedHours:0,resources:{ore:0},rates:{active:{ore:3},unattended:{ore:2},offline:{ore:1}},level:0};
+  const actions=[{id:'synthetic-upgrade',costs:{ore:5},available:s=>s.level<3,apply:s=>({...s,level:s.level+1})}];
+  const r=beamSearch({initial,actions,schedule,goal:s=>s.level===3,score:s=>-s.level,depth:5});
+  out.textContent='Synthetic scenario only. First wait: '+timeToAfford(initial,{ore:5},schedule).toFixed(3)+' hours. Goal reached: '+Boolean(r.best)+'. Explored: '+r.explored+'. Total hours: '+(r.best?r.best.state.elapsedHours.toFixed(3):'N/A')+'. No game recommendation calculated.';
+ }catch(e){out.textContent='Engine error: '+e.message;}
+};
+
+// The classic script exposes the current browser-local account and settings to
+// this module through its global lexical bindings. Never write into those inputs.
+const searchOut=document.getElementById('accountSearchResult');
+let hasSearchResult=false;
+function markSearchStale(){
+ if(hasSearchResult){searchOut.textContent='Inputs changed. Run Optimize my account again.';hasSearchResult=false;}
+}
+document.addEventListener('input',markSearchStale);
+document.addEventListener('change',markSearchStale);
+document.addEventListener('click',e=>{if(e.target.closest('#import,#reset,#custom,[data-del]'))markSearchStale();});
+document.getElementById('openSearchResources').onclick=()=>goTab('resources');
+const addLine=(parent,tag,text)=>{const node=document.createElement(tag);node.textContent=text;parent.append(node);return node;};
+function showSearchPlan(parent,label,p){
+ addLine(parent,'h3',label);
+ if(!p){addLine(parent,'p','Target not found within this search budget.');return;}
+ addLine(parent,'p',(p.reached?'Target reached in ':'Target not reached; simulated ')+fmt(p.elapsedHours)+' hours · damage '+fmt(p.damage));
+ if(!p.steps.length)return;
+ const wrap=document.createElement('div');wrap.className='tablewrap';parent.append(wrap);
+ const table=document.createElement('table');wrap.append(table);
+ const head=table.createTHead().insertRow();
+ for(const name of ['Upgrade / section','Cost','Elapsed','Damage'])addLine(head,'th',name);
+ const body=table.createTBody();
+ for(const s of p.steps){
+  const tr=body.insertRow();
+  const cell=addLine(tr,'td',''),button=addLine(cell,'button',s.name+' → '+s.level);
+  button.type='button';const row=rows.find(r=>r.name===s.name);
+  const tab=Object.keys(tabGroups).find(k=>tabGroups[k]===row?.group)||'settings';
+  addLine(cell,'small',tabsData.find(t=>t[0]===tab)?.[1]||'Settings');
+  button.onclick=()=>openAcquisition(s,tab);
+  for(const value of [Object.entries(s.costs).map(([k,v])=>fmt(v)+' '+k).join(' + '),fmt(s.elapsedHours)+' h',fmt(s.damage)])addLine(tr,'td',value);
+ }
+}
+document.getElementById('runAccountSearch').onclick=()=>{
+ searchOut.textContent='';hasSearchResult=true;
+ try{
+  const schedule=validateSchedule({active:num($('activeDaily').value),unattended:num($('idleDaily').value),startHour:num($('schedulePhase').value)});
+  const target=num($('targetDamage').value),horizon=num($('horizon').value);
+  if(!finite(state.stats.pickaxe_damage)||state.stats.pickaxe_damage<=0)throw Error('Import an account export first.');
+  if(!finite(target)||target<=0)throw Error('Enter a positive target damage in Forecast.');
+  if(target<=state.stats.pickaxe_damage){addLine(searchOut,'p','Target already reached. No purchases required.');return;}
+  if(!finite(horizon)||horizon<0)throw Error('Enter a valid planning horizon.');
+  if(schedule.active===0)throw Error('No active playtime is scheduled, so manual purchases are unavailable.');
+  const result=comparePlans({account:state,rows:rows.map(r=>({...r,unlock:unlockState(r)})),resources,schedule,target,horizon,depth:num($('searchDepth').value),beamWidth:num($('searchWidth').value),allowCandidate:$('acceptSearchModel').checked});
+  addLine(searchOut,'p',result.eligible.length+' eligible upgrade types · '+result.excluded.length+' excluded for missing or unsupported inputs · '+result.explored+' feasible search transitions.');
+  if(result.excluded.length){
+   const d=document.createElement('details');searchOut.append(d);addLine(d,'summary','Excluded upgrades and reasons');const list=document.createElement('ul');d.append(list);
+   for(const row of result.excluded)addLine(list,'li',row.name+': '+row.reason);
+  }
+  if(!result.initial){addLine(searchOut,'p','No usable upgrade candidates. Complete the missing inputs in Resources or upgrade setup.');return;}
+  showSearchPlan(searchOut,'Multi-step search',result.beam);
+  showSearchPlan(searchOut,'Greedy baseline (same inputs)',result.greedy);
+  if(result.beam&&result.greedy?.reached){
+   const delta=result.greedy.elapsedHours-result.beam.elapsedHours;
+   addLine(searchOut,'p',delta>0?'Multi-step saves '+fmt(delta)+' hours in this scenario.':delta<0?'Greedy was faster by '+fmt(-delta)+' hours; the bounded beam is not guaranteed optimal.':'Both strategies reached the target at the same modeled time.');
+  }
+  addLine(searchOut,'small','Scenario estimates only. Unselected income sources are zero only within this scenario. Selected farming and Void Drone rates must be net, additive and simultaneously achievable; no automatic Void Drone formula. No production-upgrade feedback, inventory caps, changing farming routes or prestige. Excluded upgrades may change the best path. No proof of optimality or current-version price validation.');
+ }catch(e){addLine(searchOut,'p',e.message);}
+};
+
+const prodOut=$('prodOutput'),prodOre=$('prodOre'),prodProfiles=$('prodProfiles');
+for(const ore of Object.keys(recipes)){const o=document.createElement('option');o.value=ore;o.textContent=ore;prodOre.append(o);}
+function setRecipe(){const r=recipes[prodOre.value];$('prodBase').value=r.base;$('prodSource').textContent='Wiki base recipe and natural floor range: '+r.floors+'. Confirm unlocked floors and actual recipe in your game.';prodOut.textContent='';}
+prodOre.onchange=setRecipe;setRecipe();
+for(const id of ['A','B']){
+ const card=document.createElement('div');card.className='upgrade';prodProfiles.append(card);
+ addLine(card,'h3','Scenario '+id);
+ const floor=document.createElement('input');floor.type='number';floor.min='1';floor.step='1';floor.id='floor'+id;floor.placeholder='Unlocked floor number';card.append(floor);
+ for(const mode of ['active','unattended','offline']){
+  const d=document.createElement('details');if(mode==='active')d.open=true;card.append(d);addLine(d,'summary',mode==='unattended'?'Unattended online':mode);
+  for(const [key,label] of [['clears','Clears per real minute'],['orePerClear','Target ore per clear'],['voidOre','Extra Void ore/hour'],['directBars','Direct Transmuter bars/hour']]){
+   const field=document.createElement('div');field.className='field';d.append(field);
+   const l=addLine(field,'label',label),input=document.createElement('input');input.type='number';input.min='0';input.step='any';input.id=id+'_'+mode+'_'+key;l.htmlFor=input.id;input.placeholder='Unknown';if(key==='voidOre'||key==='directBars')input.value='0';field.append(input);
+  }
+ }
+}
+function openAcquisition(s,tab){
+ const out=$('acquisitionDetail');out.textContent='';addLine(out,'h3',s.name+' → '+s.level);
+ addLine(out,'p','Modeled purchase at '+fmt(s.elapsedHours)+' elapsed hours. Costs are from the selected future search step; current stock and preceding purchases can differ.');
+ for(const [k,v] of Object.entries(s.costs)){
+  const line=addLine(out,'p',fmt(v)+' '+k+' required');
+  const ore=k.replace(/ bars$/,'');
+  if(recipes[ore]&&k.endsWith(' bars')){
+   const b=addLine(line,'button','Compare farming floors');b.type='button';b.onclick=()=>{prodOre.value=ore;setRecipe();$('prodGoal').value=v;goTab('mining');};
+  }else{const b=addLine(line,'button','Resource inputs');b.type='button';b.onclick=()=>goTab('resources');}
+ }
+ addLine(out,'small','Material calculators use current account inputs, not simulated future inventories. Other acquisition methods are not yet modeled.');
+ goTab(tab);
+}
+$('prodSettings').onclick=()=>goTab('resources');
+document.addEventListener('input',e=>{if(!e.target.closest('#prodOutput'))prodOut.textContent='';});
+$('prodRun').onclick=()=>{
+ prodOut.textContent='';
+ try{
+  const schedule=validateSchedule({active:num($('activeDaily').value),unattended:num($('idleDaily').value),startHour:num($('schedulePhase').value)});
+  const currency=prodOre.value+' bars',stock=num(resources[currency]?.balance),horizon=num($('horizon').value),goal=num($('prodGoal').value);
+  const results=[];
+  for(const id of ['A','B']){
+   if($('floor'+id).value==='')continue;
+   const floor=num($('floor'+id).value);if(!Number.isInteger(floor)||floor<=0)throw Error('Enter positive integer floor number');
+   const profile=Object.fromEntries(['active','unattended','offline'].map(mode=>[mode,Object.fromEntries(['clears','orePerClear','voidOre','directBars'].map(key=>[key,num($(id+'_'+mode+'_'+key).value)]))]));
+   try{results.push({id,floor,...projectFloor({stats:state.stats,baseCost:num($('prodBase').value),card:num($('prodCard').value),profile,schedule,horizon,stock,goal,allowCandidate:$('prodAccept').checked})});}catch(e){addLine(prodOut,'p','Scenario '+id+': '+e.message);}
+  }
+  if(!results.length){addLine(prodOut,'p','No complete scenario. Enter a floor and all production inputs for scheduled modes.');return;}
+  results.sort((a,b)=>a.eta===b.eta?b.expectedBars-a.expectedBars:a.eta-b.eta);
+  addLine(prodOut,'h3','Expected output');
+  addLine(prodOut,'p',fmt(results[0].craft.cost)+' ore per paid craft · '+fmt(results[0].craft.barsPerOre)+' expected bars per ore.');
+  for(const r of results){
+   const box=document.createElement('div');box.className='priority';prodOut.append(box);
+   addLine(box,'h3','Scenario '+r.id+' · Floor '+r.floor);
+   addLine(box,'p',finite(r.eta)?'Target available for active purchase in '+fmt(r.eta)+' h':'Target unreachable with these rates/schedule');
+   addLine(box,'p',fmt(r.expectedBars)+' expected bar equivalents gained in '+fmt(horizon)+' h (including ore awaiting crafting).');
+   for(const mode of ['active','unattended','offline'])addLine(box,'small',mode+': '+fmt(r.oreRates[mode])+' ore/h · '+fmt(r.barRates[mode])+' bar equivalents/h');
+   const b=addLine(box,'button','Use these rates for '+currency);b.type='button';b.onclick=()=>{
+    if(!confirm('Replace experimental farming rates for '+currency+'? Void and direct bars are included in this total; separate Void income will be switched off for this currency. Other farming selections will not be changed.'))return;
+    const x=resources[currency];x.farming=true;x.voidIncome=false;
+    for(const mode of ['active','unattended','offline'])x[mode+'Rate']=r.barRates[mode];
+    renderResources();update();markSearchStale();prodOut.textContent='Rates applied. Save settings in Resources, then rerun Plan. Ensure other selected rates are simultaneously achievable.';
+   };
+  }
+  if(results.length>1)addLine(prodOut,'p','Best of entered scenarios: '+(finite(results[0].eta)?'floor '+results[0].floor:'neither reaches target')+'. No automatic floor search or switching yet.');
+ }catch(e){addLine(prodOut,'p',e.message);}
+};
+
+$('demoReset').onclick=resetDemo;
+$('demoGoPlan').onclick=()=>goTab('plan');
+$('demoGoMining').onclick=()=>{goTab('mining');$('prodRun').click();};
+$('demoGoResources').onclick=()=>goTab('resources');
+$('prodOre').value='Runite';setRecipe();$('prodCard').value=1;$('prodGoal').value=5000;
+for(const [id,floor,values] of [['A',8,[[8,15,0,0],[4,12,0,0],[0,0,0,0]]],['B',9,[[5,35,0,0],[3,20,0,0],[0,0,0,0]]]]){
+ $('floor'+id).value=floor;
+ for(const [i,m] of ['active','unattended','offline'].entries())for(const [j,k] of ['clears','orePerClear','voidOre','directBars'].entries())$(id+'_'+m+'_'+k).value=values[i][j];
+}
+let demoTimer;
+function queueDemo(){
+ if(!$('demoAuto').checked)return;
+ clearTimeout(demoTimer);
+ demoTimer=setTimeout(()=>$('runAccountSearch').click(),300);
+}
+document.addEventListener('input',e=>{if(!e.target.closest('[data-pane="production"]')&&e.target.id!=='demoAuto')queueDemo();});
+document.addEventListener('change',e=>{if(!e.target.closest('[data-pane="production"]')&&e.target.id!=='demoAuto')queueDemo();});
+document.addEventListener('click',e=>{if(e.target.closest('#day,#week,#custom,[data-del]'))queueDemo();});
+$('demoAuto').onchange=()=>{if($('demoAuto').checked)queueDemo();else clearTimeout(demoTimer);};
+$('runAccountSearch').click();
+$('prodRun').click();
+</script></body></html>
