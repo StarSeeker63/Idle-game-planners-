@@ -14,12 +14,12 @@ const check=(v,name)=>{if(typeof v!=='number'||!Number.isFinite(v)||v<0)throw Er
 const prob=(s,k)=>Math.min(1,check(s[k],k)/100);
 const ev=(p,m)=>1+p*(m-1);
 function modifiers(f,world3,world4){
- let speed=f>=103?world4:f>=73?world3:1, gold=100,rainbow=1,goldOre=1,prism=0,portal=100;
+ let speed=f>=103?world4:f>=73?world3:1, gold=100,rainbow=1,goldOre=1,prism=0,portal=1;
  for(const [a,b,v] of [[71,72,.75],[89,90,.75],[91,92,.75],[97,98,.75],[119,120,.7],[121,124,.6]])if(within(f,a,b))speed*=v;
  for(const [a,b,v] of [[69,72,50],[75,78,50],[81,84,45],[87,90,40],[91,94,45],[99,102,40],[105,108,40],[111,114,35],[117,120,30],[127,130,30]])if(within(f,a,b))gold=v;
  for(const [a,b,v] of [[65,66,.5],[85,86,.3],[101,102,.4],[109,110,.4]])if(within(f,a,b))rainbow=v;
  if(within(f,115,116))goldOre=.5;if(within(f,123,126))prism=-15;
- if(within(f,103,106)||within(f,129,132))portal=40;
+ if(within(f,103,106)||within(f,129,132))portal=.4;
  return {speed,gold,rainbow,goldOre,prism,portal};
 }
 // World factors supplied or inferred only from source candidate. A capped
@@ -31,27 +31,30 @@ function normalize(stats,opts){
  if(f>=103||opts.highestFloor>102){if(!(w4>0&&w4<=1))throw Error('World 4 speed factor required');}
  const mod=modifiers(f,w3,w4??1);
  if(mod.gold<100&&stats.golden_floor_chance>=mod.gold&&opts.uncappedGoldenChance===undefined)throw Error('Exported floor caps Golden Floor chance; enter uncapped chance or export from an uncapped floor');
- if(mod.portal<100&&stats.void_portal_chance>=mod.portal&&opts.voidMode&&opts.uncappedPortalChance===undefined)throw Error('Exported floor caps Void chance; export from uncapped floor');
+ // Floors AP uses a multiplicative portal chance modifier, not a cap.
  return {...stats,game_speed_multi:check(stats.game_speed_multi,'game speed')/mod.speed,
   golden_floor_chance:opts.uncappedGoldenChance??stats.golden_floor_chance,
   rainbow_floor_multi:check(stats.rainbow_floor_multi,'rainbow floor multiplier')/mod.rainbow,
   golden_ore_multi:check(stats.golden_ore_multi,'golden ore multiplier')/mod.goldOre,
   prismatic_floor_chance:check(stats.prismatic_floor_chance,'prismatic floor chance')-mod.prism,
-  void_portal_chance:opts.uncappedPortalChance??stats.void_portal_chance,
+  void_portal_chance:opts.uncappedPortalChance??(typeof stats.void_portal_chance==='number'?stats.void_portal_chance/mod.portal:undefined),
   golden_floor_multi:opts.goldenFloorMultiplier??stats.golden_floor_multi};
 }
 function floorStats(base,f,opts){
  const m=modifiers(f,opts.world3Factor??.7,opts.world4Factor??1);
  return {...base,game_speed_multi:base.game_speed_multi*m.speed,golden_floor_chance:Math.min(base.golden_floor_chance,m.gold),
  rainbow_floor_multi:base.rainbow_floor_multi*m.rainbow,golden_ore_multi:base.golden_ore_multi*m.goldOre,
- prismatic_floor_chance:Math.max(0,base.prismatic_floor_chance+m.prism),void_portal_chance:Math.min(base.void_portal_chance,m.portal)};
+ prismatic_floor_chance:Math.max(0,base.prismatic_floor_chance+m.prism),void_portal_chance:base.void_portal_chance*m.portal};
 }
 export function portalShares(ores,s,enabled){
  const out={};const add=(id,v)=>out[id]=(out[id]??0)+v;
  if(!enabled){for(const o of ores)add(o.id,o.share);return out;}
- const p=prob(s,'void_portal_chance'),nested=ev(prob(s,'golden_void_portal_chance'),check(s.golden_void_portal_multi,'golden portal multiplier'))*
- ev(prob(s,'rainbow_void_portal_chance'),check(s.rainbow_void_portal_multi,'rainbow portal multiplier'))*
- ev(prob(s,'galactic_void_portal_chance'),check(s.galactic_void_portal_multi,'galactic portal multiplier'));
+ const p=prob(s,'void_portal_chance');
+ // C05 Floors K:M and named EMBIN: rare tier rolls nested inside
+ // the preceding tier, not independent unconditional multipliers.
+ const nested=ev(prob(s,'golden_void_portal_chance'),check(s.golden_void_portal_multi,'golden portal multiplier')*
+ ev(prob(s,'rainbow_void_portal_chance'),check(s.rainbow_void_portal_multi,'rainbow portal multiplier')*
+ ev(prob(s,'galactic_void_portal_chance'),check(s.galactic_void_portal_multi,'galactic portal multiplier'))));
  const multi=check(s.void_portal_base_multi,'portal base')*check(s.void_portal_multi,'portal multiplier')*nested;
  for(const o of ores){add(o.id,o.share*(1-p));for(let i=1;i<=o.id;i++)add(i,o.share*p*multi/o.id);}
  return out;
@@ -74,7 +77,7 @@ export function buildFloorScenarios(stats,opts){
    const oreCard=card?.ore??(opts.ignoreUnknownCards?1:undefined),barCard=card?.bar??(opts.ignoreUnknownCards?1:undefined);
    const rate=total*share*check(oreCard,ore.name+' ore card multiplier');
    oreRates[ore.name]=rate;
-   barRates[ore.name+' bars']=rate*craftYield(s,ore.baseCost,barCard,{allowCandidate:true}).barsPerOre;
+   barRates[ore.name+' bars']=rate*craftYield(s,ore.baseCost,barCard,{allowCandidate:true,rounding:opts.rounding??'floor'}).barsPerOre;
   }
   const rates=Object.fromEntries(modes.map(m=>[m,Object.fromEntries(Object.entries(barRates).map(([k,v])=>[k,v*(m==='offline'?(opts.offlineFactor??.92):1)]))]));
   out.push({id:'floor-'+f.floor,floor:f.floor,world:f.world,oreRates,barRates,rates,efficiency,voidEnabled:enabled});
