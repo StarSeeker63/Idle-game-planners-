@@ -1,0 +1,18 @@
+import assert from 'node:assert/strict';
+import {quoteNormalizedPrice} from './upgrade-registry.js';
+const record={status:'normalized-price-only',title:'Synthetic',revision:'30599',line:1,kind:'exponential',cap:5,offset:0,scaling:1.3,rounding:'floor',maxCost:null,costs:[{sourceCurrency:'Topaz Bar',base:60,overrideLevel:{2:80}},{sourceCurrency:'Obsidian Bar',base:50,overrideLevel:{2:70}}],overrideScaling:{3:2},overrideCostType:{}};
+const currencyMap={'Topaz Bar':'Topaz.bar','Obsidian Bar':'Obsidian.bar'};
+assert.deepEqual(quoteNormalizedPrice(record,1,{currencyMap}).costs,{'Topaz.bar':60,'Obsidian.bar':50});
+assert.deepEqual(quoteNormalizedPrice(record,3,{currencyMap}).costs,{'Topaz.bar':160,'Obsidian.bar':140});
+assert.throws(()=>quoteNormalizedPrice(record,6,{currencyMap}));
+assert.throws(()=>quoteNormalizedPrice(record,1,{}));
+assert.throws(()=>quoteNormalizedPrice(record,1,{currencyMap,discounts:{'Topaz.bar':.9}}));
+assert.deepEqual(quoteNormalizedPrice(record,1,{currencyMap,discounts:{'Topaz.bar':.9,'Obsidian.bar':.8},discountOrder:'raw-then-round'}).costs,{'Topaz.bar':54,'Obsidian.bar':40});
+const dynamic={...record,cap:{operator:'explicitWorkshopCapBonus',base:2}};
+assert.throws(()=>quoteNormalizedPrice(dynamic,1,{currencyMap}));
+assert.deepEqual(quoteNormalizedPrice(dynamic,3,{currencyMap,workshopCapBonus:1}).costs,{'Topaz.bar':160,'Obsidian.bar':140});
+const switched={...record,costs:[record.costs[0]],overrideCostType:{2:'Obsidian Bar'}};
+assert.deepEqual(quoteNormalizedPrice(switched,2,{currencyMap}).costs,{'Obsidian.bar':80});
+assert.deepEqual(quoteNormalizedPrice(switched,3,{currencyMap}).costs,{'Topaz.bar':160});
+assert.throws(()=>quoteNormalizedPrice({...record,status:'unsupported'},1,{currencyMap}));
+console.log('P5 normalized multi-currency price references passed');

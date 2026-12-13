@@ -17,6 +17,8 @@ jobs:
         with:
           node-version: '22'
       - run: npm test
+      - name: Test safe cost normalization
+        run: python3 tools/test_normalize_costs.py
       - name: Run synthetic account CLI smoke test
         run: |
           node tools/plan-account.mjs --demo > /tmp/obelisk-demo.json
