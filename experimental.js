@@ -1,0 +1,120 @@
+import {prototypeFixture} from './prototype-fixture.js';
+import {importAccount} from './account-import.js';
+import {economyCatalog} from './economy-ledger.js';
+const $=id=>document.getElementById(id);
+const el=(tag,text)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=String(text);return n};
+let raw=null,account=null,worker=null,request=0,advancedConfig=null,simpleScope=[],simpleFloors=[];
+const num=(id,{integer=false,min=0,max=Infinity,optional=false}={})=>{const s=$(id).value;if(s===''){if(optional)return null;throw Error('Required: '+id)}const x=Number(s);if(!Number.isFinite(x)||x<min||x>max||(integer&&!Number.isSafeInteger(x)))throw Error('Invalid '+id);return x};
+const bool=id=>{const v=$(id).value;if(!['yes','no'].includes(v))throw Error('Required: '+id);return v==='yes'};
+const fmt=x=>x===null||x===undefined?'Not reached':Number.isFinite(x)?Number(x.toPrecision(6)).toLocaleString('en-US',{maximumSignificantDigits:6}):String(x);
+const set=(id,value)=>{$(id).value=value===null||value===undefined?'':String(value)};
+const stateText=t=>{$('status').textContent=t};
+function metrics(node,items){node.replaceChildren();for(const [label,value] of items){const m=el('div');m.className='metric';m.append(el('small',label),el('strong',value));node.append(m)}}
+function invalidate(){if(worker){worker.terminate();worker=null;request++}$('run').disabled=false;$('cancel').disabled=true;$('result').hidden=true}
+function resetSimple(){simpleScope=[];simpleFloors=[];$('simpleInputs').hidden=true;$('walletInputs').replaceChildren();$('rateInputs').replaceChildren()}
+function renderAccount(data){
+ invalidate();resetSimple();advancedConfig=null;set('config','');$('configStatus').textContent='';
+ account=importAccount(data);raw=account.raw;
+ $('accountStatus').textContent='Loaded '+(account.version??'unknown version')+' · '+account.versionStatus;
+ $('coverage').hidden=false;const s=account.summary;
+ metrics($('coverageMetrics'),[['Stat fields',s.fields],['Interpreted fields',s.interpretedFields],['Array slots',s.arraySlots],['Mapped array slots',s.mappedArraySlots]]);
+ $('coverageDetail').textContent=JSON.stringify({issues:account.issues,conflicts:s.conflicts,unresolvedFields:account.coverage.filter(x=>x.status==='unresolved').map(x=>x.key),unresolvedArraySlots:s.unresolvedArraySlots},null,2);
+ set('highest','');set('floor',account.progression.currentFloor);set('floors','');set('target',account.upgrades['workshop.w1.pickaxe'].level===null?'':account.upgrades['workshop.w1.pickaxe'].level+1);
+ for(const id of ['active','unattended','startHour','founder','transmuter','offlineUsed','workshopUnlocked','priceVariant','craftRounding','craftSeconds','switchSeconds','buySeconds'])set(id,'');
+ $('candidate').checked=false;set('goalKind','workshop');updateGoal();updateSchedule();
+ stateText('Account loaded. Configure only the relevant scope, or load an advanced config.');
+}
+function updateGoal(){$('resourceField').hidden=$('goalKind').value!=='resource'}
+function updateSchedule(){const a=Number($('active').value),u=Number($('unattended').value);$('offlineText').textContent=$('active').value!==''&&$('unattended').value!==''&&a+u<=24?'Offline hours/day: '+fmt(24-a-u):'Specify a valid schedule totaling at most 24 online hours.'}
+for(const r of economyCatalog.resources){const o=el('option',r.id);o.value=r.id;$('goalResource').append(o)}
+$('goalKind').onchange=()=>{updateGoal();resetSimple();advancedConfig=null;invalidate()};
+for(const id of ['active','unattended'])$(id).oninput=updateSchedule;
+function floorList(){
+ const highest=num('highest',{integer:true,min:1,max:132}),start=num('floor',{integer:true,min:1,max:highest});
+ const fs=$('floors').value.split(',').map(x=>x.trim()).filter(Boolean).map(Number);
+ if(!fs.length||new Set(fs).size!==fs.length||fs.some(f=>!Number.isSafeInteger(f)||f<1||f>highest)||!fs.includes(start))throw Error('Supply unique accessible floors including the starting floor');
+ return fs;
+}
+function goal(){const kind=$('goalKind').value;return {kind,target:num('target',{integer:['workshop','contracts','obelisk'].includes(kind),min:kind==='obelisk'?1:0}),...(kind==='resource'?{resource:$('goalResource').value}:{})}}
+function makeNumber(label,id,value){
+ const field=el('label',label);field.className='field';const i=el('input');i.id=id;i.type='number';i.min='0';i.step='any';if(value!==null&&value!==undefined)i.value=String(value);field.append(i);return field;
+}
+function prepareInputs(prefill=null){
+ if(!account)throw Error('Load an account first');
+ advancedConfig=null;invalidate();
+ const fs=floorList(),g=goal();
+ if(['obelisk','contracts'].includes(g.kind))throw Error('This goal requires advanced config');
+ const keys=new Set();
+ for(const floor of fs){const f=economyCatalog.floors.find(x=>x.id===floor);for(const k of Object.keys(f.shares))keys.add(k)}
+ if(g.kind==='workshop'||g.kind==='damage'||$('workshopUnlocked').value==='yes')for(const n of ['Topaz','Obsidian','Demonite']){keys.add(n+'.ore');keys.add(n+'.bar')}
+ if(g.kind==='resource'){keys.add(g.resource);if(g.resource.endsWith('.bar'))keys.add(g.resource.replace(/\.bar$/,'.ore'));else if(!g.resource.endsWith('.ore'))throw Error('Currency goal requires advanced config')}
+ simpleScope=[...keys].sort();simpleFloors=fs;
+ $('walletInputs').replaceChildren();
+ for(const k of simpleScope)$('walletInputs').append(makeNumber(k+' balance','wallet:'+k,prefill?.accountOptions?.balances?.[k]??account.wallet[k]));
+ for(const r of economyCatalog.recipes.filter(r=>keys.has(r.bar)&&keys.has(r.ore)))$('walletInputs').append(makeNumber(r.bar+' card multiplier','card:'+r.bar,prefill?.scenario?.barCards?.[r.bar]));
+ $('rateInputs').replaceChildren();
+ for(const f of fs){
+  const d=el('div');d.className='rateRow';d.append(el('h3','Floor '+f));
+  const controls=el('div');controls.className='inputGrid';const row=prefill?.scenario?.profiles?.[f]?.[0];
+  const label=el('label','Evidence');label.className='field';const sel=el('select');sel.id='status:'+f;
+  for(const [v,t] of [['provisional','Provisional bounded range'],['measured','Measured at current damage'],['synthetic','Fictional (demo only)']]){const o=el('option',t);o.value=v;sel.append(o)}sel.value=row?.status??'provisional';label.append(sel);controls.append(label);
+  controls.append(makeNumber('Maximum valid damage (provisional)','max:'+f,row?.maxDamage));
+  for(const m of ['active','unattended','offline'])controls.append(makeNumber(m+' ore / game-hour','rate:'+f+':'+m,row?.[m]?.orePerGameHour));
+  d.append(controls);$('rateInputs').append(d);
+ }
+ $('simpleInputs').hidden=false;
+}
+function simpleConfig(){
+ if(!account||!raw)throw Error('Load an account first');
+ const fs=floorList(),g=goal();if(!simpleScope.length||JSON.stringify(fs)!==JSON.stringify(simpleFloors))throw Error('Prepare relevant inputs after changing floors or goal');
+ const active=num('active',{max:24}),unattended=num('unattended',{max:24}),startHour=num('startHour',{max:23.999999999});
+ if(active+unattended>24)throw Error('Online hours exceed 24');
+ if(bool('transmuter'))throw Error('Transmuter needs advanced configuration');
+ const profiles={},balances={},barCards={};
+ for(const k of simpleScope){balances[k]=num('wallet:'+k);if($('card:'+k))barCards[k]=num('card:'+k,{min:Number.MIN_VALUE})}
+ const damage=account.progression.damage;if(!(damage>0))throw Error('Missing positive pickaxe damage');
+ for(const f of fs){
+  const status=$('status:'+f).value;if(status==='synthetic'&&account.version!=='synthetic')throw Error('Synthetic profiles are for fictional accounts only');
+  const row={minDamage:0,status};
+  if(status==='provisional')row.maxDamage=num('max:'+f,{min:damage});
+  if(status==='measured')row.measuredDamage=damage;
+  for(const [m,h] of [['active',active],['unattended',unattended],['offline',24-active-unattended]])if(h>0)row[m]={orePerGameHour:num('rate:'+f+':'+m)};
+  profiles[f]=[row];
+ }
+ const priceVariant=$('priceVariant').value,craftRounding=$('craftRounding').value;if(!priceVariant||!craftRounding)throw Error('Choose explicit rounding variants');
+ const initialOfflineGameHours=startHour>=active+unattended?num('offlineUsed'):0;
+ return {accountOptions:{highestFloor:num('highest',{min:1,max:132,integer:true}),balances},scenario:{allowCandidate:$('candidate').checked,resourceScope:simpleScope,schedule:{active,unattended,startHour},initialOfflineGameHours,founder:bool('founder'),transmuterEnabled:false,mineWhileCrafting:false,secondsPerPaidCraft:num('craftSeconds'),floorSwitchSeconds:num('switchSeconds'),purchaseSeconds:num('buySeconds'),workshopUnlocked:bool('workshopUnlocked'),priceVariant,craftRounding,accessibleFloors:fs,floor:num('floor',{integer:true,min:1,max:132}),barCards,equalExpectedOreYield:true,profiles},goal:g};
+}
+function applyDemo(){
+ const f=prototypeFixture();renderAccount(f.exportData);
+ set('highest',f.accountOptions.highestFloor);set('floor',f.exportData.stats.current_floor);set('floors',f.scenario.accessibleFloors.join(','));
+ set('goalKind',f.goal.kind);set('target',f.goal.target);set('active',24);set('unattended',0);set('startHour',0);set('founder','no');set('transmuter','no');set('offlineUsed',0);set('workshopUnlocked','yes');set('priceVariant','wiki-floor');set('craftRounding','floor');set('craftSeconds',0);set('switchSeconds',0);set('buySeconds',0);$('candidate').checked=true;
+ prepareInputs(f);updateSchedule();stateText('Fictional example ready. All production rates and action timing are synthetic.');
+}
+$('demo').onclick=()=>{try{applyDemo()}catch(e){stateText(e.message)}};
+$('clear').onclick=()=>{invalidate();raw=null;account=null;advancedConfig=null;resetSimple();$('coverage').hidden=true;$('accountStatus').textContent='No account loaded.';set('config','');$('configStatus').textContent='';$('exportFile').value='';$('configFile').value='';for(const id of ['highest','floor','floors','target','active','unattended','startHour','founder','transmuter','offlineUsed','workshopUnlocked','priceVariant','craftRounding','craftSeconds','switchSeconds','buySeconds'])set(id,'');$('candidate').checked=false;updateSchedule();stateText('Account cleared.')};
+$('exportFile').onchange=async()=>{try{const file=$('exportFile').files[0];if(file){if(file.size>10_000_000)throw Error('Export exceeds 10 MB');renderAccount(JSON.parse(await file.text()))}}catch(e){stateText('Import failed: '+e.message)}};
+$('configFile').onchange=async()=>{try{const file=$('configFile').files[0];if(file){if(file.size>10_000_000)throw Error('Config exceeds 10 MB');set('config',await file.text());$('configStatus').textContent='Review and use configuration.'}}catch(e){stateText(e.message)}};
+$('useConfig').onclick=()=>{try{const c=JSON.parse($('config').value);if(!c.accountOptions||!c.scenario||!c.goal)throw Error('Config must contain accountOptions, scenario and goal');invalidate();advancedConfig=c;$('configStatus').textContent='Advanced config selected; it overrides simple setup. Search budget below still applies.';stateText('Advanced configuration ready.')}catch(e){stateText(e.message)}};
+$('build').onclick=()=>{try{prepareInputs();stateText('Enter only the balances, rates and card multipliers in this scope.')}catch(e){stateText(e.message)}};
+$('cancel').onclick=()=>{invalidate();stateText('Search cancelled.')};
+function renderResult(r){
+ $('result').hidden=false;const best=r.best,search=r.search;
+ metrics($('resultMetrics'),[['Status',r.status],['Best real hours',fmt(best?.elapsedHours)],['Greedy real hours',fmt(search?.greedy?.elapsedHours)],['Final damage',fmt(best?.finalDamage)]]);
+ $('resultEvidence').textContent=best?'Candidate model: '+(r.evidence?.limitations??[]).join('; '):[...(r.readiness?.missing??[]),...(r.readiness?.warnings??[])].join('; ')||'No supported goal-reaching path found within this search.';
+ const tbody=$('steps').querySelector('tbody');tbody.replaceChildren();for(const s of best?.steps??[]){const tr=el('tr');
+  for(const v of [s.command.type+(s.command.id?' '+s.command.id:s.command.recipe?' '+s.command.recipe:'')+' — '+(s.reason??''),fmt(s.durationHours)+' h',String(s.floorBefore)+' → '+String(s.floorAfter),Object.entries(s.changes).map(([k,v])=>(v>0?'+':'')+fmt(v)+' '+k).join('; ')||'—',fmt(s.pickaxeDamageBefore)+' → '+fmt(s.pickaxeDamageAfter)])tr.append(el('td',v));tbody.append(tr)}
+ $('diagnostics').textContent=JSON.stringify({readiness:r.readiness,search:search?{status:search.status,greedy:search.greedy&&{reached:search.greedy.reached,attempted:search.greedy.attempted},beam:search.beam&&{reached:search.beam.reached,attempted:search.beam.attempted,budgetLimited:search.beam.budgetLimited,blocked:search.beam.blocked,rejected:search.beam.rejected}}:null,evidence:r.evidence},null,2);
+ stateText(best?'Plan found and replayed. No global optimum or game-validated timing claimed.':'Plan not reached: review missing inputs and diagnostics.');
+}
+$('run').onclick=()=>{
+ try{
+  if(!raw)throw Error('Load an account first');
+  const c=advancedConfig??simpleConfig(),search={...(c.search??{}),depth:num('depth',{min:1,max:200,integer:true}),beamWidth:num('width',{min:1,max:300,integer:true}),horizonHours:num('horizon'),maxTransitions:num('budget',{min:1,max:100000,integer:true})};
+  invalidate();const id=++request;worker=new Worker(new URL('./experimental-worker.js',import.meta.url),{type:'module'});$('run').disabled=true;$('cancel').disabled=false;stateText('Searching on a local worker…');
+  worker.onmessage=({data})=>{if(data.id!==request)return;invalidate();if(data.ok)renderResult(data.result);else stateText('Search failed: '+data.error)};
+  worker.onerror=e=>{if(id!==request)return;invalidate();stateText('Worker failed: '+e.message)};
+  worker.postMessage({id,args:{...c,search,exportData:raw}});
+ }catch(e){stateText(e.message)}
+};
+updateGoal();updateSchedule();
