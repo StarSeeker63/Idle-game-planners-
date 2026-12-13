@@ -11,6 +11,7 @@ import {expectedObeliskAttempt} from './combat-model.js';
 import {createContractEngine} from './contract-system.js';
 import {createRegularEngine} from './regular-upgrades.js';
 import {createPassiveEngine,passiveResourceIds} from './passive-system.js';
+import {createLootbugEngine,lootbugResourceIds} from './lootbug-production.js';
 import {createVeinModel} from './vein-production.js';
 import {createStarModel,starResourceIds} from './star-production.js';
 import {createGemEngine} from './gem-upgrades.js';
@@ -80,6 +81,15 @@ export function createSliceSimulator(input){
  // direct Transmuter rates are separate and never inferred from mined ore.
  const support=c.support===undefined?null:createSupportClock(c.support);
  const passive=c.passive===undefined?null:createPassiveEngine(c.passive);
+ const lootbugs=c.lootbugs===undefined?null:createLootbugEngine(c.lootbugs,possibleFloors);
+ if(lootbugs){
+  const ids=lootbugResourceIds.filter(id=>!support||id!=='Gems');
+  for(const id of ids){
+   if(!resourceIds.includes(id))throw Error('Missing tracked lootbug currency '+id);
+   if(support){for(const rows of Object.values(c.jointProfiles??{}))for(const r of rows)if(r.prePenaltyRates?.[id]!==0)throw Error('Joint profile must explicitly exclude lootbug income '+id);}
+   else for(const m of modes.filter(m=>schedule[m]>0))if(c.currencyRates?.[m]?.[id]!==0)throw Error('External currency rate must explicitly exclude lootbug income '+id);
+  }
+ }
  const veins=c.veins===undefined?null:createVeinModel(c.veins,possibleFloors);
  if(veins){for(const id of veins.resourceIds){if(!resourceIds.includes(id))throw Error('Missing tracked vein currency '+id);if(support){for(const rows of Object.values(c.jointProfiles??{}))for(const r of rows)if(r.prePenaltyRates?.[id]!==0)throw Error('Joint profile must explicitly exclude natural vein income '+id);}else for(const m of modes.filter(m=>schedule[m]>0))if(c.currencyRates?.[m]?.[id]!==0)throw Error('External currency rate must explicitly exclude natural vein income '+id);}}
  const stars=c.stars===undefined?null:createStarModel(c.stars,c.accessibleFloors);
@@ -163,7 +173,7 @@ export function createSliceSimulator(input){
  const firstMode=phaseAt({phase:schedule.startHour}).mode;
  const used=firstMode==='offline'?num(c.initialOfflineGameHours,'initial consumed offline game hours'):0;
  if(used>offlineCap)throw Error('Offline usage above cap');
- const initial=state({elapsedHours:0,phase:schedule.startHour,floor:c.floor,balances:wallet,workshopLevel:level,pickaxeDamage:damage,offlineUsed:used,...(support?{support:support.initial}:{}),...(combat?{combat:{level:combat.level,remainingHealth:combat.remainingHealth,readyAt:combat.readyAt,expectedDefeated:combat.remainingHealth===0}}:{}),...(contract?{contracts:contract.initial}:{}),...(regular?{regular:regular.initial}:{}),...(passive?{passive:passive.initial}:{}),...(workshopProduction?{workshopProduction:workshopProduction.initial}:{}),...(gems?{gemUpgrades:gems.initial}:{}),...(conversions?{conversions:conversions.initial}:{}),...(floorProgress?{floorProgress:{highestFloor:floorProgress.highestFloor,clears:floorProgress.initialClears}}:{})});
+ const initial=state({elapsedHours:0,phase:schedule.startHour,floor:c.floor,balances:wallet,workshopLevel:level,pickaxeDamage:damage,offlineUsed:used,...(support?{support:support.initial}:{}),...(combat?{combat:{level:combat.level,remainingHealth:combat.remainingHealth,readyAt:combat.readyAt,expectedDefeated:combat.remainingHealth===0}}:{}),...(contract?{contracts:contract.initial}:{}),...(regular?{regular:regular.initial}:{}),...(passive?{passive:passive.initial}:{}),...(lootbugs?{lootbugs:lootbugs.initial}:{}),...(workshopProduction?{workshopProduction:workshopProduction.initial}:{}),...(gems?{gemUpgrades:gems.initial}:{}),...(conversions?{conversions:conversions.initial}:{}),...(floorProgress?{floorProgress:{highestFloor:floorProgress.highestFloor,clears:floorProgress.initialClears}}:{})});
  // Cache rates by floor and damage; state wallets and time do not affect the
  // fixed-stat scenario. Keep cache bounded for long search runs.
  const rateCache=new Map();
@@ -190,6 +200,7 @@ export function createSliceSimulator(input){
   if(veins&&income&&remainingCap>0){const v=veins.rate({floor:s.floor,mode:phase.mode,speed,clearsPerGameHour:support?jointClears:calc?calcRates(s,calc).clearsPerGameHour:p?.clearsPerGameHour,supportPlan});if(veins.resourceIds.includes(v.id))rates[v.id]+=v.rate;}
   if(stars&&income&&remainingCap>0&&stars.ownsMode(phase.mode))for(const [id,rate] of Object.entries(stars.rates({floor:s.floor,mode:phase.mode,speed,clearsPerGameHour:support?jointClears:calc?calcRates(s,calc).clearsPerGameHour:p?.clearsPerGameHour,supportPlan,accessibleFloors:accessible(s)})))rates[id]+=rate;
    const passivePlan=passive?passive.plan(s.passive,phase.mode,speed,remainingCap>0):null;
+   const lootbugPlan=lootbugs?lootbugs.plan(s.lootbugs,{floor:s.floor,mode:phase.mode,speed,eligible:remainingCap>0,supportPlan}):null;
   if(passivePlan&&income)for(const [k,v] of Object.entries(passivePlan.rates))rates[k]+=v;
   if(!income||remainingCap===0)for(const k of resourceIds)rates[k]=0;
   for(const k of resourceIds)num(rates[k],'rate '+k);
@@ -201,15 +212,15 @@ export function createSliceSimulator(input){
   }
   const targetRates={...rates};if(support){targetRates.Coal=supportPlan.coalRate*speed;targetRates.Gems=0;targetRates.Fuel=0;}
   const q=supportPlan?.coalCycle,coalCycle=q?{...q,interval:q.interval/speed,untilFirst:q.untilFirst/speed,until:q.until/speed}:null;
-  return {coalCycle,mode:phase.mode,untilBoundary:phase.remaining,untilCap:remainingCap,untilPush,requiredClears,clearRate,untilPassive:passivePlan?.until??Infinity,rates,targetRates,conditions:context,profileStatus:support?profileStatus:calc?'provisional-calculated-serial':row?.status??profileStatus,untilSupport:supportPlan?supportPlan.until/speed:Infinity,supportPlan};
+  return {coalCycle,mode:phase.mode,untilBoundary:phase.remaining,untilCap:remainingCap,untilPush,requiredClears,clearRate,untilPassive:passivePlan?.until??Infinity,untilLootbug:lootbugPlan?.until??Infinity,rates,targetRates,conditions:context,profileStatus:support?profileStatus:calc?'provisional-calculated-serial':row?.status??profileStatus,untilSupport:supportPlan?supportPlan.until/speed:Infinity,supportPlan};
  }
  // Advance at most to a meaningful event. Cap exhaustion is separate from
  // the end of offline time; split waits cannot replenish the cap.
  function step(s,maxHours,{income=true,target}={}){
   check(s);num(maxHours,'advance limit');const p=production(s,{income});
-  let dt=Math.min(maxHours,p.untilBoundary,p.untilCap>0?p.untilCap:Infinity,p.untilSupport,p.untilPush,p.untilPassive),event='limit';
+  let dt=Math.min(maxHours,p.untilBoundary,p.untilCap>0?p.untilCap:Infinity,p.untilSupport,p.untilPush,p.untilPassive,p.untilLootbug),event='limit';
   if(target!==undefined){if(!income)throw Error('Target requires income');let wait=0;for(const [k,v] of Object.entries(target)){num(v,'target '+k);const current=walletView(s)[k];if(typeof current!=='number'||!Number.isFinite(current))throw Error('Unknown target resource');wait=Math.max(wait,productionTargetWait(p,k,current,v))}if(wait<=dt){dt=wait;event='target'}}
-  if(event!=='target'){if(dt===p.untilBoundary)event='schedule-boundary';else if(dt===p.untilCap)event='offline-cap';else if(dt===p.untilSupport)event='support-boundary';else if(dt===p.untilPush)event='floor-clear-unlock';else if(dt===p.untilPassive)event='freebie-banked'}
+  if(event!=='target'){if(dt===p.untilBoundary)event='schedule-boundary';else if(dt===p.untilCap)event='offline-cap';else if(dt===p.untilSupport)event='support-boundary';else if(dt===p.untilPush)event='floor-clear-unlock';else if(dt===p.untilPassive)event='freebie-banked';else if(dt===p.untilLootbug)event='lootbug-banked'}
   if(dt===0)return {state:s,event};
   const elapsed=s.elapsedHours+dt;if(elapsed===s.elapsedHours)throw Error('Time precision exhausted');
   const balances={...s.balances};if(income)for(const k of resourceIds)balances[k]+=p.rates[k]*dt;
@@ -227,8 +238,9 @@ export function createSliceSimulator(input){
    else progress={...progress,clears};
   }
   const nextPassive=passive?passive.advance(s.passive,p.mode,speed,p.untilCap>0,dt):null;
+  const nextLootbugs=lootbugs?lootbugs.advance(s.lootbugs,{floor:s.floor,mode:p.mode,speed,eligible:p.untilCap>0,supportPlan:p.supportPlan},dt):null;
   const nextSupport=support?support.advance(s.support,p.mode,s.floor,dt*speed,{deploy:income,eligible:p.untilCap>0}):null;
-  return {state:state({...s,elapsedHours:elapsed,phase,balances,offlineUsed,...(support?{support:nextSupport}:{}),...(floorProgress?{floorProgress:progress}:{}),...(passive?{passive:nextPassive}:{})}),event};
+  return {state:state({...s,elapsedHours:elapsed,phase,balances,offlineUsed,...(support?{support:nextSupport}:{}),...(floorProgress?{floorProgress:progress}:{}),...(passive?{passive:nextPassive}:{}),...(lootbugs?{lootbugs:nextLootbugs}:{})}),event};
  }
  function advance(s,hours,{income=true}={}){
   check(s);num(hours,'duration');const end=s.elapsedHours+hours;num(end,'end time');let cur=s;
@@ -295,6 +307,11 @@ export function createSliceSimulator(input){
   }
   return state({...next,balances:ledgerCredit(next.balances,rewards)});
  }
+ function claimLootbugs(s){check(s);if(!lootbugs)throw Error('Lootbugs disabled');if(phaseAt(s).mode!=='active')throw Error('Claim requires active play');
+  const tr=lootbugs.claim(s.lootbugs),next=activeAction(state({...s,lootbugs:tr.state}),lootbugs.claimSeconds,false),rewards={...tr.reward};
+  if(support){const credited=support.creditGems(next.support,rewards.Gems);delete rewards.Gems;return state({...next,support:credited,balances:ledgerCredit(next.balances,rewards)});}
+  return state({...next,balances:ledgerCredit(next.balances,rewards)});
+ }
  function buyDroneSuit(s,id){check(s);if(!support)throw Error('Support disabled');const q=support.suitQuotes(s.support).find(x=>x.id===id);if(!q)throw Error('Suit upgrade locked or capped');
   const balances=ledgerDebit(s.balances,q.costs),next=activeAction(state({...s,balances}),q.seconds,false);
   return state({...next,support:support.buySuit(next.support,id)});
@@ -323,10 +340,10 @@ export function createSliceSimulator(input){
   const next=activeAction(s,q.seconds,false);return state({...next,support:support.buyCoal(next.support,id)});
  }
  function replay(events,s=initial){
-  check(s);const trace=[];for(const e of events){if(e.type==='wait')s=advance(s,e.hours);else if(e.type==='eventWait')s=step(s,e.maxHours,{target:e.target}).state;else if(e.type==='fight')s=fight(s);else if(e.type==='claimFreebies')s=claimFreebies(s);else if(e.type==='buyDroneSuit')s=buyDroneSuit(s,e.id);else if(e.type==='unlockDroneSuit')s=unlockDroneSuit(s,e.id);else if(e.type==='buyCoalUpgrade')s=buyCoalUpgrade(s,e.id);else if(e.type==='buyBaseDrone')s=buyBaseDrone(s,e.id);else if(e.type==='buyGem')s=buyGem(s,e.id);else if(e.type==='buyWorkshopProduction')s=buyWorkshopProduction(s,e.id);else if(['sellOre','buyDronePoints'].includes(e.type))s=conversionAction(s,e);else if(e.type==='buyRegular')s=buyRegular(s,e.id);else if(['completeContract','buyContractUpgrade'].includes(e.type))s=contractAction(s,e.type,e.id);else if(e.type==='switch')s=switchFloor(s,e.floor);else if(e.type==='craft')s=craft(s,e.recipe,e.paidCrafts);else if(e.type==='purchase')s=purchase(s);else if(['equip','refuel','makeFuel'].includes(e.type))s=supportAction(s,e.type,e);else throw Error('Unknown event '+e.type);trace.push(s)}return {state:s,trace};
+  check(s);const trace=[];for(const e of events){if(e.type==='wait')s=advance(s,e.hours);else if(e.type==='eventWait')s=step(s,e.maxHours,{target:e.target}).state;else if(e.type==='fight')s=fight(s);else if(e.type==='claimFreebies')s=claimFreebies(s);else if(e.type==='claimLootbugs')s=claimLootbugs(s);else if(e.type==='buyDroneSuit')s=buyDroneSuit(s,e.id);else if(e.type==='unlockDroneSuit')s=unlockDroneSuit(s,e.id);else if(e.type==='buyCoalUpgrade')s=buyCoalUpgrade(s,e.id);else if(e.type==='buyBaseDrone')s=buyBaseDrone(s,e.id);else if(e.type==='buyGem')s=buyGem(s,e.id);else if(e.type==='buyWorkshopProduction')s=buyWorkshopProduction(s,e.id);else if(['sellOre','buyDronePoints'].includes(e.type))s=conversionAction(s,e);else if(e.type==='buyRegular')s=buyRegular(s,e.id);else if(['completeContract','buyContractUpgrade'].includes(e.type))s=contractAction(s,e.type,e.id);else if(e.type==='switch')s=switchFloor(s,e.floor);else if(e.type==='craft')s=craft(s,e.recipe,e.paidCrafts);else if(e.type==='purchase')s=purchase(s);else if(['equip','refuel','makeFuel'].includes(e.type))s=supportAction(s,e.type,e);else throw Error('Unknown event '+e.type);trace.push(s)}return {state:s,trace};
  }
- function actionInfo(s){check(s);return {floor:s.floor,accessibleFloors:accessible(s),floorProgress:floorProgress?{...s.floorProgress,confirmedGateThrough:floorProgress.confirmedGateThrough}:null,recipes:recipes.filter(r=>Object.hasOwn(yields,r.id)).map(r=>({...r,...recipeYield(s,r)})),mode:phaseAt(s).mode,untilBoundary:phaseAt(s).remaining,craftSeconds,switchSeconds,buySeconds,workshopQuote:quote(s),workshopProductionQuotes:workshopProduction?workshopProduction.quotes(s.workshopProduction):[],support:!!support,supportActions:support?{...support.actionInfo,refuelInfo:Object.fromEntries(Object.keys(s.support.drones).map(id=>[id,support.refuelInfo(s.support,id)]))}:null,suitQuotes:support?support.suitQuotes(s.support):[],suitUnlockQuotes:support?support.unlockQuotes(s.support):[],coalQuotes:support?support.coalQuotes(s.support):[],baseDroneQuotes:support?support.baseQuotes(s.support):[],contractOffer:contract?contract.offer(s.contracts):null,contractQuotes:contract?contract.quotes(s.contracts):[],regularQuotes:regular?regular.quotes(s.regular,contract?.worldBarMultiplier(s.contracts)):[],regularBlockers:regular?regular.blockers(s.regular):[],gemQuotes:gems?gems.quotes(s.gemUpgrades):[],conversion:conversions?conversions.options(s.conversions,s.balances,gems?gems.ratio(s.gemUpgrades,'oreSell'):1):null,passive:passive?{banked:s.passive.banked,claimSeconds:passive.claimSeconds}:null,combat:combat?{...s.combat,fightHours:combat.fightSeconds/combat.fightSecondsPerRealSecond/3600}:null}}
- return Object.freeze({initial,production,step,advance,switchFloor,craft,quote,purchase,replay,supportAction,fight,contractAction,buyRegular,claimFreebies,buyDroneSuit,unlockDroneSuit,buyCoalUpgrade,buyBaseDrone,buyGem,buyWorkshopProduction,conversionAction,quoteDronePoints:(s,count)=>{check(s);if(!conversions)throw Error('Conversions disabled');return conversions.pointQuote(s.conversions,count)},actionInfo,wallet:s=>{check(s);return walletView(s)},
+ function actionInfo(s){check(s);return {floor:s.floor,accessibleFloors:accessible(s),floorProgress:floorProgress?{...s.floorProgress,confirmedGateThrough:floorProgress.confirmedGateThrough}:null,recipes:recipes.filter(r=>Object.hasOwn(yields,r.id)).map(r=>({...r,...recipeYield(s,r)})),mode:phaseAt(s).mode,untilBoundary:phaseAt(s).remaining,craftSeconds,switchSeconds,buySeconds,workshopQuote:quote(s),workshopProductionQuotes:workshopProduction?workshopProduction.quotes(s.workshopProduction):[],support:!!support,supportActions:support?{...support.actionInfo,refuelInfo:Object.fromEntries(Object.keys(s.support.drones).map(id=>[id,support.refuelInfo(s.support,id)]))}:null,suitQuotes:support?support.suitQuotes(s.support):[],suitUnlockQuotes:support?support.unlockQuotes(s.support):[],coalQuotes:support?support.coalQuotes(s.support):[],baseDroneQuotes:support?support.baseQuotes(s.support):[],contractOffer:contract?contract.offer(s.contracts):null,contractQuotes:contract?contract.quotes(s.contracts):[],regularQuotes:regular?regular.quotes(s.regular,contract?.worldBarMultiplier(s.contracts)):[],regularBlockers:regular?regular.blockers(s.regular):[],gemQuotes:gems?gems.quotes(s.gemUpgrades):[],conversion:conversions?conversions.options(s.conversions,s.balances,gems?gems.ratio(s.gemUpgrades,'oreSell'):1):null,passive:passive?{banked:s.passive.banked,claimSeconds:passive.claimSeconds}:null,lootbugs:lootbugs?{banked:s.lootbugs.banked,claimSeconds:lootbugs.claimSeconds}:null,combat:combat?{...s.combat,fightHours:combat.fightSeconds/combat.fightSecondsPerRealSecond/3600}:null}}
+ return Object.freeze({initial,production,step,advance,switchFloor,craft,quote,purchase,replay,supportAction,fight,contractAction,buyRegular,claimFreebies,claimLootbugs,buyDroneSuit,unlockDroneSuit,buyCoalUpgrade,buyBaseDrone,buyGem,buyWorkshopProduction,conversionAction,quoteDronePoints:(s,count)=>{check(s);if(!conversions)throw Error('Conversions disabled');return conversions.pointQuote(s.conversions,count)},actionInfo,wallet:s=>{check(s);return walletView(s)},
   evidence:freeze({status:'expected-value-candidate',support:support?.evidence??null,priceVariant:c.priceVariant,craftRounding:c.craftRounding,rawExport:c.rawExport??null,importedWallet:c.importedWallet??null,
-  limitations:['fixed speed and other stats','calculated active serial scenario or explicit fallback; no verified targeting physics','equal yield per ore node only in fallback','craft count is expected paid crafts; RNG not simulated','action timing and income assumptions supplied by scenario',...(floorProgress?['floor progression uses expected online clears and explicitly confirmed same-world gates; not guaranteed unlock']:[]),...(passive?['freebie banking clock and extra reward procs explicitly selected; offline chest quantities are expectations']:[]),...(veins?['natural vein income only; explicit full-clear rates, yield and fixed effective stats; no portal, Veinseeker, Elixir or saturation model']:[]),...(stars?['expected star production uses fixed wish or explicit external online rates, offline camp/follow/wish, supplied fixed effective stats and no temporary effects or spawn saturation; off-target follow/wish income excluded']:[])]})});
+  limitations:['fixed speed and other stats','calculated active serial scenario or explicit fallback; no verified targeting physics','equal yield per ore node only in fallback','craft count is expected paid crafts; RNG not simulated','action timing and income assumptions supplied by scenario',...(floorProgress?['floor progression uses expected online clears and explicitly confirmed same-world gates; not guaranteed unlock']:[]),...(passive?['freebie banking clock and extra reward procs explicitly selected; offline chest quantities are expectations']:[]),...(veins?['natural vein income only; explicit full-clear rates, yield and fixed effective stats; no portal, Veinseeker, Elixir or saturation model']:[]),...(stars?['expected star production uses fixed wish or explicit external online rates, offline camp/follow/wish, supplied fixed effective stats and no temporary effects or spawn saturation; off-target follow/wish income excluded']:[]),...(lootbugs?['expected lootbug bank uses explicit clock/cap and fixed golden mix, active claim only, free and golden tangible rewards; paid offers, temporary buffs, Cherry/Arch/Fishing rewards and dynamic Bear effects excluded']:[])]})});
 }
