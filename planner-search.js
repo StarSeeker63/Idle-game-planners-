@@ -6,6 +6,17 @@ const modes=['active','unattended','offline'];
 const read=v=>typeof v==='number'?v:typeof v==='string'&&v.trim()!==''?Number(v):NaN;
 const valid=v=>Number.isFinite(v)&&v>=0;
 const integer=v=>valid(v)&&Number.isInteger(v);
+// Omitted farming sources produce zero in this scenario, not in the game.
+ // Legacy explicit per-mode rates imply farming unless explicitly switched off.
+const hasInput=v=>v!==undefined&&v!==null&&String(v).trim()!=='';
+export function resourceIncome(resource,mode){
+ const r=resource??{};
+ const farming=r.farming===undefined?modes.some(m=>hasInput(r[m+'Rate'])):r.farming===true;
+ const voidIncome=r.voidIncome===true;
+ const farm=farming?read(r[mode+'Rate']):0;
+ const portal=voidIncome?read(r['void_'+mode+'Rate']):0;
+ return valid(farm)&&valid(portal)?farm+portal:NaN;
+}
 function gain(r){
  const l=read(r.level),b=read(r.bonus),p=read(r.pool);
  if(r.mode==='base')return 2/(l+1);
@@ -40,12 +51,12 @@ export function buildScenario({account,rows,resources,schedule,allowCandidate}){
   let price;
   try{price=costs(r,account);}catch(e){reject(e.message);continue;}
   const keys=Object.keys(price);
-  const missing=keys.filter(k=>!valid(read(resources[k]?.balance))||modes.some(m=>daily[m]>0&&!valid(read(resources[k]?.[m+'Rate']))));
+  const missing=keys.filter(k=>!valid(read(resources[k]?.balance))||modes.some(m=>daily[m]>0&&!valid(resourceIncome(resources[k],m))));
   if(missing.length){reject('Missing balance or mode-specific rate: '+missing.join(', '));continue;}
   if(ids.has(r.id))throw Error('Duplicate upgrade ID');ids.add(r.id);
   for(const k of keys){
    balances[k]=read(resources[k].balance);
-   for(const m of modes)rates[m][k]=daily[m]===0?0:read(resources[k][m+'Rate']);
+   for(const m of modes)rates[m][k]=daily[m]===0?0:resourceIncome(resources[k],m);
   }
   eligible.push(r);
  }
