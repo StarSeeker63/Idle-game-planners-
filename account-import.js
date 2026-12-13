@@ -96,10 +96,27 @@ export function prepareAccountSimulation(account,scenario){
  if(level===null||bonus===null||p.damage===null)throw Error('Missing imported Workshop stats');
  const ids=scenario.resourceScope;if(!Array.isArray(ids)||!ids.length)throw Error('Explicit tracked resource scope required');
  const balances=Object.fromEntries(ids.map(k=>[k,a.wallet[k]??null]));
- if(resolved.support?.gradeProgression){const mult=read(s,'coal_drone_exp_multi');if(mult!==null){if(resolved.support.gradeProgression.xpMultiplier!==undefined&&resolved.support.gradeProgression.xpMultiplier!==mult)throw Error('Drone XP multiplier conflicts with export');resolved.support.gradeProgression.xpMultiplier=mult;}for(const [id,d] of Object.entries(resolved.support.drones??{})){const imported=a.drones[id]?.grade;if(imported!=null){if(d.grade!==undefined&&d.grade!==imported)throw Error('Drone grade conflicts with export '+id);d.grade=imported;}}}
- if(scenario.support){for(const id of Object.keys(scenario.support.suitUnlocks??{}))if(a.drones[id]?.owned===true)throw Error('Suit unlock conflicts with imported ownership '+id);
-  for(const [id,x] of Object.entries(scenario.support.suitPurchases??{})){const d=a.drones[id];if(d?.owned===false&&!scenario.support.suitUnlocks?.[id]||d?.level!=null&&d.level!==x.level)throw Error('Suit purchase conflicts with imported ownership or level '+id);}
-  for(const [resource,key] of [['Gems','gems'],['Coal','coal'],['Fuel','fuelItems']]){const known=a.wallet[resource];if(known!==null&&scenario.support.generator?.[key]!==known)throw Error('Support balance conflicts with imported wallet '+resource);}}
+ if(resolved.support){
+  const cfg=resolved.support;
+  const copyKnown=(obj,key,value,label)=>{if(value===null||value===undefined)return;if(obj[key]!==undefined&&obj[key]!==value)throw Error(label+' conflicts with export');obj[key]=value};
+  copyKnown(cfg,'droneSlots',read(s,'drone_count'),'Drone slot count');
+  copyKnown(cfg,'fuelDurationMultiplier',read(s,'coal_fuel_duration_multi'),'Fuel duration multiplier');
+  if(cfg.gradeProgression)copyKnown(cfg.gradeProgression,'xpMultiplier',read(s,'coal_drone_exp_multi'),'Drone XP multiplier');
+  for(const [id,d] of Object.entries(cfg.drones??{})){
+   const imported=a.drones[id];if(!imported)continue;
+   if(imported.owned===false)throw Error('Tracked suit conflicts with imported ownership '+id);
+   copyKnown(d,'grade',imported.grade,'Drone grade '+id);
+   copyKnown(d,'equipped',imported.equipped,'Drone equipment '+id);
+   if(d.equipped&&imported.fueled!==null){
+    if(imported.fueled===false)copyKnown(d,'fuelSeconds',0,'Equipped drone fuel '+id);
+    else if(!(d.fuelSeconds>0))throw Error('Positive fuel duration required for imported fueled suit '+id);
+   }
+  }
+  for(const [id,d] of Object.entries(a.drones))if(d.equipped===true&&!Object.hasOwn(cfg.drones??{},id))throw Error('Imported equipped suit must be tracked '+id);
+  for(const id of Object.keys(cfg.suitUnlocks??{}))if(a.drones[id]?.owned===true)throw Error('Suit unlock conflicts with imported ownership '+id);
+  for(const [id,x] of Object.entries(cfg.suitPurchases??{})){const d=a.drones[id];if(d?.owned===false&&!cfg.suitUnlocks?.[id]||d?.level!=null&&d.level!==x.level)throw Error('Suit purchase conflicts with imported ownership or level '+id);}
+  if(cfg.generator)for(const [resource,key] of [['Gems','gems'],['Coal','coal'],['Fuel','fuelItems']])copyKnown(cfg.generator,key,a.wallet[resource],'Support balance '+resource);
+ }
  
  if(resolved.gemUpgrades){for(const [id,x] of Object.entries(resolved.gemUpgrades.upgrades??{})){
   const imported=a.upgrades['gem.'+id]?.level,baseCap={pickaxe:10,freebieCap:2,oreSell:2,bombDamageCapacity:10}[id],bonus=read(s,'gem_upgrade_cap_increase');

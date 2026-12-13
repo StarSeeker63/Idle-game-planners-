@@ -28,3 +28,21 @@ const b=sim.buyDroneSuit(a,'midas');assert.equal(b.balances['Drone points'],0);a
 const plan=planAutomatically({sim,goal:{kind:'resource',resource:'Gold',target:200},depth:5,beamWidth:40,horizonHours:3});assert.equal(plan.status,'goal-reached');near(plan.best.elapsedHours,1);assert.ok(plan.best.commands.some(e=>e.type==='unlockDroneSuit'));
 const changed=sim.buyCoalUpgrade(sim.initial,'fuelDuration');assert.throws(()=>sim.production(changed),/No joint profile/);assert.equal(sim.wallet(changed).Coal,3000);
 console.log('P5 suit ownership, unlocks and coal investment passed');
+
+const owned=planAutomatically({sim,goal:{kind:'droneSuit',drone:'midas',target:1},depth:2,beamWidth:10,horizonHours:0});assert.equal(owned.status,'goal-reached');assert.deepEqual(owned.best.commands,[{type:'unlockDroneSuit',id:'midas'}]);
+const gradeRows=[...rows];
+for(const grade of [0,1])for(const level of [0,1])for(const powered of [['midas'],[]]){
+ if(grade===0&&powered.length===0)continue;
+ gradeRows.push({mode:'active',equipped:['midas'],powered,suitLevels:{midas:level},fireRates:{},minDamage:0,status:'synthetic',conditions:{droneGrades:{midas:grade},droneFuelDurationMultiplier:1,droneXPMultiplier:10},prePenaltyRates:{...cfg.balances,Gold:0,'Drone points':0,'Topaz.ore':100}});
+}
+const gradeSim=createSliceSimulator({...base,jointProfiles:{16:gradeRows}});
+const gradePlan=planAutomatically({sim:gradeSim,goal:{kind:'droneGrade',drone:'midas',target:1},depth:8,beamWidth:80,horizonHours:1});
+assert.equal(gradePlan.status,'goal-reached');near(gradePlan.best.elapsedHours,1/12);assert.ok(gradePlan.best.commands.some(e=>e.type==='unlockDroneSuit'));
+const raw={...f.exportData,stats:{...f.exportData.stats,drone_count:1,coal_fuel_duration_multi:1.2,coal_drone_exp_multi:10,drones_suit_owned_array:[0,0,1],drones_suit_level_array:[0,0,2],is_drone_midas_equipped:true,is_drone_midas_equipped_and_fueled:true,midas_fuel_grade:1}};
+const imported=importAccount(raw,{...f.accountOptions,balances:{...f.accountOptions.balances,Gems:5,Coal:50,Fuel:2}});
+const sc={...f.scenario,support:{...support,suitUnlocks:undefined,suitPurchases:undefined,coalInvestment:undefined,droneSlots:undefined,fuelDurationMultiplier:undefined,gradeProgression:{...gradeProgression,xpMultiplier:undefined,suits:{midas:{cap:2,progressXP:0}}},drones:{midas:{unlocked:true,fuelSeconds:30}},generator:{...support.generator,gems:undefined,coal:undefined,fuelItems:undefined}}};
+const resolved=prepareAccountSimulation(imported,sc);assert.equal(resolved.support.droneSlots,1);assert.equal(resolved.support.fuelDurationMultiplier,1.2);assert.equal(resolved.support.drones.midas.grade,1);assert.equal(resolved.support.drones.midas.equipped,true);assert.equal(resolved.support.generator.gems,5);assert.equal(resolved.support.generator.fuelItems,2);
+assert.throws(()=>prepareAccountSimulation(imported,{...sc,support:{...sc.support,drones:{}}}),/must be tracked/);
+assert.throws(()=>prepareAccountSimulation(imported,{...sc,support:{...sc.support,drones:{midas:{unlocked:true,fuelSeconds:0}}}}),/Positive fuel/);
+assert.throws(()=>prepareAccountSimulation(imported,{...sc,support:{...sc.support,drones:{midas:{unlocked:true,fuelSeconds:30,grade:2}}}}),/conflicts/);
+console.log('P5 newly unlocked grade targets and imported support consistency passed');

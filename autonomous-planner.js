@@ -9,7 +9,8 @@ function goalFns(sim,goal){
  if(goal.kind==='damage')return {value:s=>s.pickaxeDamage,target:goal.target};
  if(goal.kind==='contracts')return {value:s=>s.contracts?.completed,target:goal.target};
  if(goal.kind==='floor'&&Number.isInteger(goal.target)&&goal.target>=1&&goal.target<=132)return {value:s=>s.floorProgress?.highestFloor,target:goal.target};
- if(goal.kind==='droneGrade'&&typeof goal.drone==='string'&&Number.isSafeInteger(goal.target))return {value:s=>s.support?.drones[goal.drone]?.grade,target:goal.target};
+ if(goal.kind==='droneSuit'&&typeof goal.drone==='string'&&goal.target===1)return {value:s=>s.support?(Object.hasOwn(s.support.drones,goal.drone)?1:sim.actionInfo(s).suitUnlockQuotes?.some(q=>q.id===goal.drone)?0:null):null,target:1};
+ if(goal.kind==='droneGrade'&&typeof goal.drone==='string'&&Number.isSafeInteger(goal.target)&&goal.target>0)return {value:s=>s.support?.drones[goal.drone]?.grade??(sim.actionInfo(s).suitUnlockQuotes?.some(q=>q.id===goal.drone)?0:null),target:goal.target};
  if(goal.kind==='workshop')return {value:s=>s.workshopLevel,target:goal.target};
  if(goal.kind==='obelisk'&&Number.isInteger(goal.target)&&goal.target>0)return {value:s=>s.combat?.level===goal.target?(s.combat.expectedDefeated?1:0):null,target:1};
  throw Error('Unsupported goal');
