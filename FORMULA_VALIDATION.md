@@ -35,3 +35,9 @@ Source: recovered Idle_Obelisk_Master_Reference.md in ChatGPT project Library. T
 
 ## Next executable milestone
 Build save-based fixture and coverage report, then test F04 and the existing damage model before integrating ore and bar production. Do not invent resource balances or rates.
+
+## Executable candidate model increment
+
+`game-model.js` implements F02 binary expectation (math only), gated F01, F04 and F05, plus the existing v0.4.2 contract-point next-price and workshop rounded cumulative-difference models. Candidate opt-in is required; no game observation is asserted. F04 is distinct from CP upgrade cost reduction. F05 returns a bonus, not an entire damage multiplier. F01 requires caller-normalized factors, measured clears and ore/clear; offline rates are not inferred. F06 raw workbook schedules still require direct extraction/verification; baseline price reproduction is not an independent workbook test. No unverified proc stacking or over-100% chance semantics are assumed.
+
+D01 read from the original export in the Library; lossless full export round-trip verified (280 stats, 26 arrays, 730 slots). Public regression fixture is a minimal subset of gameplay fields, not the entire save. Adapter requires explicit balance and per-mode rate input; no zero defaults. 10 test groups passed in JavaScript with plain JSON clone shim. `node --experimental-default-type=module game-model.test.mjs` reproduces the tests.
