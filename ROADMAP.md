@@ -12,7 +12,8 @@ Mining -> ore wallet -> crafting -> bar wallet -> regular/workshop damage upgrad
 
 Acceptance: executable synthetic fixture demonstrates ore acquisition, spending ore for bars, buying upgrade with actual vector, stat recomputation, and changed future production when supported by evidence. Tests cover no double counting, no negative resources, unknown fields, blocked actions, two successive purchases, schedule phase and offline limits, conservation, replay determinism. Include a before/after expected-value example and explain exactly which values are evidence vs assumptions. All baseline tests pass. No UI expansion required.
 
-## P2 — Combat and floor progression (next technical priority after P1 validation)
+## P2 — Combat and floor progression (candidate implementation on simulator-p2)
+Initial mining model, conditional crits, full displayed ore-health catalog, reusable stat graph, calculated active pickaxe-only P1 path and isolated persistent-HP Obelisk attempt primitive implemented. See SIMULATOR_P2.md. Next: validate actual clear timing/targeting with measurements; model bomb/drone interactions; then schedule-aware combat and full replayable optimizer. Native Node and game observation outstanding.
 Derive floor HP/armor/clear requirements and attacks, crit stacking, caps, bombs and drone interactions from source. Validate against observations. Calculate accessible floors and push time, not free teleport to unreached floors. Model Obelisk remaining HP, armor, fight duration, cooldown and persistent damage across fights; choose resource farming vs fighting. Preserve distinction between analytical and rounded table values. Compare next and farther goals with actual unlocks.
 
 ## P3 — Economy subsystems in dependency order
