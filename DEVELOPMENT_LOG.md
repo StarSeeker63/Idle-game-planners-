@@ -193,3 +193,7 @@ Native Node 22 confirmation: GitHub Actions run 49081561567, job 150977520569, c
 
 ## 2026-12-13: Production accuracy — batched discrete coal cycles
 - Added opt-in discrete generator clock with explicit starting phase and pause/cap/upgrade policies. Aggregate ticks analytically, retain phase across schedule changes, apply cap without retroactive production, and use tick-aware resource target waits in simulator/search. Back-chain generator Fuel demands to craftable fuel batches. Existing fluid and fixed-rate behavior retained. Added boundary, split-wait, cap, purchase, target and search regression tests. CI pending at commit time.
+
+## 2026-12-13: Production accuracy — natural vein income
+- Previous discrete generator commit 3d32b523: Node/Python/CLI/benchmarks and browser smoke passed (49159954100, 49159954193). Checklist updated.
+- Added all 21 zone rarity definitions (132 floors) to ledger and natural vein model, expected conditional golden/rainbow and independent gleaming, double-spawn research, separate income and offline penalty. Use applicable full clear rate (including strict joint profile), require known balances and explicit exclusions, reject saturation and unsupported support targeting. Added regression tests for catalog, income, offline cap, source separation and goal search. CI pending. No account data published.

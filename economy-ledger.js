@@ -1,10 +1,11 @@
 // Canonical catalog and atomic ledger operations. Missing is null, never zero.
 import {oreCatalog,floorCatalog} from './floor-economy.js';
+import {veinCatalog} from './vein-production.js';
 const deepFreeze=x=>{if(x&&typeof x==='object'&&!Object.isFrozen(x)){Object.values(x).forEach(deepFreeze);Object.freeze(x)}return x};
 export const currencyIds=Object.freeze(['Gems','Contract points','Drone points','Prestige points','Coal','Fuel','Gold','Item chests','Relic chests','Skill bits']);
 export const supportCurrencyIds=Object.freeze(['Gems','Coal','Fuel']);
 export const economyCatalog=deepFreeze({
- resources:[...oreCatalog.flatMap(o=>['ore','bar'].map(kind=>({id:o.name+'.'+kind,oreId:o.id,kind,unit:'items',source:'C05 Ore Stats; Ores rev32641'}))),...currencyIds.map(id=>({id,kind:'currency',unit:'items'}))],
+ resources:[...oreCatalog.flatMap(o=>['ore','bar'].map(kind=>({id:o.name+'.'+kind,oreId:o.id,kind,unit:'items',source:'C05 Ore Stats; Ores rev32641'}))),...currencyIds.map(id=>({id,kind:'currency',unit:'items'})),...veinCatalog.map(z=>({id:z.id,kind:'currency',unit:'items',source:z.source}))],
  recipes:oreCatalog.map(o=>({id:'craft.'+o.name,ore:o.name+'.ore',bar:o.name+'.bar',baseCost:o.baseCost,status:'source-corroborated at displayed precision',source:'C05 Ore Stats; Craft rev29052'})),
  floors:floorCatalog.map(f=>({id:f.floor,world:f.world,shares:Object.fromEntries(f.ores.map(o=>[oreCatalog[o.id-1].name+'.ore',o.share])),source:'C05 Floors A2:J133; Floors rev35180'}))
 });
