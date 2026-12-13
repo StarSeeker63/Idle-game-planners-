@@ -60,4 +60,19 @@ const f1=fractional.advance(fractional.initial,48.4),f2=fractional.advance(fract
 close(f1.balances['Topaz.ore'],f2.balances['Topaz.ore']);
 assert.ok(Object.isFrozen(sliceCatalog.floors[0].shares));
 const capped=createSliceSimulator({...config,workshopLevel:20});assert.equal(capped.quote(capped.initial),null);
-console.log('Event simulator P1 fixture passed');
+
+const p2proc={chance:0,multiplier:1};
+const calculated={allowCandidate:true,targeting:'serial-single-node',otherDamageSources:'disabled',healthVariant:'displayed-includes-modifiers',bound:'upper-time',nodes:10,attacksPerGameSecond:10,clearOverheadSeconds:0,clearCapPerGameMinute:60,tripleChance:0,floorProcs:{golden:p2proc,rainbow:p2proc,galactic:p2proc,prismatic:p2proc},goldenOre:p2proc,rainbowOre:p2proc,oreIncomeMultiplier:2,oreCards:{Topaz:1,Obsidian:1},armorByOre:{Topaz:0,Obsidian:0},tiers:[p2proc,p2proc,p2proc,p2proc]};
+const calcSim=createSliceSimulator({...config,pickaxeDamage:5700,accessibleFloors:[16],profiles:undefined,calculatedMining:{16:calculated},equalExpectedOreYield:false,balances:{...wallet,'Topaz.bar':60,'Obsidian.bar':50,'Demonite.bar':40}});
+const before=calcSim.production(calcSim.initial).rates['Topaz.ore'];
+const after=calcSim.purchase(calcSim.initial);
+assert.ok(calcSim.production(after).rates['Topaz.ore']>before);
+assert.equal(calcSim.production(after).profileStatus,'provisional-calculated-serial');
+close(after.pickaxeDamage,5871);
+const mixedSim=createSliceSimulator({...config,pickaxeDamage:5700,accessibleFloors:[16],calculatedMining:{16:calculated},schedule:{active:1,unattended:1}});
+assert.equal(mixedSim.production(mixedSim.advance(mixedSim.initial,1)).profileStatus,'synthetic');
+const almost=createSliceSimulator({...config,gameSpeed:1.17,schedule:{active:1,unattended:0}});
+const capExact=almost.step(almost.advance(almost.initial,1),23);
+assert.equal(capExact.event,'offline-cap');assert.equal(capExact.state.offlineUsed,12);
+
+console.log('Event simulator P1/P2 fixture passed');
