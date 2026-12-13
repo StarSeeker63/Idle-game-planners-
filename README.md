@@ -23,3 +23,5 @@ Open http://localhost:8000/demo.html for the fictional account or http://localho
 - planner-search.js: legacy UI adapter, production reinvestment, greedy/beam comparison and fixed-unlock milestone comparison.
 - obelisk-objective.js: candidate armor/expected fight threshold, not complete combat.
 - index.html / demo.html: existing main and isolated synthetic demo.
+
+- simulation-catalog.js / event-simulator.js: experimental P1 event-driven mining, separate ore/bar wallets, crafting and Workshop purchase replay. See [SIMULATOR_P1.md](SIMULATOR_P1.md); not integrated into UI.
