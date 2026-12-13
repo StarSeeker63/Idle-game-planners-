@@ -268,7 +268,7 @@ $('save').onclick=()=>{try{localStorage.setItem('obeliskDemoPlannerV1',JSON.stri
 $('planHours').value=$('horizon').value;render();
 </script><script type="module">
 import {beamSearch,validateSchedule,timeToAfford} from './optimizer-core.js';
-import {comparePlans} from './planner-search.js';
+import {comparePlans,compareMilestones} from './planner-search.js';
 import {buildFloorScenarios,oreCatalog,worldMax} from './floor-economy.js';
 import {obeliskObjective} from './obelisk-objective.js';
 import {recipes,projectFloor} from './production-model.js';
@@ -376,11 +376,33 @@ function runProgression(){
  else{showSearchPlan(searchOut,'Recommended purchases',result.recommended);
  if(!result.recommended&&result.greedy?.steps?.length)showSearchPlan(searchOut,'Partial progress (not a completed target)',result.greedy);
  }
+ // Look farther ahead using the same known unlocks, without imposing a
+ // time horizon or delaying the immediate recommendation on speculative gains.
+ if(result.recommended){
+  const outlook=document.createElement('details');searchOut.append(outlook);addLine(outlook,'summary','Investments for the following Obelisk');
+  try{
+   const next=obeliskObjective(state.stats,{level:objective.level+1});
+   if(next.target<=objective.target)addLine(outlook,'p','The following armor breakpoint is already covered by this objective.');
+   else {
+    const o=compareMilestones(args,next.target,result).outlook;
+    if(!o?.reached)addLine(outlook,'p','The farther breakpoint is not reached with the current supported purchases and bounded lookahead.');
+    else {
+     addLine(outlook,'p','Following armor breakpoint: Obelisk '+next.level+' · '+fmt(o.nextTarget)+' damage.');
+     addLine(outlook,'p','Best modeled route: '+fmt(o.plan.elapsedHours)+' h total. Extra time to the immediate objective: '+fmt(o.delayHours)+' h.');
+     if(o.continuation)addLine(outlook,'p','Following the immediate plan first: '+fmt(o.continuation.elapsedHours)+' h total. Modeled time saved by planning ahead: '+fmt(o.savedHours)+' h.');
+     else addLine(outlook,'p','The immediate-first continuation did not reach the farther breakpoint within its search budget.');
+     if(o.plan.steps[0]?.id!==result.recommended.steps[0]?.id)addLine(outlook,'p','Potential earlier investment: '+o.plan.steps[0].name+'.');
+     showSearchPlan(outlook,'Longer-range what-if',o.plan);
+    }
+   }
+  }catch(e){addLine(outlook,'p','Lookahead unavailable: '+e.message);}
+  addLine(outlook,'small','Fixed-unlock comparison only. Health, combat time, new unlocks and prestige after the first victory are not simulated. Immediate recommendation stays unchanged.');
+ }
  const diag=document.createElement('details');searchOut.append(diag);addLine(diag,'summary','Model coverage & greedy benchmark');
  addLine(diag,'p',result.eligible.length+' eligible upgrade types · '+result.excluded.length+' missing or unsupported · '+result.explored+' transitions.');
  if(result.reason)addLine(diag,'p',result.reason);for(const r of result.excluded)addLine(diag,'p',r.name+': '+r.reason);
  addLine(diag,'p','Recommended strategy: '+(result.recommendedStrategy??'none'));showSearchPlan(diag,'Multi-step beam',result.beam);showSearchPlan(diag,'Greedy benchmark',result.greedy);
- addLine(diag,'small','Bounded search, not a proof of optimality. Production effects currently include triple and 10x crafting contract upgrades. Route choice is a bounded heuristic; unknown prices, other currencies, bomb/fuel limits, pushing, and prestige are incomplete. No full long-term Obelisk unlock lookahead.');
+ addLine(diag,'small','Bounded search, not a proof of optimality. Production effects currently include triple and 10x crafting contract upgrades. Route choice is a bounded heuristic; unknown prices, other currencies, bomb/fuel limits, pushing, and prestige are incomplete. Longer-term comparison holds current unlocks fixed.');
  }catch(e){addLine(searchOut,'p',e.message);}
 }
 document.getElementById('runAccountSearch').onclick=runProgression;
