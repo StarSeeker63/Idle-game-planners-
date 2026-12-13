@@ -107,9 +107,10 @@ export function createSliceSimulator(input){
   if(support){if(!Array.isArray(jointProfiles[f]))throw Error('Missing joint profiles for floor '+f);continue;}
   if(!modes.some(m=>schedule[m]>0&&requiresProfile(f,m)))continue;
   const rows=c.profiles?.[f];if(!Array.isArray(rows)||!rows.length||rows[0].minDamage!==0)throw Error('Missing baseline profile for floor '+f);
-  let previous=-1;for(const row of rows){num(row.minDamage,'damage threshold');if(row.minDamage<=previous)throw Error('Unordered profile');previous=row.minDamage;
+  let previous=-1;for(const row of rows){num(row.minDamage,'damage threshold');if(row.minDamage<previous)throw Error('Unordered profile');previous=row.minDamage;
+   if(row.mode!==undefined&&!modes.includes(row.mode))throw Error('Invalid profile mode');
    if(!['synthetic','measured','provisional'].includes(row.status))throw Error('Missing profile evidence status');
-   for(const m of modes.filter(m=>schedule[m]>0&&requiresProfile(f,m))){
+   for(const m of modes.filter(m=>schedule[m]>0&&requiresProfile(f,m)&&(row.mode===undefined||row.mode===m))){
     const p=row[m];if(!calcFor(f,m))num(p?.orePerGameHour,'ore rate '+f+'/'+m);
     if(floorProgress&&f>=floorProgress.highestFloor&&f<floorProgress.confirmedGateThrough&&floorProgress.countModes.includes(m)&&!calcFor(f,m))num(p?.clearsPerGameHour,'explicit clear rate '+f+'/'+m);
     if(transmuter)for(const k of bars)num(p.transmuterBars?.[k],'direct bar rate '+k);
@@ -134,7 +135,10 @@ export function createSliceSimulator(input){
   const remainingCap=phase.mode==='offline'?Math.max(0,offlineCap-s.offlineUsed)/speed:Infinity;
   const supportPlan=support?support.plan(s.support,phase.mode,s.floor,{deploy:income,eligible:remainingCap>0}):null;
   const context={...fixedConditions,floor:s.floor,mode:phase.mode,gameSpeed:speed,...(supportPlan?{droneGrades:supportPlan.droneGrades,baseDroneLevels:supportPlan.baseLevels??{},suitLevels:supportPlan.suitLevels??{},equipment:supportPlan.equipped,powered:supportPlan.powered,fireRates:supportPlan.fireRates}:{})};
-  const row=income&&remainingCap>0?c.profiles?.[s.floor]?.filter(r=>profileApplies(r,s.pickaxeDamage)&&profileConditionsMatch(r,context,requiredConditions)).at(-1):null,p=row?.[phase.mode];
+  const eligibleRows=income&&remainingCap>0&&!support&&!calc?(c.profiles?.[s.floor]??[]).filter(r=>(r.mode===undefined||r.mode===phase.mode)&&profileApplies(r,s.pickaxeDamage)&&profileConditionsMatch(r,context,requiredConditions)):[];
+  const row=eligibleRows.at(-1);
+  if(eligibleRows.length>1&&eligibleRows.at(-2).minDamage===row.minDamage)throw Error('Ambiguous production profile for current conditions');
+  const p=row?.[phase.mode];
   let profileStatus;
   if(support){
    if(income&&remainingCap>0){const joint=selectJointProfile(jointProfiles[s.floor],{mode:phase.mode,damage:s.pickaxeDamage,plan:supportPlan,resourceIds,allowDirectBars:transmuter,context,requiredConditions});

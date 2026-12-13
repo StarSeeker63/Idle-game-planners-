@@ -6,6 +6,7 @@ const int=v=>known(v)&&Number.isInteger(v);
 const wiki='Guides/Working With ExportStats rev35366';
 const d=(kind,unit,source=wiki)=>({kind,unit,source});
 const fields={
+ ore_sell_price_multi:d('derived','multiplier','Stats/Ore rev34923; Sell rev27371'),freebie_bank_cap:d('derived','freebies','Store rev34981'),freebie_cooldown_seconds:d('derived','seconds; game/real clock unresolved','Store rev34981'),freebie_gems_bonus:d('derived','raw gem bonus; stacking unresolved','Store rev34981'),freebie_5x_chance:d('probability','percentage points','Store rev34981'),freebie_refresh_chance:d('probability','percentage points','Store rev34981'),xp_level_cap:d('derived','level cap','Prestige rev34171'),drone_damage_percent:d('derived','percent of pickaxe damage','Stats/Drones rev31215'),drone_radius_percent:d('derived','percent','Stats/Drones rev31215'),drone_movespeed_percent:d('derived','percent','Stats/Drones rev31215'),drone_attack_speed_percent:d('derived','percent','Stats/Drones rev31215'),drone_triple_damage_chance:d('probability','percentage points','Drones rev35036'),drone_rapid_fire_chance:d('probability','percentage points','Drones rev35036'),coal_drone_exp_multi:d('derived','multiplier','Stats/Drones rev31215'),
  pickaxe_damage:d('derived','damage','Stats/Pickaxe rev29802'),
  current_floor:d('progress','floor'),worlds_unlocked:d('progress','world count'),obelisk_level:d('progress','level (reached; defeat semantics unresolved)'),black_hole_level:d('progress','level'),world_4_quest_progress:d('progress','count'),
  game_speed_multi:d('derived','effective multiplier; floor-local','Stats/Pickaxe rev29802; Floors rev35180'),
@@ -44,7 +45,12 @@ const mapping=[
  ['contract.w1.tripleCraft','contracts_array',1,'C01 Contracts D8; existing planner'],
  ['contract.w1.damage','contracts_array',6,'C01 Contracts D13; existing planner'],
  ['contract.w1.tenCraft','contracts_array',9,'C01 Contracts D16; existing planner'],
- ['gem.pickaxe','gem_upgrades_array',0,'C01 Store; existing planner; effect conflict'],
+ ['gem.pickaxe','gem_upgrades_array',0,'C01 Jason AR123:AY123; Store D10:E10; effect conflict'],
+ ['gem.chestMeter','gem_upgrades_array',1,'C01 Jason AR124:AY124; Store D13:E13'],
+ ['gem.itemsPerChest','gem_upgrades_array',2,'C01 Jason AR125:AY125; Store D14:E14'],
+ ['gem.oreSell','gem_upgrades_array',3,'C01 Jason AR126:AY126; Store D15:E15'],
+ ['gem.bombDamageCapacity','gem_upgrades_array',4,'C01 Jason AR127:AY127; Store D11:E11'],
+ ['gem.freebieCap','gem_upgrades_array',5,'C01 Jason AR128:AY128; Store D12:E12'],
  ...[8,12,16,22,26].map((i,j)=>['regular.damage.'+(j+1),'regular_upgrades_array',i,'existing planner audited mapping; verify current version'])
 ];
 export function importAccount(input,{balances={},highestFloor=null}={}){
@@ -88,8 +94,14 @@ export function prepareAccountSimulation(account,scenario){
  const balances=Object.fromEntries(ids.map(k=>[k,a.wallet[k]??null]));
  if(scenario.support){for(const [id,x] of Object.entries(scenario.support.suitPurchases??{})){const d=a.drones[id];if(d?.owned===false||d?.level!=null&&d.level!==x.level)throw Error('Suit purchase conflicts with imported ownership or level '+id);}
   for(const [resource,key] of [['Gems','gems'],['Coal','coal'],['Fuel','fuelItems']]){const known=a.wallet[resource];if(known!==null&&scenario.support.generator?.[key]!==known)throw Error('Support balance conflicts with imported wallet '+resource);}}
- if(scenario.gemUpgrades){for(const [id,x] of Object.entries(scenario.gemUpgrades.upgrades??{})){const slot={pickaxe:0,freebieCap:2,oreSell:5}[id];if(slot!==undefined){const l=at(s,'gem_upgrades_array',slot);if(l!==null&&l!==x.level)throw Error('Gem level conflicts with export '+id);}}}
- if(scenario.conversions?.sell){const multiplier=read(s,'ore_sell_price_multi');if(multiplier!==null&&multiplier!==scenario.conversions.sell.multiplier)throw Error('Ore sell multiplier conflicts with export');}
+ const resolved=structuredClone(scenario);
+ if(resolved.gemUpgrades){for(const [id,x] of Object.entries(resolved.gemUpgrades.upgrades??{})){
+  const imported=a.upgrades['gem.'+id]?.level,baseCap={pickaxe:10,freebieCap:2,oreSell:2}[id],bonus=read(s,'gem_upgrade_cap_increase');
+  if(imported!=null){if(x.level!==undefined&&x.level!==imported)throw Error('Gem level conflicts with export '+id);x.level=imported;}
+  if(baseCap!==undefined&&bonus!==null){const cap=baseCap+bonus;if(x.cap!==undefined&&x.cap!==cap)throw Error('Gem cap conflicts with export '+id);x.cap=cap;}
+ }}
+ if(resolved.conversions?.sell){const multiplier=read(s,'ore_sell_price_multi');if(multiplier!==null){if(resolved.conversions.sell.multiplier!==undefined&&multiplier!==resolved.conversions.sell.multiplier)throw Error('Ore sell multiplier conflicts with export');resolved.conversions.sell.multiplier=multiplier;}}
+ if(resolved.passive){const cap=read(s,'freebie_bank_cap');if(cap!==null){if(resolved.passive.bankCap!==undefined&&resolved.passive.bankCap!==cap)throw Error('Freebie bank cap conflicts with export');resolved.passive.bankCap=cap;}}
  if(scenario.regular){for(const id of ['regular.damage.1','regular.damage.2']){const level=a.upgrades[id]?.level;if(level!==null&&level!==undefined&&scenario.regular.levels?.[id]!==level)throw Error('Regular level conflicts with export '+id);}
   // Effective cap bonus and XP remain explicit until verified from export fields.
  }
@@ -99,5 +111,5 @@ export function prepareAccountSimulation(account,scenario){
  const craftStats=Object.fromEntries(craftFields.map(k=>[k,read(s,k)]));
  if(scenario.gameSpeed!==undefined&&scenario.gameSpeed!==p.gameSpeed&&scenario.gameSpeedStatus!=='explicit-floor-normalized')throw Error('Override game speed requires explicit normalization');
  if(p.gameSpeed===null&&scenario.gameSpeed===undefined)throw Error('Missing game speed');
- return {...scenario,resourceScope:ids,accessibleFloors,floor,balances,craftStats,workshopLevel:level,workshopCap:20+bonus,pickaxeDamage:p.damage,gameSpeed:scenario.gameSpeed??p.gameSpeed,rawExport:a.raw,importedWallet:a.wallet};
+ return {...resolved,resourceScope:ids,accessibleFloors,floor,balances,craftStats,workshopLevel:level,workshopCap:20+bonus,pickaxeDamage:p.damage,gameSpeed:scenario.gameSpeed??p.gameSpeed,rawExport:a.raw,importedWallet:a.wallet};
 }

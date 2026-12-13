@@ -5,8 +5,8 @@ const integer=(v,k)=>{if(!Number.isSafeInteger(v)||v<0)throw Error('Missing/inva
 const n=(v,k)=>{if(typeof v!=='number'||!Number.isFinite(v)||v<0)throw Error('Missing/invalid '+k);return v};
 export const gemCatalog=Object.freeze({
  pickaxe:Object.freeze({slot:0,baseCap:10,price:200,source:'Store rev34981; C01 Store D10:E10',effect:'pickaxe damage'}),
- freebieCap:Object.freeze({slot:2,baseCap:2,price:250,source:'Store rev34981; C01 Store D12:E12',effect:'freebie bank capacity'}),
- oreSell:Object.freeze({slot:5,baseCap:2,price:850,source:'Store rev34981; C01 Store D15:E15',effect:'ore sell price'})
+ freebieCap:Object.freeze({slot:5,baseCap:2,price:250,source:'Store rev34981; C01 Store D12:E12',effect:'freebie bank capacity'}),
+ oreSell:Object.freeze({slot:3,baseCap:2,price:850,source:'Store rev34981; C01 Store D15:E15',effect:'ore sell price'})
 });
 export function createGemEngine(input){
  const c=structuredClone(input);

@@ -28,3 +28,15 @@ assert.equal(plan.status,'goal-reached');near(plan.best.elapsedHours,0);assert.o
 const points=planAutomatically({sim,goal:{kind:'resource',resource:'Drone points',target:10},horizonHours:2,depth:6,beamWidth:30});assert.equal(points.status,'goal-reached');near(points.best.elapsedHours,0);assert.ok(points.best.commands.some(x=>x.type==='buyDronePoints'));
 assert.throws(()=>createSliceSimulator({...base,currencyRates:{active:{Gems:0,Gold:1,'Drone points':0}}}));
 console.log('P5 Gem purchases, ore selling and Drone point acquisition passed');
+
+const importRaw={...f.exportData,stats:{...f.exportData.stats,gem_upgrades_array:[1,2,3,0,4,1],gem_upgrade_cap_increase:2,ore_sell_price_multi:5,freebie_bank_cap:3}};
+const imported=importAccount(importRaw,f.accountOptions);
+assert.equal(imported.upgrades['gem.chestMeter'].level,2);assert.equal(imported.upgrades['gem.itemsPerChest'].level,3);assert.equal(imported.upgrades['gem.oreSell'].level,0);assert.equal(imported.upgrades['gem.bombDamageCapacity'].level,4);assert.equal(imported.upgrades['gem.freebieCap'].level,1);
+const resolved=prepareAccountSimulation(imported,{...f.scenario,gemUpgrades:{allowCandidate:true,unlocked:true,buySeconds:0,upgrades:{pickaxe:{variant:'C01-linear-pool'},oreSell:{variant:'C01-multiplicative-pool'},freebieCap:{}}},conversions:{allowCandidate:true,sell:{unlocked:true,rounding:'raw-expected',seconds:0}},passive:{}});
+assert.equal(resolved.gemUpgrades.upgrades.pickaxe.level,1);assert.equal(resolved.gemUpgrades.upgrades.pickaxe.cap,12);assert.equal(resolved.gemUpgrades.upgrades.freebieCap.level,1);assert.equal(resolved.gemUpgrades.upgrades.oreSell.level,0);assert.equal(resolved.conversions.sell.multiplier,5);assert.equal(resolved.passive.bankCap,3);
+assert.throws(()=>prepareAccountSimulation(imported,{...f.scenario,gemUpgrades:{upgrades:{oreSell:{level:1}}}}),/conflicts/);
+const passive={allowCandidate:true,bankPolicy:'stop-at-cap-reset',extraRewardProcs:'disabled',bankCap:2,banked:2,cooldownGameSeconds:600,progressGameSeconds:0,bankingEnabled:{active:true,unattended:true,offline:false},gemsPerClaim:5,relicChance:.1,bonusRelicChance:0,skillBitChance:.1,offlineChests:false,chronokeeper:false,claimSeconds:0};
+const pc={'Gems':0,'Item chests':0,'Relic chests':0,'Skill bits':0};
+const bank=createSliceSimulator({...cfg,resourceScope:[...cfg.resourceScope,...Object.keys(pc)],balances:{...cfg.balances,...pc,Gems:250},currencyRates:{active:pc},passive,gemUpgrades:{allowCandidate:true,unlocked:true,buySeconds:0,upgrades:{freebieCap:{level:0,cap:2}}}});
+const expanded=bank.buyGem(bank.initial,'freebieCap');assert.equal(expanded.passive.capacity,3);assert.equal(expanded.balances.Gems,0);assert.equal(bank.advance(expanded,1/6).passive.banked,3);assert.equal(bank.claimFreebies(bank.advance(expanded,1/6)).balances.Gems,15);
+console.log('P5 corrected Gem import slots and bank-cap feedback passed');
