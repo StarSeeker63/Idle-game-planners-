@@ -20,4 +20,4 @@ Objective: import a save, choose a goal, and determine the fastest feasible prog
 - ~~Implement batched discrete coal cycles, explicit phase/cap/pause/upgrade policies, exact candidate target waits and generator Fuel acquisition.~~ Node/Python/CLI/benchmark and Chromium runs 49159954100/49159954193 passed.
 - ~~Implement 21-zone natural vein model and separate resource ledger, conditional golden/rainbow and independent gleaming expected yield, explicit clear-rate linkage and offline penalty.~~ 39/39 Node regression files, 6 Python tests, CLI and benchmarks passed; candidate not game-validated.
 - Remaining: game-observed generator cycle policy and price indexing validation, further generator prices and new unlock gates, fuel-save RNG, actual screen targeting/clear physics, vein portal/Veinmorpher/Veinseeker/Elixir interactions, saturation and observed yield, stars, lootbugs and remaining passive generation, observation-based validation.
-- Latest browser smoke status: in_progress (run 49160392430).
+- Latest browser smoke status: success (run 49160392430).

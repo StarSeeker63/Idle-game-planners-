@@ -199,3 +199,5 @@ Native Node 22 confirmation: GitHub Actions run 49081561567, job 150977520569, c
 - Added all 21 zone rarity definitions (132 floors) to ledger and natural vein model, expected conditional golden/rainbow and independent gleaming, double-spawn research, separate income and offline penalty. Use applicable full clear rate (including strict joint profile), require known balances and explicit exclusions, reject saturation and unsupported support targeting. Added regression tests for catalog, income, offline cap, source separation and goal search. CI pending. No account data published.
 
 - Vein code commit dde3073a46029cd676056231eb76cc184280e45e: 39/39 Node regression files and six Python tests, CLI and benchmarks passed (49160392414); browser run 49160392430 in_progress when checked. The 21 additional resource IDs expand ledger to 203; missing balances remain null. Natural yield model excludes unsupported effects and requires explicit full clear rates and base yield. All nine master items remain open.
+
+- Browser smoke run 49160392430 subsequently completed successfully on the vein code commit.
