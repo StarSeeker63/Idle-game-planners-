@@ -5,6 +5,7 @@ import {calculateMining} from './mining-model.js';
 import {compileStatGraph} from './stat-graph.js';
 import {createSupportClock} from './support-system.js';
 import {selectJointProfile} from './joint-production.js';
+import {profileApplies} from './profile-validity.js';
 import {expectedObeliskAttempt} from './combat-model.js';
 import {createContractEngine} from './contract-system.js';
 import {economyCatalog,normalizeWallet,ledgerDebit,walletView,supportCurrencyIds} from './economy-ledger.js';
@@ -97,7 +98,7 @@ export function createSliceSimulator(input){
  const rateCache=new Map();
  function calcRates(s,calc){const key=s.floor+':'+s.pickaxeDamage;if(rateCache.has(key))return rateCache.get(key);const r=calculateMining(s.floor,s.pickaxeDamage,calc).oreRates;if(rateCache.size>=512)rateCache.clear();rateCache.set(key,r);return r}
  function production(s,{income=true}={}){
-  check(s);const phase=phaseAt(s),row=c.profiles?.[s.floor]?.filter(r=>r.minDamage<=s.pickaxeDamage).at(-1),p=row?.[phase.mode],rates=zero(),calc=calcFor(s.floor,phase.mode);
+  check(s);const phase=phaseAt(s),row=income&&!(phase.mode==='offline'&&s.offlineUsed>=offlineCap)?c.profiles?.[s.floor]?.filter(r=>profileApplies(r,s.pickaxeDamage)).at(-1):null,p=row?.[phase.mode],rates=zero(),calc=calcFor(s.floor,phase.mode);
   const remainingCap=phase.mode==='offline'?Math.max(0,offlineCap-s.offlineUsed)/speed:Infinity;
   const supportPlan=support?support.plan(s.support,phase.mode,s.floor,{deploy:income,eligible:remainingCap>0}):null;
   let profileStatus;
@@ -106,20 +107,21 @@ export function createSliceSimulator(input){
     for(const k of resourceIds)rates[k]=joint.rates[k]*speed*(phase.mode==='offline'?(k.endsWith('.bar')?sliceCatalog.offline.transmuter:k.endsWith('.ore')?sliceCatalog.offline.ore:1):1);
     profileStatus='joint-'+joint.status;
    }else profileStatus='joint-paused';
-  }else if(calc){for(const [k,v] of Object.entries(calcRates(s,calc))){if(!resourceIds.includes(k))throw Error('Untracked calculated ore '+k);rates[k]=v*speed;}}
-  else for(const [k,share] of Object.entries(floorMap.get(s.floor).shares))rates[k]=p.orePerGameHour*share*speed*(phase.mode==='offline'?sliceCatalog.offline.ore:1);
-  if(!support&&transmuter)for(const k of bars)rates[k]=p.transmuterBars[k]*speed*(phase.mode==='offline'?sliceCatalog.offline.transmuter:1);
+  }else if(!income||remainingCap===0){profileStatus='paused';}else if(calc){for(const [k,v] of Object.entries(calcRates(s,calc))){if(!resourceIds.includes(k))throw Error('Untracked calculated ore '+k);rates[k]=v*speed;}}
+  else {if(!p)throw Error('Missing applicable production profile for current damage and mode');for(const [k,share] of Object.entries(floorMap.get(s.floor).shares))rates[k]=p.orePerGameHour*share*speed*(phase.mode==='offline'?sliceCatalog.offline.ore:1);}
+  if(income&&remainingCap>0&&!support&&transmuter)for(const k of bars)rates[k]=p.transmuterBars[k]*speed*(phase.mode==='offline'?sliceCatalog.offline.transmuter:1);
   if(!support)for(const k of currencyScope)rates[k]=c.currencyRates[phase.mode][k];
   if(!income||remainingCap===0)for(const k of resourceIds)rates[k]=0;
   for(const k of resourceIds)num(rates[k],'rate '+k);
-  return {mode:phase.mode,untilBoundary:phase.remaining,untilCap:remainingCap,rates,profileStatus:support?profileStatus:calc?'provisional-calculated-serial':row.status,untilSupport:supportPlan?supportPlan.until/speed:Infinity,supportPlan};
+  const targetRates={...rates};if(support){targetRates.Coal=supportPlan.coalRate*speed;targetRates.Gems=0;targetRates.Fuel=0;}
+  return {mode:phase.mode,untilBoundary:phase.remaining,untilCap:remainingCap,rates,targetRates,profileStatus:support?profileStatus:calc?'provisional-calculated-serial':row?.status??profileStatus,untilSupport:supportPlan?supportPlan.until/speed:Infinity,supportPlan};
  }
  // Advance at most to a meaningful event. Cap exhaustion is separate from
  // the end of offline time; split waits cannot replenish the cap.
  function step(s,maxHours,{income=true,target}={}){
   check(s);num(maxHours,'advance limit');const p=production(s,{income});
   let dt=Math.min(maxHours,p.untilBoundary,p.untilCap>0?p.untilCap:Infinity,p.untilSupport),event='limit';
-  if(target!==undefined){if(!income)throw Error('Target requires income');let wait=0;for(const [k,v] of Object.entries(target)){num(v,'target '+k);if(!resourceIds.includes(k))throw Error('Unknown target resource');const deficit=Math.max(0,v-s.balances[k]);wait=Math.max(wait,deficit===0?0:p.rates[k]>0?deficit/p.rates[k]:Infinity)}if(wait<=dt){dt=wait;event='target'}}
+  if(target!==undefined){if(!income)throw Error('Target requires income');let wait=0;for(const [k,v] of Object.entries(target)){num(v,'target '+k);const current=walletView(s)[k];if(typeof current!=='number'||!Number.isFinite(current))throw Error('Unknown target resource');const deficit=Math.max(0,v-current);wait=Math.max(wait,deficit===0?0:p.targetRates[k]>0?deficit/p.targetRates[k]:Infinity)}if(wait<=dt){dt=wait;event='target'}}
   if(event!=='target'){if(dt===p.untilBoundary)event='schedule-boundary';else if(dt===p.untilCap)event='offline-cap';else if(dt===p.untilSupport)event='support-boundary'}
   if(dt===0)return {state:s,event};
   const elapsed=s.elapsedHours+dt;if(elapsed===s.elapsedHours)throw Error('Time precision exhausted');

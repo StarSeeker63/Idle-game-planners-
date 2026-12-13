@@ -22,31 +22,40 @@ export function discoverActions(sim,s,goal,{remainingHours=720,reserves={},allow
  const spendable=k=>valid(wallet[k])?Math.max(0,wallet[k]-(reserves[k]??0)):null;
  const affordable=costs=>Object.entries(costs).every(([k,v])=>enough(spendable(k),v));
  const add=(id,events,reason)=>out.push({id,events,reason});
- const targets=new Map();
- const target=(k,v)=>{if(!valid(v)||!valid(wallet[k])){blocked.push('Unknown acquisition resource '+k);return}if(v>wallet[k]+eps(v,wallet[k]))targets.set(k,Math.min(targets.get(k)??Infinity,v))};
+ const targets=new Map(),vectors=new Map();
+ const target=(k,v)=>{if(!valid(v)||!valid(wallet[k])){blocked.push('Unknown acquisition resource '+k);return}if(v>wallet[k]+eps(v,wallet[k])){if(!targets.has(k))targets.set(k,new Set());targets.get(k).add(v)}};
  // Buy next supported upgrade if affordable; also work backwards from all
  // required bars to their ore recipes. Unknown costs remain blockers.
- const needed={};
- if(goal.kind==='resource'){if(!valid(wallet[goal.resource]))blocked.push('Unknown goal balance '+goal.resource);else needed[goal.resource]=goal.target;}
+ const demands=[];
+ const demand=(id,costs,withReserve=true)=>demands.push({id,costs:Object.fromEntries(Object.entries(costs).map(([k,v])=>[k,v+(withReserve?(reserves[k]??0):0)]))});
+ if(goal.kind==='resource')demand('goal',{[goal.resource]:goal.target},false);
  if(info.workshopQuote){
   if(fit(info.buySeconds)&&affordable(info.workshopQuote))add('purchase:workshop',[{type:'purchase'}],'Increase pickaxe damage using current quote');
-  for(const [k,v] of Object.entries(info.workshopQuote))needed[k]=Math.max(needed[k]??0,v+(reserves[k]??0));
+  demand('workshop',info.workshopQuote);
  }
- if(info.contractOffer){const o=info.contractOffer;if(fit(o.seconds)&&affordable(o.costs))add('contract:'+o.id,[{type:'completeContract',id:o.id}],'Complete known contract for points and completion bonus');for(const [k,v] of Object.entries(o.costs))needed[k]=Math.max(needed[k]??0,v+(reserves[k]??0));}
- for(const q of info.contractQuotes??[]){if(fit(q.seconds)&&affordable(q.costs))add('contract-upgrade:'+q.id,[{type:'buyContractUpgrade',id:q.id}],'Reinvest points in '+q.effect);for(const [k,v] of Object.entries(q.costs))needed[k]=Math.max(needed[k]??0,v+(reserves[k]??0));}
- for(const [k,v] of Object.entries(needed)){
-  if(!valid(wallet[k])){blocked.push('Unknown balance '+k);continue}
-  if(enough(wallet[k],v))continue;
-  target(k,v);
-  const recipe=info.recipes.find(r=>r.bar===k);
-  if(!recipe)continue;
-  const deficit=v-wallet[k],want=Math.ceil(deficit/recipe.barsPerPaidCraft);
-  if(!Number.isSafeInteger(want)||want<=0){blocked.push('Unsupported craft quantity '+k);continue}
-  const ore=spendable(recipe.ore);if(ore===null){blocked.push('Unknown ore balance '+recipe.ore);continue}
-  const timeCap=info.craftSeconds===0?want:Math.floor(Math.min(info.untilBoundary,remainingHours)*3600/info.craftSeconds);
-  const can=Math.min(want,timeCap,Math.floor((ore+eps(ore,recipe.cost))/recipe.cost));
-  if(active&&can>0)add('craft:'+recipe.id+':'+can,[{type:'craft',recipe:recipe.id,paidCrafts:can}],'Craft bars needed for current goal or purchase');
-  target(recipe.ore,recipe.cost*want+(reserves[recipe.ore]??0));
+ if(info.contractOffer){const o=info.contractOffer;if(fit(o.seconds)&&affordable(o.costs))add('contract:'+o.id,[{type:'completeContract',id:o.id}],'Complete known contract for points and completion bonus');demand('contract:'+o.id,o.costs);}
+ for(const q of info.contractQuotes??[]){if(fit(q.seconds)&&affordable(q.costs))add('contract-upgrade:'+q.id,[{type:'buyContractUpgrade',id:q.id}],'Reinvest points in '+q.effect);demand('contract-upgrade:'+q.id,q.costs);}
+ if(allowSupport&&info.support&&info.supportActions&&s.support.fuelItems<1)demand('makeFuel',info.supportActions.fuelCosts);
+ // Keep every purchase's requirements separate. A cheap intermediate purchase
+ // must not inherit the target of a more expensive competing purchase.
+ for(const {id,costs} of demands){
+  const oreVector={},directVector={};
+  for(const [k,v] of Object.entries(costs)){
+   if(!valid(wallet[k])){blocked.push('Unknown balance '+k);continue}
+   if(enough(wallet[k],v))continue;
+   target(k,v);directVector[k]=v;
+   const recipe=info.recipes.find(r=>r.bar===k);
+   if(!recipe){oreVector[k]=v;continue}
+   const deficit=v-wallet[k],want=Math.ceil(deficit/recipe.barsPerPaidCraft);
+   if(!Number.isSafeInteger(want)||want<=0){blocked.push('Unsupported craft quantity '+k);continue}
+   const ore=spendable(recipe.ore);if(ore===null){blocked.push('Unknown ore balance '+recipe.ore);continue}
+   const timeCap=info.craftSeconds===0?Number.MAX_SAFE_INTEGER:Math.floor(Math.min(info.untilBoundary,remainingHours)*3600/info.craftSeconds);
+   const can=Math.min(want,timeCap,Math.floor((ore+eps(ore,recipe.cost))/recipe.cost));
+   if(active&&can>0)add('craft:'+recipe.id+':'+can,[{type:'craft',recipe:recipe.id,paidCrafts:can}],'Craft bars needed for '+id);
+   const oreNeed=recipe.cost*want+(reserves[recipe.ore]??0);
+   target(recipe.ore,oreNeed);oreVector[recipe.ore]=Math.max(oreVector[recipe.ore]??0,oreNeed);
+  }
+  for(const [kind,vec] of [['direct',directVector],['craft',oreVector]])if(Object.keys(vec).length>1)vectors.set(id+':'+kind,vec);
  }
  if(fit(info.switchSeconds))for(const f of info.accessibleFloors)if(f!==s.floor)add('floor:'+f,[{type:'switch',floor:f}],'Compare another confirmed accessible floor');
  if(info.combat&&!info.combat.expectedDefeated&&info.combat.readyAt<=s.elapsedHours&&info.combat.fightHours<=Math.min(info.untilBoundary,remainingHours)&&active)add('combat:attempt',[{type:'fight'}],'Attempt current Obelisk; HP persists');
@@ -69,9 +78,14 @@ export function discoverActions(sim,s,goal,{remainingHours=720,reserves={},allow
    const boundary=Math.min(remainingHours,p.untilBoundary,p.untilCap>0?p.untilCap:Infinity,p.untilSupport??Infinity,
     info.combat&&!info.combat.expectedDefeated&&info.combat.readyAt>s.elapsedHours?info.combat.readyAt-s.elapsedHours:Infinity);
    if(boundary>0)add('wait:boundary',[{type:'eventWait',maxHours:boundary}],'Advance to next schedule, support, cap or cooldown event');
-   for(const [k,v] of targets)if(p.rates[k]>0&&boundary>0){
-    const dt=(v-wallet[k])/p.rates[k];
+   const rates=p.targetRates??p.rates;
+   for(const [k,values] of targets)if(rates[k]>0&&boundary>0)for(const v of values){
+    const dt=(v-wallet[k])/rates[k];
     if(dt>0&&dt<=boundary)add('wait:'+k,[{type:'eventWait',maxHours:boundary,target:{[k]:v}}],'Farm until required resource is available');
+   }
+   for(const [id,vec] of vectors){
+    const dt=Math.max(...Object.entries(vec).map(([k,v])=>enough(wallet[k],v)?0:rates[k]>0?(v-wallet[k])/rates[k]:Infinity));
+    if(dt>0&&dt<=boundary)add('wait-vector:'+id,[{type:'eventWait',maxHours:boundary,target:vec}],'Farm until simultaneous acquisition targets are available');
    }
   }
  }
@@ -95,12 +109,13 @@ export function planAutomatically({sim,goal,depth=16,beamWidth=40,maxTransitions
  }
  const cmp=(a,b)=>{const x=rank(a.state),y=rank(b.state);for(let i=0;i<x.length;i++){const v=x[i]-y[i];if(v)return v}return a.order-b.order};
  function run(width){
-  let frontier=[{state:initial,commands:[],trace:[],order:0}],best=null,attempted=0,expanded=0,order=0,budget=false,depthCut=false;const visited=new Set([key(initial)]),blocked=new Set(),rejected=Object.create(null);
+  let frontier=[{state:initial,commands:[],trace:[],order:0}],best=null,attempted=0,expanded=0,order=0,budget=false,depthCut=false;const visited=new Set(),blocked=new Set(),rejected=Object.create(null);
   if(reached(initial))best=frontier[0];
   for(let d=0;d<depth&&frontier.length&&!budget;d++){
-   const next=[];
+   const next=[],layer=new Set();
    for(const node of frontier){
     if(best&&node.state.elapsedHours>=best.state.elapsedHours)continue;
+    const stateKey=key(node.state);if(visited.has(stateKey))continue;visited.add(stateKey);
     const options=discoverActions(sim,node.state,goal,{remainingHours:Math.max(0,horizonHours-node.state.elapsedHours),reserves,allowSupport});
     options.blocked.forEach(x=>blocked.add(x));
     for(const a of options.actions){
@@ -110,7 +125,7 @@ export function planAutomatically({sim,goal,depth=16,beamWidth=40,maxTransitions
       for(const [k,v] of Object.entries(reserves))if(!enough(w[k],v))throw Error('Resource reserve '+k);
      }catch(e){const reason=String(e.message??e);rejected[reason]=(rejected[reason]??0)+1;if(/Unknown|Missing|No joint profile|Unsupported|Ambiguous/.test(reason))blocked.add(reason);else if(!/Unaffordable|requires|not accessible|locked or capped|Unavailable fuel|Invalid equipment|Damage cannot overcome armor|cooldown|not available|Resource reserve|overcap|Time precision|Event budget|No available combat target/.test(reason))throw e;continue}
      if(s.elapsedHours>horizonHours||s.elapsedHours<node.state.elapsedHours)continue;
-     const k=key(s);if(visited.has(k))continue;visited.add(k);expanded++;
+     const k=key(s);if(visited.has(k)||layer.has(k))continue;layer.add(k);expanded++;
      const child={state:s,commands:[...node.commands,...a.events],trace:[...node.trace,{action:a.id,reason:a.reason,elapsedHours:s.elapsedHours}],order:++order};
      if(reached(s)){if(!best||s.elapsedHours<best.state.elapsedHours)best=child}
      else if(!best||s.elapsedHours<best.state.elapsedHours)next.push(child);
@@ -123,5 +138,5 @@ export function planAutomatically({sim,goal,depth=16,beamWidth=40,maxTransitions
  }
  for(const [k,v] of Object.entries(reserves))if(!enough(sim.wallet(initial)[k],v))return {status:'blocked-by-information',reason:'Initial reserve unavailable '+k,best:null,greedy:null,beam:null};
  const greedy=run(1),beam=run(beamWidth),best=[beam,greedy].filter(x=>x.reached).sort((a,b)=>a.elapsedHours-b.elapsedHours)[0]??null;
- return {status:best?'goal-reached':beam.status,best,greedy,beam,goal,evidence:sim.evidence.status};
+ return {status:best?'goal-reached':beam.status,best,greedy,beam,goal,evidence:sim.evidence.status,diagnostics:{budgetLimited:beam.budgetLimited,blocked:beam.blocked,impossibleProven:false}};
 }

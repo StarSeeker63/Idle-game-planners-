@@ -1,5 +1,5 @@
 # Standing development backlog
-Updated 2026-12-13. Working branch simulator-p4. Last tested code commit d509a61cca9e641944303fbbbd9b12b40c57a564. Start here rather than repeating research or requesting another assignment. Follow AGENTS.md. Check current HEAD and CI, update this file after each meaningful increment, work down the highest-priority unblocked tasks. A completed candidate/software task is not a verified in-game mechanic. No merge without approval.
+Updated 2026-12-13. Working branch simulator-p5. Last tested code commit d509a61cca9e641944303fbbbd9b12b40c57a564. Start here rather than repeating research or requesting another assignment. Follow AGENTS.md. Check current HEAD and CI, update this file after each meaningful increment, work down the highest-priority unblocked tasks. A completed candidate/software task is not a verified in-game mechanic. No merge without approval.
 
 ## Immediate priorities (next increment)
 - [ ] A01 — **Next:** integrate regular W1 damage upgrades I/II from existing planner and C01 Upgrades D12/D16, C04 damage pool and wiki Upgrades rev34919. Recheck actual price tables, cap and XP prerequisites; use explicit price alternative, preserve full regular pool including non-modeled card/statue effects. Quote and purchase in common ledger, automatic action generation, two successive purchase tests. Do not assume gold-cost W1 III–V free; add gold currency and sources before those.
@@ -47,3 +47,23 @@ Updated 2026-12-13. Working branch simulator-p4. Last tested code commit d509a61
 
 ## Session close rule
 Commit tested changes, log exact outcomes, mark blocked vs pending honestly, leave the next concrete task at the top. Continue with unblocked work within the current execution environment; this file is the durable handoff, not a promise of background execution.
+
+## P5 standing assignment — all work remains active until verified complete
+User instructed not to stop for another routine prompt after a milestone. Continue through unblocked work within the current execution session. Preserve unfinished and blocked items across sessions. Do not claim completion of untested or evidence-blocked work.
+- [ ] P5.01 Search reliability: separate acquisition targets, partial and larger crafting batches, simultaneous affordability, fuel/coal targets, expanded vs pruned-state deduplication, multi-width incumbent retention, exact small-case comparator, goal-aware ranking and diagnostics.
+- [ ] P5.02 Regular W1 and later damage purchases, levels, prices, caps, XP/Obelisk prerequisites, aggregate damage pools, gold.
+- [ ] P5.03 Normalized upgrade registry: safe 529-occurrence coverage audit, vectors, scaling, overrides, currency changes, caps, discounts, rounding, predicates, effects, attribution, unsupported expressions.
+- [ ] P5.04 Executable upgrade economy: regular, workshop, gems, contracts, bombs, drones, ore/craft production, speed, cost reduction, passive income. Actual state transitions, not quotes.
+- [ ] P5.05 Production dependencies: damage, attack speed/radius/crits, ore/floor multipliers, game speed, bombs, equipment/fuel, buffs, world/floor. Recalculate, select validated condition profile or invalidate; no stale rates.
+- [ ] P5.06 Common ledger: source-backed currencies, reservations, caps, acquisition, multi-currency costs, conversion and reset rules.
+- [ ] P5.07 Bomb/drone purchases, unlocks, grade XP, fuel, damage/radius/speed, capacity/recharge/free chances, mark/portal effects. Invalidate affected profiles.
+- [ ] P5.08 Contracts: generation, selection, demand/reward rounding and procs, reductions, rerolls, completion and reinvestment. Known offers fallback.
+- [ ] P5.09 Floor advancement: clears, actual push time, world/quest/XP/Obelisk gates, accessible floor updates.
+- [ ] P5.10 Combat: persistent HP, armor, timer/cooldown/clocks/buffs, early finish, supported rewards and unlocks, expected vs guaranteed.
+- [ ] P5.11 Passive economy: veins, stars, lootbugs, frogs, chests, cards, relics, items, XP/levels; simultaneous vs competing and offline.
+- [ ] P5.12 Actual account audit and goal-specific missing inputs; source-supported configuration, preserve raw privately.
+- [ ] P5.13 Experimental local browser planner: import, coverage, goals, schedule, relevant balances, assumptions, search comparison and replay, uncertainty, worker and browser smoke tests; preserve existing UI.
+- [ ] P5.14 Calibration: ore/bar income, clears, charges, fuel, crafting, damage changes, combat observations, condition/time/version metadata and residuals.
+- [ ] P5.15 Prestige and longer horizons: PP, eligibility, resets/retention, effects, skill tree, rebuilding and bounded alternative routes.
+- [ ] P5.16 Testing: all regressions, exact search fixtures, accounting, scheduling, invalidation, unlocks, native CI, browser tests, simulation/search benchmarks.
+- [ ] P5.17 Continuity: maintain AGENTS/TASKS/ROADMAP/LOG/VALIDATION/registries/audits/docs; tested commits, no automatic merge. Keep next unblocked task explicit.
