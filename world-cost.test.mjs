@@ -1,0 +1,24 @@
+import assert from 'node:assert/strict';
+import {prototypeFixture} from './prototype-fixture.js';
+import {importAccount,prepareAccountSimulation} from './account-import.js';
+import {createSliceSimulator} from './event-simulator.js';
+import {planAutomatically} from './autonomous-planner.js';
+// Fixture price is fictional, not an inferred regular-upgrade cost curve.
+const regular={allowCandidate:true,priceModel:'known-undiscounted-quotes',discountRounding:'ceil',minimumBarCost:1,poolModel:'C04-additive',xpLevel:48,capBonus:0,otherAdditiveBonus:0,buySeconds:0,levels:{'regular.damage.1':0,'regular.damage.2':0},prices:{'regular.damage.1':{1:{status:'known-undiscounted-price',costs:{'Runite.bar':100}}}}};
+const contracts={allowCandidate:true,unlocked:true,offerModel:'known-sequence-only',capBonus:0,upgradePriceMultiplier:1,priceVariant:'raw-then-round',completed:0,levels:{completedDamage:0,damage:3,tripleCraft:5,tenCraft:1,worldBarCost:0},offers:[],completeSeconds:0,buySeconds:0,worldBarModel:'C01-world-upgrade-only',startingWorldBarMultiplier:.8};
+const f=prototypeFixture(),cfg=prepareAccountSimulation(importAccount(f.exportData,f.accountOptions),f.scenario);
+const base={...cfg,resourceScope:[...cfg.resourceScope,'Runite.bar','Contract points'],balances:{...cfg.balances,'Runite.bar':76,'Contract points':38},currencyRates:{active:{'Contract points':0}},regular,contracts};
+const sim=createSliceSimulator(base);
+assert.equal(sim.actionInfo(sim.initial).regularQuotes[0].costs['Runite.bar'],80);
+assert.throws(()=>sim.buyRegular(sim.initial,'regular.damage.1'),/Unaffordable/);
+const c=sim.contractAction(sim.initial,'buyContractUpgrade','worldBarCost');assert.equal(c.balances['Contract points'],0);
+assert.equal(sim.actionInfo(c).regularQuotes[0].costs['Runite.bar'],76);
+assert.deepEqual(sim.quote(c),sim.quote(sim.initial));assert.deepEqual(sim.actionInfo(c).recipes,sim.actionInfo(sim.initial).recipes);
+const b=sim.buyRegular(c,'regular.damage.1');assert.equal(b.balances['Runite.bar'],0);assert.ok(Math.abs(b.pickaxeDamage-110)<1e-10);
+const plan=planAutomatically({sim,goal:{kind:'damage',target:110},depth:3,beamWidth:20,horizonHours:1});
+assert.equal(plan.status,'goal-reached');assert.deepEqual(plan.best.commands.map(x=>x.id),['worldBarCost','regular.damage.1']);
+assert.throws(()=>createSliceSimulator({...base,regular:undefined}),/known undiscounted/);
+assert.throws(()=>createSliceSimulator({...base,regular:{...regular,priceModel:'known-level-quotes'}}));
+const alreadyDiscounted={...regular,priceModel:'known-level-quotes',prices:{'regular.damage.1':{1:{status:'observed-price',costs:{'Runite.bar':76}}}}};
+assert.throws(()=>createSliceSimulator({...base,regular:alreadyDiscounted}),/known undiscounted/);
+console.log('P5 scoped World bar cost discount and purchase sequence passed');

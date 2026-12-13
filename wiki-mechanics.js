@@ -58,6 +58,7 @@ export function wikiCostAt(spec,level){
 export const wikiCostExamples={
  obeliskArmor:{base:5,scaling:2.8,kind:"exponential",cap:75,overrideLevel:{2:28,61:64.2e27},overrideScaling:{61:9.5},source:"Obelisk"},
  obeliskHealth:{base:100000,scaling:2.8,kind:"exponential",cap:75,overrideLevel:{61:2.026e33},overrideScaling:{61:30},source:"Obelisk"},
+ contractWorldBar:{base:38,scaling:1.3,kind:'exponential',cap:17,rounding:'round',source:'Contracts'},
  contractRecharge:{base:22,scaling:1.3,kind:'exponential',cap:19,rounding:'round',source:'Contracts'},
  contractDamage:{base:34,scaling:1.3,kind:"exponential",cap:17,rounding:"round",source:"Contracts"},
  contractTripleCraft:{base:14,scaling:1.3,kind:"exponential",cap:19,rounding:"round",source:"Contracts"},

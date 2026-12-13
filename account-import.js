@@ -42,6 +42,7 @@ const flag=(s,k)=>typeof s[k]==='boolean'?s[k]:null;
 const mapping=[
  ['workshop.w1.plenty','workshop_array',5,'C01 Jason AR136:AY136; Workshop B19:H21'],
  ['workshop.w1.transmuter','workshop_array',14,'C01 Jason AR145:AY145; Workshop B46:H48'],
+ ['contract.w1.worldBarCost','contracts_array',7,'C01 Jason AR177:AY177; Contracts D14; Statmath F156'],
  ['contract.w1.recharge','contracts_array',3,'C01 Jason AR173:AY173; Contracts D10; Statmath F30'],
  ['workshop.w1.pickaxe','workshop_array',7,'C01 Workshop F25; C04 H21; existing planner slot mapping'],
  ['contract.w1.completedDamage','contracts_array',0,'C01 Contracts D7; existing planner'],
@@ -112,6 +113,7 @@ export function prepareAccountSimulation(account,scenario){
   // Effective cap bonus and XP remain explicit until verified from export fields.
  }
  if(resolved.workshopProduction){for(const [id,l] of Object.entries(resolved.workshopProduction.upgrades??{})){const imported=a.upgrades['workshop.w1.'+id]?.level;if(imported!=null){if(l!==null&&l!==imported)throw Error('Workshop production level conflicts with export '+id);resolved.workshopProduction.upgrades[id]=imported;}}if(resolved.workshopProduction.capBonus!==undefined&&resolved.workshopProduction.capBonus!==bonus)throw Error('Workshop production cap conflicts with export');resolved.workshopProduction.capBonus=bonus;}
+ if(resolved.contracts?.worldBarModel!==undefined){const l=a.upgrades['contract.w1.worldBarCost']?.level,m=read(s,'bar_upgrade_cost_reduction');if(l!=null){if(resolved.contracts.levels?.worldBarCost!==undefined&&resolved.contracts.levels.worldBarCost!==l)throw Error('World bar level conflicts with export');resolved.contracts.levels={...resolved.contracts.levels,worldBarCost:l};}if(m!==null){if(resolved.contracts.startingWorldBarMultiplier!==undefined&&resolved.contracts.startingWorldBarMultiplier!==m)throw Error('World bar multiplier conflicts with export');resolved.contracts.startingWorldBarMultiplier=m;}}
  if(resolved.contracts?.rechargeModel!==undefined){const l=a.upgrades['contract.w1.recharge']?.level;if(l!=null){if(resolved.contracts.levels?.recharge!==undefined&&resolved.contracts.levels.recharge!==l)throw Error('Contract recharge level conflicts with export');resolved.contracts.levels={...resolved.contracts.levels,recharge:l};}}
  if(scenario.contracts){for(const [id,importId] of [['damage','contract.w1.damage'],['completedDamage','contract.w1.completedDamage'],['tripleCraft','contract.w1.tripleCraft'],['tenCraft','contract.w1.tenCraft']]){const level=a.upgrades[importId]?.level;if(level!==null&&level!==undefined&&scenario.contracts.levels?.[id]!==level)throw Error('Contract level conflicts with export '+id);}
   const bonus=read(s,'contract_cap_increase'),mult=read(s,'contract_upgrade_cost_reduction');if(bonus!==null&&scenario.contracts.capBonus!==bonus)throw Error('Contract cap conflicts with export');if(mult!==null&&scenario.contracts.upgradePriceMultiplier!==mult)throw Error('Contract price multiplier conflicts with export');}
