@@ -20,6 +20,7 @@ export function resourceIncome(resource,mode){
 }
 function gain(r){
  const l=read(r.level),b=read(r.bonus),p=read(r.pool);
+ if(r.mode==='production')return 0;
  if(r.mode==='base')return 2/(l+1);
  if(r.mode==='add')return valid(b)&&p>0?b/p:NaN;
  if(['mult','measured'].includes(r.mode))return b;
@@ -28,6 +29,8 @@ function gain(r){
 function costs(r,account){
  const opt={allowCandidate:true},l=read(r.level);
  if(r.costModel==='gem')return {Gems:200};
+ if(r.costModel==='contractCraft3')return {'Contract points':Math.round(14*1.3**l*read(account.stats.contract_upgrade_cost_reduction))};
+ if(r.costModel==='contractCraft10')return {'Contract points':Math.round(150*1.6**l*read(account.stats.contract_upgrade_cost_reduction))};
  if(r.costModel==='contract')return {'Contract points':baselineContractPointCost(l,account.stats.contract_upgrade_cost_reduction,opt)};
  if(r.costModel==='workshop')return baselineWorkshopBarCosts(l,opt);
  if(r.costModel)throw Error('Unsupported cost model');
@@ -48,7 +51,9 @@ export function buildScenario({account,rows,resources,schedule,allowCandidate,fa
   if(integer(l)&&integer(cap)&&l>=cap)continue;
   if(!integer(l)||!integer(cap)){reject('Unknown level or cap');continue;}
   if(r.unlock!=='known'){reject('Unlock not confirmed');continue;}
-  if(!Number.isFinite(gain(r))||gain(r)<=0){reject('Unknown or nonpositive damage gain');continue;}
+  if(r.mode==='production'){
+   if(!farmRoutes.length||!['triple_craft_chance','craft_10x_chance'].includes(r.statEffect)||!valid(read(account.stats[r.statEffect]))||read(account.stats[r.statEffect])>=100){reject('No modeled craft production benefit');continue;}
+  }else if(!Number.isFinite(gain(r))||gain(r)<=0){reject('Unknown or nonpositive damage gain');continue;}
   if(!r.costModel&&valid(read(r.eta))){reject('ETA-only override is not a resource cost model');continue;}
   if(r.mode==='add'&&r.poolKey&&all.some(a=>a.mode==='add'&&a.poolKey===r.poolKey&&read(a.pool)!==read(r.pool))){reject('Inconsistent shared pool');continue;}
   let price;
@@ -80,11 +85,20 @@ export function buildScenario({account,rows,resources,schedule,allowCandidate,fa
  }
  const actions=eligible.map(row=>({
   id:row.id,activeOnly:true,
-  available:s=>{const r=s.rows.find(x=>x.id===row.id);return r.enabled&&read(r.level)<read(r.cap)&&gain(r)>0;},
+  available:s=>{const r=s.rows.find(x=>x.id===row.id);return r.enabled&&read(r.level)<read(r.cap)&&(r.mode==='production'?read(s.account.stats[r.statEffect])<100:gain(r)>0);},
   costs:s=>costs(s.rows.find(x=>x.id===row.id),s.account),
   apply:s=>{
    const r=s.rows.find(x=>x.id===row.id),g=gain(r);
-   s.damage*=1+g;if(!Number.isFinite(s.damage))throw Error('Damage overflow');
+   if(r.mode==='production'){
+    const old=read(s.account.stats[r.statEffect]),next=Math.min(100,old+1),m=r.statEffect==='triple_craft_chance'?3:10;
+    const ratio=(1+(m-1)*next/100)/(1+(m-1)*old/100);
+    s.account.stats[r.statEffect]=next;
+    s.farmRateFactor=(s.farmRateFactor??1)*ratio;
+    for(const mode of modes)for(const k of Object.keys(s.resources))if(modeledBars.has(k)){
+     const passive=s.passiveRates?.[mode]?.[k]??0;
+     s.rates[mode][k]=passive+(s.rates[mode][k]-passive)*ratio;
+    }
+   }else{s.damage*=1+g;if(!Number.isFinite(s.damage))throw Error('Damage overflow');}
    r.level=read(r.level)+1;
    if(r.mode==='add'){
     const p=read(r.pool)+read(r.bonus);r.pool=p;
@@ -107,13 +121,13 @@ export function comparePlans(args){
  const goal=s=>s.damage>=target, schedule=args.schedule;
  const transition=(s,a,d)=>scenario.routes?.length?acquireWithRoutes(s,a,d,scenario.routes):purchaseAfterWait(s,a,d);
  const scale=Number.isFinite(horizon)?Math.max(1,horizon):168;
- const result=beamSearch({initial,actions,schedule,goal,depth,beamWidth,maxElapsedHours:horizon,transition,score:s=>s.elapsedHours+Math.max(0,Math.log(target/s.damage))*scale});
+ const result=beamSearch({initial,actions,schedule,goal,depth,beamWidth,maxElapsedHours:horizon,transition,score:s=>s.elapsedHours+Math.max(0,Math.log(target/s.damage))*scale-Math.min(1,Math.log(s.farmRateFactor??1))*scale*.15});
  const unpack=path=>{
   let s=initial;const steps=[];
   for(const step of path){
    const a=actions.find(x=>x.id===step.action),price=a.costs(s);
    s=transition(s,a,schedule);const r=s.rows.find(x=>x.id===a.id);
-   steps.push({name:r.name,level:r.level,elapsedHours:s.elapsedHours,damage:s.damage,costs:price,farms:s.lastFarms??[]});
+   steps.push({name:r.name,level:r.level,elapsedHours:s.elapsedHours,damage:s.damage,costs:price,farms:s.lastFarms??[],productionFactor:s.farmRateFactor??1});
   }
   return {elapsedHours:s.elapsedHours,damage:s.damage,steps,reached:goal(s)};
  };
