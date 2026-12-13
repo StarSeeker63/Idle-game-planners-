@@ -1,4 +1,4 @@
-import {comparePlans,buildScenario} from './planner-search.js';
+import {comparePlans,buildScenario,resourceIncome} from './planner-search.js';
 import {purchaseAfterWait} from './optimizer-core.js';
 import assert from 'node:assert/strict';
 const account={version:'test',stats:{pickaxe_damage:100,contract_upgrade_cost_reduction:.82}};
@@ -28,4 +28,20 @@ assert.equal(b.rows[0].pool,4);
 assert.equal(buildScenario({...args,rows:[first,{...shared,pool:3}]}).eligible.length,0);
 const cp=buildScenario({...args,rows:[{...row,costModel:'contract',level:3,cap:5}],resources:{'Contract points':{balance:1000,activeRate:0,unattendedRate:0,offlineRate:0}}});
 assert.equal(cp.actions[0].costs(cp.initial)['Contract points'],61);
+// A known inventory can be spent without filling three zero-rate fields.
+const stock={Gems:{balance:20}};
+const stockOnly=comparePlans({...args,resources:stock});
+assert.equal(stockOnly.beam.elapsedHours,0);
+assert.equal(stockOnly.beam.damage,400);
+assert.equal(comparePlans({...args,resources:{Gems:{balance:0}}}).beam,null);
+assert.equal(comparePlans({...args,resources:{Gems:{balance:''}}}).initial,null);
+assert.equal(comparePlans({...args,resources:{Gems:{balance:20,farming:true}}}).initial,null);
+assert.equal(resourceIncome({farming:false,activeRate:10},'active'),0);
+assert.equal(resourceIncome({activeRate:10},'active'),10);
+assert.equal(resourceIncome({farming:true,activeRate:10,voidIncome:true,void_activeRate:3},'active'),13);
+assert.equal(resourceIncome({voidIncome:false,void_activeRate:3},'active'),0);
+assert.equal(resourceIncome({voidIncome:true,void_activeRate:''},'active')!==resourceIncome({voidIncome:true,void_activeRate:''},'active'),true);
+const voidOnly={Gems:{balance:0,voidIncome:true,void_activeRate:10,void_unattendedRate:10,void_offlineRate:10}};
+assert.equal(comparePlans({...args,resources:voidOnly}).beam.elapsedHours,23);
+assert.equal(comparePlans({...args,resources:{Gems:{balance:0,voidIncome:true,void_activeRate:10,void_unattendedRate:10}}}).initial,null);
 console.log('Interactive planner adapter: all assertions passed');
