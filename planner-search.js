@@ -120,8 +120,6 @@ export function comparePlans(args){
  if(!initial)return {...scenario,beam:null,greedy:null,explored:0};
  const goal=s=>s.damage>=target, schedule=args.schedule;
  const transition=(s,a,d)=>scenario.routes?.length?acquireWithRoutes(s,a,d,scenario.routes):purchaseAfterWait(s,a,d);
- const scale=Number.isFinite(horizon)?Math.max(1,horizon):168;
- const result=beamSearch({initial,actions,schedule,goal,depth,beamWidth,maxElapsedHours:horizon,transition,score:s=>s.elapsedHours+Math.max(0,Math.log(target/s.damage))*scale-Math.min(1,Math.log(s.farmRateFactor??1))*scale*.15});
  const unpack=path=>{
   let s=initial;const steps=[];
   for(const step of path){
@@ -144,5 +142,12 @@ export function comparePlans(args){
   if(!options.length)break;
   const chosen=options[0];s=chosen.next;path.push({action:chosen.a.id});
  }
- return {...scenario,beam:result.best?unpack(result.best.path):null,greedy:unpack(path),explored:result.explored,depthReached:result.depthReached,reason:result.reason};
+ const greedy=unpack(path);
+ const shortfall=Math.max(1e-9,Math.log(target/initial.damage));
+ const scale=Number.isFinite(horizon)?Math.max(1e-9,horizon):greedy.reached?Math.max(1e-9,greedy.elapsedHours):Math.max(1,greedy.elapsedHours,24);
+ const bound=greedy.reached?Math.min(horizon,greedy.elapsedHours):horizon;
+ const result=beamSearch({initial,actions,schedule,goal,depth,beamWidth,maxElapsedHours:bound,transition,score:s=>s.elapsedHours+Math.max(0,Math.log(target/s.damage))/shortfall*scale-Math.min(1,Math.log(s.farmRateFactor??1))*scale*.15});
+ const beam=result.best?unpack(result.best.path):null;
+ const recommended=beam&&(!greedy.reached||beam.elapsedHours<=greedy.elapsedHours)?beam:greedy.reached?greedy:null;
+ return {...scenario,beam,greedy,recommended,recommendedStrategy:recommended===beam&&beam?'beam':recommended?'greedy':null,explored:result.explored,depthReached:result.depthReached,reason:result.reason};
 }
