@@ -64,7 +64,7 @@ export function createSliceSimulator(input){
  const regular=c.regular===undefined?null:createRegularEngine(c.regular);
  const gems=c.gemUpgrades===undefined?null:createGemEngine(c.gemUpgrades);
  const conversions=c.conversions===undefined?null:createConversionEngine(c.conversions);
- if(gems&&!resourceIds.includes('Gems'))throw Error('Gem upgrade wallet must be tracked');
+ if(gems&&!resourceIds.includes('Gems')&&c.support===undefined)throw Error('Gem upgrade wallet must be tracked');
  if(conversions&&(!resourceIds.includes('Gold')||c.conversions.dronePoints&&!resourceIds.includes('Drone points')))throw Error('Conversion currencies must be tracked');
  const damageAt=(level,cs,rs,gs)=>derive({workshopDamageLevel:level,otherDamage}).pickaxeDamage*(contract?contract.damageFactor(cs)/contract.damageFactor(contract.initial):1)*(regular?regular.pool(rs)/regular.pool(regular.initial):1)*(gems?gems.ratio(gs,'pickaxe'):1);
  if(c.currencyRates!==undefined&&(!c.currencyRates||typeof c.currencyRates!=='object'))throw Error('Invalid currency rates');
@@ -75,18 +75,23 @@ export function createSliceSimulator(input){
  // direct Transmuter rates are separate and never inferred from mined ore.
  const support=c.support===undefined?null:createSupportClock(c.support);
  const passive=c.passive===undefined?null:createPassiveEngine(c.passive);
- if(gems&&support)throw Error('Gem upgrades with support-owned Gems not integrated');
+ const bombGem=gems&&Object.hasOwn(gems.initial.levels,'bombDamageCapacity');
+ const sellGem=gems&&Object.hasOwn(gems.initial.levels,'oreSell');
+ const startingBombDamage=bombGem?num(c.gemUpgrades.upgrades.bombDamageCapacity.startingBombDamage,'starting bomb damage'):null;
+ if(bombGem&&(!support||!Object.keys(c.support.bombs).some(id=>id!=='founder')||!startingBombDamage))throw Error('Bomb Gem upgrade requires tracked non-Founder bombs and positive damage');
  if(gems&&Object.hasOwn(gems.initial.levels,'freebieCap')&&!passive)throw Error('Gem bank capacity upgrade requires passive engine');
- if(gems&&Object.hasOwn(gems.initial.levels,'oreSell')){if(!c.conversions?.sell)throw Error('Gem sell price upgrade requires selling');for(const m of modes.filter(m=>schedule[m]>0))if(c.currencyRates?.[m]?.Gold!==0)throw Error('Gold income with dynamic sell multiplier requires explicit zero external rate');}
+ if(sellGem){if(!c.conversions?.sell)throw Error('Gem sell price upgrade requires selling');if(!support)for(const m of modes.filter(m=>schedule[m]>0))if(c.currencyRates?.[m]?.Gold!==0)throw Error('Gold income with dynamic sell multiplier requires explicit zero external rate');}
  if(passive){if(support)throw Error('Freebie rewards with support-owned Gems not integrated');for(const id of passiveResourceIds)if(!resourceIds.includes(id))throw Error('Missing tracked passive currency '+id);for(const m of modes.filter(m=>schedule[m]>0))for(const id of passiveResourceIds)if(c.currencyRates?.[m]?.[id]!==0)throw Error('Passive currency rate must explicitly exclude other sources in this slice');}
  if(support&&Object.keys(c.support.suitPurchases??{}).length&&(!resourceIds.includes('Drone points')||!resourceIds.includes('Gold')))throw Error('Midas purchase requires tracked Drone points and Gold');
  if(support&&Object.keys(c.support.basePurchases??{}).length&&!resourceIds.includes('Drone points'))throw Error('Base drone upgrades require tracked Drone points');
  const jointProfiles=c.jointProfiles;
- const fixedConditions=c.productionConditions??{},requiredConditions=c.requiredProfileConditions??[];
+ const fixedConditions=c.productionConditions??{},requestedConditions=c.requiredProfileConditions??[];
+ if(!Array.isArray(requestedConditions))throw Error('Invalid required profile conditions');
+ const requiredConditions=[...new Set([...requestedConditions,...(bombGem?['bombDamage','bombCapacities']:[]),...(sellGem&&support?['oreSellMultiplier']:[])])];
  if(!fixedConditions||typeof fixedConditions!=='object'||Array.isArray(fixedConditions)||!Array.isArray(requiredConditions)||requiredConditions.some(k=>typeof k!=='string'||!k)||new Set(requiredConditions).size!==requiredConditions.length)throw Error('Invalid profile condition configuration');
  const gameVersion=typeof c.rawExport?.version==='string'?c.rawExport.version:c.gameVersion;
  if(c.gameVersion!==undefined&&c.gameVersion!==gameVersion)throw Error('Scenario game version conflicts with imported export');
- const reservedConditions=['floor','mode','gameSpeed','gameVersion','droneGrades','baseDroneLevels','suitLevels','equipment','powered','fireRates'];
+ const reservedConditions=['floor','mode','gameSpeed','gameVersion','droneGrades','baseDroneLevels','suitLevels','equipment','powered','fireRates','bombDamage','bombCapacities','oreSellMultiplier'];
  if(reservedConditions.some(k=>Object.hasOwn(fixedConditions,k)))throw Error('Cannot override dynamic production conditions');
  if(support&&transmuter&&!Object.hasOwn(c.support.bombs,'transmuter'))throw Error('Direct bar scenario requires tracked Transmuter');
  if(support&&(!jointProfiles||c.supportActionSeconds!==0))throw Error('Explicit joint profiles and zero support action duration required');
@@ -136,7 +141,7 @@ export function createSliceSimulator(input){
   check(s);const phase=phaseAt(s),rates=zero(),calc=calcFor(s.floor,phase.mode);
   const remainingCap=phase.mode==='offline'?Math.max(0,offlineCap-s.offlineUsed)/speed:Infinity;
   const supportPlan=support?support.plan(s.support,phase.mode,s.floor,{deploy:income,eligible:remainingCap>0}):null;
-  const context={...fixedConditions,floor:s.floor,mode:phase.mode,gameSpeed:speed,gameVersion,...(supportPlan?{droneGrades:supportPlan.droneGrades,baseDroneLevels:supportPlan.baseLevels??{},suitLevels:supportPlan.suitLevels??{},equipment:supportPlan.equipped,powered:supportPlan.powered,fireRates:supportPlan.fireRates}:{})};
+  const context={...fixedConditions,floor:s.floor,mode:phase.mode,gameSpeed:speed,gameVersion,...(supportPlan?{droneGrades:supportPlan.droneGrades,baseDroneLevels:supportPlan.baseLevels??{},suitLevels:supportPlan.suitLevels??{},equipment:supportPlan.equipped,powered:supportPlan.powered,fireRates:supportPlan.fireRates,bombCapacities:supportPlan.bombCapacities}:{}),...(bombGem?{bombDamage:startingBombDamage*gems.ratio(s.gemUpgrades,'bombDamageCapacity')}:{}),...(c.conversions?.sell?{oreSellMultiplier:c.conversions.sell.multiplier*(gems?gems.ratio(s.gemUpgrades,'oreSell'):1)}:{})};
   const eligibleRows=income&&remainingCap>0&&!support&&!calc?(c.profiles?.[s.floor]??[]).filter(r=>(r.mode===undefined||r.mode===phase.mode)&&profileApplies(r,s.pickaxeDamage)&&profileConditionsMatch(r,context,requiredConditions)):[];
   const row=eligibleRows.at(-1);
   if(eligibleRows.length>1&&eligibleRows.at(-2).minDamage===row.minDamage)throw Error('Ambiguous production profile for current conditions');
@@ -254,9 +259,10 @@ export function createSliceSimulator(input){
   const balances=ledgerDebit(s.balances,q.costs),next=activeAction(state({...s,balances}),q.seconds,false);
   return state({...next,support:support.buySuit(next.support,id)});
  }
- function buyGem(s,id){check(s);if(!gems)throw Error('Gem upgrades disabled');const tr=gems.buy(s.gemUpgrades,s.balances,id);
+ function buyGem(s,id){check(s);if(!gems)throw Error('Gem upgrades disabled');const tr=gems.buy(s.gemUpgrades,walletView(s),id);
   const next=activeAction(s,tr.seconds,false);
-  return state({...next,balances:tr.wallet,gemUpgrades:tr.state,pickaxeDamage:damageAt(next.workshopLevel,next.contracts,next.regular,tr.state),...(id==='freebieCap'?{passive:passive.increaseCap(next.passive)}:{})});
+  let nextSupport=next.support;if(support){nextSupport=support.spendGems(nextSupport,s.support.gems-tr.wallet.Gems);if(id==='bombDamageCapacity')nextSupport=support.increaseBombCapacity(nextSupport,10);}
+  return state({...next,balances:support?next.balances:tr.wallet,...(support?{support:nextSupport}:{}),gemUpgrades:tr.state,pickaxeDamage:damageAt(next.workshopLevel,next.contracts,next.regular,tr.state),...(id==='freebieCap'?{passive:passive.increaseCap(next.passive)}:{})});
  }
  function conversionAction(s,e){check(s);if(!conversions)throw Error('Conversions disabled');
   const tr=e.type==='sellOre'?conversions.sell(s.conversions,s.balances,e.ore,e.count,gems?gems.ratio(s.gemUpgrades,'oreSell'):1):conversions.buyPoints(s.conversions,s.balances,e.count);

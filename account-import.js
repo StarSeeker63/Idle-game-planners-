@@ -96,9 +96,10 @@ export function prepareAccountSimulation(account,scenario){
   for(const [resource,key] of [['Gems','gems'],['Coal','coal'],['Fuel','fuelItems']]){const known=a.wallet[resource];if(known!==null&&scenario.support.generator?.[key]!==known)throw Error('Support balance conflicts with imported wallet '+resource);}}
  const resolved=structuredClone(scenario);
  if(resolved.gemUpgrades){for(const [id,x] of Object.entries(resolved.gemUpgrades.upgrades??{})){
-  const imported=a.upgrades['gem.'+id]?.level,baseCap={pickaxe:10,freebieCap:2,oreSell:2}[id],bonus=read(s,'gem_upgrade_cap_increase');
+  const imported=a.upgrades['gem.'+id]?.level,baseCap={pickaxe:10,freebieCap:2,oreSell:2,bombDamageCapacity:10}[id],bonus=read(s,'gem_upgrade_cap_increase');
   if(imported!=null){if(x.level!==undefined&&x.level!==imported)throw Error('Gem level conflicts with export '+id);x.level=imported;}
   if(baseCap!==undefined&&bonus!==null){const cap=baseCap+bonus;if(x.cap!==undefined&&x.cap!==cap)throw Error('Gem cap conflicts with export '+id);x.cap=cap;}
+  if(id==='bombDamageCapacity'){const damage=read(s,'bomb_damage');if(damage!==null){if(x.startingBombDamage!==undefined&&x.startingBombDamage!==damage)throw Error('Bomb damage conflicts with export');x.startingBombDamage=damage;}}
  }}
  if(resolved.conversions?.sell){const multiplier=read(s,'ore_sell_price_multi');if(multiplier!==null){if(resolved.conversions.sell.multiplier!==undefined&&multiplier!==resolved.conversions.sell.multiplier)throw Error('Ore sell multiplier conflicts with export');resolved.conversions.sell.multiplier=multiplier;}}
  if(resolved.passive){const cap=read(s,'freebie_bank_cap');if(cap!==null){if(resolved.passive.bankCap!==undefined&&resolved.passive.bankCap!==cap)throw Error('Freebie bank cap conflicts with export');resolved.passive.bankCap=cap;}}
