@@ -112,7 +112,7 @@ export function purchaseAfterWait(state,action,schedule){
  if(changed.elapsedHours<purchasedAt)throw Error('Action moved time backwards');
  return changed;
 }
-export function beamSearch({initial,actions,schedule,goal,depth=5,beamWidth=30,score,maxElapsedHours=Infinity}) {
+export function beamSearch({initial,actions,schedule,goal,depth=5,beamWidth=30,score,maxElapsedHours=Infinity,transition=purchaseAfterWait}) {
   validateState(initial);validateSchedule(schedule);
   if(typeof goal!=='function'||typeof score!=='function'||!Array.isArray(actions)) throw Error('Missing goal, score or actions');
   if(!Number.isInteger(depth)||depth<1||depth>100||!Number.isInteger(beamWidth)||beamWidth<1) throw Error('Invalid search limits');
@@ -122,7 +122,7 @@ export function beamSearch({initial,actions,schedule,goal,depth=5,beamWidth=30,s
     const expanded=[];
     for(const node of frontier) for(const action of actions) {
       if(typeof action.available==='function'&&!action.available(node.state)) continue;
-      const next=purchaseAfterWait(node.state,action,schedule);
+      const next=transition(node.state,action,schedule);
       if(!next||next.elapsedHours>maxElapsedHours)continue;
       explored++;
       const candidate={state:next,path:[...node.path,{action:action.id,elapsedHours:next.elapsedHours}]};
