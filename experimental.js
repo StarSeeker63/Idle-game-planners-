@@ -146,7 +146,7 @@ function renderResult(r){
 $('run').onclick=()=>{
  try{
   if(!raw)throw Error('Load an account first');
-  const c=advancedConfig??simpleConfig(),search={...(c.search??{}),depth:num('depth',{min:1,max:200,integer:true}),beamWidth:num('width',{min:1,max:300,integer:true}),horizonHours:num('horizon'),maxTransitions:num('budget',{min:1,max:100000,integer:true})};
+  const c=advancedConfig??simpleConfig(),search={...(c.search??{}),depth:num('depth',{min:1,max:200,integer:true}),beamWidth:num('width',{min:1,max:300,integer:true}),horizonHours:num('horizon'),maxTransitions:num('budget',{min:1,max:100000,integer:true}),maxTotalTransitions:num('budget',{min:1,max:100000,integer:true})};
   invalidate();const id=++request;worker=new Worker(new URL('./experimental-worker.js',import.meta.url),{type:'module'});$('run').disabled=true;$('cancel').disabled=false;stateText('Searching on a local worker…');
   worker.onmessage=({data})=>{if(data.id!==request)return;invalidate();if(data.ok)renderResult(data.result);else stateText('Search failed: '+data.error)};
   worker.onerror=e=>{if(id!==request)return;invalidate();stateText('Worker failed: '+e.message)};
