@@ -26,3 +26,6 @@ Expand current search to replay simulator events and dynamic prerequisites; comp
 
 ## P5 — Validation and delivery
 Use local export fixtures and paired observations on selected purchases. Reconcile conflicts, audit save array mappings and resource coverage; run native Node regression and browser smoke tests on main/demo and on mobile layouts. Record exact source versions and tolerances. Preserve artwork attribution and privacy. No claim of a full optimizer until end-to-end game behavior is validated.
+
+## P5 — Economy expansion and usable experimental planner
+Candidate on simulator-p5: improved acquisition/search, regular known-price purchases, 338/529 normalized price occurrences, isolated local browser with worker/actual Chromium smoke, expected same-world floor progress, passive freebies/chest expectations, Midas purchase/profile validity, prestige/XP references. Native 25 suites + six Python tests. See SIMULATOR_P5.md and complete standing TASKS.md. Broader executable economy, calibrated production, all gates/reset rules and real-account validation remain outstanding.

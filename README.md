@@ -32,3 +32,6 @@ Open http://localhost:8000/demo.html for the fictional account or http://localho
 
 ## Experimental account planner (P4)
 See [SIMULATOR_P4.md](SIMULATOR_P4.md) and [TASKS.md](TASKS.md). The local CLI supports a synthetic automatic plan demonstration: `node tools/plan-account.mjs --demo`. For private saves, `node tools/audit-account.mjs path/to/export.json` reports coverage; `node tools/plan-account.mjs path/to/export.json path/to/config.json` runs a supported account scenario. Keep private configuration and reports local. The browser planner is unchanged, and the simulator is not game-validated.
+
+## Experimental browser planner (P5)
+On simulator-p5, run npm run serve, then open http://127.0.0.1:8000/experimental.html. Local save/config only, worker-based automatic planning, relevant balances and explicit production profiles. Fictional demo and actual Chromium smoke pass; not deployed to main or game-validated. See SIMULATOR_P5.md and TASKS.md for scope and remaining work.
