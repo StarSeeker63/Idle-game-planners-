@@ -92,8 +92,15 @@ export function timeToAfford(state,costs,schedule){return scheduledWait(state,co
 export function purchaseAfterWait(state,action,schedule){
  if(!action||!action.costs||typeof action.apply!=='function')throw Error('Invalid action');
  const costs=typeof action.costs==='function'?action.costs(state):action.costs;
- const hours=timeToAfford(state,costs,schedule);
+ let hours=timeToAfford(state,costs,schedule);
  if(!finite(hours))return null;
+ // Manual actions can only execute during the active block. Production
+ // continues until the next active window, including at its opening.
+ if(action.activeOnly===true){
+  const d=validateSchedule(schedule);if(d.active===0)return null;
+  const phase=(d.startHour+(state.elapsedHours+hours)%24)%24;
+  if(phase>=d.active)hours+=24-phase;
+ }
  const next=accumulateResources(state,hours,schedule);
  for(const [k,c] of Object.entries(costs)){
   const remainder=next.resources[k]-c;
@@ -105,7 +112,7 @@ export function purchaseAfterWait(state,action,schedule){
  if(changed.elapsedHours<purchasedAt)throw Error('Action moved time backwards');
  return changed;
 }
-export function beamSearch({initial,actions,schedule,goal,depth=5,beamWidth=30,score}) {
+export function beamSearch({initial,actions,schedule,goal,depth=5,beamWidth=30,score,maxElapsedHours=Infinity}) {
   validateState(initial);validateSchedule(schedule);
   if(typeof goal!=='function'||typeof score!=='function'||!Array.isArray(actions)) throw Error('Missing goal, score or actions');
   if(!Number.isInteger(depth)||depth<1||depth>100||!Number.isInteger(beamWidth)||beamWidth<1) throw Error('Invalid search limits');
@@ -116,11 +123,11 @@ export function beamSearch({initial,actions,schedule,goal,depth=5,beamWidth=30,s
     for(const node of frontier) for(const action of actions) {
       if(typeof action.available==='function'&&!action.available(node.state)) continue;
       const next=purchaseAfterWait(node.state,action,schedule);
-      if(!next)continue;
+      if(!next||next.elapsedHours>maxElapsedHours)continue;
       explored++;
       const candidate={state:next,path:[...node.path,{action:action.id,elapsedHours:next.elapsedHours}]};
       if(goal(next)&&(!best||next.elapsedHours<best.state.elapsedHours))best=candidate;
-      expanded.push(candidate);
+      if(!goal(next)&&(!best||next.elapsedHours<best.state.elapsedHours))expanded.push(candidate);
     }
     // Continue exploring deeper sequences: a longer purchase path may finish sooner.
     expanded.sort((a,b)=>score(a.state)-score(b.state));
