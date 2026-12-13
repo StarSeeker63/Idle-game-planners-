@@ -80,6 +80,7 @@ export function createSupportClock(input){
   if(!Object.hasOwn(bombCatalog,id)||b.unlocked!==true)throw Error('Unknown or locked bomb '+id);
   positive(b.capacity,'capacity');if(b.capacity<1)throw Error('Capacity below one');n(b.charges,'charges');if(b.charges>b.capacity)throw Error('Charges above cap');
   if(prob(b.freeChance,'free chance')===1)throw Error('100% free chance requires discrete semantics');
+  if(b.manualPerGameHour!==undefined){if(id!=='veinmorpher')throw Error('Unsupported manual continuous bomb '+id);n(b.manualPerGameHour,'manual Veinmorpher deployment');}
   for(const m of modes){bool(b.rechargeEnabled?.[m],'recharge '+m);const d=n(b.autoPerGameHour?.[m],'deployment '+m);if(d>0&&(!auto||excludedAuto.has(id)))throw Error('Unsupported automatic bomb '+id)}
  }
  for(const [id,d] of Object.entries(droneDefs)){
@@ -106,8 +107,8 @@ export function createSupportClock(input){
  if(generatorModel){if(!gen)throw Error('Generator investment requires enabled generator');generatorModel.validateBaseline(g);}
  if(!generatorModel&&['coalProduction','coalCapacity'].some(id=>Object.hasOwn(coalInvestment?.initial??{},id)))throw Error('Coal production or capacity requires explicit generator model');
  const generatorValues=s=>generatorModel?generatorModel.values(s.generatorLevel,s.coalLevels):{capacity:coalCap,coalPerGameHour:g.coalPerGameHour};
- const automatic=Object.values(bombDefs).some(b=>Object.values(b.autoPerGameHour).some(v=>v>0));
- if(automatic&&c.cherryCharges!==0)throw Error('Automatic Cherry consumption not modeled');
+ const automatic=Object.values(bombDefs).some(b=>Object.values(b.autoPerGameHour).some(v=>v>0)||(b.manualPerGameHour??0)>0);
+ if(automatic&&c.cherryCharges!==0)throw Error('Continuous deployment with Cherry consumption not modeled');
  const suitPurchases=c.suitPurchases??{},suitUnlocks=c.suitUnlocks??{};
  // Initial state of newly owned suits is an explicit candidate convention,
  // not a rule inferred from the price table.
@@ -142,7 +143,7 @@ export function createSupportClock(input){
   const burn=positive(fuelFactors[floor],'fuel burn factor on floor '+floor),rates={},fireRates={},fuelRates={},events=[];
   for(const [id,b] of Object.entries(bombDefs)){
    const r=eligible&&b.rechargeEnabled[mode]?bombRechargePerGameHour(id,recharge*(s.rechargeFactor??1)):0;
-   const wanted=eligible&&deploy?b.autoPerGameHour[mode]:0,paidFraction=1-b.freeChance,charge=s.charges[id];
+   const wanted=eligible&&deploy?b.autoPerGameHour[mode]+(mode==='active'?(b.manualPerGameHour??0):0):0,paidFraction=1-b.freeChance,charge=s.charges[id];
    const fire=charge===0?Math.min(wanted,r/paidFraction):wanted,cap=capacity(s,id);
    let net=r-fire*paidFraction;if(eq(r,fire*paidFraction))net=0;
    const rawNet=net;if(charge===cap&&net>0)net=0;
@@ -204,7 +205,7 @@ export function createSupportClock(input){
  function recordFire(s,id,{payment,cherryAward=0,extraCharges={}}={}){
   check(s);if(!Object.hasOwn(bombDefs,id)||!['paid','free','cherry'].includes(payment))throw Error('Unknown firing outcome');
   if(s.charges[id]<1)throw Error('No available bomb charge');
-  if(automatic)throw Error('Discrete firing outcomes cannot be mixed with automatic fluid deployment');
+  if(automatic)throw Error('Discrete firing outcomes cannot be mixed with continuous fluid deployment');
   if(id!=='cherry'&&s.cherryCharges>=1&&payment!=='cherry')throw Error('Cherry charge must be consumed first');
   if(id==='d20')throw Error('D20 award count and unlock rules not modeled');
   if(payment==='free'&&bombDefs[id].freeChance===0)throw Error('Free outcome impossible');

@@ -25,8 +25,8 @@ export function createJointVeinModel(input,floors){
   const f=floorCatalog.find(x=>x.floor===floor),home=zone(floor);
   if(!floors.includes(floor)||!f||!home)throw Error('Unsupported vein floor');
   if(!supportPlan||!Array.isArray(supportPlan.powered))throw Error('Joint vein model requires support plan');
-  if(supportPlan.equipped.includes('elixir')||(supportPlan.fireRates.veinmorpher??0)>0)throw Error('Unsupported Elixir or Veinmorpher effects in joint vein model');
-  if(!e||typeof e!=='object'||e.morph!==null)throw Error('Missing vein effect profile or unsupported morph');
+  if(supportPlan.equipped.includes('elixir'))throw Error('Unsupported Elixir effects in joint vein model');
+  if(!e||typeof e!=='object'||!Object.hasOwn(e,'morph'))throw Error('Missing vein effect profile or explicit morph state');
   const nodes=n(e.nodesPerScreen,'nodes per screen'),spawn=n(e.spawnMultiplier,'effective vein spawn multiplier'),gm=multi(e.goldenMultiplier,'effective golden vein multiplier');
   if(!Number.isSafeInteger(nodes)||!nodes)throw Error('Explicit integer node count required');
   const powered=supportPlan.powered.includes('void');
@@ -38,11 +38,35 @@ export function createJointVeinModel(input,floors){
   const out=Object.fromEntries(resourceIds.map(k=>[k,0])),clears=n(clearsPerGameHour,'vein full clears per game hour'),s=n(speed,'game speed');
   if(!s||!['active','unattended','offline'].includes(mode))throw Error('Invalid vein time context');
   const quality=ev(g,gm*ev(r,rm))*ev(l,lm)*base*income;
+  const fire=n(supportPlan.fireRates.veinmorpher??0,'Veinmorpher fire rate');
+  const morph=e.morph;
+  if(fire>0){
+   if(powered||mode!=='active'||!morph||typeof morph!=='object')throw Error('Unsupported combined portal/morph or non-active morph');
+   const casts=n(morph.castsPerScreen,'morph casts per screen');
+   if(!Number.isSafeInteger(casts)||casts<1||casts>10000)throw Error('Explicit bounded integer morph casts per screen required');
+   const required=casts*clears;
+   if(!Number.isFinite(required)||Math.abs(fire-required)>1e-10*Math.max(fire,required))throw Error('Morph cast coverage must match feasible fire rate and clears');
+   if(!['morph-then-gold','gold-then-morph'].includes(morph.order))throw Error('Explicit morph roll order required');
+   p(morph.morphChance,'morph chance');p(morph.forceGoldChance,'morph forced gold chance');
+  }else if(morph!==null)throw Error('Morph configuration requires feasible manual firing');
+  function morphYield(naturalProbability){
+   // Split original non-golden nodes into unconverted, regular and forced-gold
+   // masses. Pre-rolled golden/rainbow is preserved independently of conversion.
+   let unconverted=1-naturalProbability,regular=naturalProbability;
+   for(let i=0;i<morph.castsPerScreen;i++){
+    const converted=unconverted*morph.morphChance;
+    unconverted-=converted;
+    regular=morph.order==='morph-then-gold'?(regular+converted)*(1-morph.forceGoldChance):regular*(1-morph.forceGoldChance)+converted;
+   }
+   const present=1-unconverted,forced=Math.max(0,present-regular);
+   return (g*present*gm*ev(r,rm)+(1-g)*(regular+forced*gm))*ev(l,lm)*base*income;
+  }
   function add(z,share,multiplier){
    if(!share||!c.zones[z.id].unlocked)return;
    const expectedNodes=spawn/z.rarity*(c.zones[z.id].doubleSpawn?2:1);
    if(expectedNodes>nodes)throw Error('Vein saturation needs a verified rule');
-   out[z.id]+=n(share*expectedNodes*quality*multiplier*clears*s*(mode==='offline'?.85:1),'joint vein rate');
+   const yieldPerScreen=morph===null?expectedNodes*quality:nodes*morphYield(expectedNodes/nodes);
+   out[z.id]+=n(share*yieldPerScreen*multiplier*clears*s*(mode==='offline'?.85:1),'joint vein rate');
   }
   add(home,1-chance,1);
   for(const ore of f.ores)if(chance>0)for(let id=1;id<=ore.id;id++)add(firstZone.get(id),ore.share*chance/ore.id,portalIncome);
