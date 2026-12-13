@@ -95,6 +95,7 @@ export function prepareAccountSimulation(account,scenario){
  if(level===null||bonus===null||p.damage===null)throw Error('Missing imported Workshop stats');
  const ids=scenario.resourceScope;if(!Array.isArray(ids)||!ids.length)throw Error('Explicit tracked resource scope required');
  const balances=Object.fromEntries(ids.map(k=>[k,a.wallet[k]??null]));
+ if(resolved.support?.gradeProgression){const mult=read(s,'coal_drone_exp_multi');if(mult!==null){if(resolved.support.gradeProgression.xpMultiplier!==undefined&&resolved.support.gradeProgression.xpMultiplier!==mult)throw Error('Drone XP multiplier conflicts with export');resolved.support.gradeProgression.xpMultiplier=mult;}for(const [id,d] of Object.entries(resolved.support.drones??{})){const imported=a.drones[id]?.grade;if(imported!=null){if(d.grade!==undefined&&d.grade!==imported)throw Error('Drone grade conflicts with export '+id);d.grade=imported;}}}
  if(scenario.support){for(const [id,x] of Object.entries(scenario.support.suitPurchases??{})){const d=a.drones[id];if(d?.owned===false||d?.level!=null&&d.level!==x.level)throw Error('Suit purchase conflicts with imported ownership or level '+id);}
   for(const [resource,key] of [['Gems','gems'],['Coal','coal'],['Fuel','fuelItems']]){const known=a.wallet[resource];if(known!==null&&scenario.support.generator?.[key]!==known)throw Error('Support balance conflicts with imported wallet '+resource);}}
  const resolved=structuredClone(scenario);

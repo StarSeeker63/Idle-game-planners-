@@ -103,7 +103,7 @@ export function createSliceSimulator(input){
  const jointProfiles=c.jointProfiles;
  const fixedConditions=c.productionConditions??{},requestedConditions=c.requiredProfileConditions??[];
  if(!Array.isArray(requestedConditions))throw Error('Invalid required profile conditions');
- const requiredConditions=[...new Set([...requestedConditions,...(bombGem?['bombDamage','bombCapacities']:[]),...(sellGem&&support?['oreSellMultiplier']:[]),...(contract?.rechargeEnabled?['bombRechargeMultiplier']:[]),...(workshopProduction?['workshopProductionLevels']:[])])];
+ const requiredConditions=[...new Set([...requestedConditions,...(bombGem?['bombDamage','bombCapacities']:[]),...(sellGem&&support?['oreSellMultiplier']:[]),...(contract?.rechargeEnabled?['bombRechargeMultiplier']:[]),...(workshopProduction?['workshopProductionLevels']:[]),...(c.support?.gradeProgression?['droneGrades']:[])])];
  if(!fixedConditions||typeof fixedConditions!=='object'||Array.isArray(fixedConditions)||!Array.isArray(requiredConditions)||requiredConditions.some(k=>typeof k!=='string'||!k)||new Set(requiredConditions).size!==requiredConditions.length)throw Error('Invalid profile condition configuration');
  const gameVersion=typeof c.rawExport?.version==='string'?c.rawExport.version:c.gameVersion;
  if(c.gameVersion!==undefined&&c.gameVersion!==gameVersion)throw Error('Scenario game version conflicts with imported export');

@@ -9,6 +9,7 @@ function goalFns(sim,goal){
  if(goal.kind==='damage')return {value:s=>s.pickaxeDamage,target:goal.target};
  if(goal.kind==='contracts')return {value:s=>s.contracts?.completed,target:goal.target};
  if(goal.kind==='floor'&&Number.isInteger(goal.target)&&goal.target>=1&&goal.target<=132)return {value:s=>s.floorProgress?.highestFloor,target:goal.target};
+ if(goal.kind==='droneGrade'&&typeof goal.drone==='string'&&Number.isSafeInteger(goal.target))return {value:s=>s.support?.drones[goal.drone]?.grade,target:goal.target};
  if(goal.kind==='workshop')return {value:s=>s.workshopLevel,target:goal.target};
  if(goal.kind==='obelisk'&&Number.isInteger(goal.target)&&goal.target>0)return {value:s=>s.combat?.level===goal.target?(s.combat.expectedDefeated?1:0):null,target:1};
  throw Error('Unsupported goal');
@@ -132,6 +133,7 @@ export function planAutomatically({sim,goal,depth=16,beamWidth=40,maxTransitions
  // not just immediate damage. It is a ranking heuristic, NOT a lower bound.
  function rank(s){
   if(goal.kind==='contracts'&&s.contracts){const o=sim.actionInfo(s).contractOffer;let short=0;if(o)for(const [k,v] of Object.entries(o.costs))short+=valid(s.balances[k])?Math.max(0,v-s.balances[k])/Math.max(1,v):1;return [remaining(s),short,s.elapsedHours];}
+  if(goal.kind==='droneGrade'&&s.support?.drones[goal.drone])return [remaining(s),-(s.support.drones[goal.drone].gradeXP??0),s.elapsedHours];
   if(goal.kind==='floor'&&s.floorProgress)return [remaining(s),-s.floorProgress.clears,s.elapsedHours];
   if(goal.kind==='obelisk'&&s.combat)return [s.combat.remainingHealth,s.elapsedHours];
   let q=sim.actionInfo(s).workshopQuote,short=0;
