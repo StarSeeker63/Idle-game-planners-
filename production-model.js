@@ -9,10 +9,11 @@ export const recipes={
 };
 const modes=['active','unattended','offline'];
 function n(v,label){if(typeof v!=='number'||!Number.isFinite(v)||v<0)throw Error('Missing or invalid '+label);return v;}
-export function craftYield(stats,baseCost,card,{allowCandidate=false}={}){
+export function craftYield(stats,baseCost,card,{allowCandidate=false,rounding='floor'}={}){
  if(!allowCandidate)throw Error('Confirm calculator assumptions');
  if(n(baseCost,'base recipe cost')===0||!Number.isInteger(baseCost))throw Error('Base recipe cost must be a positive integer');
- const cost=Math.max(1,Math.floor(baseCost*n(stats.bar_craft_cost_multi,'craft cost multiplier')));
+ if(!['floor','nearest'].includes(rounding))throw Error('Unknown craft rounding rule');
+ const cost=Math.max(1,(rounding==='nearest'?Math.round:Math.floor)(baseCost*n(stats.bar_craft_cost_multi,'craft cost multiplier')));
  const free=n(stats.free_craft_chance,'free craft chance')/100;
  if(free>=1)throw Error('Free craft chance must be below 100%');
  let ev=1;
