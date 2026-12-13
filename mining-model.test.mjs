@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {rockCatalog,floorClearRequirement,criticalDistribution,damageDistribution,expectedHits,nestedOreMultiplier,calculateMining,worldSpeedFactor} from './mining-model.js';
+import {rockCatalog,floorClearRequirement,criticalDistribution,damageDistribution,expectedHits,nestedOreMultiplier,calculateMining,worldSpeedFactor,compareMiningFloors,estimateFloorPush} from './mining-model.js';
 import {compileStatGraph} from './stat-graph.js';
 import {obeliskBase,expectedObeliskAttempt} from './combat-model.js';
 const near=(a,b)=>assert.ok(Math.abs(a-b)<=1e-10*Math.max(1,Math.abs(b)),a+' != '+b);
@@ -33,4 +33,10 @@ const f=expectedObeliskAttempt({remainingHealth:500,elapsedHours:0,readyAt:0},fi
 assert.equal(f.remainingHealth,200);near(f.readyAt,1230/3600);assert.throws(()=>expectedObeliskAttempt(f,fight));
 const g=expectedObeliskAttempt({...f,elapsedHours:f.readyAt},fight);assert.equal(g.remainingHealth,0);assert.equal(g.damageDealt,200);
 assert.equal(expectedObeliskAttempt({remainingHealth:500,elapsedHours:0,readyAt:0},{...fight,effectiveArmor:20}).remainingHealth,500);
+
+const compared=compareMiningFloors({damage:6000,highestFloor:15,scenarios:[{floor:15,options:opts,effectiveGameSpeed:1},{floor:16,options:opts,effectiveGameSpeed:2},{floor:17,options:opts,effectiveGameSpeed:1}]});
+assert.equal(compared.accessible.length,1);assert.equal(compared.potential.length,1);assert.equal(compared.unresolved.length,1);
+near(compared.potential[0].realOreRates['Topaz.ore'],36000);
+near(estimateFloorPush({floor:16,clearMultiplier:1,rounding:'ceil',completedClears:20,clearsPerGameHour:1800,effectiveGameSpeed:2}).realHours,60/3600);
+assert.equal(estimateFloorPush({floor:16,clearMultiplier:1,rounding:'ceil',completedClears:0,clearsPerGameHour:0,effectiveGameSpeed:1}).realHours,Infinity);
 console.log('P2 mining, stat graph and combat primitives passed');

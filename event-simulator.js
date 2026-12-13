@@ -39,6 +39,8 @@ export function createSliceSimulator(input){
  // modifier and per simulated game hour. Shares assume equal expected yield per node;
  // direct Transmuter rates are separate and never inferred from mined ore.
  const calculated=c.calculatedMining??{};
+ if(typeof calculated!=='object'||Array.isArray(calculated))throw Error('Invalid calculated mining map');
+ if(transmuter&&Object.keys(calculated).length)throw Error('Calculated pickaxe-only mining cannot be combined with Transmuter; use explicit profiles');
  const calcFor=(f,m)=>m==='active'?calculated[f]:undefined;
  if(Object.keys(calculated).some(f=>!c.accessibleFloors.includes(Number(f))))throw Error('Calculated floor inaccessible');
  for(const f of c.accessibleFloors)if(calcFor(f,'active'))calculateMining(f,damage,calcFor(f,'active'));
@@ -64,9 +66,13 @@ export function createSliceSimulator(input){
  const used=firstMode==='offline'?num(c.initialOfflineGameHours,'initial consumed offline game hours'):0;
  if(used>offlineCap)throw Error('Offline usage above cap');
  const initial=state({elapsedHours:0,phase:schedule.startHour,floor:c.floor,balances:wallet,workshopLevel:level,pickaxeDamage:damage,offlineUsed:used});
+ // Cache rates by floor and damage; state wallets and time do not affect the
+ // fixed-stat scenario. Keep cache bounded for long search runs.
+ const rateCache=new Map();
+ function calcRates(s,calc){const key=s.floor+':'+s.pickaxeDamage;if(rateCache.has(key))return rateCache.get(key);const r=calculateMining(s.floor,s.pickaxeDamage,calc).oreRates;if(rateCache.size>=512)rateCache.clear();rateCache.set(key,r);return r}
  function production(s){
   check(s);const phase=phaseAt(s),row=c.profiles?.[s.floor]?.filter(r=>r.minDamage<=s.pickaxeDamage).at(-1),p=row?.[phase.mode],rates=zero(),calc=calcFor(s.floor,phase.mode);
-  if(calc){const result=calculateMining(s.floor,s.pickaxeDamage,calc);for(const [k,v] of Object.entries(result.oreRates))rates[k]=v*speed;}
+  if(calc){for(const [k,v] of Object.entries(calcRates(s,calc)))rates[k]=v*speed;}
   else for(const [k,share] of Object.entries(floorMap.get(s.floor).shares))rates[k]=p.orePerGameHour*share*speed*(phase.mode==='offline'?sliceCatalog.offline.ore:1);
   if(transmuter)for(const k of bars)rates[k]=p.transmuterBars[k]*speed*(phase.mode==='offline'?sliceCatalog.offline.transmuter:1);
   const remainingCap=phase.mode==='offline'?Math.max(0,offlineCap-s.offlineUsed)/speed:Infinity;

@@ -69,3 +69,27 @@ export function worldSpeedFactor(floor,{world3,world4}={}){
  for(const [a,b,m] of [[71,72,.75],[89,90,.75],[91,92,.75],[97,98,.75],[119,120,.7],[121,124,.6]])if(floor>=a&&floor<=b)v*=m;
  return v;
 }
+
+// Compare a caller-confirmed floor set. Potential floors are reported separately;
+// explicit effective speed and floor-local proc settings avoid double modifiers.
+export function compareMiningFloors({damage,highestFloor,scenarios}){
+ num(damage,'damage');if(!Number.isInteger(highestFloor)||highestFloor<1||highestFloor>132)throw Error('Confirmed highest floor required');
+ if(!Array.isArray(scenarios)||new Set(scenarios.map(s=>s.floor)).size!==scenarios.length)throw Error('Unique floor scenarios required');
+ const accessible=[],potential=[],unresolved=[];
+ for(const scenario of scenarios){
+  try{
+   const result=calculateMining(scenario.floor,damage,scenario.options),speed=pos(scenario.effectiveGameSpeed,'effective floor game speed');
+   const realOreRates=Object.fromEntries(Object.entries(result.oreRates).map(([k,v])=>[k,num(v*speed,'real-hour ore rate')]));
+   (scenario.floor<=highestFloor?accessible:potential).push({...result,realOreRates,accessible:scenario.floor<=highestFloor});
+  }catch(e){unresolved.push({floor:scenario.floor,reason:e.message})}
+ }
+ return {accessible,potential,unresolved};
+}
+// Fixed-condition pushing estimate only; no world gate bypass or actual unlock.
+export function estimateFloorPush({floor,clearMultiplier,rounding,completedClears,clearsPerGameHour,effectiveGameSpeed}){
+ const {required}=floorClearRequirement(floor,clearMultiplier,rounding);
+ if(!Number.isInteger(required)||required<0||!Number.isInteger(completedClears)||completedClears<0)throw Error('Explicit integer clear counts required');
+ const rate=num(clearsPerGameHour,'clear rate')*pos(effectiveGameSpeed,'effective speed');num(rate,'real clear rate');
+ const remaining=Math.max(0,required-completedClears);
+ return {remaining,realHours:remaining===0?0:rate>0?remaining/rate:Infinity,status:'fixed-condition estimate; other unlock gates unmodeled'};
+}

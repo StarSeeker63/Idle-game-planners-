@@ -75,4 +75,10 @@ const almost=createSliceSimulator({...config,gameSpeed:1.17,schedule:{active:1,u
 const capExact=almost.step(almost.advance(almost.initial,1),23);
 assert.equal(capExact.event,'offline-cap');assert.equal(capExact.state.offlineUsed,12);
 
+
+assert.throws(()=>createSliceSimulator({...config,calculatedMining:{16:calculated},transmuterEnabled:true}));
+const longStart=Date.now();
+const long=mixedSim.advance(mixedSim.initial,24*365);
+assert.equal(long.elapsedHours,24*365);assert.ok(Number.isFinite(long.balances['Topaz.ore']));
+console.log('365-day event advance (ms):',Date.now()-longStart);
 console.log('Event simulator P1/P2 fixture passed');
