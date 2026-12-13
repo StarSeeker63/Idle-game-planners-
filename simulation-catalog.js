@@ -5,7 +5,8 @@ const wiki=(title,revision,section)=>({kind:'wiki',title,revision,section,url:'h
 const workbook=(id,sheet,cells)=>({kind:'workbook',id,sheet,cells});
 const names=['Topaz','Obsidian','Demonite'];
 export const resourceIds=Object.freeze(names.flatMap(n=>[n+'.ore',n+'.bar']));
-export const sliceCatalog=Object.freeze({
+const deepFreeze=x=>{if(x&&typeof x==='object'){for(const v of Object.values(x))deepFreeze(v);Object.freeze(x)}return x};
+export const sliceCatalog=deepFreeze({
  schemaVersion:1,version:'wiki 2.2.23; C01 history 2.2.52; actual game compatibility unverified',
  resources:resourceIds.map(id=>({id,unit:'items',kind:id.split('.')[1]})),
  recipes:names.map((name,i)=>({id:'craft.'+name,ore:name+'.ore',bar:name+'.bar',baseCost:12+i,
@@ -13,7 +14,7 @@ export const sliceCatalog=Object.freeze({
  floors:[15,16,17,18].map((id,i)=>({id,shares:Object.fromEntries((i<2?names.slice(0,2):names.slice(1)).map((name,j)=>[name+'.ore',id%2===0?.5:j===0?.8:.2])),
   status:'source-corroborated',sources:[wiki('Floors',35180,'Floor Types'),workbook('C05','Floors','A'+(id+1)+':J'+(id+1))]})),
  stats:[{id:'workshopDamageLevel',unit:'levels'},{id:'otherDamage',unit:'damage'},{id:'pickaxeDamage',unit:'damage'},{id:'miningProfile',unit:'items/game-hour'}],
- rules:[{id:'workshop.damage',inputs:['workshopDamageLevel','otherDamage'],output:'pickaxeDamage',operator:'multiply-by-linear-pool',status:'calculator-matched',sources:[workbook('C01','Workshop','F25'),workbook('C04','Sheet1','H21:H24,H87')]},
+ rules:[{id:'workshop.damage',inputs:['workshopDamageLevel','otherDamage'],output:'pickaxeDamage',operator:'multiply-by-linear-pool',status:'source-corroborated',sources:[workbook('C01','Workshop','F25'),workbook('C04','Sheet1','H21:H24,H87')]},
  {id:'mining.profile',inputs:['pickaxeDamage'],output:'miningProfile',operator:'explicit-threshold-lookup',status:'provisional',sources:[]}],
  upgrade:{id:'workshop.w1.pickaxe',baseCap:20,unlockLevel:6,bonusPerLevel:.03,scale:1.3,
   prices:{'Topaz.bar':60,'Obsidian.bar':50,'Demonite.bar':40},status:'conflicting',

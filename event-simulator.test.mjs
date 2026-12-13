@@ -41,4 +41,23 @@ assert.throws(()=>withTime.craft(withTime.advance(withTime.initial,.95),'craft.T
 const target=e.step(s,3,{target:{'Topaz.ore':100}});assert.equal(target.event,'target');close(target.state.elapsedHours,.2);
 assert.throws(()=>createSliceSimulator({...config,balances:{}}));assert.throws(()=>createSliceSimulator({...config,priceVariant:undefined}));assert.throws(()=>createSliceSimulator({...config,profiles:{}}));assert.throws(()=>createSliceSimulator({...config,founder:undefined}));
 const locked=createSliceSimulator({...config,workshopUnlocked:false});assert.equal(locked.quote(locked.initial),null);
+
+// Direct bars are not a second conversion of ore; offline penalties stack.
+const directRows=Object.fromEntries([15,16,17,18].map(f=>[f,profiles[f].map(r=>({...r,...Object.fromEntries(['active','unattended','offline'].map(m=>[m,{...r[m],transmuterBars:{'Topaz.bar':10,'Obsidian.bar':0,'Demonite.bar':0}}]))}))]));
+const direct=createSliceSimulator({...config,profiles:directRows,transmuterEnabled:true,schedule:{active:2,unattended:2},gameSpeed:2});
+const dr=direct.advance(direct.initial,24);
+close(dr.balances['Topaz.bar'],80+12*10*.92**2);
+close(dr.balances['Topaz.ore'],8520);
+assert.throws(()=>createSliceSimulator({...config,transmuterEnabled:true}));
+const founder=createSliceSimulator({...config,schedule:{active:2,unattended:2},gameSpeed:2,founder:true});
+close(founder.advance(founder.initial,24).balances['Topaz.ore'],14040);
+const fractional=createSliceSimulator({...config,schedule:{active:1.1,unattended:2.2,startHour:.3}});
+const boundary=fractional.step(fractional.initial,5);
+assert.equal(boundary.event,'schedule-boundary');assert.equal(fractional.production(boundary.state).mode,'unattended');
+const boundary2=fractional.step(boundary.state,5);
+assert.equal(fractional.production(boundary2.state).mode,'offline');
+const f1=fractional.advance(fractional.initial,48.4),f2=fractional.advance(fractional.advance(fractional.initial,12.35),36.05);
+close(f1.balances['Topaz.ore'],f2.balances['Topaz.ore']);
+assert.ok(Object.isFrozen(sliceCatalog.floors[0].shares));
+const capped=createSliceSimulator({...config,workshopLevel:20});assert.equal(capped.quote(capped.initial),null);
 console.log('Event simulator P1 fixture passed');

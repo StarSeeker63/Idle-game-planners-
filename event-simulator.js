@@ -50,11 +50,11 @@ export function createSliceSimulator(input){
  const stateSet=new WeakSet();
  const state=x=>{for(const k of resourceIds)num(x.balances[k],'result '+k);num(x.elapsedHours,'elapsed time');num(x.pickaxeDamage,'damage');num(x.offlineUsed,'offline used');const s=freeze(x);stateSet.add(s);return s};
  const check=s=>{if(!stateSet.has(s))throw Error('State belongs to a different simulation');return s};
- function phaseAt(s){const phase=(schedule.startHour+s.elapsedHours%24)%24;const b=blocks.find(b=>phase>=b.start&&phase<b.end);return {...b,phase,remaining:b.end-phase}}
- const firstMode=phaseAt({elapsedHours:0}).mode;
+ function phaseAt(s){const phase=s.phase;const b=blocks.find(b=>phase>=b.start&&phase<b.end);return {...b,phase,remaining:b.end-phase}}
+ const firstMode=phaseAt({phase:schedule.startHour}).mode;
  const used=firstMode==='offline'?num(c.initialOfflineGameHours,'initial consumed offline game hours'):0;
  if(used>offlineCap)throw Error('Offline usage above cap');
- const initial=state({elapsedHours:0,floor:c.floor,balances:wallet,workshopLevel:level,pickaxeDamage:damage,offlineUsed:used});
+ const initial=state({elapsedHours:0,phase:schedule.startHour,floor:c.floor,balances:wallet,workshopLevel:level,pickaxeDamage:damage,offlineUsed:used});
  function production(s){
   check(s);const phase=phaseAt(s),row=c.profiles[s.floor].filter(r=>r.minDamage<=s.pickaxeDamage).at(-1),p=row[phase.mode],rates=zero();
   for(const [k,share] of Object.entries(floorMap.get(s.floor).shares))rates[k]=p.orePerGameHour*share*speed*(phase.mode==='offline'?sliceCatalog.offline.ore:1);
@@ -74,14 +74,15 @@ export function createSliceSimulator(input){
   if(dt===0)return {state:s,event};
   const elapsed=s.elapsedHours+dt;if(elapsed===s.elapsedHours)throw Error('Time precision exhausted');
   const balances={...s.balances};if(income)for(const k of resourceIds)balances[k]+=p.rates[k]*dt;
+  const phase=dt===p.untilBoundary?(phaseAt(s).end%24):s.phase+dt;
   let offlineUsed=p.mode==='offline'?Math.min(offlineCap,s.offlineUsed+dt*speed):0;
   // The clock is contiguous by design: at each new offline block reset only
   // after an online period. All-offline schedules remain one continuous session.
   if(event==='schedule-boundary'||dt===p.untilBoundary){
-   const nextMode=phaseAt({elapsedHours:elapsed}).mode;
+   const nextMode=phaseAt({phase}).mode;
    if(nextMode!=='offline'||p.mode!=='offline')offlineUsed=0;
   }
-  return {state:state({...s,elapsedHours:elapsed,balances,offlineUsed}),event};
+  return {state:state({...s,elapsedHours:elapsed,phase,balances,offlineUsed}),event};
  }
  function advance(s,hours,{income=true}={}){
   check(s);num(hours,'duration');const end=s.elapsedHours+hours;num(end,'end time');let cur=s;
