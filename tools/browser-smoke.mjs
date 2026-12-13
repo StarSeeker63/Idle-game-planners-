@@ -37,7 +37,7 @@ try{
  for(const floor of f.scenario.accessibleFloors){await page.locator('[id="status:'+floor+'"]').selectOption('synthetic');await page.locator('[id="rate:'+floor+':active"]').fill('1000');}
  await page.getByRole('button',{name:'Calculate plan'}).click();
  await page.getByText('Plan found and replayed.',{exact:false}).waitFor({timeout:30000});
- assert.match(await page.locator('#resultMetrics').innerText(),/Expected remaining HP\\s*0/);
+ assert.match(await page.locator('#resultMetrics').innerText(),/Expected remaining HP[\s]+0/);
  assert.match(await page.locator('#steps tbody').innerText(),/fight/);
  await page.locator('#combatHP').fill('200');assert.equal(await page.locator('#result').isHidden(),true);
  await page.setViewportSize({width:390,height:844});
