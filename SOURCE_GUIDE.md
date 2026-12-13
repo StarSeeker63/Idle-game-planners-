@@ -1,0 +1,16 @@
+# Evidence and local source setup
+
+The repo is public. Raw evidence is intentionally outside Git. Obtain Idle_Obelisk_Codex_Sources.zip from the user/ChatGPT handoff. Extract into the repository root; it creates .local-sources/. This folder is ignored. Windows: extract all, select the existing repository folder (not a new nested folder). Local Codex desktop/CLI can read this checkout. Cloud Codex does not automatically receive local ignored files; use an authorized private environment or work with the repo-only evidence and request specific missing source files. Do not upload the source bundle to a public repo or issue.
+
+## Source entry points
+- .local-sources/README_LOCAL.md and source_bundle_manifest.json: local contents and SHA-256 digests, omissions and filename mapping.
+- .local-sources/wiki.xml: 2026-12-13 XML snapshot, SHA-256 31bd45d95fe2246f53aaeb7793b3e882d9e46d764aa8dacd3118dc562f03c696. 479 pages (354 main, 95 template, 25 module, 5 calculator), 105 redirects. Full latest revision bodies; not a full wiki dump of all namespaces. 
+- .local-sources/wiki-index.json: raw page metadata, links, headings, math, and 529 CostTable occurrences (not unique upgrades). No formula execution. Use page and revision IDs to locate the authoritative source; index is not a verified normalized model. Rebuild with python3 tools/index_wiki.py .local-sources/wiki.xml .local-sources/wiki-index.json.
+- .local-sources/Idle_Obelisk_Source_Pack/MASTER_REFERENCE.md: consolidated research, decision history and source register. Read this before scanning workbook formulas.
+- Same directory: workbook_index.md, formula_register.md, conflicts_and_validation.md, source_register.json, extracted/C01–C06 (cell/formula JSONL, metadata), source_originals/ (original workbooks and private fixtures), research_portable/ (reports and links), extracted/assets/ and asset_catalog.html (artwork). The bundle omits four large videos; original archive retained separately. A colon-containing filename was renamed for Windows portability; manifest records it.
+
+## Workbook mapping
+C01 Obelisk Total Resources Calculator v7.3; C02 v4.5.1; C03 IOM Skill Point Calculator; C04 Public Pickaxe Damage Calculator; C05 IOM - Bar Calc; C06 IOM Star Gain Checklist V2.0.4. 85 sheets, 154,425 formula-bearing cells per recovered source audit; extracted Google wrapper formulas and cached values are not independently evaluated. Check raw cells and formulas, not just a cached display. C05 Floors and Ore Stats are especially relevant to P1; C01 Contracts and n to prices; wiki Stats/Crafting, Stats/Ore, Stats/Pickaxe, Floors, Craft, Workshop/Costs, Module:CostTable and ExportStats guide first. Use WIKI_INTEGRATION.md for pinned revision links.
+
+## Known account and conflict guardrails
+D01 v2.2.62 Obelisk 33/floor 9/damage 310732572063269 differs from earlier floor 60 snapshot. Do not merge. Export contains 280 stats, 26 arrays, 730 array slots; raw values must survive parsing. Wallets, highest reached floor and some card multipliers are absent; ask only when necessary. See FORMULA_VALIDATION.md for contradictory gem damage scaling, crit and rainbow-floor bonuses, rounding, contract generation vs CP price discounts. Wiki is community documentation; current-version game behavior still requires observations. APK extraction is deferred; exhaust existing sources first.

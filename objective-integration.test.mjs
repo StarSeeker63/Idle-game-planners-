@@ -7,5 +7,5 @@ const modes=['active','unattended','offline'],rates=(a,b)=>Object.fromEntries(mo
 const rows=[{id:'a',name:'A',currency:'A bars',level:0,cap:1,mode:'mult',bonus:.2,cost:10,growth:1,enabled:true,unlock:'known'},{id:'b',name:'B',currency:'B bars',level:0,cap:1,mode:'mult',bonus:.2,cost:10,growth:1,enabled:true,unlock:'known'}];
 const args={account:{stats},rows,resources:{'A bars':{balance:0},'B bars':{balance:0}},schedule:{active:24,unattended:0},target:1.4e12,allowCandidate:true,farmRoutes:[{id:'a-floor',floor:1,rates:rates(10,0)},{id:'b-floor',floor:2,rates:rates(0,10)}]};
 const r=comparePlans(args);assert.equal(r.beam.reached,true);assert.equal(r.beam.elapsedHours,2);assert.equal(r.beam.steps.length,2);assert.equal(r.beam.steps.flatMap(x=>x.farms).length,2);
-assert.equal(comparePlans({...args,farmRoutes:[{id:'slow',floor:1,rates:rates(.1,.1)}]}).beam.elapsedHours,100);
+assert.ok(Math.abs(comparePlans({...args,farmRoutes:[{id:'slow',floor:1,rates:rates(.1,.1)}]}).beam.elapsedHours-100)<1e-9);
 console.log('Objective and integrated farming tests passed');

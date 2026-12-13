@@ -1,6 +1,6 @@
 # Idle Obelisk Miner Progression Optimizer — Project Baseline
 Updated: 2026-12-12
-Status: Design decisions captured; comprehensive optimizer not yet implemented. This is the authoritative handoff for future sessions. Do not describe planned features as implemented.
+Status: Design intent retained from 2026-12-12. Partial optimizer and wiki primitives now implemented; see ROADMAP.md and latest DEVELOPMENT_LOG.md for current state and CODEX_START.md for the next task. Comprehensive simulator not implemented. Do not describe planned features as implemented.
 
 ## Mission
 Build a browser-first, locally running optimizer for Idle Obelisk Miner. Import a fresh game-save JSON at the start of each planning session; automatically recommend the fastest feasible progression toward a user-selected goal, subject to the user's play schedule. Desktop port only if necessary. Preserve model/UI separation.

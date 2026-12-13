@@ -1,0 +1,15 @@
+# Private source and account files (never force-add)
+.local-sources/
+Idle_Obelisk_Codex_Sources.zip
+Idle_Obelisk_Source_Pack.zip
+Idle*Obelisk*Wiki*.xml
+*.xlsx
+*.xlsm
+*EXPORTSTATS*.json
+*exportstats*.json
+obelisk-pre-prestige.json
+.env
+.env.*
+node_modules/
+__pycache__/
+.DS_Store
