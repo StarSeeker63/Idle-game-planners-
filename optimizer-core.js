@@ -75,3 +75,36 @@ export function beamSearch({initial,actions,schedule,goal,depth=5,beamWidth=30,s
   }
   return {best,explored,depthReached:depth,...(best?{optimality:'not proven'}:{reason:'goal not reached within search depth'})};
 }
+
+export function scheduledWait(state,costs,schedule){
+ validateState(state);
+ const d=validateSchedule(schedule);
+ const modes=[['active',d.active],['unattended',d.unattended],['offline',d.offline]].filter(x=>x[1]>0);
+ const need={};
+ for(const [k,c] of Object.entries(costs)){
+  if(!nonnegative(c)||!Object.hasOwn(state.resources,k))throw Error('Invalid cost '+k);
+  need[k]=Math.max(0,c-state.resources[k]);
+ }
+ if(Object.values(need).every(v=>v===0))return 0;
+ const gain={};
+ for(const k of Object.keys(need)){
+  gain[k]=modes.reduce((n,[m,h])=>n+h*state.rates[m][k],0);
+  if(need[k]>0&&gain[k]===0)return Infinity;
+ }
+ let t=0;
+ const positive=Object.keys(need).filter(k=>gain[k]>0);
+ const skip=Math.max(0,Math.floor(Math.min(...positive.map(k=>need[k]/gain[k])))-1);
+ if(skip>0){
+  for(const k of Object.keys(need))need[k]=Math.max(0,need[k]-skip*gain[k]);
+  t=skip*24;
+ }
+ for(let day=0;day<100000;day++){
+  for(const [mode,h] of modes){
+   const wait=Math.max(...Object.keys(need).map(k=>need[k]===0?0:state.rates[mode][k]>0?need[k]/state.rates[mode][k]:Infinity));
+   if(wait<=h+1e-10)return t+Math.max(0,wait);
+   for(const k of Object.keys(need))need[k]=Math.max(0,need[k]-state.rates[mode][k]*h);
+   t+=h;
+  }
+ }
+ throw Error('Exceeded schedule search limit');
+}
