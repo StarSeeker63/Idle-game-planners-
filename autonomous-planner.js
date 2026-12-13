@@ -3,9 +3,9 @@
 const valid=x=>typeof x==='number'&&Number.isFinite(x)&&x>=0;
 const eps=(a,b)=>8*Number.EPSILON*Math.max(Math.abs(a),Math.abs(b));
 const enough=(a,b)=>valid(a)&&a+eps(a,b)>=b;
-function goalFns(goal){
+function goalFns(sim,goal){
  if(!goal||!valid(goal.target))throw Error('Explicit goal required');
- if(goal.kind==='resource'&&typeof goal.resource==='string')return {value:s=>s.balances[goal.resource],target:goal.target};
+ if(goal.kind==='resource'&&typeof goal.resource==='string')return {value:s=>sim.wallet(s)[goal.resource],target:goal.target};
  if(goal.kind==='damage')return {value:s=>s.pickaxeDamage,target:goal.target};
  if(goal.kind==='contracts')return {value:s=>s.contracts?.completed,target:goal.target};
  if(goal.kind==='workshop')return {value:s=>s.workshopLevel,target:goal.target};
@@ -53,10 +53,10 @@ export function discoverActions(sim,s,goal,{remainingHours=720,reserves={},allow
  if(active&&allowSupport&&info.support){
   if(s.support.fuelItems>0)for(const [id,d] of Object.entries(s.support.drones))if(d.equipped&&d.fuelSeconds===0&&spendable('Fuel')>=1)add('refuel:'+id,[{type:'refuel',id,count:1}],'Restore equipped drone fuel');
   // The simulator validates actual fuel price and equipment limits.
-  if(s.support.fuelItems===0&&spendable('Coal')>=40&&spendable('Gems')>=5)add('makeFuel',[{type:'makeFuel',count:1}],'Craft fuel for equipped drones');
+  if(s.support.fuelItems===0&&info.supportActions&&affordable(info.supportActions.fuelCosts))add('makeFuel',[{type:'makeFuel',count:1}],'Craft fuel for equipped drones');
   const equipped=Object.entries(s.support.drones).filter(([,d])=>d.equipped).map(([id])=>id).sort();
   for(const [id,d] of Object.entries(s.support.drones))if(!d.equipped){
-   add('equip:'+id,[{type:'equip',ids:[...equipped,id].sort()}],'Try an available suit');
+   if(equipped.length<info.supportActions.slots)add('equip:'+id,[{type:'equip',ids:[...equipped,id].sort()}],'Try an available suit');
    for(const old of equipped)add('replace:'+old+':'+id,[{type:'equip',ids:equipped.filter(x=>x!==old).concat(id).sort()}],'Compare alternative suit');
   }
  }
@@ -79,7 +79,7 @@ export function discoverActions(sim,s,goal,{remainingHours=720,reserves={},allow
 }
 export function planAutomatically({sim,goal,depth=16,beamWidth=40,maxTransitions=20000,horizonHours=720,reserves={},allowSupport=true}){
  if(!Number.isInteger(depth)||depth<1||depth>200||!Number.isInteger(beamWidth)||beamWidth<1||!Number.isInteger(maxTransitions)||maxTransitions<1||!valid(horizonHours))throw Error('Invalid search budget');
- const g=goalFns(goal),initial=sim.initial,initialValue=g.value(initial);
+ const g=goalFns(sim,goal),initial=sim.initial,initialValue=g.value(initial);
  const unavailable=initialValue==null||!valid(initialValue);
  if(unavailable)return {status:'blocked-by-information',reason:'Goal not represented by the current simulation',best:null,greedy:null,beam:null};
  const reached=s=>enough(g.value(s),g.target);
@@ -108,7 +108,7 @@ export function planAutomatically({sim,goal,depth=16,beamWidth=40,maxTransitions
      let s;
      try{s=sim.replay(a.events,node.state).state;const w=sim.wallet(s);
       for(const [k,v] of Object.entries(reserves))if(!enough(w[k],v))throw Error('Resource reserve '+k);
-     }catch(e){const reason=String(e.message??e);rejected[reason]=(rejected[reason]??0)+1;if(/Unknown|Missing|No joint profile|Unsupported|Ambiguous/.test(reason))blocked.add(reason);continue}
+     }catch(e){const reason=String(e.message??e);rejected[reason]=(rejected[reason]??0)+1;if(/Unknown|Missing|No joint profile|Unsupported|Ambiguous/.test(reason))blocked.add(reason);else if(!/Unaffordable|requires|not accessible|locked or capped|Unavailable fuel|Invalid equipment|Damage cannot overcome armor|cooldown|not available|Resource reserve|overcap|Time precision|Event budget|No available combat target/.test(reason))throw e;continue}
      if(s.elapsedHours>horizonHours||s.elapsedHours<node.state.elapsedHours)continue;
      const k=key(s);if(visited.has(k))continue;visited.add(k);expanded++;
      const child={state:s,commands:[...node.commands,...a.events],trace:[...node.trace,{action:a.id,reason:a.reason,elapsedHours:s.elapsedHours}],order:++order};

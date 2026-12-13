@@ -1,0 +1,7 @@
+// Fictional fixture only; rates and timing deliberately synthetic.
+export function prototypeFixture(){
+ const names=['Topaz','Obsidian','Demonite'],scope=names.flatMap(n=>[n+'.ore',n+'.bar']),wallet=Object.fromEntries(scope.map(k=>[k,0]));
+ const p={minDamage:0,status:'synthetic',active:{orePerGameHour:1000},unattended:{orePerGameHour:1000},offline:{orePerGameHour:1000}};
+ const stats={pickaxe_damage:100,current_floor:16,worlds_unlocked:1,obelisk_level:10,game_speed_multi:1,workshop_array:Array(8).fill(0),bomb_workshop_cap_increase:0,bar_craft_cost_multi:1,bar_output_multi:1,free_craft_chance:0,double_craft_chance:0,triple_craft_chance:0,craft_5x_chance:0,craft_10x_chance:0,craft_20x_chance:0,craft_100x_chance:0};
+ return {exportData:{version:'synthetic',stats},accountOptions:{highestFloor:18,balances:wallet},scenario:{allowCandidate:true,resourceScope:scope,schedule:{active:24,unattended:0},founder:false,transmuterEnabled:false,mineWhileCrafting:false,secondsPerPaidCraft:0,floorSwitchSeconds:0,purchaseSeconds:0,workshopUnlocked:true,priceVariant:'wiki-floor',craftRounding:'floor',accessibleFloors:[15,16,17,18],barCards:Object.fromEntries(names.map(n=>[n+'.bar',1])),equalExpectedOreYield:true,profiles:Object.fromEntries([15,16,17,18].map(f=>[f,[p]]))},goal:{kind:'workshop',target:1},search:{depth:16,beamWidth:100,horizonHours:12,maxTransitions:25000}};
+}

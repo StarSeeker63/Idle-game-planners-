@@ -51,20 +51,31 @@ export function importAccount(input,{balances={},highestFloor=null}={}){
  const p=typeof input==='string'?JSON.parse(input):input;
  if(!p||typeof p!=='object'||!p.stats||typeof p.stats!=='object'||Array.isArray(p.stats))throw Error('Expected EXPORTSTATS stats object');
  const raw=structuredClone(p),s=raw.stats,version=typeof raw.version==='string'?raw.version:null;
- const coverage=Object.entries(s).map(([key,v])=>({id:'stats.'+key,key,rawType:Array.isArray(v)?'array':typeof v,slots:Array.isArray(v)?v.length:undefined,...(fields[key]??d('unresolved','unknown',null)),version,status:fields[key]?'interpreted; not game-validated':'unresolved'}));
+ const coverage=Object.entries(s).map(([key,v])=>({id:'stats.'+key,key,rawType:Array.isArray(v)?'array':typeof v,slots:Array.isArray(v)?v.length:undefined,...(Object.hasOwn(fields,key)?fields[key]:d('unresolved','unknown',null)),version,status:Object.hasOwn(fields,key)?'interpreted; not game-validated':'unresolved'}));
  const progression={currentFloor:read(s,'current_floor'),highestFloor,worlds:read(s,'worlds_unlocked'),obeliskReached:read(s,'obelisk_level'),damage:read(s,'pickaxe_damage'),gameSpeed:read(s,'game_speed_multi')};
  const worldMax=[0,42,72,102,132][progression.worlds];
  if(highestFloor!==null&&(!int(highestFloor)||highestFloor<1||highestFloor>132||(worldMax&&highestFloor>worldMax)||(progression.currentFloor!==null&&highestFloor<progression.currentFloor)))throw Error('Highest floor conflicts with export');
  const upgrades=Object.fromEntries(mapping.map(([id,key,i,source])=>[id,{level:at(s,key,i),source,path:'stats.'+key+'['+i+']',status:'candidate mapping'}]));
  const drones=Object.fromEntries(suits.map((id,i)=>[id,{owned:[0,1].includes(at(s,'drones_suit_owned_array',i))?at(s,'drones_suit_owned_array',i)===1:null,level:at(s,'drones_suit_level_array',i),equipped:flag(s,'is_drone_'+id+'_equipped'),fueled:flag(s,'is_drone_'+id+'_equipped_and_fueled'),grade:read(s,id+'_fuel_grade'),fuelSeconds:null,source:wiki}]));
+ const slotMap=new Map(mapping.map(([id,k,i,source])=>[k+':'+i,{semanticId:id,unit:'level',source,status:'candidate mapping'}]));
+ for(const [i,id] of suits.entries())for(const [key,unit] of [['drones_suit_owned_array','0 or 1'],['drones_suit_level_array','level']])slotMap.set(key+':'+i,{semanticId:'drone.'+id+'.'+(unit==='level'?'level':'owned'),unit,source:wiki,status:'source-extracted mapping'});
+ const arrayCoverage=Object.entries(s).filter(([,v])=>Array.isArray(v)).flatMap(([key,arr])=>Array.from({length:arr.length},(_,i)=>({id:'stats.'+key+'['+i+']',key,index:i,rawType:typeof arr[i],...(slotMap.get(key+':'+i)??{semanticId:null,unit:'unknown',source:null,status:'unresolved'}),version})));
+ const versionStatus=version==='v2.2.62'?'fixture version; mappings still candidate':version==='synthetic'?'synthetic fixture':'unvalidated version';
+ const issues=[];if(!int(progression.currentFloor)||progression.currentFloor<1||progression.currentFloor>132)issues.push('Current floor missing or invalid');
+ if(!int(progression.worlds)||progression.worlds<1||progression.worlds>4)issues.push('World count missing or invalid');
+ if(worldMax&&progression.currentFloor>worldMax)issues.push('Current floor exceeds world access');
+ if(!(progression.damage>0))issues.push('Damage missing or nonpositive');if(!(progression.gameSpeed>0))issues.push('Game speed missing or nonpositive');
+ for(const [id,d] of Object.entries(drones))if(d.equipped===false&&d.fueled===true)issues.push('Inconsistent equipped/fueled flags '+id);
  const wallet=normalizeWallet(balances);
  const missing=[...Object.keys(wallet).filter(k=>wallet[k]===null).map(k=>'balance:'+k),...['highestFloor','damage','gameSpeed','currentFloor'].filter(k=>progression[k]===null),...['workshop level','effective workshop cap'].filter((k,i)=>i?read(s,'bomb_workshop_cap_increase')===null:upgrades['workshop.w1.pickaxe'].level===null)];
- return {raw,version,progression,upgrades,drones,wallet,coverage,summary:{fields:coverage.length,arrays:coverage.filter(x=>x.rawType==='array').length,arraySlots:coverage.reduce((a,x)=>a+(x.slots??0),0),interpretedFields:coverage.filter(x=>x.status!=='unresolved').length,unresolvedFields:coverage.filter(x=>x.status==='unresolved').length,knownBalances:Object.values(wallet).filter(known).length,missing,conflicts:['overcap probability semantics','floor-local effective game speed','gem damage pool','Midas maximum','price rounding','Obelisk reached vs defeated']},status:'partial interpretation; preserve every raw field'};
+ return {raw,version,versionStatus,issues,progression,upgrades,drones,wallet,coverage,arrayCoverage,summary:{fields:coverage.length,arrays:coverage.filter(x=>x.rawType==='array').length,arraySlots:coverage.reduce((a,x)=>a+(x.slots??0),0),interpretedFields:coverage.filter(x=>x.status!=='unresolved').length,unresolvedFields:coverage.filter(x=>x.status==='unresolved').length,mappedArraySlots:arrayCoverage.filter(x=>x.status!=='unresolved').length,unresolvedArraySlots:arrayCoverage.filter(x=>x.status==='unresolved').length,knownBalances:Object.values(wallet).filter(known).length,missing,conflicts:['overcap probability semantics','floor-local effective game speed','gem damage pool','Midas maximum','price rounding','Obelisk reached vs defeated']},status:'partial interpretation; preserve every raw field'};
 }
 // Only import the fields needed by the supported Workshop slice. Additional
 // scenario choices are supplied explicitly; no caller override of save stats.
 export function prepareAccountSimulation(account,scenario){
  const a=account,p=a.progression,s=a.raw.stats;
+ if(a.versionStatus==='unvalidated version'&&scenario.allowUnverifiedVersion!==true)throw Error('Unvalidated export version requires explicit consent');
+ if(a.issues?.length)throw Error('Invalid or inconsistent export: '+a.issues.join('; '));
  const floor=scenario.floor??p.currentFloor;
  if(p.highestFloor===null)throw Error('Highest reached floor required');
  if(!int(floor)||floor<1||floor>p.highestFloor)throw Error('Inaccessible starting floor');

@@ -1,0 +1,17 @@
+import assert from 'node:assert/strict';
+import {runAccountPlan,calibrateObservation} from './account-prototype.js';
+import {prototypeFixture} from './prototype-fixture.js';
+import {importAccount} from './account-import.js';
+const f=prototypeFixture(),result=runAccountPlan(f);
+assert.equal(result.status,'goal-reached');assert.equal(result.best.finalWorkshopLevel,1);assert.equal(result.best.finalDamage,103);assert.equal(result.best.elapsedHours,2.02);
+assert.ok(result.best.steps.some(s=>s.command.type==='craft'));assert.ok(result.best.steps.some(s=>s.command.type==='purchase'));assert.ok(result.best.steps.some(s=>s.changes['Topaz.bar']<0));assert.equal(result.best.steps.at(-1).elapsedHours,result.best.elapsedHours);
+assert.equal(Object.hasOwn(result.coverage,'raw'),false);
+const blocked=runAccountPlan({...f,accountOptions:{}});assert.equal(blocked.status,'blocked-by-information');assert.ok(blocked.readiness.missing.some(s=>s.startsWith('Highest')));assert.ok(blocked.readiness.missing.includes('Balance: Topaz.ore'));
+const account=importAccount({...f.exportData,stats:{...f.exportData.stats,unknown_arr:[1,2],drones_suit_owned_array:[0,1],constructor:123}});
+assert.equal(account.arrayCoverage.length,12);assert.equal(account.summary.mappedArraySlots,3);assert.equal(account.summary.unresolvedArraySlots,9);
+assert.equal(account.coverage.find(x=>x.key==='constructor').status,'unresolved');assert.equal(account.arrayCoverage.find(x=>x.id==='stats.drones_suit_owned_array[1]').semanticId,'drone.chain.owned');
+const old=runAccountPlan({...f,exportData:{...f.exportData,version:'v9.9.9'}});assert.equal(old.status,'blocked-by-information');
+const o={before:{'Topaz.ore':100},after:{'Topaz.ore':260},adjustments:{'Topaz.ore':24},realHours:1,gameSpeed:2,mode:'offline',eligibleGameHours:2,penaltyFactors:{'Topaz.ore':.92},constantConditions:true,conditionId:'synthetic-observation',predictedPrePenaltyRates:{'Topaz.ore':110}};
+const c=calibrateObservation(o);assert.equal(c.prePenaltyRates['Topaz.ore'],100);assert.equal(c.observedRealRates['Topaz.ore'],184);assert.equal(c.residuals['Topaz.ore'].difference,-10);
+assert.throws(()=>calibrateObservation({...o,adjustments:{}}));assert.throws(()=>calibrateObservation({...o,constantConditions:false}));assert.throws(()=>calibrateObservation({...o,eligibleGameHours:3}));
+console.log('P4 account prototype and calibration passed');
