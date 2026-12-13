@@ -16,5 +16,6 @@ Objective: import a save, choose a goal, and determine the fastest feasible prog
 
 ## Production accuracy: in progress
 - Existing: schedule-aware production, ore/bar ledger, candidate mining, explicit joint bomb/drone profiles, expected passive freebies/chests.
-- Current increment: source-cycle candidate generator output, coal timer and capacity upgrades, literal generator level price alternatives, preserve additive capacity; test before declaring verified.
+- Completed implementation slice: source-cycle candidate generator output, coal timer and capacity upgrades, literal generator level price alternatives, preserve additive capacity; 37/37 Node regression files passed, six Python tests, CLI and benchmarks passed; still a candidate, not game-validated.
 - Remaining: discrete generator cycle/timing and price indexing validation, further generator prices and new unlock gates, fuel-save RNG, actual screen targeting/clear physics, remaining passive generation, observation-based validation.
+- Latest browser smoke status: success (run 49159682329).
