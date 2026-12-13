@@ -1,7 +1,7 @@
 name: Node regression tests
 on:
   push:
-    branches: [simulator-p2, simulator-p3, simulator-p4, simulator-p5]
+    branches: [simulator-p2, simulator-p3, simulator-p4, simulator-p5, simulator-p5-veins-check]
   workflow_dispatch:
 permissions:
   contents: read
