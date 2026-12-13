@@ -1,0 +1,15 @@
+import {craftYield,projectFloor} from './production-model.js';
+import assert from 'node:assert/strict';
+const stats={bar_craft_cost_multi:.5,free_craft_chance:50,bar_output_multi:2,double_craft_chance:100,triple_craft_chance:0,craft_5x_chance:0,craft_10x_chance:0,craft_20x_chance:0,craft_100x_chance:0};
+const c=craftYield(stats,9,1,{allowCandidate:true});
+assert.equal(c.cost,4);assert.equal(c.barsPerPaidCraft,8);assert.equal(c.barsPerOre,2);
+const profile={active:{clears:1,orePerClear:2,voidOre:0,directBars:0},unattended:{clears:0,orePerClear:0,voidOre:0,directBars:0},offline:{clears:0,orePerClear:0,voidOre:10,directBars:0}};
+const args={stats,baseCost:9,card:1,profile,schedule:{active:2,unattended:4,startHour:0},stock:0,goal:600,horizon:24,allowCandidate:true};
+const r=projectFloor(args);
+assert.equal(r.oreRates.active,120);assert.equal(r.barRates.active,240);assert.equal(r.barRates.offline,20);assert.equal(r.expectedBars,840);assert.equal(r.eta,24);
+assert.throws(()=>craftYield(stats,9,1));assert.throws(()=>craftYield({...stats,free_craft_chance:100},9,1,{allowCandidate:true}));
+assert.throws(()=>projectFloor({...args,profile:{...profile,offline:{...profile.offline,voidOre:null}}}));
+const actual={bar_craft_cost_multi:.636417,free_craft_chance:26,bar_output_multi:2.562672,double_craft_chance:66,triple_craft_chance:54,craft_5x_chance:100,craft_10x_chance:8,craft_20x_chance:36,craft_100x_chance:0};
+const a=craftYield(actual,9,1,{allowCandidate:true});
+assert.equal(a.cost,5);assert.equal(Math.abs(a.barsPerOre-1.66*2.08*5*1.72*7.84*2.562672/.74/5)<1e-10,true);
+console.log('Production tests passed');
