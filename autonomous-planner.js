@@ -122,6 +122,7 @@ export function discoverActions(sim,s,goal,{remainingHours=720,reserves={},allow
   for(const [kind,vec] of [['direct',directVector],['craft',oreVector]])if(Object.keys(vec).length>1)vectors.set(id+':'+kind,vec);
  }
  if(info.passive?.banked>0&&fit(info.passive.claimSeconds))add('claim:freebies',[{type:'claimFreebies'}],'Claim banked freebie rewards');
+ if(info.lootbugs?.banked>0&&fit(info.lootbugs.claimSeconds))add('claim:lootbugs',[{type:'claimLootbugs'}],'Claim banked lootbug free and golden rewards');
  if(fit(info.switchSeconds))for(const f of info.accessibleFloors)if(f!==s.floor)add('floor:'+f,[{type:'switch',floor:f}],'Compare another confirmed accessible floor');
  if(info.combat&&!info.combat.expectedDefeated&&info.combat.readyAt<=s.elapsedHours&&info.combat.fightHours<=Math.min(info.untilBoundary,remainingHours)&&active)add('combat:attempt',[{type:'fight'}],'Attempt current Obelisk; HP persists');
  if(active&&allowSupport&&info.support){
@@ -142,7 +143,7 @@ export function discoverActions(sim,s,goal,{remainingHours=720,reserves={},allow
  if(remainingHours>0){
   let p;try{p=sim.production(s)}catch(e){blocked.push(String(e.message??e))}
   if(p){
-   const boundary=Math.min(remainingHours,p.untilBoundary,p.untilCap>0?p.untilCap:Infinity,p.untilSupport??Infinity,p.untilPush??Infinity,p.untilPassive??Infinity,
+   const boundary=Math.min(remainingHours,p.untilBoundary,p.untilCap>0?p.untilCap:Infinity,p.untilSupport??Infinity,p.untilPush??Infinity,p.untilPassive??Infinity,p.untilLootbug??Infinity,
     info.combat&&!info.combat.expectedDefeated&&info.combat.readyAt>s.elapsedHours?info.combat.readyAt-s.elapsedHours:Infinity);
    if(boundary>0)add('wait:boundary',[{type:'eventWait',maxHours:boundary}],'Advance to next schedule, support, cap or cooldown event');
    for(const [k,values] of targets)if(boundary>0)for(const v of values){
