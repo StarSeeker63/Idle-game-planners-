@@ -68,10 +68,10 @@ export function beamSearch({initial,actions,schedule,goal,depth=5,beamWidth=30,s
       if(goal(next)&&(!best||next.elapsedHours<best.state.elapsedHours))best=candidate;
       expanded.push(candidate);
     }
-    if(best) return {best,explored,depthReached:d,optimality:'not proven'};
+    // Continue exploring deeper sequences: a longer purchase path may finish sooner.
     expanded.sort((a,b)=>score(a.state)-score(b.state));
     frontier=expanded.slice(0,beamWidth);
-    if(!frontier.length)return {best:null,explored,depthReached:d,reason:'no feasible candidates'};
+    if(!frontier.length)return {best,explored,depthReached:d,...(best?{optimality:'not proven'}:{reason:'no feasible candidates'})};
   }
-  return {best:null,explored,depthReached:depth,reason:'goal not reached within search depth'};
+  return {best,explored,depthReached:depth,...(best?{optimality:'not proven'}:{reason:'goal not reached within search depth'})};
 }
