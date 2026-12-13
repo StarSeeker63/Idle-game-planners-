@@ -14,4 +14,6 @@ assert.equal(r.scenarios.length,10);assert.equal(r.unreached.length,32);assert.e
 assert.equal(buildFloorScenarios(s,{...opts,efficiencies:{9:.00001}}).scenarios[8].barRates['Runite bars']>0,true);
 assert.throws(()=>buildFloorScenarios(s,{...opts,highestFloor:8}));
 assert.throws(()=>buildFloorScenarios(s,{...opts,ignoreUnknownCards:false}));
+const potential=buildFloorScenarios(s,{...opts,includePotential:true});
+assert.equal(potential.scenarios.length,10);assert.equal(potential.potentialScenarios.length,32);assert.equal(potential.potentialScenarios[0].floor,11);
 console.log('Floor economy tests passed');
