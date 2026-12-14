@@ -70,6 +70,10 @@ export function discoverActions(sim,s,goal,{remainingHours=720,reserves={},allow
   if(fit(info.buySeconds)&&affordable(info.workshopQuote))add('purchase:workshop',[{type:'purchase'}],'Increase pickaxe damage using current quote');
   demand('workshop',info.workshopQuote);
  }
+ if(goal.kind==='workshopUpgrade'&&info.workshopTarget){
+  const bill=sim.remainingWorkshopBill(s,goal.target)
+  demand('remaining Workshop purchases',bill)
+ }
  if(!info.workshopTarget||goal.kind==='workshopUpgrade')for(const q of info.workshopProductionQuotes??[]){if(fit(q.seconds)&&affordable(q.costs))add('workshop-production:'+q.id,[{type:'buyWorkshopProduction',id:q.id}],info.workshopTarget?'Purchase '+q.effect+' (fixed effects)':'Invest bars in '+q.effect);demand('workshop-production:'+q.id,q.costs);}
  if(info.contractOffer){const o=info.contractOffer;if(fit(o.seconds)&&affordable(o.costs))add('contract:'+o.id,[{type:'completeContract',id:o.id}],'Complete known contract for points and completion bonus');demand('contract:'+o.id,o.costs);}
  for(const q of info.contractQuotes??[]){if(fit(q.seconds)&&affordable(q.costs))add('contract-upgrade:'+q.id,[{type:'buyContractUpgrade',id:q.id}],'Reinvest points in '+q.effect);demand('contract-upgrade:'+q.id,q.costs);}
@@ -209,7 +213,7 @@ export function planAutomatically({sim,goal,depth=16,beamWidth=40,maxTransitions
   if(goal.kind==='floor'&&s.floorProgress)return [remaining(s),-s.floorProgress.clears,s.elapsedHours];
   if(goal.kind==='obelisk'&&s.combat)return [s.combat.remainingHealth,s.elapsedHours];
  const info=sim.actionInfo(s);
-  const needs=goal.kind==='resource'?{[goal.resource]:goal.target}:goal.kind==='workshopUpgrade'?info.workshopProductionQuotes[0]?.costs:info.workshopQuote;
+  const needs=goal.kind==='resource'?{[goal.resource]:goal.target}:goal.kind==='workshopUpgrade'?(sim.remainingWorkshopBill(s,goal.target)??info.workshopProductionQuotes.find(q=>q.id===goal.id)?.costs):info.workshopQuote;
   let short=0,uncrafted=0,usefulRate=0;
   let rates={}; // Incomplete joint profiles cannot supply a rate tie-breaker.
   try{rates=sim.production(s).rates}catch(error){

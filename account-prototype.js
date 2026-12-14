@@ -31,7 +31,7 @@ export function runAccountPlan({exportData,accountOptions={},scenario={},goal,se
  const coverage={version:account.version,versionStatus:account.versionStatus,summary:account.summary,fields:account.coverage,arraySlots:account.arrayCoverage,issues:account.issues};
  if(!readiness.ready)return {status:'blocked-by-information',readiness,coverage,best:null};
  let sim;
- try{sim=createSliceSimulator(prepareAccountSimulation(account,scenario))}catch(e){return {status:'blocked-by-information',readiness:{ready:false,missing:[String(e.message??e)],warnings:readiness.warnings},coverage,best:null}}
+ try{sim=createSliceSimulator(prepareAccountSimulation(account,scenario));if(goal?.kind==='workshopUpgrade')sim.remainingWorkshopBill(sim.initial,goal.target)}catch(e){return {status:'blocked-by-information',readiness:{ready:false,missing:[String(e.message??e)],warnings:readiness.warnings},coverage,best:null}}
  const plan=planAutomatically({...search,sim,goal});
  if(!plan.best)return {status:plan.status,readiness,coverage,search:plan,best:null};
  const replay=sim.replay(plan.best.commands),steps=[];let previous=sim.initial;

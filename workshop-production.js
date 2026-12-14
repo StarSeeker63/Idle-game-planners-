@@ -65,5 +65,14 @@ export function createWorkshopProductionEngine(input){
   return [{id,level,costs:price(d,level,cap),seconds,effect:fixed?d.name:profiles[id].effect,rawContribution:fixed?null:level,source:fixed?d.source:d.source+'; '+profiles[id].source,status:fixed?'purchase only; effects held fixed':'source price and raw effect; joint production required'}]
  })}
  function buy(s,wallet,id){const q=quotes(s).find(x=>x.id===id);if(!q)throw Error('Workshop production locked or capped');return {state:state({...s.levels,[id]:q.level}),wallet:ledgerDebit(wallet,q.costs),seconds:q.seconds}}
- return Object.freeze({initial,quotes,buy,fixed,targetId:fixed?c.targetId:null});
+ // Search revisits equivalent upgrade levels with different inventories.
+ const bills=new Map()
+ function remainingBill(s,target){
+  check(s)
+  if(!fixed)return null
+  const key=JSON.stringify([s.levels,target])
+  if(!bills.has(key))bills.set(key,freeze(workshopBill(c.targetId,target,s.levels,capBonus).totals))
+  return bills.get(key)
+ }
+ return Object.freeze({initial,quotes,buy,fixed,remainingBill,targetId:fixed?c.targetId:null});
 }

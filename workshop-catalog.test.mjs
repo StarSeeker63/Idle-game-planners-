@@ -97,3 +97,23 @@ test('bill shares prices with replay and keeps unknown levels unavailable',()=>{
  assert.throws(()=>workshopBill('unlockExperience',1,{},0),/level/)
  assert.throws(()=>workshopBill('unlockExperience',2,start,22),/cap/)
 })
+test('bounded acquisition batches the complete bill and preserves reserves',()=>{
+ const f=prototypeFixture()
+ f.scenario.workshopProduction={...config,targetId:'basicChain'}
+ f.goal={kind:'workshopUpgrade',id:'basicChain',target:2}
+ f.search={depth:5,beamWidth:32,horizonHours:1,reserves:{'Mithril.bar':2}}
+ for(const key of Object.keys(catalog.basicChain.prices)){
+  const ore=key.replace('.bar','.ore')
+  f.scenario.resourceScope.push(key,ore)
+  f.accountOptions.balances[key]=key==='Mithril.bar'?2:0
+  f.accountOptions.balances[ore]=100000
+  f.scenario.barCards[key]=1
+ }
+ const r=runAccountPlan(f)
+ assert.equal(r.status,'goal-reached',JSON.stringify(r.readiness))
+ assert.equal(r.best.finalUpgradeLevel,2)
+ assert.equal(r.best.commands.filter(x=>x.type==='craft').length,3)
+ assert.equal(r.best.steps.reduce((v,x)=>v+(x.changes['Mithril.bar']??0),2),2)
+ f.goal.target=999
+ assert.equal(runAccountPlan(f).status,'blocked-by-information')
+})
