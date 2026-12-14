@@ -4,16 +4,16 @@
   "tally": {
     "source": 141,
     "extraction": 138,
-    "normalization": 34,
+    "normalization": 35,
     "formula": 24,
-    "cost": 14,
-    "dependency": 22,
-    "save": 19,
-    "simulation": 22,
-    "optimization": 16,
-    "website": 18,
+    "cost": 15,
+    "dependency": 23,
+    "save": 20,
+    "simulation": 23,
+    "optimization": 17,
+    "website": 19,
     "validation": 0,
-    "functional": 22
+    "functional": 23
   },
   "integrated": [
     "Contracts",
@@ -24,6 +24,7 @@
     "Mining",
     "Obelisk",
     "Skill-Tree",
+    "Store",
     "Upgrades",
     "Workshop"
   ],
@@ -2654,19 +2655,27 @@
       "axes": {
         "source": "partial",
         "extraction": "partial",
-        "normalization": "unknown",
+        "normalization": "partial",
         "formula": "partial",
-        "cost": "unknown",
-        "dependency": "unknown",
-        "save": "unknown",
-        "simulation": "unknown",
-        "optimization": "unknown",
-        "website": "unknown",
+        "cost": "partial",
+        "dependency": "partial",
+        "save": "partial",
+        "simulation": "partial",
+        "optimization": "partial",
+        "website": "partial",
         "validation": "unknown",
-        "functional": "unknown"
+        "functional": "partial"
       },
-      "files": [],
-      "mapped": []
+      "files": [
+        "economy-ledger.js",
+        "passive-support.test.mjs",
+        "skill-panel.js",
+        "skill-route.test.mjs",
+        "passive-prestige.test.mjs"
+      ],
+      "mapped": [
+        "freebie_bank_cap"
+      ]
     },
     {
       "id": "topic:Super",
@@ -3363,6 +3372,13 @@
       "next": "Extend Stargazing replay and account scenarios"
     },
     {
+      "id": "integrate:topic:Store",
+      "depends": [],
+      "status": "partial",
+      "blocker": null,
+      "next": "Extend Store replay and account scenarios"
+    },
+    {
       "id": "integrate:topic:Veins",
       "depends": [],
       "status": "partial",
@@ -4047,13 +4063,6 @@
       "status": "missing",
       "blocker": null,
       "next": "Classify Stickers and identify supported rules and prerequisites"
-    },
-    {
-      "id": "review:topic:Store",
-      "depends": [],
-      "status": "missing",
-      "blocker": null,
-      "next": "Classify Store and identify supported rules and prerequisites"
     },
     {
       "id": "review:topic:Super",
@@ -5080,15 +5089,6 @@
       ],
       "status": "blocked",
       "blocker": "review:topic:Stickers",
-      "next": "Connect reviewed definitions to event simulation"
-    },
-    {
-      "id": "integrate:topic:Store",
-      "depends": [
-        "review:topic:Store"
-      ],
-      "status": "blocked",
-      "blocker": "review:topic:Store",
       "next": "Connect reviewed definitions to event simulation"
     },
     {

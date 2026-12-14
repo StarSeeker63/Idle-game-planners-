@@ -56,3 +56,18 @@ assert.equal(finish.elapsedHours,route.best.elapsedHours)
 assert.equal(route.best.commands.filter(x=>x.type==='buySkill').length,3)
 assert.throws(()=>timed.replay([{type:'buySkill',id:'skill:3',level:1}]),/order/)
 assert.throws(()=>createSliceSimulator({...bitScenario,skillRoute:{...skillRoute,fixedEffects:false}}))
+const chronoExport=structuredClone(f.exportData)
+chronoExport.stats.skill_tree_nodes_array=Array(16).fill(0)
+chronoExport.stats.skill_tree_nodes_array[15]=1
+chronoExport.stats.freebie_bank_cap=4
+const importedChrono=importAccount(chronoExport,f.accountOptions)
+const chronoInput={...f.scenario,passive:{}}
+const withChrono=prepareAccountSimulation(importedChrono,chronoInput)
+assert.equal(withChrono.passive.chronokeeper,true)
+assert.equal(withChrono.passive.bankCap,4)
+assert.deepEqual(chronoInput.passive,{})
+assert.throws(()=>prepareAccountSimulation(importedChrono,{...chronoInput,passive:{chronokeeper:false}}),/Chronokeeper/)
+chronoExport.stats.skill_tree_nodes_array[15]=0
+assert.equal(prepareAccountSimulation(importAccount(chronoExport,f.accountOptions),chronoInput).passive.chronokeeper,false)
+chronoExport.stats.skill_tree_nodes_array[15]=null
+assert.equal(prepareAccountSimulation(importAccount(chronoExport,f.accountOptions),chronoInput).passive.chronokeeper,undefined)

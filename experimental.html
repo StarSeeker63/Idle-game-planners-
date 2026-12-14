@@ -8,9 +8,9 @@
 <section class="panel"><h2>1 / Load account</h2><p>Everything stays in this browser. Import your EXPORTSTATS JSON, or explore the fictional fixture. No save values are uploaded or stored automatically.</p>
 <div class="flex"><label class="field">Game export<input id="exportFile" type="file" accept=".json,application/json"></label><button id="demo" type="button">Load fictional demo</button><button id="clear" type="button">Clear account</button></div>
 <p id="accountStatus" role="status" class="muted">No account loaded.</p><div id="coverage" hidden><div class="metrics" id="coverageMetrics"></div><details><summary>Import coverage and unresolved mappings</summary><pre id="coverageDetail"></pre></details></div></section>
-<section class="panel" id="scenarioPanel"><h2>2 / Configure scenario</h2><p class="muted">The export omits wallets and highest reached floor. Production profiles require supported formulas or explicit rates. The simple setup supports World 1 Workshop, damage, ore/bar balance, and terminal expected Obelisk goals. Advanced config can specify additional supported subsystems.</p>
+<section class="panel" id="scenarioPanel"><h2>2 / Configure scenario</h2><p class="muted">The export omits wallets and highest reached floor. Production profiles require supported formulas or explicit rates. The simple setup supports World 1 Workshop, damage, resource balances, timed skill purchases, and terminal expected Obelisk goals. Advanced config can specify additional supported subsystems.</p>
 <div class="flex"><label class="field">Highest reached floor<input id="highest" type="number" min="1" max="132" step="1"></label><label class="field">Starting floor<input id="floor" type="number" min="1" max="132" step="1"></label><label class="field">Accessible farming floors (comma-separated)<input id="floors" type="text" placeholder="e.g. 15,16,17,18"></label></div>
-<div class="flex"><label class="field">Goal<select id="goalKind"><option value="workshop">Workshop damage level</option><option value="damage">Pickaxe damage</option><option value="resource">Resource balance</option><option value="contracts">Completed contracts (advanced)</option><option value="obelisk">Obelisk target (expected combat)</option></select></label><label class="field" id="resourceField" hidden>Resource<select id="goalResource"></select></label><label class="field">Target<input id="target" type="number" min="0" step="any"></label></div>
+<div class="flex"><label class="field">Goal<select id="goalKind"><option value="workshop">Workshop damage level</option><option value="damage">Pickaxe damage</option><option value="resource">Resource balance</option><option value="skill">Skill Tree level</option><option value="contracts">Completed contracts (advanced)</option><option value="obelisk">Obelisk target (expected combat)</option></select></label><label class="field" id="resourceField" hidden>Resource<select id="goalResource"></select></label><label id="generalTarget" class="field">Target<input id="target" type="number" min="0" step="any"></label></div>
 <fieldset id="combatFields" hidden><legend>Current Obelisk — expected combat</legend><p class="muted">Enter the target's actual remaining HP and effective armor, not its original health or base armor. The target is a terminal expected-value fight; rewards and subsequent unlocks are not modeled. Verify imported crit values, and choose explicit clock conventions.</p>
 <div class="flex"><label class="field">Remaining HP<input id="combatHP" type="number" min="0" step="any"></label><label class="field">Effective armor<input id="combatArmor" type="number" min="0" step="any"></label><label class="field">Real seconds until next fight is ready<input id="combatReady" type="number" min="0" step="any"></label></div>
 <div class="flex"><label class="field">Fight duration (fight seconds)<input id="combatDuration" type="number" min="0" step="any"></label><label class="field">Attacks per fight second<input id="combatAttack" type="number" min="0" step="any"></label><label class="field">Cooldown (cooldown seconds)<input id="combatCooldown" type="number" min="0" step="any"></label></div>
@@ -24,6 +24,16 @@
 <div class="flex"><label class="field">Seconds per paid craft<input id="craftSeconds" type="number" min="0" step="any"></label><label class="field">Floor switch seconds<input id="switchSeconds" type="number" min="0" step="any"></label><label class="field">Purchase seconds<input id="buySeconds" type="number" min="0" step="any"></label></div>
 <label class="check"><input id="candidate" type="checkbox"> Use explicitly supplied candidate profiles and timing assumptions. Simple setup assumes equal expected yield per node, no Transmuter or additional support clocks, no mining while crafting, and the exported game speed for these floors. Do not use it if those assumptions are inappropriate.</label>
 <p class="muted">For each selected floor, provide total expected ore per simulated game hour, before offline penalties. The simple setup does not infer combined bomb/drone targeting. A provisional profile is valid only in the supplied damage interval; a measured profile applies at its recorded damage.</p>
+<div id="skillSetup" hidden>
+<div id="skillMount"></div>
+<p class="muted">The timed plan uses the skill and balances above. It keeps skill bonuses fixed and excludes external skill point, bit and gem income. Use advanced configuration for passive freebie claims.</p>
+<div class="flex">
+<label class="field">Seconds per skill purchase<input id="skillSeconds" type="number" min="0" step="any"></label>
+<label class="field" id="batchField">Seconds per bit batch<input id="bitSeconds" type="number" min="0" step="any"></label>
+<label class="field" id="packField">Seconds per pack<input id="packSeconds" type="number" min="0" step="any"></label>
+</div>
+<label><input id="fixedSkills" type="checkbox"> Hold bonuses fixed and use only the balances entered above</label>
+</div>
 <button id="build" type="button">Prepare relevant inputs</button>
 <div id="simpleInputs" hidden><h3>Relevant wallet and crafting inputs</h3><div id="walletInputs" class="inputGrid"></div><h3>Floor production profiles</h3><div id="rateInputs"></div></div>
 <details id="advanced"><summary>Advanced local configuration</summary><p class="muted">Optional: load or edit a config using accountOptions, scenario, goal, search. This is the same schema as the local CLI. Imported configuration remains local.</p><label>Local config JSON<input id="configFile" type="file" accept=".json,application/json"></label><label>Configuration<textarea id="config" rows="10" spellcheck="false" placeholder="Load config or prepare the simple setup"></textarea></label><button id="useConfig" type="button">Use advanced configuration</button><p id="configStatus" role="status"></p></details></section>
@@ -38,7 +48,7 @@
 <div class="flex"><button class="primary" id="run" type="button">Calculate plan</button><button id="cancel" type="button" disabled>Cancel search</button></div>
 <p id="status" role="status" aria-live="polite">Ready to load an account.</p>
 <div id="result" hidden><div id="resultMetrics" class="metrics"></div><p id="resultEvidence" class="muted"></p><div class="tablewrap"><table id="steps"><thead><tr><th>Action</th><th>Real time</th><th>Floor</th><th>Resource change</th><th>Damage</th></tr></thead><tbody></tbody></table></div><details><summary>Search diagnostics / evidence</summary><pre id="diagnostics"></pre></details></div></section>
-<section class="panel" id="skillPanel"><h2>Skill Tree · purchase preview</h2>
+<div id="previewMount"></div><section class="panel" id="skillPanel"><h2>Skill Tree · purchase preview</h2>
 <p class="muted">Uses provisional levels from the loaded export. Enter confirmed balances and Obelisk level for this snapshot. Parent links are treated as prerequisites. Conflicting prices block the route. This preview excludes effects and elapsed time.</p>
 <div class="flex"><label class="field">Skill<select id="skillGoal"></select></label>
 <label class="field">Target level<input type="number" min="1" max="3" id="skillRank" value="1"></label>
@@ -46,6 +56,9 @@
 <label class="field">Skill points<input id="skillPoints" type="number" min="0"></label>
 <label class="field">Skill bits<input id="skillBits" type="number" min="0"></label></div>
 <label><input type="checkbox" id="combineBits"> Combine bits if needed</label>
+<div class="flex"><label class="field">Gems<input id="skillGems" type="number" min="0"></label>
+<label class="field">Maximum available packs to buy (125 gems each)<input id="skillPacks" type="number" min="0" value="0"></label></div>
+<p class="muted">Preview spends available points first, then selected bits, then packs up to your limit. Leave the limit at zero to protect gems.</p>
 <button type="button" id="skillPlan">Preview skill purchases</button>
 <pre id="skillResult" role="status"></pre></section>
 </main><script type="module" src="./experimental.js"></script></body></html>

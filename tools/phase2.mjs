@@ -7,6 +7,7 @@ const account=importAccount({stats:Object.fromEntries(Object.keys(fields).map(k=
 const recognized=new Set(account.coverage.filter(x=>x.status!=='unresolved').map(x=>x.key))
 // Topic, implementation, regression, evidence of search integration.
 const evidence=[
+ ['Store','economy-ledger','passive-support',true],
  ['Workshop','event-simulator','workshop-routing',true],
  ['Mining|Ores','mining-model','mining-model',true],
  ['Craft|Routing|Offline','event-simulator','workshop-routing',true],
@@ -35,12 +36,16 @@ const topics=read('coverage.json').map(({name,id,status,fields,relatedFields=[]}
   for(const k of ['simulation','normalization','dependency','functional'])axes[k]='partial'
   if(row[3])axes.optimization='partial'
  }
+ if(name==='Store'){
+  files.push('skill-panel.js','skill-route.test.mjs','passive-prestige.test.mjs')
+  axes.cost=axes.website='partial'
+ }
  if(name==='Skill-Tree'){
   files.push('skill-slots.js','phase2.test.mjs','skill-route.js','skill-route.test.mjs','skill-catalog.js')
   axes.optimization=axes.simulation='partial'
   axes.save=axes.functional=axes.website='partial'
  }
- const mapped=[...new Set([...fields,...relatedFields])].filter(k=>recognized.has(k))
+ const mapped=[...new Set([...fields,...relatedFields,...(name==='Store'?['freebie_bank_cap']:[])])].filter(k=>recognized.has(k))
  axes.save=mapped.length||name==='Skill-Tree'?'partial':'unknown'
  if(axes.validation==='not-applicable')for(const k in axes)if(axes[k]==='unknown')axes[k]='not-applicable'
  for(const file of files)if(!existsSync(file))throw Error(file)

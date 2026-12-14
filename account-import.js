@@ -104,9 +104,10 @@ export function prepareAccountSimulation(account,scenario){
  if(level===null||bonus===null||p.damage===null)throw Error('Missing imported Workshop stats');
  const ids=scenario.resourceScope;if(!Array.isArray(ids)||!ids.length)throw Error('Explicit tracked resource scope required');
  const balances=Object.fromEntries(ids.map(k=>[k,a.wallet[k]??null]));
+ const copyKnown=(obj,key,value,label)=>{if(value===null||value===undefined)return;if(obj[key]!==undefined&&obj[key]!==value)throw Error(label+' conflicts with export');obj[key]=value};
  if(resolved.support){
   const cfg=resolved.support;
-  const copyKnown=(obj,key,value,label)=>{if(value===null||value===undefined)return;if(obj[key]!==undefined&&obj[key]!==value)throw Error(label+' conflicts with export');obj[key]=value};
+
   copyKnown(cfg,'droneSlots',read(s,'drone_count'),'Drone slot count');
   copyKnown(cfg,'fuelDurationMultiplier',read(s,'coal_fuel_duration_multi'),'Fuel duration multiplier');
   if(cfg.fuelSave){const chance=read(s,'coal_fuel_save_chance');if(chance!==null)copyKnown(cfg.fuelSave,'startingChance',chance/100,'Fuel save chance');}
@@ -134,7 +135,12 @@ export function prepareAccountSimulation(account,scenario){
   if(id==='bombDamageCapacity'){const damage=read(s,'bomb_damage');if(damage!==null){if(x.startingBombDamage!==undefined&&x.startingBombDamage!==damage)throw Error('Bomb damage conflicts with export');x.startingBombDamage=damage;}}
  }}
  if(resolved.conversions?.sell){const multiplier=read(s,'ore_sell_price_multi');if(multiplier!==null){if(resolved.conversions.sell.multiplier!==undefined&&multiplier!==resolved.conversions.sell.multiplier)throw Error('Ore sell multiplier conflicts with export');resolved.conversions.sell.multiplier=multiplier;}}
- if(resolved.passive){const cap=read(s,'freebie_bank_cap');if(cap!==null){if(resolved.passive.bankCap!==undefined&&resolved.passive.bankCap!==cap)throw Error('Freebie bank cap conflicts with export');resolved.passive.bankCap=cap;}}
+ if(resolved.passive){
+  // Effective exported cap already includes any skill bonuses.
+  copyKnown(resolved.passive,'bankCap',read(s,'freebie_bank_cap'),'Freebie bank cap')
+  const rank=a.skillLevels['skill:15']
+  if(rank===0||rank===1)copyKnown(resolved.passive,'chronokeeper',rank===1,'Chronokeeper (candidate slot 15)')
+ }
  if(scenario.regular){for(const id of ['regular.damage.1','regular.damage.2']){const level=a.upgrades[id]?.level;if(level!==null&&level!==undefined&&scenario.regular.levels?.[id]!==level)throw Error('Regular level conflicts with export '+id);}
   // Effective cap bonus and XP remain explicit until verified from export fields.
  }

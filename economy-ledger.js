@@ -49,3 +49,12 @@ export function combineSkillBits(wallet,count){
  if(!Number.isSafeInteger(wallet['Skill points'])||!Number.isSafeInteger(wallet['Skill points']+count))throw Error('Invalid skill point balance')
  return ledgerCredit(ledgerDebit(wallet,{'Skill bits':count*10}),{'Skill points':count})
 }
+
+// Store rev34981 lines 866–869, Skill Tree rev34987 line 3.
+export const skillPointPack=Object.freeze({cost:125,reward:1})
+export function purchaseSkillPacks(wallet,count){
+ if(!Number.isSafeInteger(count)||count<1||!Number.isSafeInteger(count*skillPointPack.cost))throw Error('Invalid pack quantity')
+ const points=wallet['Skill points']
+ if(!Number.isSafeInteger(points)||points<0||!Number.isSafeInteger(points+count))throw Error('Invalid skill point balance')
+ return ledgerCredit(ledgerDebit(wallet,{Gems:count*skillPointPack.cost}),{'Skill points':count*skillPointPack.reward})
+}

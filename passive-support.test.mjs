@@ -28,3 +28,18 @@ assert.throws(()=>createSliceSimulator({...base,jointProfiles:{16:rows.map(r=>({
 const a=importAccount(f.exportData,{...f.accountOptions,balances:{...f.accountOptions.balances,...curr}});
 assert.ok(accountReadiness(a,{...f.scenario,support},{kind:'resource',resource:'Gold',target:10}).missing.includes('Goal resource must be tracked'));
 console.log('P5 shared passive/support Gem ownership, fuel, bank upgrades and offline accounting passed');
+const packConfig={...base,resourceScope:[...base.resourceScope,'Skill points'],balances:{...base.balances,'Skill points':0},
+ support:{...support,generator:{...support.generator,gems:120}},
+ jointProfiles:{16:rows.map(r=>({...r,prePenaltyRates:{...r.prePenaltyRates,'Skill points':0}}))},
+ skillPointPack:{available:true,seconds:1,maxPurchases:1}}
+const shop=createSliceSimulator(packConfig)
+const packGoal={kind:'resource',resource:'Skill points',target:1}
+const packPlan=planAutomatically({sim:shop,goal:packGoal,depth:5,beamWidth:20,horizonHours:1})
+assert.equal(packPlan.status,'goal-reached')
+const paid=shop.replay(packPlan.best.commands).state
+assert.equal(shop.wallet(paid).Gems,0)
+assert.equal(paid.balances['Skill points'],1)
+assert.equal(Object.hasOwn(paid.balances,'Gems'),false)
+assert.throws(()=>shop.replay([{type:'buySkillPack'}],paid),/unavailable/)
+assert.throws(()=>shop.replay([{type:'buySkillPack'}]),/Unaffordable/)
+assert.throws(()=>createSliceSimulator({...packConfig,skillPointPack:{available:true,seconds:0}}),/purchase limit/)

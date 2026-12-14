@@ -45,12 +45,19 @@ export function discoverActions(sim,s,goal,{remainingHours=720,reserves={},allow
   demand('skill',cost)
   if(affordable(cost)&&fit(q.seconds))add('skill:'+q.id,[{type:'buySkill',id:q.id,level:q.level}],'Purchase '+q.name+' level '+q.level+' (effects held fixed)')
  }
+ if(pointTarget!==null&&info.packQuote&&wallet['Skill points']<pointTarget){
+  const q=info.packQuote,cost={Gems:q.cost}
+  demand('skill-pack',cost)
+  if(fit(q.seconds)&&affordable(cost))add('pack:skill',[{type:'buySkillPack'}],'Buy a Skill Point Pack for '+q.cost+' gems')
+ }
  if(pointTarget!==null&&info.bitSeconds!==undefined){
   const count=Math.ceil(pointTarget-wallet['Skill points'])
   if(count>0&&Number.isSafeInteger(count*10)){
    const cost={'Skill bits':count*10}
    demand('skill-points',cost)
-   if(fit(info.bitSeconds)&&affordable(cost))add('combine:bits',[{type:'combineSkillBits',count}],'Combine ten skill bits per point')
+   const available=Math.floor((spendable('Skill bits')??0)/10)
+   const batch=Math.min(count,available)
+   if(fit(info.bitSeconds)&&batch>0)add('combine:bits',[{type:'combineSkillBits',count:batch}],'Combine ten skill bits per point')
   }
  }
  if(info.workshopQuote){

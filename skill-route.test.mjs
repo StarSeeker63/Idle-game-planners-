@@ -47,3 +47,25 @@ test('account skill timing uses imported levels and ignores configuration overri
  delete f.exportData.stats.skill_tree_nodes_array
  assert.equal(runAccountPlan(f).status,'blocked-by-information')
 })
+test('preview combines bits and explicitly authorized pack spending',()=>{
+ const start={...input,packLimit:1,wallet:{Gems:130,'Skill points':1,'Skill bits':10}}
+ const r=planSkill(start)
+ assert.equal(r.status,'feasible')
+ assert.deepEqual(r.wallet,{Gems:5,'Skill points':0,'Skill bits':0})
+ assert.equal(planSkill({...start,packLimit:0}).missing,1)
+ assert.equal(planSkill({...start,wallet:{...start.wallet,Gems:null}}).status,'unknown gems')
+})
+test('advanced skill plan mixes packs and bits while respecting reserves',()=>{
+ const f=skillFixture()
+ Object.assign(f.accountOptions.balances,{Gems:130,'Skill points':1})
+ f.scenario.resourceScope.push('Gems')
+ f.scenario.currencyRates.active.Gems=0
+ f.scenario.skillPointPack={available:true,seconds:4,maxPurchases:1}
+ f.search.reserves={Gems:5}
+ const r=runAccountPlan(f)
+ assert.equal(r.status,'goal-reached',JSON.stringify(r.readiness))
+ assert.ok(Math.abs(r.best.elapsedHours-13/3600)<1e-10)
+ assert.equal(r.best.steps.filter(x=>x.command.type==='buySkillPack').length,1)
+ f.search.reserves.Gems=6
+ assert.equal(runAccountPlan(f).best,null)
+})

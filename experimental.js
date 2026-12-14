@@ -39,7 +39,16 @@ function renderAccount(data){
  $('candidate').checked=false;set('goalKind','workshop');updateGoal();updateSchedule();
  stateText('Account loaded. Configure only the relevant scope, or load an advanced config.');
 }
-function updateGoal(){$('resourceField').hidden=$('goalKind').value!=='resource';$('combatFields').hidden=$('goalKind').value!=='obelisk'}
+function updateSkillTiming(){
+ $('batchField').hidden=!$('combineBits').checked
+ $('packField').hidden=!(Number($('skillPacks').value)>0)
+}
+function updateGoal(){
+ const skill=$('goalKind').value==='skill'
+ $('generalTarget').hidden=skill
+ $('skillSetup').hidden=!skill
+ $(skill?'skillMount':'previewMount').append($('skillPanel'))
+ updateSkillTiming();$('resourceField').hidden=$('goalKind').value!=='resource';$('combatFields').hidden=$('goalKind').value!=='obelisk'}
 function updateSchedule(){const a=Number($('active').value),u=Number($('unattended').value);$('offlineText').textContent=$('active').value!==''&&$('unattended').value!==''&&a+u<=24?'Offline hours/day: '+fmt(24-a-u):'Specify a valid schedule totaling at most 24 online hours.'}
 for(const r of economyCatalog.resources){const o=el('option',r.id);o.value=r.id;$('goalResource').append(o)}
 $('goalKind').onchange=()=>{updateGoal();if($('goalKind').value==='obelisk')set('target','');resetSimple();advancedConfig=null;invalidate()};
@@ -50,7 +59,9 @@ function floorList(){
  if(!fs.length||new Set(fs).size!==fs.length||fs.some(f=>!Number.isSafeInteger(f)||f<1||f>highest)||!fs.includes(start))throw Error('Supply unique accessible floors including the starting floor');
  return fs;
 }
-function goal(){const kind=$('goalKind').value;return {kind,target:num('target',{integer:['workshop','contracts','obelisk'].includes(kind),min:kind==='obelisk'?1:0}),...(kind==='resource'?{resource:$('goalResource').value}:{})}}
+function goal(){
+ const kind=$('goalKind').value
+ if(kind==='skill')return {kind,id:$('skillGoal').value,target:num('skillRank',{min:1,max:3,integer:true})};return {kind,target:num('target',{integer:['workshop','contracts','obelisk'].includes(kind),min:kind==='obelisk'?1:0}),...(kind==='resource'?{resource:$('goalResource').value}:{})}}
 function makeNumber(label,id,value){
  const field=el('label',label);field.className='field';const i=el('input');i.id=id;i.type='number';i.min='0';i.step='any';if(value!==null&&value!==undefined)i.value=String(value);field.append(i);return field;
 }
@@ -62,13 +73,21 @@ function prepareInputs(prefill=null){
  const keys=new Set();
  for(const floor of fs){const f=economyCatalog.floors.find(x=>x.id===floor);for(const k of Object.keys(f.shares))keys.add(k)}
  if(g.kind==='workshop'||g.kind==='damage'||$('workshopUnlocked').value==='yes')for(const n of ['Topaz','Obsidian','Demonite']){keys.add(n+'.ore');keys.add(n+'.bar')}
- if(g.kind==='resource'){keys.add(g.resource);if(g.resource.endsWith('.bar'))keys.add(g.resource.replace(/\.bar$/,'.ore'));else if(!g.resource.endsWith('.ore'))throw Error('Currency goal requires advanced config')}
+ if(g.kind==='resource'){keys.add(g.resource);if(g.resource.endsWith('.bar'))keys.add(g.resource.replace(/\.bar$/,'.ore'));}
+ if(g.kind==='skill'){
+  keys.add('Skill points')
+  if($('combineBits').checked)keys.add('Skill bits')
+  if(num('skillPacks',{integer:true})>0)keys.add('Gems')
+ }
  simpleScope=[...keys].sort();simpleFloors=fs;
  $('walletInputs').replaceChildren();
  for(const k of simpleScope)$('walletInputs').append(makeNumber(k+' balance','wallet:'+k,prefill?.accountOptions?.balances?.[k]??account.wallet[k]));
  for(const r of economyCatalog.recipes.filter(r=>keys.has(r.bar)&&keys.has(r.ore)))$('walletInputs').append(makeNumber(r.bar+' card multiplier','card:'+r.bar,prefill?.scenario?.barCards?.[r.bar]));
  $('rateInputs').replaceChildren();
  for(const f of fs){
+  if(f===fs[0]&&g.kind==='resource'&&!g.resource.endsWith('.ore')&&!g.resource.endsWith('.bar')){
+   for(const mode of ['active','unattended','offline'])$('rateInputs').append(makeNumber(g.resource+' per real hour · '+mode,'currency:'+mode))
+  }
   const d=el('div');d.className='rateRow';d.append(el('h3','Floor '+f));
   const controls=el('div');controls.className='inputGrid';const row=prefill?.scenario?.profiles?.[f]?.[0];
   const label=el('label','Evidence');label.className='field';const sel=el('select');sel.id='status:'+f;
@@ -86,7 +105,23 @@ function simpleConfig(replacement=null){
  if(active+unattended>24)throw Error('Online hours exceed 24');
  if(bool('transmuter'))throw Error('Transmuter needs advanced configuration');
  const profiles={},balances={},barCards={};
- for(const k of simpleScope){balances[k]=num('wallet:'+k);if($('card:'+k))barCards[k]=num('card:'+k,{min:Number.MIN_VALUE})}
+ const extra={}
+ const ids={'Skill points':'skillPoints','Skill bits':'skillBits',Gems:'skillGems'}
+ const currencies=simpleScope.filter(k=>!k.endsWith('.ore')&&!k.endsWith('.bar'))
+ if(g.kind==='skill'){
+  if(!$('fixedSkills').checked)throw Error('Confirm fixed skill bonuses and no external currency income')
+  extra.skillRoute={id:g.id,target:g.target,obelisk:num('skillGate',{integer:true}),fixedEffects:true,purchaseSeconds:num('skillSeconds')}
+  if($('combineBits').checked)extra.skillBitBatchSeconds=num('bitSeconds')
+  const maxPurchases=num('skillPacks',{integer:true})
+  if(maxPurchases)extra.skillPointPack={available:true,maxPurchases,seconds:num('packSeconds')}
+ }
+ if(currencies.length){
+  extra.currencyRates={}
+  for(const [mode,hours] of [['active',active],['unattended',unattended],['offline',24-active-unattended]]){
+   if(hours>0)extra.currencyRates[mode]=Object.fromEntries(currencies.map(k=>[k,g.kind==='skill'?0:num('currency:'+mode)]))
+  }
+ }
+ for(const k of simpleScope){balances[k]=g.kind==='skill'&&Object.hasOwn(ids,k)?num(ids[k],{integer:true}):num('wallet:'+k);if($('card:'+k))barCards[k]=num('card:'+k,{min:Number.MIN_VALUE})}
  const damage=account.progression.damage;if(!(damage>0))throw Error('Missing positive pickaxe damage');
  for(const f of fs){
   const selected=replacement?.floor===f?replacement.mode:null;
@@ -103,7 +138,7 @@ function simpleConfig(replacement=null){
  const priceVariant=$('priceVariant').value,craftRounding=$('craftRounding').value;if(!priceVariant||!craftRounding)throw Error('Choose explicit rounding variants');
  const initialOfflineGameHours=startHour>=active+unattended?num('offlineUsed'):0;
  const combat=g.kind==='obelisk'?simpleCombatConfig({level:g.target,remainingHealth:num('combatHP'),effectiveArmor:num('combatArmor'),readySeconds:num('combatReady'),fightSeconds:num('combatDuration'),attacksPerFightSecond:num('combatAttack'),cooldownSeconds:num('combatCooldown'),fightSecondsPerRealSecond:num('combatClock'),cooldownSecondsPerRealSecond:num('combatCooldownClock'),chances:Array.from({length:4},(_,i)=>num('combatChance'+i)),multipliers:Array.from({length:4},(_,i)=>num('combatMulti'+i,{min:1})),capOver100:$('combatCap').checked,confirmConvention:$('combatConvention').checked}):null;
- return {accountOptions:{highestFloor:num('highest',{min:1,max:132,integer:true}),balances},scenario:{allowCandidate:$('candidate').checked,resourceScope:simpleScope,schedule:{active,unattended,startHour},initialOfflineGameHours,founder:bool('founder'),transmuterEnabled:false,mineWhileCrafting:false,secondsPerPaidCraft:num('craftSeconds'),floorSwitchSeconds:num('switchSeconds'),purchaseSeconds:num('buySeconds'),workshopUnlocked:bool('workshopUnlocked'),priceVariant,craftRounding,accessibleFloors:fs,floor:num('floor',{integer:true,min:1,max:132}),barCards,equalExpectedOreYield:true,profiles,...(combat?{combat}:{})},goal:g};
+ return {accountOptions:{highestFloor:num('highest',{min:1,max:132,integer:true}),balances},scenario:{allowCandidate:$('candidate').checked,resourceScope:simpleScope,schedule:{active,unattended,startHour},initialOfflineGameHours,founder:bool('founder'),transmuterEnabled:false,mineWhileCrafting:false,secondsPerPaidCraft:num('craftSeconds'),floorSwitchSeconds:num('switchSeconds'),purchaseSeconds:num('buySeconds'),workshopUnlocked:bool('workshopUnlocked'),priceVariant,craftRounding,accessibleFloors:fs,floor:num('floor',{integer:true,min:1,max:132}),barCards,equalExpectedOreYield:true,profiles,...extra,...(combat?{combat}:{})},goal:g};
 }
 function applyDemo(){
  const f=prototypeFixture();renderAccount(f.exportData);
@@ -173,9 +208,10 @@ updateGoal();updateSchedule();
 $('scenarioPanel').addEventListener('input',e=>{
  const id=e.target.id;if(!id||e.target.type==='file')return;
  const wasAdvanced=advancedConfig!==null;advancedConfig=null;invalidate();
- if(['highest','floor','floors','goalResource','goalKind','workshopUnlocked'].includes(id))resetSimple();
+ if(['highest','floor','floors','goalResource','goalKind','workshopUnlocked','combineBits','skillPacks'].includes(id))resetSimple();
  if(wasAdvanced){$('configStatus').textContent='Configuration changed. Review and select Use advanced configuration again, or use simple setup.';}
  stateText('Inputs changed. Calculate a new plan.');
 });
 for(const id of ['depth','width','horizon','budget'])$(id).addEventListener('input',()=>{invalidate();stateText('Search settings changed. Calculate a new plan.');});
 bindSkills(()=>account);
+skillPanel.addEventListener('input',updateSkillTiming);
