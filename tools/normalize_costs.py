@@ -9,7 +9,7 @@ import math
 import re
 from pathlib import Path
 
-SUFFIX = dict(zip(('', 'k', 'm', 'b', 't', 'q', 'qi', 'sx', 'sp', 'oc', 'no', 'dc', 'udc', 'ddc', 'tdc', 'qadc', 'qidc', 'sxdc', 'spdc', 'ocdc', 'nvdc'), range(0, 63, 3)))
+SUFFIX = json.loads(Path(__file__).with_name("cost-suffixes.json").read_text(encoding="utf8"))
 
 def number(s):
     m = re.fullmatch(r'\s*(\d+(?:\.\d*)?|\.\d+)([A-Za-z]*)\s*', s)

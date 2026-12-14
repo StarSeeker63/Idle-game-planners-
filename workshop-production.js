@@ -17,6 +17,7 @@ export function workshopPath(id,levels){
  const path=[]
  while(id){
   if(!Object.hasOwn(catalog,id)||id==='pickaxe'||path.includes(id))throw Error('Unsupported Workshop target '+id)
+  if(catalog[id].blocked)throw Error('Unsupported Workshop target '+id+': '+catalog[id].blocked)
   path.unshift(id)
   if(levels[id]===1&&catalog[id].maxCap===1)break
   id=catalog[id].needs
@@ -24,6 +25,25 @@ export function workshopPath(id,levels){
  return path
 }
 const effectiveCap=(d,bonus)=>d.maxCap===1?1:d.baseCap+bonus
+function price(d,level,cap){
+ return Object.fromEntries(Object.entries(d.prices).map(([k,base])=>[k,wikiCostAt({base,scaling:d.scale,kind:'exponential',cap,rounding:'floor'},level)]))
+}
+export function workshopBill(id,target,levels,bonus){
+ const totals={},steps=[]
+ if(!int(target,'Workshop target'))throw Error('Choose a positive target level')
+ for(const key of workshopPath(id,levels)){
+  const item=catalog[key],current=int(levels[key],item.name+' level')
+  const cap=item.maxCap===1?1:effectiveCap(item,int(bonus,'Workshop cap bonus'))
+  const end=key===id?target:1
+  if(cap>item.maxCap||end>cap||current>cap)throw Error(item.name+' exceeds supported cap '+Math.min(cap,item.maxCap))
+  for(let level=current+1;level<=end;level++){
+   const costs=price(item,level,cap)
+   for(const [bar,n] of Object.entries(costs))totals[bar]=(totals[bar]??0)+n
+   steps.push({id:key,level,costs})
+  }
+ }
+ return {totals,steps}
+}
 export function createWorkshopProductionEngine(input){
  const c=structuredClone(input);if(c.allowCandidate!==true||c.priceVariant!=='wiki-floor'||!['profile-dependent','purchase-only'].includes(c.effectVariant)||!c.upgrades||!Object.keys(c.upgrades).length)throw Error('Explicit Workshop production price and effect convention required');
  const capBonus=int(c.capBonus,'Workshop cap bonus'),through=int(c.confirmedObeliskUnlockThrough,'confirmed Obelisk unlock through'),seconds=n(c.buySeconds,'Workshop purchase seconds'),levels={};
@@ -33,6 +53,8 @@ export function createWorkshopProductionEngine(input){
   const l=c.upgrades[id]
   if(!fixed&&!Object.hasOwn(profiles,id))throw Error('Unsupported Workshop production upgrade '+id)
   const d=Object.hasOwn(workshopProductionCatalog,id)?workshopProductionCatalog[id]:null;if(!d)throw Error('Unsupported Workshop production upgrade '+id);
+  if(d.world>1&&int(c.worldsUnlocked,'world count')<d.world)throw Error('Workshop world locked '+id)
+  if(d.world>=3&&c.allowApproximatePrices!==true)throw Error('Large Workshop costs require approximate price consent')
   if(effectiveCap(d,capBonus)>d.maxCap||through<d.obelisk)throw Error('Workshop production locked or cap outside source table '+id);
   levels[id]=int(l,'Workshop level '+id);if(l>effectiveCap(d,capBonus))throw Error('Workshop level above cap');
  }
@@ -40,7 +62,7 @@ export function createWorkshopProductionEngine(input){
  const initial=state(levels);
  function quotes(s){check(s);return Object.entries(levels).flatMap(([id])=>{
   const d=workshopProductionCatalog[id],level=s.levels[id]+1,cap=effectiveCap(d,capBonus);if(level>cap||(d.needs&&s.levels[d.needs]!==1))return [];
-  return [{id,level,costs:Object.fromEntries(Object.entries(d.prices).map(([k,base])=>[k,wikiCostAt({base,scaling:d.scale,kind:'exponential',cap,rounding:'floor'},level)])),seconds,effect:fixed?d.name:profiles[id].effect,rawContribution:fixed?null:level,source:fixed?d.source:d.source+'; '+profiles[id].source,status:fixed?'purchase only; effects held fixed':'source price and raw effect; joint production required'}]
+  return [{id,level,costs:price(d,level,cap),seconds,effect:fixed?d.name:profiles[id].effect,rawContribution:fixed?null:level,source:fixed?d.source:d.source+'; '+profiles[id].source,status:fixed?'purchase only; effects held fixed':'source price and raw effect; joint production required'}]
  })}
  function buy(s,wallet,id){const q=quotes(s).find(x=>x.id===id);if(!q)throw Error('Workshop production locked or capped');return {state:state({...s.levels,[id]:q.level}),wallet:ledgerDebit(wallet,q.costs),seconds:q.seconds}}
  return Object.freeze({initial,quotes,buy,fixed,targetId:fixed?c.targetId:null});

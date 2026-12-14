@@ -55,3 +55,4 @@ Timed skill acquisition now supported in advanced configurations. Ten topics sho
 Store pack and skill goal integration brings partial five-axis overlap to 11 topics. Next track supported effects after purchases and improve resource acquisition routing.
 Optional Chronokeeper investment supports chest goals. 12 partial five-axis topics. Next prioritize reusable effect dependencies and additional supported investments.
 Regenerate using node tools/workshop-catalog.mjs then node tools/phase2.mjs. Extend beyond World 1 only with reviewed mappings, costs and gates.
+Workshop coverage expanded through World 4. Blocked records and supporting evidence appear in phase2.json and workshop-catalog.js. Next improve acquisition search for shared bills and upgrade routes.

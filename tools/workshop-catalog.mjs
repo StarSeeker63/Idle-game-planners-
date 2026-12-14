@@ -3,41 +3,65 @@ import {pathToFileURL} from 'node:url'
 import {oreCatalog} from '../floor-economy.js'
 import {extractWorkshop} from './workshop.mjs'
 const read=path=>readFileSync(new URL('../wiki/'+path,import.meta.url),'utf8')
-const ids=['unlockPlenty','basicChain','unlockExperience','chainAmount','unlockInfinity','plenty','unlockCherry','pickaxe','unlockD20','experience','megaDamage','d20Charges','tripleCharges','infinityScaling','transmuter']
+const ids=['unlockPlenty','basicChain','unlockExperience','chainAmount','unlockInfinity','plenty','unlockCherry','pickaxe','unlockD20','experience','megaDamage','d20Charges','tripleCharges','infinityScaling','transmuter',
+ 'w2Bomb','megaMark','transmuterPlenty','w3Bomb','morph','w3Pickaxe','gold','hamburger','plentyMulti','sushi','fishingDrone',
+ 'pickaxeBomb','starfruit','w4Plenty','recharge','lootfrog','wizard','veinseeker','w4Transmuter','goldPortal','rainbowRoad','spellLevel']
 const aliases={0:'Bomb of Plenty!',2:'Experience Bomb !',3:'Chain Bombs Fired',4:'Infinity Bomb Unlocked !',6:'Cherry Bomb Unlocked !',11:'D20 Charges'}
 const bars=new Map(oreCatalog.map(o=>[o.name.toLowerCase()+' bar',o.name+'.bar']))
-const costs=()=>read('costs/7963.jsonl').trim().split('\n').map(JSON.parse).slice(0,ids.length)
+const suffixes=JSON.parse(readFileSync(new URL('./cost-suffixes.json',import.meta.url)))
+const costs=()=>read('costs/7963.jsonl').trim().split('\n').map(JSON.parse)
+function baseAmount(raw){
+ const parts=/^(\d+(?:\.\d+)?)([a-z]*)$/i.exec(raw)
+ if(!parts||!Object.hasOwn(suffixes,parts[2].toLowerCase()))throw Error('Invalid Workshop currency amount')
+ const amount=Number(parts[1]+'e'+suffixes[parts[2].toLowerCase()])
+ if(!Number.isFinite(amount)||amount<=0)throw Error('Invalid Workshop currency amount')
+ return amount
+}
 export function buildWorkshop(rows=costs()){
- for(const [page,rev] of [[176,34956],[7963,34964],[9167,35366]])
+ for(const [page,rev] of [[176,34956],[7963,34964],[9167,35366],[2429,18530]])
   if(Number(JSON.parse(read('pages/'+page+'.json')).revision_id)!==rev)throw Error('Review Workshop revision '+page)
- const table=read('pages/176.txt').split('World 2 Upgrades=')[0].split('\n').flatMap((s,i)=>s.includes('|| Level')?[{s,line:i+1}]:[])
- const guide=read('pages/9167.txt').split('\n')
+ if(!read('pages/2429.txt').includes('WorkshopUpgradeCapIncrease|22}}'))throw Error('Review Workshop cap')
+ let world=0
+ const table=read('pages/176.txt').split('\n').flatMap((s,i)=>{
+  const header=s.match(/^World (\d+) Upgrades=/)
+  if(header)world=Number(header[1])
+  return /\|\|\s*Level/.test(s)?[{s,line:i+1,world}]:[]
+ })
+ const guide=new Map(),slots=new Set()
+ read('pages/9167.txt').split('\n').slice(725,760).forEach((text,i)=>{
+  const ref=text.match(/^[- ]\s*(\d+)\s+(\d+)\s+!?\s*(.+?)\s*$/)
+  if(!ref||slots.has(+ref[1])||guide.has(+ref[2]))throw Error('Duplicate or missing Workshop mapping')
+  slots.add(+ref[1])
+  guide.set(+ref[2],{slot:+ref[1],name:ref[3],line:i+726})
+ })
  if(table.length!==ids.length||rows.length!==ids.length)throw Error('Incomplete Workshop table')
  let previous=null
- return Object.fromEntries(ids.map((id,slot)=>{
-  const {s,line}=table[slot],row=rows[slot]
+ return Object.fromEntries(ids.map((id,index)=>{
+  const {s,line,world}=table[index],row=rows[index],ref=guide.get(index)
   const [label,,per,max,gate]=s.split('||').slice(-5).map(x=>x.trim())
-  const name=label.match(/\|([^|]+)\]\]$/)?.[1]
-  const ref=guide[725+slot].trim().match(/^(\d+)\s+(\d+)\s+(.+)$/)
+  const name=label.match(/\|([^|]+)\]\]$/)?.[1]??label
   const cap=row.max_level_raw.match(/^\{\{GetWorkshopCap\|([1-9]\d*)\}\}$/)
   const fixed=row.max_level_raw==='1'
   const level=gate.match(/^Level (\d+)(?:<ref.*)?$/)
-  if(!name||!ref||+ref[1]!==slot||+ref[2]!==slot||ref[3]!==name||row.upgrade_name!==(aliases[slot]??name)||
-     !level||(!fixed&&!cap)||!/^\d+$/.test(max)||+max!==(fixed?1:+cap[1]+22)||
-     row.named_arguments.length||row.scaling_type_raw!=='exponential'||!['1.3','1.35'].includes(row.cost_scaling_raw))
-   throw Error('Review Workshop row '+slot+' '+name+' / '+row.upgrade_name)
-  const prices={}
+  const expectedName=index===25?'Fishing Drone Power':name
+  if(!name||!world||index<35&&ref?.name!==expectedName||row.upgrade_name!==(aliases[index]??name)||
+     !level||(!fixed&&!cap)||!/^\d+$/.test(max)||row.named_arguments.length||
+     row.scaling_type_raw!==(index===35?'linear':'exponential')||!/^1\.\d+$/.test(row.cost_scaling_raw))
+   throw Error('Review Workshop row '+index+' '+name+' / '+row.upgrade_name+' / '+ref?.name)
+  const prices={},rawPrices={}
   for(const {currency_raw,base_cost_raw} of row.currencies){
    const key=bars.get(currency_raw.toLowerCase())
-   if(!key||Object.hasOwn(prices,key)||!/^\d+$/.test(base_cost_raw)||!Number.isSafeInteger(+base_cost_raw)||+base_cost_raw<=0)throw Error('Invalid Workshop currency '+slot)
-   prices[key]=+base_cost_raw
+   if(!key||Object.hasOwn(prices,key))throw Error('Invalid Workshop currency '+index)
+   prices[key]=baseAmount(base_cost_raw)
+   rawPrices[key]=base_cost_raw
   }
   if(Object.keys(prices).length!==3)throw Error('Incomplete Workshop currencies')
   const needs=gate.includes('unlockNextBomb')?previous:null
-  if(fixed&&previous&&!needs)throw Error('Missing Workshop prerequisite')
-  if(fixed)previous=id
-  return [id,{slot,name,obelisk:+level[1],baseCap:fixed?1:+cap[1],maxCap:+max,scale:+row.cost_scaling_raw,prices,needs,per,
-   source:'Workshop rev34956 L'+line+'; costs:7963:'+(slot+1)+' rev34964; Export rev35366 L'+(726+slot)}]
+  if(fixed&&world===1&&previous&&!needs)throw Error('Missing Workshop prerequisite')
+  if(fixed&&world===1)previous=id
+  const blocked=!ref?'missing export slot':+max!==(fixed?1:+cap[1]+22)?'cap conflict':null
+  return [id,{world,semanticId:'workshop.w'+world+'.'+id,tableCap:fixed?1:+cap[1]+22,slot:ref?.slot??null,name,obelisk:+level[1],baseCap:fixed?1:+cap[1],maxCap:+max,scale:+row.cost_scaling_raw,prices,rawPrices,needs,per,blocked,
+   source:'Workshop rev34956 L'+line+'; cap rev18530; costs:7963:'+(index+1)+' rev34964'+(ref?'; Export rev35366 L'+ref.line:'')}]
  }))
 }
 export function renderWorkshop(){

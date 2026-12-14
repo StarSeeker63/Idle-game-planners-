@@ -77,6 +77,7 @@ try{
  await page.selectOption('#workshopUnlocked','yes')
  await page.fill('#workshopThrough','2')
  await page.fill('#target','1')
+ assert.match(await page.innerText('#workshopBill'),/Total before balances.*Copper bars/)
  await page.check('#fixedWorkshop')
  await page.click('#build')
  for(const input of await page.locator('#walletInputs input').all())await input.fill((await input.getAttribute('id')).startsWith('card:')?'1':'1000')

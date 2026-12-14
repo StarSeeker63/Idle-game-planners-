@@ -1,4 +1,4 @@
-import {workshopProductionCatalog as workshopItems,workshopPath} from './workshop-production.js';
+import {workshopProductionCatalog as workshopItems,workshopPath,workshopBill} from './workshop-production.js';
 import {resetSkills,bindSkills} from './skill-panel.js';
 import {prototypeFixture} from './prototype-fixture.js';
 import {importAccount} from './account-import.js';
@@ -30,7 +30,7 @@ function resetCombat(stats={}){
 }
 function renderAccount(data){
  clearObservation();invalidate();resetSimple();advancedConfig=null;set('config','');$('configStatus').textContent='';
- account=importAccount(data);resetSkills();set('workshopThrough','');$('fixedWorkshop').checked=false;set('workshopItem','unlockPlenty');$('workshopPath').textContent='';raw=account.raw;resetCombat(raw.stats);
+ account=importAccount(data);resetSkills();set('workshopThrough','');$('fixedWorkshop').checked=false;set('workshopItem','unlockPlenty');$('workshopPath').textContent='';$('workshopBill').textContent='';raw=account.raw;resetCombat(raw.stats);
  $('accountStatus').textContent='Loaded '+(account.version??'unknown version')+' · '+account.versionStatus;
  $('coverage').hidden=false;const s=account.summary;
  metrics($('coverageMetrics'),[['Stat fields',s.fields],['Interpreted fields',s.interpretedFields],['Array slots',s.arraySlots],['Mapped array slots',s.mappedArraySlots]]);
@@ -45,16 +45,29 @@ function updateSkillTiming(){
  $('packField').hidden=!(Number($('skillPacks').value)>0)
 }
 for(const [id,item] of Object.entries(workshopItems)){
- if(id!=='pickaxe')$('workshopItem').add(new Option(item.name,id))
+ if(id!=='pickaxe'&&!item.blocked)$('workshopItem').add(new Option('W'+item.world+' · '+item.name,id))
+}
+function selectedLevels(){
+ const levels=Object.fromEntries(Object.keys(workshopItems).map(id=>[id,account?.upgrades[workshopItems[id].semanticId]?.level]))
+ return levels
 }
 function selectedPath(){
- const levels=Object.fromEntries(Object.keys(workshopItems).map(id=>[id,account?.upgrades['workshop.w1.'+id]?.level]))
+ const levels=selectedLevels()
  return workshopPath($('workshopItem').value,levels).map(id=>({item:workshopItems[id],level:levels[id]}))
 }
+function selectedBill(){
+ return workshopBill($('workshopItem').value,num('target',{integer:true,min:1}),selectedLevels(),account?.raw.stats.bomb_workshop_cap_increase)
+}
 function describeWorkshop(){
+ const output=$('workshopBill')
+ try{
+  const {totals,steps}=selectedBill()
+  output.textContent=steps.length?'Total before balances · '+Object.entries(totals).map(([k,n])=>fmt(n)+' '+k.replace('.bar',' bars')).join(' · '):'Target already reached'
+ }catch(error){output.textContent=error.message}
  $('workshopPath').textContent=selectedPath().map(({item,level})=>item.name+' · current '+(level??'unknown')+' · Obelisk '+item.obelisk+' · '+Object.keys(item.prices).join(', ')).join(' → ')
 }
 $('workshopItem').onchange=describeWorkshop
+$('target').addEventListener('input',()=>{if($('goalKind').value==='workshopUpgrade')describeWorkshop()})
 function updateGoal(){
  $('workshopSetup').hidden=$('goalKind').value!=='workshopUpgrade'
  if(!$('workshopSetup').hidden)describeWorkshop()
@@ -87,6 +100,7 @@ function prepareInputs(prefill=null){
  if(g.kind==='contracts')throw Error('This goal requires advanced config');
  const keys=new Set();
  if(g.kind==='workshopUpgrade'){
+  selectedBill()
   for(const {item,level} of selectedPath()){
    if(level==null)throw Error('Missing Workshop level for '+item.name)
    if(level<item.maxCap)for(const bar of Object.keys(item.prices)){keys.add(bar);keys.add(bar.replace('.bar','.ore'))}
@@ -129,7 +143,8 @@ function simpleConfig(replacement=null){
  const extra={}
  if(g.kind==='workshopUpgrade'){
   if(!$('fixedWorkshop').checked||!bool('workshopUnlocked')||$('priceVariant').value!=='wiki-floor')throw Error('Confirm Workshop unlock, wiki-floor pricing and fixed effects')
-  extra.workshopProduction={allowCandidate:true,effectVariant:'purchase-only',targetId:g.id,priceVariant:'wiki-floor',
+  selectedBill()
+  extra.workshopProduction={allowCandidate:true,effectVariant:'purchase-only',targetId:g.id,allowApproximatePrices:true,priceVariant:'wiki-floor',
    buySeconds:num('buySeconds'),confirmedObeliskUnlockThrough:num('workshopThrough',{integer:true})}
  }
  const ids={'Skill points':'skillPoints','Skill bits':'skillBits',Gems:'skillGems'}
@@ -173,7 +188,7 @@ function applyDemo(){
  prepareInputs(f);updateSchedule();stateText('Fictional example ready. All production rates and action timing are synthetic.');
 }
 $('demo').onclick=()=>{try{applyDemo()}catch(e){stateText(e.message)}};
-$('clear').onclick=()=>{clearObservation();invalidate();raw=null;account=null;resetSkills();set('workshopThrough','');$('fixedWorkshop').checked=false;set('workshopItem','unlockPlenty');$('workshopPath').textContent='';advancedConfig=null;resetSimple();resetCombat();set('goalKind','workshop');updateGoal();$('coverage').hidden=true;$('accountStatus').textContent='No account loaded.';set('config','');$('configStatus').textContent='';$('exportFile').value='';$('configFile').value='';for(const id of ['highest','floor','floors','target','active','unattended','startHour','founder','transmuter','offlineUsed','workshopUnlocked','priceVariant','craftRounding','craftSeconds','switchSeconds','buySeconds'])set(id,'');$('candidate').checked=false;updateSchedule();stateText('Account cleared.')};
+$('clear').onclick=()=>{clearObservation();invalidate();raw=null;account=null;resetSkills();set('workshopThrough','');$('fixedWorkshop').checked=false;set('workshopItem','unlockPlenty');$('workshopPath').textContent='';$('workshopBill').textContent='';advancedConfig=null;resetSimple();resetCombat();set('goalKind','workshop');updateGoal();$('coverage').hidden=true;$('accountStatus').textContent='No account loaded.';set('config','');$('configStatus').textContent='';$('exportFile').value='';$('configFile').value='';for(const id of ['highest','floor','floors','target','active','unattended','startHour','founder','transmuter','offlineUsed','workshopUnlocked','priceVariant','craftRounding','craftSeconds','switchSeconds','buySeconds'])set(id,'');$('candidate').checked=false;updateSchedule();stateText('Account cleared.')};
 $('exportFile').onchange=async()=>{try{const file=$('exportFile').files[0];if(file){if(file.size>10_000_000)throw Error('Export exceeds 10 MB');renderAccount(JSON.parse(await file.text()))}}catch(e){stateText('Import failed: '+e.message)}};
 $('configFile').onchange=async()=>{try{const file=$('configFile').files[0];if(file){if(file.size>10_000_000)throw Error('Config exceeds 10 MB');invalidate();advancedConfig=null;set('config',await file.text());$('configStatus').textContent='Review and use configuration.'}}catch(e){stateText(e.message)}};
 $('useConfig').onclick=()=>{try{const c=JSON.parse($('config').value);if(!c.accountOptions||!c.scenario||!c.goal)throw Error('Config must contain accountOptions, scenario and goal');invalidate();advancedConfig=c;$('configStatus').textContent='Advanced config selected; it overrides simple setup. Search budget below still applies.';stateText('Advanced configuration ready.')}catch(e){stateText(e.message)}};
@@ -210,7 +225,7 @@ $('obsApply').onclick=()=>{
 };
 function renderResult(r){
  $('result').hidden=false;const best=r.best,search=r.search;
- metrics($('resultMetrics'),[['Status',r.status],['Best real hours',fmt(best?.elapsedHours)],['Greedy real hours',fmt(search?.greedy?.elapsedHours)],['Beam real hours',fmt(search?.beam?.elapsedHours)],...(best?.finalSkillLevel!=null?[['Final skill level',fmt(best.finalSkillLevel)]]:[]),['Final damage',fmt(best?.finalDamage)],...(best?.finalCombat?[['Expected remaining HP',fmt(best.finalCombat.remainingHealth)]]:[])]);
+ metrics($('resultMetrics'),[['Status',r.status],['Best real hours',fmt(best?.elapsedHours)],['Greedy real hours',fmt(search?.greedy?.elapsedHours)],['Beam real hours',fmt(search?.beam?.elapsedHours)],...(best?.finalUpgradeLevel!=null?[['Final Workshop level',fmt(best.finalUpgradeLevel)]]:[]),...(best?.finalSkillLevel!=null?[['Final skill level',fmt(best.finalSkillLevel)]]:[]),['Final damage',fmt(best?.finalDamage)],...(best?.finalCombat?[['Expected remaining HP',fmt(best.finalCombat.remainingHealth)]]:[])]);
  $('resultEvidence').textContent=best?'Candidate model: '+(r.evidence?.limitations??[]).join('; '):[...(r.readiness?.missing??[]),...(r.readiness?.warnings??[])].join('; ')||'No supported goal-reaching path found within this search.';
  const tbody=$('steps').querySelector('tbody');tbody.replaceChildren();for(const s of best?.steps??[]){const tr=el('tr');
   for(const v of [s.command.type+(s.command.id?' '+s.command.id:s.command.recipe?' '+s.command.recipe:'')+' — '+(s.reason??''),fmt(s.durationHours)+' h',String(s.floorBefore)+' → '+String(s.floorAfter),Object.entries(s.changes).map(([k,v])=>(v>0?'+':'')+fmt(v)+' '+k).join('; ')||'—',fmt(s.pickaxeDamageBefore)+' → '+fmt(s.pickaxeDamageAfter)])tr.append(el('td',v));tbody.append(tr)}

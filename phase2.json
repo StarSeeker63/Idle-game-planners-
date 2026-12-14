@@ -37,6 +37,8 @@
   "workshop": [
     {
       "id": "workshop.w1.unlockPlenty",
+      "world": 1,
+      "blocked": null,
       "slot": 0,
       "requires": [],
       "obelisk": 1,
@@ -45,11 +47,13 @@
         "Mithril.bar",
         "Adamant.bar"
       ],
-      "source": "Workshop rev34956 L14; costs:7963:1 rev34964; Export rev35366 L726",
+      "source": "Workshop rev34956 L14; cap rev18530; costs:7963:1 rev34964; Export rev35366 L726",
       "effects": "purchase only"
     },
     {
       "id": "workshop.w1.basicChain",
+      "world": 1,
+      "blocked": null,
       "slot": 1,
       "requires": [],
       "obelisk": 1,
@@ -58,11 +62,13 @@
         "Adamant.bar",
         "Runite.bar"
       ],
-      "source": "Workshop rev34956 L17; costs:7963:2 rev34964; Export rev35366 L727",
+      "source": "Workshop rev34956 L17; cap rev18530; costs:7963:2 rev34964; Export rev35366 L727",
       "effects": "purchase only"
     },
     {
       "id": "workshop.w1.unlockExperience",
+      "world": 1,
+      "blocked": null,
       "slot": 2,
       "requires": [
         "workshop.w1.unlockPlenty"
@@ -73,11 +79,13 @@
         "Runite.bar",
         "Citrine.bar"
       ],
-      "source": "Workshop rev34956 L19; costs:7963:3 rev34964; Export rev35366 L728",
+      "source": "Workshop rev34956 L19; cap rev18530; costs:7963:3 rev34964; Export rev35366 L728",
       "effects": "purchase only"
     },
     {
       "id": "workshop.w1.chainAmount",
+      "world": 1,
+      "blocked": null,
       "slot": 3,
       "requires": [],
       "obelisk": 2,
@@ -86,11 +94,13 @@
         "Runite.bar",
         "Citrine.bar"
       ],
-      "source": "Workshop rev34956 L22; costs:7963:4 rev34964; Export rev35366 L729",
+      "source": "Workshop rev34956 L22; cap rev18530; costs:7963:4 rev34964; Export rev35366 L729",
       "effects": "purchase only"
     },
     {
       "id": "workshop.w1.unlockInfinity",
+      "world": 1,
+      "blocked": null,
       "slot": 4,
       "requires": [
         "workshop.w1.unlockExperience"
@@ -101,11 +111,13 @@
         "Citrine.bar",
         "Amethyst.bar"
       ],
-      "source": "Workshop rev34956 L24; costs:7963:5 rev34964; Export rev35366 L730",
+      "source": "Workshop rev34956 L24; cap rev18530; costs:7963:5 rev34964; Export rev35366 L730",
       "effects": "purchase only"
     },
     {
       "id": "workshop.w1.plenty",
+      "world": 1,
+      "blocked": null,
       "slot": 5,
       "requires": [],
       "obelisk": 3,
@@ -114,11 +126,13 @@
         "Amethyst.bar",
         "Topaz.bar"
       ],
-      "source": "Workshop rev34956 L27; costs:7963:6 rev34964; Export rev35366 L731",
+      "source": "Workshop rev34956 L27; cap rev18530; costs:7963:6 rev34964; Export rev35366 L731",
       "effects": "profile-dependent"
     },
     {
       "id": "workshop.w1.unlockCherry",
+      "world": 1,
+      "blocked": null,
       "slot": 6,
       "requires": [
         "workshop.w1.unlockInfinity"
@@ -129,11 +143,13 @@
         "Topaz.bar",
         "Obsidian.bar"
       ],
-      "source": "Workshop rev34956 L29; costs:7963:7 rev34964; Export rev35366 L732",
+      "source": "Workshop rev34956 L29; cap rev18530; costs:7963:7 rev34964; Export rev35366 L732",
       "effects": "purchase only"
     },
     {
       "id": "workshop.w1.pickaxe",
+      "world": 1,
+      "blocked": null,
       "slot": 7,
       "requires": [],
       "obelisk": 6,
@@ -142,11 +158,13 @@
         "Obsidian.bar",
         "Demonite.bar"
       ],
-      "source": "Workshop rev34956 L32; costs:7963:8 rev34964; Export rev35366 L733",
+      "source": "Workshop rev34956 L32; cap rev18530; costs:7963:8 rev34964; Export rev35366 L733",
       "effects": "candidate multiplier"
     },
     {
       "id": "workshop.w1.unlockD20",
+      "world": 1,
+      "blocked": null,
       "slot": 8,
       "requires": [
         "workshop.w1.unlockCherry"
@@ -157,11 +175,13 @@
         "Vr-Amethyst.bar",
         "Vr-Demonite.bar"
       ],
-      "source": "Workshop rev34956 L34; costs:7963:9 rev34964; Export rev35366 L734",
+      "source": "Workshop rev34956 L34; cap rev18530; costs:7963:9 rev34964; Export rev35366 L734",
       "effects": "purchase only"
     },
     {
       "id": "workshop.w1.experience",
+      "world": 1,
+      "blocked": null,
       "slot": 9,
       "requires": [],
       "obelisk": 8,
@@ -170,11 +190,13 @@
         "Vr-Demonite.bar",
         "Vr-Error.bar"
       ],
-      "source": "Workshop rev34956 L37; costs:7963:10 rev34964; Export rev35366 L735",
+      "source": "Workshop rev34956 L37; cap rev18530; costs:7963:10 rev34964; Export rev35366 L735",
       "effects": "purchase only"
     },
     {
       "id": "workshop.w1.megaDamage",
+      "world": 1,
+      "blocked": null,
       "slot": 10,
       "requires": [],
       "obelisk": 9,
@@ -183,11 +205,13 @@
         "Topaz.bar",
         "Demonite.bar"
       ],
-      "source": "Workshop rev34956 L40; costs:7963:11 rev34964; Export rev35366 L736",
+      "source": "Workshop rev34956 L40; cap rev18530; costs:7963:11 rev34964; Export rev35366 L736",
       "effects": "purchase only"
     },
     {
       "id": "workshop.w1.d20Charges",
+      "world": 1,
+      "blocked": null,
       "slot": 11,
       "requires": [],
       "obelisk": 10,
@@ -196,11 +220,13 @@
         "Adamant.bar",
         "Earth-C-137.bar"
       ],
-      "source": "Workshop rev34956 L43; costs:7963:12 rev34964; Export rev35366 L737",
+      "source": "Workshop rev34956 L43; cap rev18530; costs:7963:12 rev34964; Export rev35366 L737",
       "effects": "purchase only"
     },
     {
       "id": "workshop.w1.tripleCharges",
+      "world": 1,
+      "blocked": null,
       "slot": 12,
       "requires": [],
       "obelisk": 12,
@@ -209,11 +235,13 @@
         "Meteorite.bar",
         "Singularity.bar"
       ],
-      "source": "Workshop rev34956 L46; costs:7963:13 rev34964; Export rev35366 L738",
+      "source": "Workshop rev34956 L46; cap rev18530; costs:7963:13 rev34964; Export rev35366 L738",
       "effects": "purchase only"
     },
     {
       "id": "workshop.w1.infinityScaling",
+      "world": 1,
+      "blocked": null,
       "slot": 13,
       "requires": [],
       "obelisk": 14,
@@ -222,11 +250,13 @@
         "Vr-Tin.bar",
         "Lunarium.bar"
       ],
-      "source": "Workshop rev34956 L49; costs:7963:14 rev34964; Export rev35366 L739",
+      "source": "Workshop rev34956 L49; cap rev18530; costs:7963:14 rev34964; Export rev35366 L739",
       "effects": "purchase only"
     },
     {
       "id": "workshop.w1.transmuter",
+      "world": 1,
+      "blocked": null,
       "slot": 14,
       "requires": [],
       "obelisk": 18,
@@ -235,8 +265,338 @@
         "Radion-73.bar",
         "Cranium.bar"
       ],
-      "source": "Workshop rev34956 L52; costs:7963:15 rev34964; Export rev35366 L740",
+      "source": "Workshop rev34956 L52; cap rev18530; costs:7963:15 rev34964; Export rev35366 L740",
       "effects": "profile-dependent"
+    },
+    {
+      "id": "workshop.w2.w2Bomb",
+      "world": 2,
+      "blocked": null,
+      "slot": 15,
+      "requires": [],
+      "obelisk": 19,
+      "resources": [
+        "Lapis.bar",
+        "Quartz.bar",
+        "Glacialite.bar"
+      ],
+      "source": "Workshop rev34956 L60; cap rev18530; costs:7963:16 rev34964; Export rev35366 L741",
+      "effects": "purchase only"
+    },
+    {
+      "id": "workshop.w2.megaMark",
+      "world": 2,
+      "blocked": null,
+      "slot": 16,
+      "requires": [],
+      "obelisk": 20,
+      "resources": [
+        "Twinklestone.bar",
+        "Sandcasium.bar",
+        "Clamite.bar"
+      ],
+      "source": "Workshop rev34956 L63; cap rev18530; costs:7963:17 rev34964; Export rev35366 L742",
+      "effects": "purchase only"
+    },
+    {
+      "id": "workshop.w2.transmuterPlenty",
+      "world": 2,
+      "blocked": null,
+      "slot": 17,
+      "requires": [],
+      "obelisk": 21,
+      "resources": [
+        "Thunderstone.bar",
+        "Crabrock.bar",
+        "Hailstone.bar"
+      ],
+      "source": "Workshop rev34956 L65; cap rev18530; costs:7963:18 rev34964; Export rev35366 L743",
+      "effects": "purchase only"
+    },
+    {
+      "id": "workshop.w3.w3Bomb",
+      "world": 3,
+      "blocked": null,
+      "slot": 21,
+      "requires": [],
+      "obelisk": 40,
+      "resources": [
+        "Omeletite.bar",
+        "Resinite.bar",
+        "Impactium.bar"
+      ],
+      "source": "Workshop rev34956 L73; cap rev18530; costs:7963:19 rev34964; Export rev35366 L747",
+      "effects": "purchase only"
+    },
+    {
+      "id": "workshop.w3.morph",
+      "world": 3,
+      "blocked": null,
+      "slot": 18,
+      "requires": [],
+      "obelisk": 40,
+      "resources": [
+        "Resinite.bar",
+        "Impactium.bar",
+        "Tricerastone.bar"
+      ],
+      "source": "Workshop rev34956 L76; cap rev18530; costs:7963:20 rev34964; Export rev35366 L744",
+      "effects": "purchase only"
+    },
+    {
+      "id": "workshop.w3.w3Pickaxe",
+      "world": 3,
+      "blocked": null,
+      "slot": 19,
+      "requires": [],
+      "obelisk": 42,
+      "resources": [
+        "Arcusite.bar",
+        "Phalanxite.bar",
+        "Guardium.bar"
+      ],
+      "source": "Workshop rev34956 L79; cap rev18530; costs:7963:21 rev34964; Export rev35366 L745",
+      "effects": "purchase only"
+    },
+    {
+      "id": "workshop.w3.gold",
+      "world": 3,
+      "blocked": null,
+      "slot": 20,
+      "requires": [],
+      "obelisk": 44,
+      "resources": [
+        "Telophite.bar",
+        "Steamstone.bar",
+        "Equinine.bar"
+      ],
+      "source": "Workshop rev34956 L82; cap rev18530; costs:7963:22 rev34964; Export rev35366 L746",
+      "effects": "purchase only"
+    },
+    {
+      "id": "workshop.w3.hamburger",
+      "world": 3,
+      "blocked": null,
+      "slot": 22,
+      "requires": [],
+      "obelisk": 45,
+      "resources": [
+        "Dynamite.bar",
+        "Manhattite.bar",
+        "Vaporium.bar"
+      ],
+      "source": "Workshop rev34956 L85; cap rev18530; costs:7963:23 rev34964; Export rev35366 L748",
+      "effects": "purchase only"
+    },
+    {
+      "id": "workshop.w3.plentyMulti",
+      "world": 3,
+      "blocked": null,
+      "slot": 23,
+      "requires": [],
+      "obelisk": 48,
+      "resources": [
+        "Genevium.bar",
+        "Palmite.bar",
+        "MVPD-1988.bar"
+      ],
+      "source": "Workshop rev34956 L88; cap rev18530; costs:7963:24 rev34964; Export rev35366 L749",
+      "effects": "purchase only"
+    },
+    {
+      "id": "workshop.w3.sushi",
+      "world": 3,
+      "blocked": null,
+      "slot": 24,
+      "requires": [],
+      "obelisk": 55,
+      "resources": [
+        "Palmite.bar",
+        "Ransomite.bar",
+        "MVPD-1988.bar"
+      ],
+      "source": "Workshop rev34956 L91; cap rev18530; costs:7963:25 rev34964; Export rev35366 L750",
+      "effects": "purchase only"
+    },
+    {
+      "id": "workshop.w3.fishingDrone",
+      "world": 3,
+      "blocked": null,
+      "slot": 25,
+      "requires": [],
+      "obelisk": 60,
+      "resources": [
+        "Equinine.bar",
+        "Rationium.bar",
+        "MVPD-1988.bar"
+      ],
+      "source": "Workshop rev34956 L94; cap rev18530; costs:7963:26 rev34964; Export rev35366 L751",
+      "effects": "purchase only"
+    },
+    {
+      "id": "workshop.w4.pickaxeBomb",
+      "world": 4,
+      "blocked": null,
+      "slot": 26,
+      "requires": [],
+      "obelisk": 62,
+      "resources": [
+        "Chronite.bar",
+        "Hattium.bar",
+        "Pishalvite.bar"
+      ],
+      "source": "Workshop rev34956 L102; cap rev18530; costs:7963:27 rev34964; Export rev35366 L752",
+      "effects": "purchase only"
+    },
+    {
+      "id": "workshop.w4.starfruit",
+      "world": 4,
+      "blocked": null,
+      "slot": 27,
+      "requires": [],
+      "obelisk": 63,
+      "resources": [
+        "Chronite.bar",
+        "Pishalvite.bar",
+        "Rumium.bar"
+      ],
+      "source": "Workshop rev34956 L105; cap rev18530; costs:7963:28 rev34964; Export rev35366 L753",
+      "effects": "purchase only"
+    },
+    {
+      "id": "workshop.w4.w4Plenty",
+      "world": 4,
+      "blocked": null,
+      "slot": 28,
+      "requires": [],
+      "obelisk": 64,
+      "resources": [
+        "Hattium.bar",
+        "Teatimium.bar",
+        "Mateyum.bar"
+      ],
+      "source": "Workshop rev34956 L108; cap rev18530; costs:7963:29 rev34964; Export rev35366 L754",
+      "effects": "purchase only"
+    },
+    {
+      "id": "workshop.w4.recharge",
+      "world": 4,
+      "blocked": null,
+      "slot": 29,
+      "requires": [],
+      "obelisk": 65,
+      "resources": [
+        "Hookite.bar",
+        "Carpetite.bar",
+        "Djinnium.bar"
+      ],
+      "source": "Workshop rev34956 L111; cap rev18530; costs:7963:30 rev34964; Export rev35366 L755",
+      "effects": "purchase only"
+    },
+    {
+      "id": "workshop.w4.lootfrog",
+      "world": 4,
+      "blocked": null,
+      "slot": 30,
+      "requires": [],
+      "obelisk": 66,
+      "resources": [
+        "Djinnium.bar",
+        "Sinbadium.bar",
+        "Turbanite.bar"
+      ],
+      "source": "Workshop rev34956 L114; cap rev18530; costs:7963:31 rev34964; Export rev35366 L756",
+      "effects": "purchase only"
+    },
+    {
+      "id": "workshop.w4.wizard",
+      "world": 4,
+      "blocked": "cap conflict",
+      "slot": 45,
+      "requires": [],
+      "obelisk": 70,
+      "resources": [
+        "Teatimium.bar",
+        "Hookite.bar",
+        "Turbanite.bar"
+      ],
+      "source": "Workshop rev34956 L117; cap rev18530; costs:7963:32 rev34964; Export rev35366 L760",
+      "effects": "blocked"
+    },
+    {
+      "id": "workshop.w4.veinseeker",
+      "world": 4,
+      "blocked": "cap conflict",
+      "slot": 31,
+      "requires": [],
+      "obelisk": 70,
+      "resources": [
+        "Sinbadium.bar",
+        "Carriagum.bar",
+        "Frogstone.bar"
+      ],
+      "source": "Workshop rev34956 L120; cap rev18530; costs:7963:33 rev34964; Export rev35366 L757",
+      "effects": "blocked"
+    },
+    {
+      "id": "workshop.w4.w4Transmuter",
+      "world": 4,
+      "blocked": "cap conflict",
+      "slot": 32,
+      "requires": [],
+      "obelisk": 71,
+      "resources": [
+        "Slipperite.bar",
+        "Jellystone.bar",
+        "Lollipopite.bar"
+      ],
+      "source": "Workshop rev34956 L123; cap rev18530; costs:7963:34 rev34964; Export rev35366 L758",
+      "effects": "blocked"
+    },
+    {
+      "id": "workshop.w4.goldPortal",
+      "world": 4,
+      "blocked": "cap conflict",
+      "slot": 33,
+      "requires": [],
+      "obelisk": 72,
+      "resources": [
+        "Crystal-Rose.bar",
+        "Mintium.bar",
+        "Neopolium.bar"
+      ],
+      "source": "Workshop rev34956 L126; cap rev18530; costs:7963:35 rev34964; Export rev35366 L759",
+      "effects": "blocked"
+    },
+    {
+      "id": "workshop.w4.rainbowRoad",
+      "world": 4,
+      "blocked": "missing export slot",
+      "slot": null,
+      "requires": [],
+      "obelisk": 73,
+      "resources": [
+        "Crystal-Rose.bar",
+        "Jellystone.bar",
+        "Mintium.bar"
+      ],
+      "source": "Workshop rev34956 L128; cap rev18530; costs:7963:36 rev34964",
+      "effects": "blocked"
+    },
+    {
+      "id": "workshop.w4.spellLevel",
+      "world": 4,
+      "blocked": "missing export slot",
+      "slot": null,
+      "requires": [],
+      "obelisk": 73,
+      "resources": [
+        "Carriagum.bar",
+        "Lollipopite.bar",
+        "Neopolium.bar"
+      ],
+      "source": "Workshop rev34956 L130; cap rev18530; costs:7963:37 rev34964",
+      "effects": "blocked"
     }
   ],
   "topics": [
