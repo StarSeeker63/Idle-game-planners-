@@ -67,7 +67,7 @@ export function importAccount(input,{balances={},highestFloor=null}={}){
  if(!p||typeof p!=='object'||!p.stats||typeof p.stats!=='object'||Array.isArray(p.stats))throw Error('Expected EXPORTSTATS stats object');
  const raw=structuredClone(p),s=raw.stats,version=typeof raw.version==='string'?raw.version:null;
  const coverage=Object.entries(s).map(([key,v])=>({id:'stats.'+key,key,rawType:Array.isArray(v)?'array':typeof v,slots:Array.isArray(v)?v.length:undefined,...(Object.hasOwn(fields,key)?fields[key]:d('unresolved','unknown',null)),version,status:Object.hasOwn(fields,key)?'interpreted; not game-validated':'unresolved'}));
- const progression={currentFloor:read(s,'current_floor'),highestFloor,worlds:read(s,'worlds_unlocked'),obeliskReached:read(s,'obelisk_level'),damage:read(s,'pickaxe_damage'),gameSpeed:read(s,'game_speed_multi')};
+ const progression={floorClearMultiplier:read(s,'floor_clear_requirement_multi'),currentFloor:read(s,'current_floor'),highestFloor,worlds:read(s,'worlds_unlocked'),obeliskReached:read(s,'obelisk_level'),damage:read(s,'pickaxe_damage'),gameSpeed:read(s,'game_speed_multi')};
  const worldMax=[0,42,72,102,132][progression.worlds];
  if(highestFloor!==null&&(!int(highestFloor)||highestFloor<1||highestFloor>132||(worldMax&&highestFloor>worldMax)||(progression.currentFloor!==null&&highestFloor<progression.currentFloor)))throw Error('Highest floor conflicts with export');
  const upgrades=Object.fromEntries(mapping.map(([id,key,i,source])=>[id,{level:at(s,key,i),source,path:'stats.'+key+'['+i+']',status:'candidate mapping'}]));
@@ -108,6 +108,7 @@ export function prepareAccountSimulation(account,scenario){
  const ids=scenario.resourceScope;if(!Array.isArray(ids)||!ids.length)throw Error('Explicit tracked resource scope required');
  const balances=Object.fromEntries(ids.map(k=>[k,a.wallet[k]??null]));
  const copyKnown=(obj,key,value,label)=>{if(value===null||value===undefined)return;if(obj[key]!==undefined&&obj[key]!==value)throw Error(label+' conflicts with export');obj[key]=value};
+ if(resolved.floorProgress)copyKnown(resolved.floorProgress,'clearMultiplier',p.floorClearMultiplier,'Floor clear multiplier')
  if(resolved.support){
   const cfg=resolved.support;
 

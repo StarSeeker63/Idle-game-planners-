@@ -54,7 +54,7 @@ export function createSliceSimulator(input){
  const floorProgress=c.floorProgress??null;
  const worldEnd=f=>f<=42?42:f<=72?72:f<=102?102:132;
  if(floorProgress){
-  if(!generalized||floorProgress.allowCandidate!==true||floorProgress.unlockPolicy!=='expected-clears-then-active-switch'||c.support!==undefined)throw Error('Explicit generalized pickaxe/profile floor-push scenario required');
+  if(!generalized||floorProgress.allowCandidate!==true||floorProgress.unlockPolicy!=='expected-clears-then-active-switch')throw Error('Explicit generalized floor-push scenario required');
   const highest=integer(floorProgress.highestFloor,'highest floor'),gate=integer(floorProgress.confirmedGateThrough,'confirmed gate through');
   if(highest<1||highest>132||gate<highest||gate>worldEnd(highest)||!c.accessibleFloors.includes(highest)||c.accessibleFloors.some(f=>f>highest))throw Error('Unsupported world gate or highest floor');
   if(!Array.isArray(floorProgress.countModes)||!floorProgress.countModes.includes('active')||floorProgress.countModes.some(m=>!['active','unattended'].includes(m)))throw Error('Explicit online clear-count modes required; offline progression unresolved');
@@ -258,7 +258,7 @@ export function createSliceSimulator(input){
   let clearRate=0,untilPush=Infinity,requiredClears=null;
   if(floorProgress&&income&&remainingCap>0&&s.floor===s.floorProgress.highestFloor&&s.floor<floorProgress.confirmedGateThrough&&floorProgress.countModes.includes(phase.mode)){
    requiredClears=floorClearRequirement(s.floor,floorProgress.clearMultiplier,floorProgress.rounding).required;
-   clearRate=num(calc?calcRates(s,calc).clearsPerGameHour:p?.clearsPerGameHour,'clear rate')*speed;
+   clearRate=num(support?jointClears:calc?calcRates(s,calc).clearsPerGameHour:p?.clearsPerGameHour,'clear rate')*speed;
    if(clearRate>0)untilPush=(requiredClears-s.floorProgress.clears)/clearRate;
   }
   const targetRates={...rates};if(support){targetRates.Coal=supportPlan.coalRate*speed;targetRates.Gems=0;targetRates.Fuel=0;}

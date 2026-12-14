@@ -160,7 +160,7 @@ export function discoverActions(sim,s,goal,{remainingHours=720,reserves={},allow
  }
  if(info.passive?.banked>0&&fit(info.passive.claimSeconds))add('claim:freebies',[{type:'claimFreebies'}],'Claim banked freebie rewards');
  if(info.lootbugs?.banked>0&&fit(info.lootbugs.claimSeconds))add('claim:lootbugs',[{type:'claimLootbugs'}],'Claim banked lootbug free and golden rewards');
- if(fit(info.switchSeconds))for(const f of info.accessibleFloors)if(f!==s.floor)add('floor:'+f,[{type:'switch',floor:f}],'Compare another confirmed accessible floor');
+ if(fit(info.switchSeconds))for(const f of info.accessibleFloors)if(f!==s.floor)add('floor:'+f,[{type:'switch',floor:f}],goal.kind==='floor'&&f===s.floorProgress?.highestFloor?'Move to the highest unlocked floor to earn clears':'Compare another confirmed accessible floor');
  if(info.combat&&!info.combat.expectedDefeated&&info.combat.readyAt<=s.elapsedHours&&info.combat.fightHours<=Math.min(info.untilBoundary,remainingHours)&&active)add('combat:attempt',[{type:'fight'}],'Attempt current Obelisk; HP persists');
  if(active&&allowSupport&&info.support){
   if(s.support.fuelItems>0)for(const [id,counts] of fuelPlans)for(const want of counts){
@@ -182,7 +182,7 @@ export function discoverActions(sim,s,goal,{remainingHours=720,reserves={},allow
   if(p){
    const boundary=Math.min(remainingHours,p.untilBoundary,p.untilCap>0?p.untilCap:Infinity,p.untilSupport??Infinity,p.untilPush??Infinity,p.untilPassive??Infinity,p.untilLootbug??Infinity,
     info.combat&&!info.combat.expectedDefeated&&info.combat.readyAt>s.elapsedHours?info.combat.readyAt-s.elapsedHours:Infinity);
-   if(boundary>0 && !(goal.kind==='workshop' && [...targets].some(([k,values])=>[...values].some(v=>{const dt=productionTargetWait(p,k,wallet[k],v);return dt>0&&dt<=boundary}))))add('wait:boundary',[{type:'eventWait',maxHours:boundary}],'Advance to next schedule, support, cap or cooldown event');
+   if(boundary>0 && !(goal.kind==='workshop' && [...targets].some(([k,values])=>[...values].some(v=>{const dt=productionTargetWait(p,k,wallet[k],v);return dt>0&&dt<=boundary}))))add('wait:boundary',[{type:'eventWait',maxHours:boundary}],boundary===p.untilPush?'Finish clears to unlock floor '+(s.floor+1):'Advance to next schedule, support, cap or cooldown event');
    for(const [k,values] of targets)if(boundary>0)for(const v of values){
     const dt=productionTargetWait(p,k,wallet[k],v);
     if(dt>0&&dt<=boundary)add('wait:'+k,[{type:'eventWait',maxHours:boundary,target:{[k]:v}}],'Farm until required resource is available');
@@ -210,7 +210,7 @@ export function planAutomatically({sim,goal,depth=16,beamWidth=40,maxTransitions
   if(goal.kind==='skill')return [remaining(s),-s.skillIndex,-sim.wallet(s)['Skill points'],-(sim.wallet(s)['Skill bits']??0),s.elapsedHours]
   if(goal.kind==='contracts'&&s.contracts){const o=sim.actionInfo(s).contractOffer;let short=0;if(o)for(const [k,v] of Object.entries(o.costs))short+=valid(s.balances[k])?Math.max(0,v-s.balances[k])/Math.max(1,v):1;return [remaining(s),short,s.elapsedHours];}
   if(goal.kind==='droneGrade'&&s.support?.drones[goal.drone])return [remaining(s),-(s.support.drones[goal.drone].gradeXP??0),s.elapsedHours];
-  if(goal.kind==='floor'&&s.floorProgress)return [remaining(s),-s.floorProgress.clears,s.elapsedHours];
+  if(goal.kind==='floor'&&s.floorProgress)return [remaining(s),-s.floorProgress.clears,s.floor===s.floorProgress.highestFloor?0:1,s.elapsedHours];
   if(goal.kind==='obelisk'&&s.combat)return [s.combat.remainingHealth,s.elapsedHours];
  const info=sim.actionInfo(s);
   const needs=goal.kind==='resource'?{[goal.resource]:goal.target}:goal.kind==='workshopUpgrade'?(sim.remainingWorkshopBill(s,goal.target)??info.workshopProductionQuotes.find(q=>q.id===goal.id)?.costs):info.workshopQuote;

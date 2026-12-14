@@ -21,6 +21,9 @@ function clearObservation(){set('obsFloor','');set('obsMode','active');set('obsT
 const combatNumberIds=['combatHP','combatArmor','combatReady','combatDuration','combatAttack','combatCooldown','combatClock','combatCooldownClock',...Array.from({length:4},(_,i)=>['combatChance'+i,'combatMulti'+i]).flat()];
 const investments=['w3Pickaxe','pickaxeBomb']
 function resetInvestments(){
+ for(const id of ['initialClears','floorRounding','floorModes'])set(id,'')
+ set('floorMultiplier',account?.progression.floorClearMultiplier)
+ $('floorGate').checked=false
  const box=$('investmentChoices')
  box.replaceChildren()
  $('investmentGate').value=''
@@ -92,7 +95,8 @@ function describeWorkshop(){
 $('workshopItem').onchange=describeWorkshop
 $('target').addEventListener('input',()=>{if($('goalKind').value==='workshopUpgrade')describeWorkshop()})
 function updateGoal(){
- $('damageInvestments').hidden=!['damage','obelisk','resource'].includes($('goalKind').value)
+ $('floorSetup').hidden=$('goalKind').value!=='floor'
+ $('damageInvestments').hidden=!['damage','obelisk','resource','floor'].includes($('goalKind').value)
  $('workshopSetup').hidden=$('goalKind').value!=='workshopUpgrade'
  if(!$('workshopSetup').hidden)describeWorkshop()
  const skill=$('goalKind').value==='skill'
@@ -110,17 +114,31 @@ function floorList(){
  if(!fs.length||new Set(fs).size!==fs.length||fs.some(f=>!Number.isSafeInteger(f)||f<1||f>highest)||!fs.includes(start))throw Error('Supply unique accessible floors including the starting floor');
  return fs;
 }
+function profileFloors(accessible,g){
+ if(g.kind!=='floor')return accessible
+ const highest=num('highest',{integer:true,min:1,max:132})
+ const world=f=>economyCatalog.floors.find(x=>x.id===f)?.world
+ if(g.target<=highest||g.target>132||world(highest)!==world(g.target))throw Error('Select a higher floor in the current world')
+ if(!accessible.includes(highest))throw Error('Include the highest reached floor in the accessible list')
+ if(!$('floorGate').checked)throw Error('Confirm the gates through the target floor')
+ if(!$('floorModes').value)throw Error('Choose the online modes that earn floor clears')
+ return [...accessible,...Array.from({length:g.target-highest},(_,i)=>highest+i+1)]
+}
+function clearModes(f,g){
+ if(g.kind!=='floor'||f<Number($('highest').value)||f>=g.target)return []
+ return $('floorModes').value==='both'?['active','unattended']:['active']
+}
 function goal(){
  const kind=$('goalKind').value
  if(kind==='workshopUpgrade')return {kind,id:$('workshopItem').value,target:num('target',{integer:true,min:1})}
- if(kind==='skill')return {kind,id:$('skillGoal').value,target:num('skillRank',{min:1,max:3,integer:true})};return {kind,target:num('target',{integer:['workshop','contracts','obelisk'].includes(kind),min:kind==='obelisk'?1:0}),...(kind==='resource'?{resource:$('goalResource').value}:{})}}
+ if(kind==='skill')return {kind,id:$('skillGoal').value,target:num('skillRank',{min:1,max:3,integer:true})};return {kind,target:num('target',{integer:['workshop','contracts','obelisk','floor'].includes(kind),min:kind==='obelisk'?1:0}),...(kind==='resource'?{resource:$('goalResource').value}:{})}}
 function makeNumber(label,id,value){
  const field=el('label',label);field.className='field';const i=el('input');i.id=id;i.type='number';i.min='0';i.step='any';if(value!==null&&value!==undefined)i.value=String(value);field.append(i);return field;
 }
 function prepareInputs(prefill=null){
  if(!account)throw Error('Load an account first');
  advancedConfig=null;invalidate();
- const fs=floorList(),g=goal();
+ const accessible=floorList(),g=goal(),fs=profileFloors(accessible,g);
  if(g.kind==='contracts')throw Error('This goal requires advanced config');
  const keys=new Set();
  for(const id of chosenInvestments()){
@@ -158,18 +176,25 @@ function prepareInputs(prefill=null){
   for(const [v,t] of [['provisional','Provisional bounded range'],['measured','Measured at current damage'],['synthetic','Fictional (demo only)']]){const o=el('option',t);o.value=v;sel.append(o)}sel.value=row?.status??'provisional';label.append(sel);controls.append(label);
   controls.append(makeNumber('Maximum valid damage (provisional)','max:'+f,row?.maxDamage));
   for(const m of ['active','unattended','offline'])controls.append(makeNumber(m+' ore / game-hour','rate:'+f+':'+m,row?.[m]?.orePerGameHour));
+  for(const mode of clearModes(f,g))controls.append(makeNumber(mode+' clears / game-hour','clears:'+f+':'+mode))
   d.append(controls);$('rateInputs').append(d);
  }
  $('simpleInputs').hidden=false;
 }
 function simpleConfig(replacement=null){
  if(!account||!raw)throw Error('Load an account first');
- const fs=floorList(),g=goal();if(!simpleScope.length||JSON.stringify(fs)!==JSON.stringify(simpleFloors))throw Error('Prepare relevant inputs after changing floors or goal');
+ const accessible=floorList(),g=goal(),fs=profileFloors(accessible,g);if(!simpleScope.length||JSON.stringify(fs)!==JSON.stringify(simpleFloors))throw Error('Prepare relevant inputs after changing floors or goal');
  const active=num('active',{max:24}),unattended=num('unattended',{max:24}),startHour=num('startHour',{max:23.999999999});
  if(active+unattended>24)throw Error('Online hours exceed 24');
  if(bool('transmuter'))throw Error('Transmuter needs advanced configuration');
  const profiles={},balances={},barCards={};
  const extra={}
+ if(g.kind==='floor'){
+  const highestFloor=num('highest',{integer:true,min:1,max:132})
+  extra.floorProgress={allowCandidate:true,unlockPolicy:'expected-clears-then-active-switch',highestFloor,
+   confirmedGateThrough:g.target,initialClears:num('initialClears'),clearMultiplier:num('floorMultiplier',{min:Number.MIN_VALUE}),
+   rounding:$('floorRounding').value,countModes:clearModes(highestFloor,g)}
+ }
  const invest=chosenInvestments()
  if(invest.length){
   if(!bool('workshopUnlocked')||$('priceVariant').value!=='wiki-floor')throw Error('Confirm Workshop access and select wiki-floor pricing')
@@ -208,14 +233,17 @@ function simpleConfig(replacement=null){
   if(remainingModes.length){
    if(status==='provisional')row.maxDamage=num('max:'+f,{min:damage});
    if(status==='measured'){row.measuredDamage=damage;if(account.version)row.conditions={gameVersion:account.version};}
-   for(const [m] of remainingModes)row[m]={orePerGameHour:num('rate:'+f+':'+m)};
+   for(const [m] of remainingModes){
+    row[m]={orePerGameHour:num('rate:'+f+':'+m)}
+    if(clearModes(f,g).includes(m))row[m].clearsPerGameHour=num('clears:'+f+':'+m)
+   }
   }
   profiles[f]=remainingModes.length?[row]:[];
  }
  const priceVariant=$('priceVariant').value,craftRounding=$('craftRounding').value;if(!priceVariant||!craftRounding)throw Error('Choose explicit rounding variants');
  const initialOfflineGameHours=startHour>=active+unattended?num('offlineUsed'):0;
  const combat=g.kind==='obelisk'?simpleCombatConfig({level:g.target,remainingHealth:num('combatHP'),effectiveArmor:num('combatArmor'),readySeconds:num('combatReady'),fightSeconds:num('combatDuration'),attacksPerFightSecond:num('combatAttack'),cooldownSeconds:num('combatCooldown'),fightSecondsPerRealSecond:num('combatClock'),cooldownSecondsPerRealSecond:num('combatCooldownClock'),chances:Array.from({length:4},(_,i)=>num('combatChance'+i)),multipliers:Array.from({length:4},(_,i)=>num('combatMulti'+i,{min:1})),capOver100:$('combatCap').checked,confirmConvention:$('combatConvention').checked}):null;
- return {accountOptions:{highestFloor:num('highest',{min:1,max:132,integer:true}),balances},scenario:{allowCandidate:$('candidate').checked,resourceScope:simpleScope,schedule:{active,unattended,startHour},initialOfflineGameHours,founder:bool('founder'),transmuterEnabled:false,mineWhileCrafting:false,secondsPerPaidCraft:num('craftSeconds'),floorSwitchSeconds:num('switchSeconds'),purchaseSeconds:num('buySeconds'),workshopUnlocked:bool('workshopUnlocked'),priceVariant,craftRounding,accessibleFloors:fs,floor:num('floor',{integer:true,min:1,max:132}),barCards,equalExpectedOreYield:true,profiles,...extra,...(combat?{combat}:{})},goal:g};
+ return {accountOptions:{highestFloor:num('highest',{min:1,max:132,integer:true}),balances},scenario:{allowCandidate:$('candidate').checked,resourceScope:simpleScope,schedule:{active,unattended,startHour},initialOfflineGameHours,founder:bool('founder'),transmuterEnabled:false,mineWhileCrafting:false,secondsPerPaidCraft:num('craftSeconds'),floorSwitchSeconds:num('switchSeconds'),purchaseSeconds:num('buySeconds'),workshopUnlocked:bool('workshopUnlocked'),priceVariant,craftRounding,accessibleFloors:accessible,floor:num('floor',{integer:true,min:1,max:132}),barCards,equalExpectedOreYield:true,profiles,...extra,...(combat?{combat}:{})},goal:g};
 }
 function applyDemo(){
  const f=prototypeFixture();renderAccount(f.exportData);
@@ -261,10 +289,10 @@ $('obsApply').onclick=()=>{
 };
 function renderResult(r){
  $('result').hidden=false;const best=r.best,search=r.search;
- metrics($('resultMetrics'),[['Status',r.status],['Best real hours',fmt(best?.elapsedHours)],['Greedy real hours',fmt(search?.greedy?.elapsedHours)],['Beam real hours',fmt(search?.beam?.elapsedHours)],...(best?.finalUpgradeLevel!=null?[['Final Workshop level',fmt(best.finalUpgradeLevel)]]:[]),...(best?.finalSkillLevel!=null?[['Final skill level',fmt(best.finalSkillLevel)]]:[]),['Final damage',fmt(best?.finalDamage)],...(best?.finalCombat?[['Expected remaining HP',fmt(best.finalCombat.remainingHealth)]]:[])]);
+ metrics($('resultMetrics'),[['Status',r.status],['Best real hours',fmt(best?.elapsedHours)],['Greedy real hours',fmt(search?.greedy?.elapsedHours)],['Beam real hours',fmt(search?.beam?.elapsedHours)],...(best?.finalFloorProgress?[['Highest unlocked floor',best.finalFloorProgress.highestFloor]]:[]),...(best?.finalUpgradeLevel!=null?[['Final Workshop level',fmt(best.finalUpgradeLevel)]]:[]),...(best?.finalSkillLevel!=null?[['Final skill level',fmt(best.finalSkillLevel)]]:[]),['Final damage',fmt(best?.finalDamage)],...(best?.finalCombat?[['Expected remaining HP',fmt(best.finalCombat.remainingHealth)]]:[])]);
  $('resultEvidence').textContent=best?'Candidate model: '+(r.evidence?.limitations??[]).join('; '):[...(r.readiness?.missing??[]),...(r.readiness?.warnings??[])].join('; ')||'No supported goal-reaching path found within this search.';
  const tbody=$('steps').querySelector('tbody');tbody.replaceChildren();for(const s of best?.steps??[]){const tr=el('tr');
-  for(const v of [s.command.type+(s.command.id?' '+s.command.id:s.command.recipe?' '+s.command.recipe:'')+' — '+(s.reason??''),fmt(s.durationHours)+' h',String(s.floorBefore)+' → '+String(s.floorAfter),Object.entries(s.changes).map(([k,v])=>(v>0?'+':'')+fmt(v)+' '+k).join('; ')||'—',fmt(s.pickaxeDamageBefore)+' → '+fmt(s.pickaxeDamageAfter)])tr.append(el('td',v));tbody.append(tr)}
+  for(const v of [s.command.type+(s.command.id?' '+s.command.id:s.command.recipe?' '+s.command.recipe:'')+' — '+(s.reason??''),fmt(s.durationHours)+' h',String(s.floorBefore)+' → '+String(s.floorAfter)+(s.unlockedFloor?' · unlocked '+s.unlockedFloor:''),Object.entries(s.changes).map(([k,v])=>(v>0?'+':'')+fmt(v)+' '+k).join('; ')||'—',fmt(s.pickaxeDamageBefore)+' → '+fmt(s.pickaxeDamageAfter)])tr.append(el('td',v));tbody.append(tr)}
  $('diagnostics').textContent=JSON.stringify({readiness:r.readiness,search:search?{status:search.status,greedy:search.greedy&&{reached:search.greedy.reached,attempted:search.greedy.attempted},beam:search.beam&&{reached:search.beam.reached,attempted:search.beam.attempted,budgetLimited:search.beam.budgetLimited,blocked:search.beam.blocked,rejected:search.beam.rejected}}:null,evidence:r.evidence},null,2);
  stateText(best?'Plan found and replayed. No global optimum or game-validated timing claimed.':'Plan not reached: review missing inputs and diagnostics.');
 }
@@ -285,7 +313,7 @@ updateGoal();updateSchedule();
 $('scenarioPanel').addEventListener('input',e=>{
  const id=e.target.id;if(!id||e.target.type==='file')return;
  const wasAdvanced=advancedConfig!==null;advancedConfig=null;invalidate();
- if(id.startsWith('invest-')||['highest','floor','floors','goalResource','goalKind','workshopUnlocked','combineBits','skillPacks','workshopItem'].includes(id))resetSimple();
+ if((id==='target'&&!document.getElementById('floorSetup').hidden)||id.startsWith('invest-')||['highest','floor','floors','goalResource','goalKind','workshopUnlocked','combineBits','skillPacks','workshopItem','floorModes','floorGate'].includes(id))resetSimple();
  if(wasAdvanced){$('configStatus').textContent='Configuration changed. Review and select Use advanced configuration again, or use simple setup.';}
  stateText('Inputs changed. Calculate a new plan.');
 });
