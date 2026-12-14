@@ -1,0 +1,5 @@
+{{Disambiguation}}
+'''Bar multi''' may refer to:
+*[[Stats#tabber-Bar_Output_Multiplier|Bar Output Multiplier]]
+*[[Stats#tabber-Transmuter_Bomb_Multi|Transmuter Bomb Bar Multi]]
+*[[Stats#tabber-Polychrome_Bar_Card_Multi|Polychrome Bar Card Multi]]

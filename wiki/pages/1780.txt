@@ -1,0 +1,17 @@
+<includeonly>{{#invoke:RandomImage|main |size={{{size|}}}|link=Obelisk
+|img1=Obelisk Button Level 1.png|frameless
+|img2=Obelisk Button Level 2.png|frameless
+|img3=Obelisk Button Level 3.png|frameless
+|img4=Obelisk Button Level 4.png|frameless
+|img5=Obelisk Button Level 5.png|frameless
+|img6=Obelisk Button Level 6.png|frameless
+|img7=Obelisk Button Level 7.png|frameless
+|img8=Obelisk Button Level 8.png|frameless
+|img9=Obelisk Button Level 9.png|frameless
+|img10=Obelisk Button Level 10.png|frameless
+|img11=Obelisk Button Level 11.png|frameless
+|img12=Obelisk Button Level 12.png|frameless
+|img13=Obelisk Button Level 13.png|frameless
+|img14=Obelisk Button Level 14.png|frameless
+|img15=Obelisk Button Level 15.png|frameless
+}}</includeonly><noinclude>{{Documentation}}</noinclude>

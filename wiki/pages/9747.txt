@@ -1,0 +1,5 @@
+<templatestyles src="Template:Coal Full/styles.css" />
+<span class="coal-wrap">
+<img style="float:left;transform:scaleX(-1); padding-left: 10px" src="{{filepath:Generator Animated.png}}"  />
+	<span class="coal-full">Coal Full</span>
+</span>

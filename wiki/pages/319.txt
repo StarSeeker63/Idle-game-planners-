@@ -1,0 +1,1236 @@
+{{Version|2.2.23|0.9|Stone Vein Unlock Costs are outdated
+Missing in-game World 2 Monument recommendations}}{{PageHeader|category=Statue Icons|file=true|text=Construct is unlocked at obelisk 19. The menu allows you to unlock [[Construct#Veins|veins]], build [[Construct#Statues|statues]] for powerful buffs, and build [[Construct#Monuments|monuments]] to unlock new worlds.}}{{#titleicon_file:Construct Icon.png}}{{clear|left}}
+==Research==
+The '''Research''' tab allows you to unlock new [[Veins]] for specific [[Floors#Zones|zones]] or upgrade the spawn rate of a particular kind of vein. 
+
+<tabber>
+Vein unlocks=
+Unlock new vein for specific zone.
+{| class="wikitable lighttable"
+|+ Vein Unlock Costs
+|-
+!Vein Unlocked
+!Vein
+!Bar 1
+!Bar 2
+|-
+|{{Sprite|Stone Vein||x20|Stone Veins}}
+|{{NA}}
+|{{ShortNum|75|k}} {{Sprite|Adamant Bar||x20|Adamant Bars}}
+|{{ShortNum|75|k}} {{Sprite|Runite Bar||x20|Runite Bars}}
+|-
+|{{Sprite|Magma Vein||x20|Magma Veins}}
+|{{ShortNum|425|0}} {{Sprite|Stone Vein||x20|Stone Veins}}
+|{{ShortNum|925|k}} {{Sprite|Obsidian Bar||x20|Obsidian Bars}}
+|{{ShortNum|925|k}} {{Sprite|Demonite Bar||x20|Demonite Bars}}
+|-
+|{{Sprite|Virtual Vein||x20|Virtual Veins}}
+|{{ShortNum|745|0}} {{Sprite|Magma Vein||x20|Magma Veins}}
+|{{ShortNum|2.95|m}} {{Sprite|VR-Demonite Bar||x20|VR-Demonite Bars}}
+|{{ShortNum|2.95|m}} {{Sprite|VR-ERROR Bar||x20|VR-ERROR Bars}}
+|-
+|{{Sprite|Space Vein||x20|Space Veins}}
+|{{ShortNum|1050|0}} {{Sprite|Virtual Vein||x20|Virtual Veins}}
+|{{ShortNum|5.85|m}} {{Sprite|Meteorite Bar||x20|Meteorite Bars}}
+|{{ShortNum|5.85|m}} {{Sprite|Singularity Bar||x20|Singularity Bars}}
+|-
+|{{Sprite|Cloud Vein||x20|Cloud Veins}}
+|{{ShortNum|1350|0}} {{Sprite|Space Vein||x20|Space Veins}}
+|{{ShortNum|9.5|m}} {{Sprite|Angelite Bar||x20|Angelite Bars}}
+|{{ShortNum|9.5|m}} {{Sprite|Elysium Bar||x20|Elysium Bars}}
+|-
+|{{Sprite|Atomic Vein||x20|Atomic Veins}}
+|{{ShortNum|1850|0}} {{Sprite|Cloud Vein||x20|Cloud Veins}}
+|{{ShortNum|14.7|m}} {{Sprite|Radion-73 Bar||x20|Radion-73 Bars}}
+|{{ShortNum|14.7|m}} {{Sprite|Cranium Bar||x20|Cranium Bars}}
+|-
+|{{Sprite|Deepsea Vein||x20|Deepsea Veins}}
+|{{ShortNum|7550|0}} {{Sprite|Atomic Vein||x20|Atomic Veins}}
+|{{ShortNum|82.25|m}} {{Sprite|Lapis Bar||x20|Lapis Bars}}
+|{{ShortNum|82.25|m}} {{Sprite|Quartz Bar||x20|Quartz Bars}}
+|-
+|{{Sprite|Beach Vein||x20|Beach Veins}}
+|{{ShortNum|11.28|k}} {{Sprite|Deepsea Vein||x20|Deepsea Veins}}
+|{{ShortNum|125.50|m}} {{Sprite|Sandcasium Bar||x20|Sandcasium Bars}}
+|{{ShortNum|125.50|m}} {{Sprite|Clamite Bar||x20|Clamite Bars}}
+|-
+|{{Sprite|Valley Vein||x20|Valley Veins}}
+|{{ShortNum|16.96|k}} {{Sprite|Beach Vein||x20|Beach Veins}}
+|{{ShortNum|195.50|m}} {{Sprite|Hailstone Bar||x20|Hailstone Bars}}
+|{{ShortNum|195.50|m}} {{Sprite|Frostbite Bar||x20|Frostbite Bars}}
+|-
+|{{Sprite|Jungle Vein||x20|Jungle Veins}}
+|{{ShortNum|385.00|k}} {{Sprite|Valley Vein||x20|Valley Veins}}
+|{{ShortNum|2.85|b}} {{Sprite|Macawrock Bar||x20|Macawrock Bars}}
+|{{ShortNum|2.85|b}} {{Sprite|Cocore Bar||x20|Cocore Bars}}
+|-
+|{{Sprite|Volcano Vein||x20|Volcano Veins}}
+|{{ShortNum|585|k}} {{Sprite|Jungle Vein||x20|Jungle Veins}}
+|{{ShortNum|8.55|b}} {{Sprite|Infernite Bar||x20|Infernite Bars}}
+|{{ShortNum|8.55|b}} {{Sprite|Blood-Onyx Bar||x20|Blood-Onyx Bars}}
+|-
+|{{Sprite|Jurassic Vein||x20|Jurassic Veins}}
+|{{ShortNum|5.5|m}} {{Sprite|Volcano Vein||x20|Volcano Veins}}
+|{{ShortNum|750|b}} {{Sprite|Omeletite Bar||x20|Omeletite Bars}}
+|{{ShortNum|750|b}} {{Sprite|Resinite Bar||x20|Resinite Bars}}
+|-
+|{{Sprite|Roman Vein||x20|Roman Veins}}
+|{{ShortNum|20.5|m}} {{Sprite|Jurassic Vein||x20|Jurassic Veins}}
+|{{ShortNum|7.50|t}} {{Sprite|Duelysium Bar||x20|Duelysium Bars}}
+|{{ShortNum|7.50|t}} {{Sprite|Arcusite Bar||x20|Arcusite Bars}}
+|-
+|{{Sprite|Industrial Vein||x20|Industrial Veins}}
+|{{ShortNum|92.5|m}} {{Sprite|Roman Vein||x20|Roman Veins}}
+|{{ShortNum|52.5|t}} {{Sprite|Cognite Bar||x20|Cognite Bars}}
+|{{ShortNum|52.5|t}} {{Sprite|Telophite Bar||x20|Telophite Bars}}
+|-
+|{{Sprite|Warfront Vein||x20|Warfront Veins}}
+|{{ShortNum|250|m}} {{Sprite|Industrial Vein||x20|Industrial Veins}}
+|{{ShortNum|5.50|q}} {{Sprite|Dynamite Bar||x20|Dynamite Bars}}
+|{{ShortNum|5.50|q}} {{Sprite|Genevium Bar||x20|Genevium Bars}}
+|-
+|{{Sprite|Neon Vein||x20|Neon Veins}}
+|{{ShortNum|550.50|m}} {{Sprite|Warfront Vein||x20|Warfront Veins}}
+|{{ShortNum|25.12|q}} {{Sprite|Vaporium Bar||x20|Vaporium Bars}}
+|{{ShortNum|25.12|q}} {{Sprite|Palmite Bar||x20|Palmite Bars}}
+|-
+|{{Sprite|Wonderland Vein||x20|Wonderland Veins}}
+|{{ShortNum|1.25|q}} {{Sprite|Neon Vein||x20|Neon Veins}}
+|{{ShortNum|4.75|oc}} {{Sprite|Chronite Bar||x20|Chronite Bars}}
+|{{ShortNum|4.25|oc}} {{Sprite|Hattium Bar||x20|Hattium Bars}}
+|-
+|{{Sprite|Pirate Vein||x20|Pirate Veins}}
+|{{ShortNum|150.50|t}} {{Sprite|Wonderland Vein||x20|Wonderland Veins}}
+|{{ShortNum|275|oc}} {{Sprite|Rumium Bar||x20|Rumium Bars}}
+|{{ShortNum|265|oc}} {{Sprite|Anchorium Bar||x20|Anchorium Bars}}
+|-
+|{{Sprite|Arabian Vein||x20|Arabian Veins}}
+|{{ShortNum|2.5|q}} {{Sprite|Pirate Vein||x20|Pirate Veins}}
+|{{ShortNum|90.1|no}} {{Sprite|Carpetite Bar||x20|Carpetite Bars}}
+|{{ShortNum|80.1|no}} {{Sprite|Djinnium Bar||x20|Djinnium Bars}}
+|-
+|{{Sprite|Enchanted Vein||x20|Enchanted Veins}}
+|{{ShortNum|1.85|qi}} {{Sprite|Arabian Vein||x20|Arabian Veins}}
+|{{ShortNum|75.5|udc}} {{Sprite|Carriagum Bar||x20|Carriagum Bars}}
+|{{ShortNum|60.5|udc}} {{Sprite|Crystal-Rose Bar||x20|Crystal-Rose Bars}}
+|-
+|{{Sprite|Candyland Vein||x20|Candyland Veins}}
+|{{ShortNum|3.55|qi}} {{Sprite|Enchanted Vein||x20|Enchanted Veins}}
+|{{ShortNum|50.5|ddc}} {{Sprite|Jellystone Bar||x20|Jellystone Bars}}
+|{{ShortNum|30.5|ddc}} {{Sprite|Lollipopite Bar||x20|Lollipopite Bars}}
+|}
+|-|
+Vein Spawn Rate 2x=
+Increase the vein spawn rate for specific zone.
+{| class="wikitable lighttable"
+|+ Vein Spawn Rate 2x Costs
+|-
+!Vein
+!Gems
+!Bar 1
+!Bar 2
+|-
+|{{Sprite|Stone Vein||x20|Stone Veins}} Spawn
+|{{Gems|100}}
+|{{ShortNum|7.50|m}} {{Sprite|Copper Bar||x20|Copper Bars}} 
+|{{ShortNum|7.50|m}} {{Sprite|Mithril Bar||x20|Mithril Bars}}
+|-
+|{{Sprite|Magma Vein||x20|Magma Veins}} Spawn
+|{{Gems|120}} 
+|{{ShortNum|11.25|m}} {{Sprite|Amethyst Bar||x20|Amethyst Bars}} 
+|{{ShortNum|11.25|m}} {{Sprite|Topaz Bar||x20|Topaz Bars}}
+|-
+|{{Sprite|Virtual Vein||x20|Virtual Veins}} Spawn
+|{{Gems|140}} 
+|{{ShortNum|16.85|m}} {{Sprite|VR-Tin Bar||x20|VR-Tin Bars}} 
+|{{ShortNum|16.85|m}} {{Sprite|VR-Amethyst Bar||x20|VR-Amethyst Bars}}
+|-
+|{{Sprite|Space Vein||x20|Space Veins}} Spawn
+|{{Gems|160}} 
+|{{ShortNum|25.25|m}} {{Sprite|Lunarium Bar||x20|Lunarium Bars}} 
+|{{ShortNum|25.25|m}} {{Sprite|Earth-C-137 Bar||x20|Earth-C-137 Bars}}
+|-
+|{{Sprite|Cloud Vein||x20|Cloud Veins}} Spawn
+|{{Gems|180}} 
+|{{ShortNum|37.95|m}} {{Sprite|Halium Bar||x20|Halium Bars}} 
+|{{ShortNum|37.95|m}} {{Sprite|Blasphemite Bar||x20|Blasphemite Bars}}
+|-
+|{{Sprite|Atomic Vein||x20|Atomic Veins}} Spawn
+|{{Gems|200}} 
+|{{ShortNum|56.85|m}} {{Sprite|Enemite Bar||x20|Enemite Bars}} 
+|{{ShortNum|56.85|m}} {{Sprite|Beepboopium Bar||x20|Beepboopium Bars}}
+|-
+|{{Sprite|Deepsea Vein||x20|Deepsea Veins}} Spawn
+|{{Gems|500}} 
+|{{ShortNum|85.25|m}} {{Sprite|Glacialite Bar||x20|Glacialite Bars}} 
+|{{ShortNum|85.25|m}} {{Sprite|Twinklestone Bar||x20|Twinklestone Bars}}
+|-
+|{{Sprite|Beach Vein||x20|Beach Veins}} Spawn
+|{{Gems|600}} 
+|{{ShortNum|128.50|m}} {{Sprite|Thunderstone Bar||x20|Thunderstone Bars}} 
+|{{ShortNum|128.50|m}} {{Sprite|Crabrock Bar||x20|Crabrock Bars}}
+|-
+|{{Sprite|Valley Vein||x20|Valley Veins}} Spawn
+|{{Gems|700}} 
+|{{ShortNum|195.50|m}} {{Sprite|Icebloom Bar||x20|Icebloom Bars}} 
+|{{ShortNum|195.50|m}} {{Sprite|Pinguinus Bar||x20|Pinguinus Bars}}
+|-
+|{{Sprite|Jungle Vein||x20|Jungle Veins}} Spawn
+|{{Gems|800}} 
+|{{ShortNum|2.90|b}} {{Sprite|Rafflenium Bar||x20|Rafflenium Bars}} 
+|{{ShortNum|2.90|b}} {{Sprite|Carnivorian Bar||x20|Carnivorian Bars}}
+|-
+|{{Sprite|Volcano Vein||x20|Volcano Veins}} Spawn
+|{{Gems|900}} 
+|{{ShortNum|8.75|b}} {{Sprite|Cyrogem Bar||x20|Cyrogem Bars}} 
+|{{ShortNum|8.75|b}} {{Sprite|Pinnaclite Bar||x20|Pinnaclite Bars}}
+|-
+|{{Sprite|Jurassic Vein||x20|Jurassic Veins}} Spawn
+|{{Gems|1500}} 
+|{{ShortNum|25.50|t}} {{Sprite|Impactium Bar||x20|Impactium Bars}} 
+|{{ShortNum|25.50|t}} {{Sprite|Tricerastone Bar||x20|Tricerastone Bars}}
+|-
+|{{Sprite|Roman Vein||x20|Roman Veins}} Spawn
+|{{Gems|1600}} 
+|{{ShortNum|125.50|t}} {{Sprite|Phalanxite Bar||x20|Phalanxite Bars}} 
+|{{ShortNum|125.50|t}} {{Sprite|Guardium Bar||x20|Guardium Bars}}
+|-
+|{{Sprite|Industrial Vein||x20|Industrial Veins}} Spawn
+|{{Gems|1700}} 
+|{{ShortNum|350.50|t}} {{Sprite|Steamstone Bar||x20|Steamstone Bars}} 
+|{{ShortNum|350.50|t}} {{Sprite|Equinine Bar||x20|Equinine Bars}}
+|-
+|{{Sprite|Warfront Vein||x20|Warfront Veins}} Spawn
+|{{Gems|1800}} 
+|{{ShortNum|25.50|q}} {{Sprite|Manhattite Bar||x20|Manhattite Bars}}
+|{{ShortNum|25.50|q}} {{Sprite|Rationium Bar||x20|Rationium Bars}}
+|-
+|{{Sprite|Neon Vein||x20|Neon Veins}} Spawn
+|{{Gems|1900}} 
+|{{ShortNum|325.50|q}} {{Sprite|Ransomite Bar||x20|Ransomite Bars}}
+|{{ShortNum|325.50|q}} {{Sprite|MVPD-1988 Bar||x20|MVPD-1988 Bars}}
+|-
+|{{Sprite|Wonderland Vein||x20|Wonderland Veins}} Spawn
+|{{Gems|100000}} 
+|{{ShortNum|126|oc}} {{Sprite|Pishalvite Bar||x20|Pishalvite Bars}}
+|{{ShortNum|116|oc}} {{Sprite|Teatimium Bar||x20|Teatimium Bars}}
+|-
+|{{Sprite|Pirate Vein||x20|Pirate Veins}} Spawn
+|{{Gems|200000}} 
+|{{ShortNum|40.5|no}} {{Sprite|Mateyum Bar||x20|Mateyum Bars}}
+|{{ShortNum|40.0|no}} {{Sprite|Hookite Bar||x20|Hookite Bars}}
+|-
+|{{Sprite|Arabian Vein||x20|Arabian Veins}} Spawn
+|{{Gems|300000}} 
+|{{ShortNum|951|no}} {{Sprite|Sinbadium Bar||x20|Sinbadium Bars}}
+|{{ShortNum|901|no}} {{Sprite|Turbanite Bar||x20|Turbanite Bars}}
+|-
+|{{Sprite|Enchanted Vein||x20|Enchanted Veins}} Spawn
+|{{Gems|400000}} 
+|{{ShortNum|950|udc}} {{Sprite|Frogstone Bar||x20|Frogstone Bars}}
+|{{ShortNum|900|udc}} {{Sprite|Slipperite Bar||x20|Slipperite Bars}}
+|-
+|{{Sprite|Candyland Vein||x20|Candyland Veins}} Spawn
+|{{Gems|500000}} 
+|{{ShortNum|950|ddc}} {{Sprite|Mintium Bar||x20|Mintium Bars}}
+|{{ShortNum|900|ddc}} {{Sprite|Neopolium Bar||x20|Neopolium Bars}}
+|}
+</tabber>
+
+==Statues==
+There are 27 statues that each give a unique bonus and were designed by community members. When you build, gild, or platinize a statue, the particular statue that gets built or improved is chosen randomly. All statues in a given world must be built before they can be gilded and all statues must be gilded before any can be platinized. Each gilded statue count as an additional statue for bonuses that are based on the number of statues owned.
+
+===World 1 Bonuses===
+<tabber>World 1 Normal Statues=
+{| class="wikitable text-align-center"
+|+ World 1 Normal Statues
+|-
+|<div id="Xanz"/>[[File:1 Statue Rhythm Normal.png|alt=​]]<br>'''Statue of Rhythm (Xanz)'''<br>Pickaxe Damage 3x<br>Vein Income Multiplier +10%
+|<div id="Tor"/>[[File:2 Statue Awareness Normal.png|alt=​]]<br>'''Statue of Awareness (Tor)'''<br>Bomb Damage 3x<br>Transmuter Bomb Multi +1x
+|<div id="Dark"/>[[File:3 Statue Slaying Normal.png|alt=​]]<br>'''Statue of Slaying (Dark)'''<br>Prestige Point Gain 2x<br>Artifact Upgrade Cap +1
+|-
+|<div id="FrozenAra"/>[[File:4 Statue Appetite Normal.png|alt=​]]<br>'''Statue of Appetite (FrozenAra)'''<br>Bomb Cap Multiplier 1.3x<br>Banked Freebie Cap +1
+|<div id="Caulwik"/>[[File:5 Statue Friendship Normal.png|alt=​]]<br>'''Statue of Friendship (Caulwik)'''<br>Gems From Freebie Pack +1<br>Golden Floor Multi +10%
+|<div id="Totefm"/>[[File:6 Statue Hygiene Normal.png|alt=​]]<br>'''Statue of Hygiene (Totefm)'''<br>Workshop Upgrade Cap +2<br>Gem Upgrade Cap +1
+|-
+|<div id="Celio"/>[[File:7 Statue Artistry Normal.png|alt=​]]<br>'''Statue of Artistry (Celio)'''<br>5x Freebie Jackpot Chance +3%<br>Rainbow Floor Chance +0.50%
+|<div id="Jolly"/>[[File:8 Statue Randomness Normal.png|alt=​]]<br>'''Statue of Randomness (Jolly)'''<br>Vein Spawn Rate +30%<br>Golden Vein Chance +3%
+|<div id="Salutem"/>[[File:9 Statue Childhood Normal.png|alt=​]]<br>'''Statue of Childhood (Salutem)'''<br>Contract Upgrade Cap +1<br>+15% Ore Sell Price
+|}
+|-|
+World 1 Gilded Statues=
+{| class="wikitable text-align-center"
+|+ World 1 Gilded Statues
+|-
+|<div id="XanzGilded"/>[[File:1 Statue Rhythm Gilded.png|alt=​]]<br>'''Statue of Rhythm (Xanz)'''<br>Pickaxe Damage 5x<br>Vein Income Multiplier +15%
+|<div id="TorGilded"/>[[File:2 Statue Awareness Gilded.png|alt=​]]<br>'''Statue of Awareness (Tor)'''<br>Bomb Damage 5x<br>Transmuter Bomb Multi +2x
+|<div id="DarkGilded"/>[[File:3 Statue Slaying Gilded.png|alt=​]]<br>'''Statue of Slaying (Dark)'''<br>Prestige Point Gain 3x<br>Artifact Upgrade Cap +2
+|-
+|<div id="FrozenAraGilded"/>[[File:4 Statue Appetite Gilded.png|alt=​]]<br>'''Statue of Appetite (FrozenAra)'''<br>Bomb Cap Multiplier 1.5x<br>Banked Freebie Cap +2
+|<div id="CaulwikGilded"/>[[File:5 Statue Friendship Gilded.png|alt=​]]<br>'''Statue of Friendship (Caulwik)'''<br>Gems From Freebie Pack +2<br>Golden Floor Multi +15%
+|<div id="TotefmGilded"/>[[File:6 Statue Hygiene Gilded.png|alt=​]]<br>'''Statue of Hygiene (Totefm)'''<br>Workshop Upgrade Cap +3<br>Gem Upgrade Cap +2
+|-
+|<div id="CelioGilded"/>[[File:7 Statue Artistry Gilded.png|alt=​]]<br>'''Statue of Artistry (Celio)'''<br>5x Freebie Jackpot Chance +5%<br>Rainbow Floor Chance +1%
+|<div id="JollyGilded"/>[[File:8 Statue Randomness Gilded.png|alt=​]]<br>'''Statue of Randomness (Jolly)'''<br>Vein Spawn Rate +50%<br>Golden Vein Chance +5%
+|<div id="SalutemGilded"/>[[File:9 Statue Childhood Gilded.png|alt=​]]<br>'''Statue of Childhood (Salutem)'''<br>Contract Upgrade Cap +2<br>Ore Sell Price +20%
+|}
+|-|
+World 1 Platinized Statues=
+{| class="wikitable text-align-center"
+|+ World 1 Platinized Statues
+|-
+|<div id="XanzPlatinized"/>[[File:1 Statue Rhythm Platinized.png|alt=​]]<br>'''Statue of Rhythm (Xanz)'''<br>Pickaxe Damage 8x<br>Vein Income Multiplier +20%<br>Floor Clear Requirement -25%
+|<div id="TorPlatinized"/>[[File:2 Statue Awareness Platinized.png|alt=​]]<br>'''Statue of Awareness (Tor)'''<br>Bomb Damage 8x<br>Transmuter Bomb Multi +4x<br>Bomb Ultra Crit Chance +20%
+|<div id="DarkPlatinized"/>[[File:3 Statue Slaying Platinized.png|alt=​]]<br>'''Statue of Slaying (Dark)'''<br>Prestige Point Gain 5x<br>Artifact Upgrade Cap +3<br>Pet Level Cap +1
+|-
+|<div id="FrozenAraPlatinized"/>[[File:4 Statue Appetite Platinized.png|alt=​]]<br>'''Statue of Appetite (FrozenAra)'''<br>Bomb Cap Multiplier 1.75x<br>Banked Freebie Cap +3<br>Fuel Duration +15%
+|<div id="CaulwikPlatinized"/>[[File:5 Statue Friendship Platinized.png|alt=​]]<br>'''Statue of Friendship (Caulwik)'''<br>Gems From Freebie Pack +4<br>Golden Floor Multi +20%<br>Freebie Skill Bit Chance +1%
+|<div id="TotefmPlatinized"/>[[File:6 Statue Hygiene Platinized.png|alt=​]]<br>'''Statue of Hygiene (Totefm)'''<br>Workshop Upgrade Cap +4<br>Gem Upgrades Cap +4
+|-
+|<div id="CelioPlatinized"/>[[File:7 Statue Artistry Platinized.png|alt=​]]<br>'''Statue of Artistry (Celio)'''<br>5x Freebie Jackpot Chance +8%<br>Rainbow Floor Chance +1.50%<br>Freebie Instant Refresh +1%
+|<div id="JollyPlatinized"/>[[File:8 Statue Randomness Platinized.png|alt=​]]<br>'''Statue of Randomness (Jolly)'''<br>Vein Spawn Rate +75%<br>Golden Vein Chance +10%<br>Rainbow Vein Chance +5%
+|<div id="SalutemPlatinized"/>[[File:9 Statue Childhood Platinized.png|alt=​]]<br>'''Statue of Childhood (Salutem)'''<br>Contract Upgrade Cap +4<br>Ore Sell Price +25%<br>Rainbow Floor Chance +1%
+|}</tabber>
+
+===World 1 Statue Costs===
+<tabber>
+World 1 Normal Statue Cost=
+{| class="wikitable lighttable text-align-center"
+|+ World 1 Normal Statue Costs
+|-
+!Number 
+!Vein
+!Bar
+!Gems 
+|-
+|1
+|{{ShortNum|500|0}} {{Sprite|Stone Vein||x20|Stone Veins}}
+|{{ShortNum|10.00|m}} {{Sprite|Runite Bar||x20|Runite Bars}}
+|{{Gems|300}}
+|-
+|2
+|{{ShortNum|650|0}} {{Sprite|Magma Vein||x20|Magma Veins}}
+|{{ShortNum|14.50|m}} {{Sprite|Topaz Bar||x20|Topaz Bars}}
+|{{Gems|400}}
+|-
+|3
+|{{ShortNum|845|0}} {{Sprite|Virtual Vein||x20|Virtual Veins}}
+|{{ShortNum|21.03|m}} {{Sprite|VR-ERROR Bar||x20|VR-ERROR Bars}}
+|{{Gems|500}}
+|-
+|4
+| {{ShortNum|1.10|k}} {{Sprite|Space Vein||x20|Space Veins}}
+|{{ShortNum|30.49|m}} {{Sprite|Singularity Bar||x20|Singularity Bars}}
+|{{Gems|600}}
+|-
+|5
+|{{ShortNum|1.43|k}} {{Sprite|Cloud Vein||x20|Cloud Veins}}
+|{{ShortNum|44.21|m}} {{Sprite|Elysium Bar||x20|Elysium Bars}}
+|{{Gems|700}}
+|-
+|6
+|{{ShortNum|1.85|k}} {{Sprite|Atomic Vein||x20|Atomic Veins}}
+|{{ShortNum|64.10|m}} {{Sprite|Cranium Bar||x20|Cranium Bars}}
+|{{Gems|800}}
+|-
+|7
+|{{ShortNum|2.41|k}} {{Sprite|Stone Vein||x20|Stone Veins}}
+|{{ShortNum|92.94|m}} {{Sprite|Mithril Bar||x20|Mithril Bars}}
+|{{Gems|900}}
+|-
+|8
+|{{ShortNum|3.13|k}} {{Sprite|Virtual Vein||x20|Virtual Veins}}
+|{{ShortNum|134.76|m}} {{Sprite|VR-Amethyst Bar||x20|VR-Amethyst Bars}}
+|{{Gems|1000}}
+|-
+|9
+|{{ShortNum|4.07|k}} {{Sprite|Atomic Vein||x20|Atomic Veins}}
+|{{ShortNum|195.41|m}} {{Sprite|Beepboopium Bar||x20|Beepboopium Bars}}
+|{{Gems|1100}}
+|}
+|-|
+World 1 Gilded Statue Cost=
+{| class="wikitable lighttable text-align-center"
+|+ World 1 Gilded Statue Costs
+|-
+!Number 
+!Vein
+!Bar
+!Gems 
+|-
+|1
+|{{ShortNum|5.30|k}} {{Sprite|Stone Vein||x20|Stone Veins}}
+|{{ShortNum|283.34|m}} {{Sprite|Adamant Bar||x20|Adamant Bars}}
+|{{Gems|1200}}
+|-
+|2
+|{{ShortNum|6.88|k}} {{Sprite|Magma Vein||x20|Magma Veins}}
+|{{ShortNum|410.85|m}} {{Sprite|Obsidian Bar||x20|Obsidian Bars}}
+|{{Gems|1300}}
+|-
+|3
+|{{ShortNum|8.96|k}} {{Sprite|Virtual Vein||x20|Virtual Veins}}
+|{{ShortNum|595.73|m}} {{Sprite|VR-Demonite Bar||x20|VR-Demonite Bars}}
+|{{Gems|1400}}
+|-
+|4
+|{{ShortNum|11.63|k}} {{Sprite|Space Vein||x20|Space Veins}}
+|{{ShortNum|863.81|m}} {{Sprite|Meteorite Bar||x20|Meteorite Bars}}
+|{{Gems|1500}}
+|-
+|5
+|{{ShortNum|15.12|k}} {{Sprite|Cloud Vein||x20|Cloud Veins}}
+|{{ShortNum|1.25|b}} {{Sprite|Angelite Bar||x20|Angelite Bars}}
+|{{Gems|1600}}
+|-
+|6
+|{{ShortNum|19.66|k}} {{Sprite|Atomic Vein||x20|Atomic Veins}}
+|{{ShortNum|1.82|b}} {{Sprite|Radion-73 Bar||x20|Radion-73 Bars}}
+|{{Gems|1700}}
+|-
+|7
+|{{ShortNum|25.55|k}} {{Sprite|Stone Vein||x20|Stone Veins}}
+|{{ShortNum|2.63|b}} {{Sprite|Copper Bar||x20|Copper Bars}}
+|{{Gems|1800}}
+|-
+|8
+|{{ShortNum|33.22|k}} {{Sprite|Virtual Vein||x20|Virtual Veins}}
+|{{ShortNum|3.82|b}} {{Sprite|VR-Tin Bar||x20|VR-Tin Bars}}
+|{{Gems|1900}}
+|-
+|9
+|{{ShortNum|43.19|k}} {{Sprite|Atomic Vein||x20|Atomic Veins}}
+|{{ShortNum|5.54|b}} {{Sprite|Enemite Bar||x20|Enemite Bars}}
+|{{Gems|2000}}
+|}
+|-|
+World 1 Platinized Statue Cost=
+Unlocks at Obelisk level 35
+{| class="wikitable lighttable text-align-center"
+|+ World 1 Platinized Statue Costs
+|-
+!Number 
+!Vein
+!Bar 1
+!Bar 2
+!Bar 3
+!Bar 4
+!Gems
+|-
+|1
+|{{ShortNum|100.00|k}} {{Sprite|Stone Vein||x20|Stone Veins}}
+|{{ShortNum|18|t}} {{Sprite|Tin Bar||x20|Tin Bars}}
+|{{ShortNum|10.80|t}} {{Sprite|Copper Bar||x20|Copper Bars}}
+|{{ShortNum|7.20|t}} {{Sprite|Mithril Bar||x20|Mithril Bars}}
+|{{ShortNum|6.30|t}} {{Sprite|Adamant Bar||x20|Adamant Bars}}
+|{{Gems|2500}}
+|-
+|2
+|{{ShortNum|150.00|k}} {{Sprite|Magma Vein||x20|Magma Veins}}
+|{{ShortNum|7.80|t}} {{Sprite|Amethyst Bar||x20|Amethyst Bars}}
+|{{ShortNum|6.17|t}} {{Sprite|Topaz Bar||x20|Topaz Bars}}
+|{{ShortNum|5.65|t}} {{Sprite|Obsidian Bar||x20|Obsidian Bars}}
+|{{ShortNum|4.50|t}} {{Sprite|Demonite Bar||x20|Demonite Bars}}
+|{{Gems|2750}}
+|-
+|3
+|{{ShortNum|200.00|k}} {{Sprite|Virtual Vein||x20|Virtual Veins}}
+|{{ShortNum|6.80|t}} {{Sprite|VR-Tin Bar||x20|VR-Tin Bars}}
+|{{ShortNum|5.76|t}} {{Sprite|VR-Amethyst Bar||x20|VR-Amethyst Bars}}
+|{{ShortNum|4.91|t}} {{Sprite|VR-Demonite Bar||x20|VR-Demonite Bars}}
+|{{ShortNum|3.86|t}} {{Sprite|VR-ERROR Bar||x20|VR-ERROR Bars}}
+|{{Gems|3000}}
+|-
+|4
+|{{ShortNum|250.00|k}} {{Sprite|Space Vein||x20|Space Veins}}
+|{{ShortNum|8.22|t}} {{Sprite|Lunarium Bar||x20|Lunarium Bars}}
+|{{ShortNum|6.97|t}} {{Sprite|Earth-C-137 Bar||x20|Earth-C-137 Bars}}
+|{{ShortNum|6|t}} {{Sprite|Meteorite Bar||x20|Meteorite Bars}}
+|{{ShortNum|5.22|t}} {{Sprite|Singularity Bar||x20|Singularity Bars}}
+|{{Gems|3250}}
+|-
+|5
+|{{ShortNum|325.00|k}} {{Sprite|Cloud Vein||x20|Cloud Veins}}
+|{{ShortNum|6.36|t}} {{Sprite|Halium Bar||x20|Halium Bars}}
+|{{ShortNum|5.47|t}} {{Sprite|Blasphemite Bar||x20|Blasphemite Bars}}
+|{{ShortNum|4.92|t}} {{Sprite|Angelite Bar||x20|Angelite Bars}}
+|{{ShortNum|4.46|t}} {{Sprite|Elysium Bar||x20|Elysium Bars}}
+|{{Gems|3500}}
+|-
+|6
+|{{ShortNum|400.00|k}} {{Sprite|Atomic Vein||x20|Atomic Veins}}
+|{{ShortNum|4.90|t}} {{Sprite|Enemite Bar||x20|Enemite Bars}}
+|{{ShortNum|4.09|t}} {{Sprite|Beepboopium Bar||x20|Beepboopium Bars}}
+|{{ShortNum|3.50|t}} {{Sprite|Radion-73 Bar||x20|Radion-73 Bars}}
+|{{ShortNum|3.02|t}} {{Sprite|Cranium Bar||x20|Cranium Bars}}
+|{{Gems|3750}}
+|-
+|7
+|{{ShortNum|500.00|k}} {{Sprite|Deepsea Vein||x20|Deepsea Veins}}
+|{{ShortNum|3.60|t}} {{Sprite|Lapis Bar||x20|Lapis Bars}}
+|{{ShortNum|3.19|t}} {{Sprite|Quartz Bar||x20|Quartz Bars}}
+|{{ShortNum|2.85|t}} {{Sprite|Glacialite Bar||x20|Glacialite Bars}}
+|{{ShortNum|2.58|t}} {{Sprite|Twinklestone Bar||x20|Twinklestone Bars}}
+|{{Gems|4000}}
+|-
+|8
+|{{ShortNum|650.00|k}} {{Sprite|Beach Vein||x20|Beach Veins}}
+|{{ShortNum|3.18|t}} {{Sprite|Sandcasium Bar||x20|Sandcasium Bars}}
+|{{ShortNum|2.92|t}} {{Sprite|Clamite Bar||x20|Clamite Bars}}
+|{{ShortNum|2.66|t}} {{Sprite|Thunderstone Bar||x20|Thunderstone Bars}}
+|{{ShortNum|2.48|t}} {{Sprite|Crabrock Bar||x20|Crabrock Bars}}
+|{{Gems|4250}}
+|-
+|9
+|{{ShortNum|850.00|k}} {{Sprite|Valley Vein||x20|Valley Veins}}
+|{{ShortNum|10.00|q}} {{Sprite|Tin Bar||x20|Tin Bars}}
+|{{ShortNum|3.47|t}} {{Sprite|Frostbite Bar||x20|Frostbite Bars}}
+|{{ShortNum|3.33|t}} {{Sprite|Icebloom Bar||x20|Icebloom Bars}}
+|{{ShortNum|3.08|t}} {{Sprite|Pinguinus Bar||x20|Pinguinus Bars}}
+|{{Gems|4500}}
+|}
+</tabber>
+
+===World 3 Bonuses===
+<tabber>World 3 Statues=
+{| class="wikitable text-align-center"
+|+ World 3 Normal Statues
+|-
+|<div id="Vydn"/>[[File:10 Statue Craftmanship Normal.png|alt=​]]
+'''Statue of Craftmanship (Vydn)'''<br/>
+Pickaxe Damage 4x<br/>
+Gem Upgrade Cap +1
+|<div id="Guard"/>[[File:11 Statue Propulsion Normal.png|alt=​]]
+'''Statue of Propulsion (Guard)'''<br/>
+Bomb Damage 4x<br/>
+Workshop Cap +1
+|<div id="Zuiqiang"/>[[File:12 Statue Safety Normal.png|alt=​]]
+'''Statue of Safety (Zuiqiang)'''<br/>
+Golden Ore Chance +3%<br/>
+Golden Ore Multiplier +25%<br/>
+Rainbow Floor Chance +1%
+|-
+|<div id="Julk"/>[[File:13 Statue Ignition Normal.png|alt=​]]
+'''Statue of Ignition (Julk)'''<br/>
+100x [[Craft#Craft_Chance|Craft Chance]] +0.50%<br/>
+Galactic Floor Chance +2%
+|<div id="Satio"/>[[File:14 Statue Warmth Normal.png|alt=​]]
+'''Statue of Warmth (Satio)'''<br/>
+Supergiant Multipliers +35%<br/>
+Supernova Multipliers +2x
+|<div id="Iseburge"/>[[File:15 Statue Feline Normal.png|alt=​]]
+'''Statue of Feline (Iseburge)'''<br/>
+Pet Level Up Chance +10%<br/>
+Pet Level Cap +1
+|-
+|<div id="Kohanu"/>[[File:16 Statue Affluence Normal.png|alt=​]]
+'''Statue of Affluence (Kohanu)'''<br/>
+Triple Contract Chance +10%<br/>
+10x Contract Chance +1%<br/>
+Contract Upgrade Cap +1
+|<div id="MLNW"/>[[File:17 Statue Eastwood Normal.png|alt=​]]
+'''Statue of Eastwood (MLNW)'''<br/>
+Banked Lootbugs +2<br/>
+Banked Freebies +2<br/>
+Freebie Timer -30s
+|<div id="Praed"/>[[File:18 Statue Soprano Normal.png|alt=​]]
+'''Statue of Soprano (Praed)'''<br/>
+All Floor Multipliers +15%<br/>
+Freebie Gift Chance +0.5%<br/>
+100x Freebie Gifts Chance 1/50k
+|}
+|-|
+World 3 Gilded Statues=
+{| class="wikitable text-align-center"
+|+ World 3 Gilded Statues
+|-
+|<div id="VydnGilded"/>[[File:10 Statue Craftmanship Gilded.png|alt=​]]
+'''Statue of Craftmanship (Vydn)'''<br/>
+Pickaxe Damage 25x<br/>
+Gem Upgrade Cap +2<br/>
+Fish Income Multi 1.25x
+|<div id="GuardGilded"/>[[File:11 Statue Propulsion Gilded.png|alt=​]]
+'''Statue of Propulsion (Guard)'''<br/>
+Bomb Damage 25x<br/>
+Workshop Cap +2<br/>
+Golden Vein Multi 1.25x
+|<div id="ZuiqiangGilded"/>[[File:12 Statue Safety Gilded.png|alt=​]]
+'''Statue of Safety (Zuiqiang)'''<br/>
+Golden Ore Chance +5%<br/>
+Golden Ore Multiplier +35%<br/>
+Rainbow Floor Chance +2%
+|-
+|<div id="JulkGilded"/>[[File:13 Statue Ignition Gilded.png|alt=​]]
+'''Statue of Ignition (Julk)'''<br/>
+100x [[Craft#Craft_Chance|Craft Chance]] +1%<br/>
+Galactic Floor Chance +4%
+|<div id="SatioGilded"/>[[File:14 Statue Warmth Gilded.png|alt=​]]
+'''Statue of Warmth (Satio)'''<br/>
+Supergiant Multipliers +55%<br/>
+Supernova Multipliers +3x
+|<div id="IseburgeGilded"/>[[File:15 Statue Feline Gilded.png|alt=​]]
+'''Statue of Feline (Iseburge)'''<br/>
+Pet Level Up Chance +15%<br/>
+Pet Level Cap +2
+|-
+|<div id="KohanuGilded"/>[[File:16 Statue Affluence Gilded.png|alt=​]]
+'''Statue of Affluence (Kohanu)'''<br/>
+Triple Contract Chance +15%<br/>
+10x Contract Chance +2%<br/>
+Contract Upgrade Cap +2
+|<div id="MLNWGilded"/>[[File:17 Statue Eastwood Gilded.png|alt=​]]
+'''Statue of Eastwood (MLNW)'''<br/>
+Banked Lootbugs/Freebies +4<br/>
+Freebie Timer -45s<br/>
+Experience Gain 10x
+|<div id="PraedGilded"/>[[File:18 Statue Soprano Gilded.png|alt=​]]
+'''Statue of Soprano (Praed)'''<br/>
+All Floor Multipliers +25%<br/>
+Freebie Gift Chance +0.75%<br/>
+100x Freebie Gifts Chance 1/35k
+|}
+|-|
+World 3 Platinized Statues=
+{| class="wikitable text-align-center"
+|+ World 3 Platinized Statues
+|-
+|<div id="VydnPlatinized"/>[[File:10 Statue Craftmanship Platinized.png|alt=​]]
+'''Statue of Craftmanship (Vydn)'''<br/>
+Pickaxe Damage 125x<br/>
+Gem Upgrade Cap +3<br/>
+Fish Income Multi 1.40x
+|<div id="GuardPlatinized"/>[[File:11 Statue Propulsion Platinized.png|alt=​]]
+'''Statue of Propulsion (Guard)'''<br/>
+Bomb Damage 125x<br/>
+Workshop Cap +3<br/>
+Golden Vein Multi 1.50x
+|<div id="ZuiqiangPlatinized"/>[[File:12 Statue Safety Platinized.png|alt=​]]
+'''Statue of Safety (Zuiqiang)'''<br/>
+Golden Ore Chance +8%<br/>
+Golden Ore Multiplier +55%<br/>
+Rainbow Floor Chance +4%
+|-
+|<div id="JulkPlatinized"/>[[File:13 Statue Ignition Platinized.png|alt=​]]
+'''Statue of Ignition (Julk)'''<br/>
+100x [[Craft#Craft_Chance|Craft Chance]] +2.5%<br/>
+Galactic Floor Chance +6%<br/>
+Unlock [[Bombs#tabber-Golden_3|Golden Transmuter Bomb]]
+|<div id="SatioPlatinized"/>[[File:14 Statue Warmth Platinized.png|alt=​]]
+'''Statue of Warmth (Satio)'''<br/>
+Supergiant Multipliers +85%<br/>
+Supernova Multipliers +5x<br/>
+Midas drone cap +25
+|<div id="IseburgePlatinized"/>[[File:15 Statue Feline Platinized.png|alt=​]]
+'''Statue of Feline (Iseburge)'''<br/>
+Pet Level Up Chance +25%<br/>
+Pet Level Cap +3<br/>
+Nagini Level Cap +5
+|-
+|<div id="KohanuPlatinized"/>[[File:16 Statue Affluence Platinized.png|alt=​]]
+'''Statue of Affluence (Kohanu)'''<br/>
+Triple Contract Chance +25%<br/>
+10x Contract Chance +4%<br/>
+Contract Upgrade Cap +3
+|<div id="MLNWPlatinized"/>[[File:17 Statue Eastwood Platinized.png|alt=​]]
+'''Statue of Eastwood (MLNW)'''<br/>
+Banked Lootbugs/Freebies +8<br/>
+Freebie Timer -1min<br/>
+Experience Gain 100x
+|<div id="PraedPlatinized"/>[[File:18 Statue Soprano Platinized.png|alt=​]]
+'''Statue of Soprano (Praed)'''<br/>
+All Floor Multipliers +40%<br/>
+Freebie Gift Chance +1%<br/>
+100x Freebie Gifts Chance 1/25k
+|}
+</tabber>
+
+===World 3 Statue Costs===
+<tabber>World 3 Statue Cost=
+{| class="wikitable lighttable text-align-center"
+|+ World 3 Statue Cost
+|-
+!Number
+!Bar 1
+!Bar 2
+!Bar 3
+!Bar 4
+!Vein
+!Gems
+|-
+|1
+||{{ShortNum|95|t}} {{Sprite|Infernite Bar||x20|Infernite Bars}}
+||{{ShortNum|65|t}} {{Sprite|Blood-Onyx Bar||x20|Blood-Onyx Bars}}
+||{{ShortNum|25|t}} {{Sprite|Omeletite Bar||x20|Omeletite Bars}}
+||{{ShortNum|10|t}} {{Sprite|Resinite Bar||x20|Resinite Bars}}
+| {{ShortNum|5.50|m}} {{Sprite|Jurassic Vein||x20|Jurassic Veins}}
+|{{Gems|4000}}
+|-
+|2
+||{{ShortNum|125|t}} {{Sprite|Omeletite Bar||x20|Omeletite Bars}}
+||{{ShortNum|100|t}} {{Sprite|Resinite Bar||x20|Resinite Bars}}
+||{{ShortNum|85|t}} {{Sprite|Impactium Bar||x20|Impactium Bars}}
+||{{ShortNum|65|t}} {{Sprite|Tricerastone Bar||x20|Tricerastone Bars}}
+| {{ShortNum|20|m}} {{Sprite|Jurassic Vein||x20|Jurassic Veins}}
+|{{Gems|4500}}
+|-
+|3
+||{{ShortNum|200|t}} {{Sprite|Crabrock Bar||x20|Crabrock Bars}}
+||{{ShortNum|175|t}} {{Sprite|Pinguinus Bar||x20|Pinguinus Bars}}
+||{{ShortNum|180|t}} {{Sprite|Duelysium Bar||x20|Duelysium Bars}}
+||{{ShortNum|150|t}} {{Sprite|Arcusite Bar||x20|Arcusite Bars}}
+| {{ShortNum|35|m}} {{Sprite|Jurassic Vein||x20|Jurassic Veins}}
+|{{Gems|5000}}
+|-
+|4
+||{{ShortNum|375|t}} {{Sprite|Impactium Bar||x20|Impactium Bars}}
+||{{ShortNum|275|t}} {{Sprite|Tricerastone Bar||x20|Tricerastone Bars}}
+||{{ShortNum|250|t}} {{Sprite|Phalanxite Bar||x20|Phalanxite Bars}}
+||{{ShortNum|225|t}} {{Sprite|Guardium Bar||x20|Guardium Bars}}
+|{{ShortNum|50|m}} {{Sprite|Roman Vein||x20|Roman Veins}}
+|{{Gems|5500}}
+|-
+|5
+||{{ShortNum|700|t}} {{Sprite|Duelysium Bar||x20|Duelysium Bars}}
+||{{ShortNum|550|t}} {{Sprite|Phalanxite Bar||x20|Phalanxite Bars}}
+||{{ShortNum|400|t}} {{Sprite|Cognite Bar||x20|Cognite Bars}}
+||{{ShortNum|350|t}} {{Sprite|Telophite Bar||x20|Telophite Bars}}
+|{{ShortNum|75|m}} {{Sprite|Roman Vein||x20|Roman Veins}}
+|{{Gems|6000}}
+|-
+|6
+||{{ShortNum|950|t}} {{Sprite|Resinite Bar||x20|Resinite Bars}}
+||{{ShortNum|875|t}} {{Sprite|Tricerastone Bar||x20|Tricerastone Bars}}
+||{{ShortNum|750|t}} {{Sprite|Steamstone Bar||x20|Steamstone Bars}}
+||{{ShortNum|650|t}} {{Sprite|Equinine Bar||x20|Equinine Bars}}
+|{{ShortNum|125|m}} {{Sprite|Roman Vein||x20|Roman Veins}}
+|{{Gems|6500}}
+|-
+|7
+||{{ShortNum|1.25|q}} {{Sprite|Infernite Bar||x20|Infernite Bars}}
+||{{ShortNum|1.15|q}} {{Sprite|Omeletite Bar||x20|Omeletite Bars}}
+||{{ShortNum|950|t}} {{Sprite|Duelysium Bar||x20|Duelysium Bars}}
+||{{ShortNum|875|t}} {{Sprite|Cognite Bar||x20|Cognite Bars}}
+|{{ShortNum|185|m}} {{Sprite|Industrial Vein||x20|Industrial Veins}}
+|{{Gems|7000}}
+|-
+|8
+||{{ShortNum|1.85|q}} {{Sprite|Blood-Onyx Bar||x20|Blood-Onyx Bars}}
+||{{ShortNum|1.55|q}} {{Sprite|Impactium Bar||x20|Impactium Bars}}
+||{{ShortNum|1.35|q}} {{Sprite|Guardium Bar||x20|Guardium Bars}}
+||{{ShortNum|975|t}} {{Sprite|Equinine Bar||x20|Equinine Bars}}
+|{{ShortNum|245|m}} {{Sprite|Industrial Vein||x20|Industrial Veins}}
+|{{Gems|7500}}
+|-
+|9
+||{{ShortNum|3.33|q}} {{Sprite|Cognite Bar||x20|Cognite Bars}}
+||{{ShortNum|3.33|q}} {{Sprite|Telophite Bar||x20|Telophite Bars}}
+||{{ShortNum|3.33|q}} {{Sprite|Steamstone Bar||x20|Steamstone Bars}}
+||{{ShortNum|3.33|q}} {{Sprite|Equinine Bar||x20|Equinine Bars}}
+|{{ShortNum|666|m}} {{Sprite|Industrial Vein||x20|Industrial Veins}}
+|{{Gems|8000}}
+|}
+|-|
+World 3 Gilded Statue Cost=
+{| class="wikitable lighttable text-align-center"
+|+ World 3 Gilded Statue Cost
+|-
+!Number
+!Bar 1
+!Bar 2
+!Bar 3
+!Bar 4
+!Vein
+!Gems
+|-
+|1
+||{{ShortNum|129.95|q}} {{Sprite|Dynamite Bar||x20|Dynamite Bars}}
+||{{ShortNum|129.95|q}} {{Sprite|Genevium Bar||x20|Genevium Bars}}
+||{{ShortNum|129.95|q}} {{Sprite|Manhattite Bar||x20|Manhattite Bars}}
+||{{ShortNum|129.95|q}} {{Sprite|Rationium Bar||x20|Rationium Bars}}
+|{{ShortNum|500|m}} {{Sprite|Warfront Vein||x20|Warfront Veins}}
+|{{Gems|10000}}
+|-
+|2
+||{{ShortNum|825.50|q}} {{Sprite|Vaporium Bar||x20|Vaporium Bars}}
+||{{ShortNum|825.50|q}} {{Sprite|Palmite Bar||x20|Palmite Bars}}
+||{{ShortNum|825.50|q}} {{Sprite|Duelysium Bar||x20|Duelysium Bars}}
+||{{ShortNum|825.50|q}} {{Sprite|Arcusite Bar||x20|Arcusite Bars}}
+|{{ShortNum|750|m}} {{Sprite|Warfront Vein||x20|Warfront Veins}}
+|{{Gems|12500}}
+|-
+|3
+||{{ShortNum|8.75|qi}} {{Sprite|Infernite Bar||x20|Infernite Bars}}
+||{{ShortNum|8.75|qi}} {{Sprite|Cyrogem Bar||x20|Cyrogem Bars}}
+||{{ShortNum|8.75|qi}} {{Sprite|Genevium Bar||x20|Genevium Bars}}
+||{{ShortNum|8.75|qi}} {{Sprite|Rationium Bar||x20|Rationium Bars}}
+|{{ShortNum|1.1|b}} {{Sprite|Warfront Vein||x20|Warfront Veins}}
+|{{Gems|15000}}
+|-
+|4
+||{{ShortNum|50.80|qi}} {{Sprite|Tricerastone Bar||x20|Tricerastone Bars}}
+||{{ShortNum|45.75|qi}} {{Sprite|Guardium Bar||x20|Guardium Bars}}
+||{{ShortNum|40.70|qi}} {{Sprite|Vaporium Bar||x20|Vaporium Bars}}
+||{{ShortNum|35.65|qi}} {{Sprite|Ransomite Bar||x20|Ransomite Bars}}
+|{{ShortNum|1.45|b}} {{Sprite|Neon Vein||x20|Neon Veins}}
+|{{Gems|17500}}
+|-
+|5
+||{{ShortNum|220.40|qi}} {{Sprite|Equinine Bar||x20|Equinine Bars}}
+||{{ShortNum|180.30|qi}} {{Sprite|Rationium Bar||x20|Rationium Bars}}
+||{{ShortNum|160.20|qi}} {{Sprite|Vaporium Bar||x20|Vaporium Bars}}
+||{{ShortNum|140.10|qi}} {{Sprite|Palmite Bar||x20|Palmite Bars}}
+|{{ShortNum|2.05|b}} {{Sprite|Volcano Vein||x20|Volcano Veins}}
+|{{Gems|20000}}
+|-
+|6
+||{{ShortNum|645.90|qi}} {{Sprite|Phalanxite Bar||x20|Phalanxite Bars}}
+||{{ShortNum|585.65|qi}} {{Sprite|Steamstone Bar||x20|Steamstone Bars}}
+||{{ShortNum|465.40|qi}} {{Sprite|Manhattite Bar||x20|Manhattite Bars}}
+||{{ShortNum|385.25|qi}} {{Sprite|Ransomite Bar||x20|Ransomite Bars}}
+|{{ShortNum|2.35|b}} {{Sprite|Roman Vein||x20|Roman Veins}}
+|{{Gems|22500}}
+|-
+|7
+||{{ShortNum|1.65|sx}} {{Sprite|Cognite Bar||x20|Cognite Bars}}
+||{{ShortNum|1.59|sx}} {{Sprite|Steamstone Bar||x20|Steamstone Bars}}
+||{{ShortNum|1.47|sx}} {{Sprite|Genevium Bar||x20|Genevium Bars}}
+||{{ShortNum|1.39|sx}} {{Sprite|Palmite Bar||x20|Palmite Bars}}
+|{{ShortNum|3.35|b}} {{Sprite|Industrial Vein||x20|Industrial Veins}}
+|{{Gems|25000}}
+|-
+|8
+||{{ShortNum|3.65|sx}} {{Sprite|Dynamite Bar||x20|Dynamite Bars}}
+||{{ShortNum|3.29|sx}} {{Sprite|Genevium Bar||x20|Genevium Bars}}
+||{{ShortNum|2.87|sx}} {{Sprite|Manhattite Bar||x20|Manhattite Bars}}
+||{{ShortNum|2.55|sx}} {{Sprite|Rationium Bar||x20|Rationium Bars}}
+|{{ShortNum|4.15|b}} {{Sprite|Warfront Vein||x20|Warfront Veins}}
+|{{Gems|27500}}
+|-
+|9
+||{{ShortNum|9.99|sx}} {{Sprite|Vaporium Bar||x20|Vaporium Bars}}
+||{{ShortNum|9.99|sx}} {{Sprite|Palmite Bar||x20|Palmite Bars}}
+||{{ShortNum|9.99|sx}} {{Sprite|Ransomite Bar||x20|Ransomite Bars}}
+||{{ShortNum|9.99|sx}} {{Sprite|MVPD-1988 Bar||x20|MVPD-1988 Bars}}
+|{{ShortNum|9.99|b}} {{Sprite|Neon Vein||x20|Neon Veins}}
+|{{Gems|30000}}
+|}
+|-|
+World 3 Platinized Statue Cost=
+{| class="wikitable lighttable text-align-center"
+|+ World 3 Platinized Statue Costs
+|-
+!Number 
+!Bar 1
+!Bar 2
+!Bar 3
+!Bar 4
+!Vein
+!Gems
+|-
+|1
+||{{ShortNum|149.99|sx}} {{Sprite|Omeletite Bar||x20|Omeletite Bars}}
+||{{ShortNum|144.99|sx}} {{Sprite|Arcusite Bar||x20|Arcusite Bars}}
+||{{ShortNum|139.99|sx}} {{Sprite|Steamstone Bar||x20|Steamstone Bars}}
+||{{ShortNum|134.99|sx}} {{Sprite|Rationium Bar||x20|Rationium Bars}}
+|{{ShortNum|24.99|b}} {{Sprite|Industrial Vein||x20|Industrial Veins}}
+|{{Gems|50000}}
+|-
+|2
+||{{ShortNum|439.99|sx}} {{Sprite|Guardium Bar||x20|Guardium Bars}}
+||{{ShortNum|389.99|sx}} {{Sprite|Cognite Bar||x20|Cognite Bars}}
+||{{ShortNum|449.99|sx}} {{Sprite|Manhattite Bar||x20|Manhattite Bars}}
+||{{ShortNum|374.99|sx}} {{Sprite|Palmite Bar||x20|Palmite Bars}}
+|{{ShortNum|54.99|b}} {{Sprite|Warfront Vein||x20|Warfront Veins}}
+|{{Gems|65000}}
+|-
+|3
+||{{ShortNum|1.21|sp}} {{Sprite|Duelysium Bar||x20|Duelysium Bars}}
+||{{ShortNum|1.15|sp}} {{Sprite|Steamstone Bar||x20|Steamstone Bars}}
+||{{ShortNum|1.09|sp}} {{Sprite|Rationium Bar||x20|Rationium Bars}}
+||{{ShortNum|1.04|sp}} {{Sprite|Vaporium Bar||x20|Vaporium Bars}}
+|{{ShortNum|135.99|b}} {{Sprite|Neon Vein||x20|Neon Veins}}
+|{{Gems|80000}}
+|-
+|4
+||{{ShortNum|15.62|sp}} {{Sprite|Pinnaclite Bar||x20|Pinnaclite Bars}}
+||{{ShortNum|4.52|sp}} {{Sprite|Resinite Bar||x20|Resinite Bars}}
+||{{ShortNum|3.42|sp}} {{Sprite|Genevium Bar||x20|Genevium Bars}}
+||{{ShortNum|3.22|sp}} {{Sprite|Ransomite Bar||x20|Ransomite Bars}}
+|{{ShortNum|265.99|b}} {{Sprite|Jurassic Vein||x20|Jurassic Veins}}
+|{{Gems|95000}}
+|-
+|5
+||{{ShortNum|82.42|sp}} {{Sprite|Carnivorian Bar||x20|Carnivorian Bars}}
+||{{ShortNum|16.06|sp}} {{Sprite|Cognite Bar||x20|Cognite Bars}}
+||{{ShortNum|14.96|sp}} {{Sprite|Dynamite Bar||x20|Dynamite Bars}}
+||{{ShortNum|12.96|sp}} {{Sprite|Vaporium Bar||x20|Vaporium Bars}}
+|{{ShortNum|415.96|b}} {{Sprite|Industrial Vein||x20|Industrial Veins}}
+|{{Gems|110000}}
+|-
+|6
+||{{ShortNum|6.66|oc}} {{Sprite|Demonite Bar||x20|Demonite Bars}}
+||{{ShortNum|6.66|oc}} {{Sprite|VR-Demonite Bar||x20|VR-Demonite Bars}}
+||{{ShortNum|66.66|sp}} {{Sprite|Steamstone Bar||x20|Steamstone Bars}}
+||{{ShortNum|66.66|sp}} {{Sprite|Ransomite Bar||x20|Ransomite Bars}}
+|{{ShortNum|666.66|b}} {{Sprite|Warfront Vein||x20|Warfront Veins}}
+|{{Gems|125000}}
+|-
+|7
+||{{ShortNum|13.37|oc}} {{Sprite|Beepboopium Bar||x20|Beepboopium Bars}}
+||{{ShortNum|777.77|sp}} {{Sprite|Pinguinus Bar||x20|Pinguinus Bars}}
+||{{ShortNum|555.55|sp}} {{Sprite|Macawrock Bar||x20|Macawrock Bars}}
+||{{ShortNum|123.45|sp}} {{Sprite|Equinine Bar||x20|Equinine Bars}}
+|{{ShortNum|777.77|b}} {{Sprite|Volcano Vein||x20|Volcano Veins}}
+|{{Gems|140000}}
+|-
+|8
+||{{ShortNum|555.55|sp}} {{Sprite|Vaporium Bar||x20|Vaporium Bars}}
+||{{ShortNum|444.44|sp}} {{Sprite|Palmite Bar||x20|Palmite Bars}}
+||{{ShortNum|333.33|sp}} {{Sprite|Ransomite Bar||x20|Ransomite Bars}}
+||{{ShortNum|222.22|sp}} {{Sprite|MVPD-1988 Bar||x20|MVPD-1988 Bars}}
+|{{ShortNum|888.88|b}} {{Sprite|Neon Vein||x20|Neon Veins}}
+|{{Gems|155000}}
+|-
+|9
+||{{ShortNum|1.23|oc}} {{Sprite|Tricerastone Bar||x20|Tricerastone Bars}}
+||{{ShortNum|1.23|oc}} {{Sprite|Guardium Bar||x20|Guardium Bars}}
+||{{ShortNum|1.23|oc}} {{Sprite|Equinine Bar||x20|Equinine Bars}}
+||{{ShortNum|1.23|oc}} {{Sprite|Rationium Bar||x20|Rationium Bars}}
+|{{ShortNum|1.25|t}} {{Sprite|Neon Vein||x20|Neon Veins}}
+|{{Gems|170000}}
+|}</tabber>
+
+===World 4 Bonuses===
+<tabber>World 4 Statues=
+{| class="wikitable text-align-center"
+|+ World 4 Normal Statues
+|-
+|<div id="Lute"/>[[File:19 Statue Comfort Normal.png|alt=​]]
+'''Statue of Comfort (Lute)'''<br/>
+All Damage +50% Per W4 Statue<br/>
+All Floor Multi +1% Per Skin Owned<br>
+Scorpio/Capricorn Cap +20
+|<div id="Karma"/>[[File:20 Statue Timekeeping Normal.png|alt=​]]
+'''Statue of Timekeeping (Karma)'''<br/>
+Star Radiant Chance +0.25% Per W4 Statue<br>
+All Radiant Multis +20%<br>
+Hercules Cap +20
+|<div id="Sans"/>[[File:21 Statue Combat Normal.png|alt=​]]
+'''Statue of Combat (Sans)'''<br/>
+Stonks Chance +0.01% Per W4 Statue<br>
+All Stonks Multis +10%<br>
+Ultra Stonks Chance +2%
+|-
+|<div id="Fanq"/>[[File:22 Statue Nature Normal.png|alt=​]]
+'''Statue of Nature (Fanq)'''<br/>
+Gem Bomb Gem Chance +0.04% Per W4 Statue<br>
+Rainbow Vein Chance +10%<br>
+Workshop Cap +4
+|<div id="Vak"/>[[File:23 Statue Semblance Normal.png|alt=​]]
+'''Statue of Semblance (Vak)'''<br/>
+Rainbow Portal Chance +0.5% Per W4 Statue<br>
+Void Drone Cap +20<br>
+Prism Drone Cap +5
+|<div id="Kripp"/>[[File:24 Statue Crochet Normal.png|alt=​]]
+'''Statue of Crochet (Kripp)'''<br/>
+Golden Ore Chance +3% Per W4 Statue<br>
+Galactic Floor Chance +5%<br>
+Prismatic Floor Chance +3%
+|-
+|<div id="Loop"/>[[File:25 Statue Antagonism Normal.png|alt=​]]
+'''Statue of Antagonism (Loop)'''<br/>
+Frogger Drone Grade Cap +1 Per W4 Statue<br>
+Golden Frog Chance +0.25% Per W4 Statue<br>
+Golden Frog Multi +5% Per W4 Statue
+|<div id="Berty"/>[[File:26 Statue Fallacy Normal.png|alt=​]]
+'''Statue of Fallacy (Berty)'''<br/>
+Prismatic Floor Multi +10% Per W4 Statue<br>
+Freebie Gems +3 Per W4 Statue<br>
+Veinseeker Cap +5 Per W4 Statue
+|<div id="Kromak"/>[[File:27 Statue Rodentia Normal.png|alt=​]]
+'''Statue of Rodentia (Kromak)'''<br/>
+Pickaxe Damage +60% Per W4 Statue<br>
+Chain Drone Grade +10 Per W4 Statue<br>
+Super Star Radiant Chance +1% Per W4 Statue
+|}
+|-| 
+World 4 Gilded Statues=
+{| class="wikitable text-align-center"
+|+ World 4 Gilded Statues
+|-
+|<div id="LuteGilded"/>[[File:19 Statue Comfort Gilded.png|alt=​]]
+'''Statue of Comfort (Lute)'''<br/>
+Prismatic Floor Chance +1% Per W4 G.Statue<br/>
+All Damage +65% Per W4 Statue<br/>
+All Floor Multi +1.15% Per Skin Owned<br>
+Scorpio/Capricorn Cap +30
+|<div id="KarmaGilded"/>[[File:20 Statue Timekeeping Gilded.png|alt=​]]
+'''Statue of Timekeeping (Karma)'''<br/>
+Eridanus Star Cap +2 Per W4 G.Statue<br>
+Star Radiant Chance +0.30% Per W4 Statue<br>
+All Radiant Multis +30%<br>
+Hercules Cap +30
+|<div id="SansGilded"/>[[File:21 Statue Combat Gilded.png|alt=​]]
+'''Statue of Combat (Sans)'''<br/>
+All Star Multi +3% Per W4 G.Statue<br>
+Stonks Chance +0.012% Per W4 Statue<br>
+All Stonks Multis +15%<br>
+Ultra Stonks Chance +3%
+|-
+|<div id="FanqGilded"/>[[File:22 Statue Nature Gilded.png|alt=​]]
+'''Statue of Nature (Fanq)'''<br/>
+Essence Super Shiny Chance +1% Per W4 G.Statue<br>
+Gem Bomb Gem Chance +0.05% Per W4 Statue<br>
+Rainbow Vein Chance +15%<br>
+Workshop Cap +4
+|<div id="VakGilded"/>[[File:23 Statue Semblance Gilded.png|alt=​]]
+'''Statue of Semblance (Vak)'''<br/>
+Minotaur Drone Grade Cap +1 Per W4 G.Statue<br>
+Rainbow Portal Chance +0.60% Per W4 Statue<br>
+Void Drone Cap +30<br>
+Prism Drone Cap +10
+|<div id="KrippGilded"/>[[File:24 Statue Crochet Gilded.png|alt=​]]
+'''Statue of Crochet (Kripp)'''<br/>
+Galactic Portal Chance +1% Per W4 G.Statue<br/>
+Golden Ore Chance +4% Per W4 Statue<br>
+Galactic Floor Chance +8%<br>
+Prismatic Floor Chance +5%
+|-
+|<div id="LoopGilded"/>[[File:25 Statue Antagonism Gilded.png|alt=​]]
+'''Statue of Antagonism (Loop)'''<br/>
+All Floor Multi +3% Per W4 G.Statue<br>
+Frogger Drone Grade Cap +2 Per W4 Statue<br>
+Golden Frog Chance +0.35% Per W4 Statue<br>
+Golden Frog Multi +6% Per W4 Statue
+|<div id="BertyGilded"/>[[File:26 Statue Fallacy Gilded.png|alt=​]]
+'''Statue of Fallacy (Berty)'''<br/>
+Radiant Star Chance +1% Per W4 G.Statue<br>
+Prismatic Floor Multi +12% Per W4 Statue<br>
+Freebie Gems +5 Per W4 Statue<br>
+Veinseeker Cap +6 Per W4 Statue
+|<div id="KromakGilded"/>[[File:27 Statue Rodentia Gilded.png|alt=​]]
+'''Statue of Rodentia (Kromak)'''<br/>
+Infernal Card Multi +1% Per W4 G.Statue<br>
+Pickaxe Damage +80% Per W4 Statue<br/>
+Chain Drone Grade +12 Per W4 Statue<br/>
+Super Star Radiant Chance +1.2% Per W4 Statue
+|}
+</tabber>
+
+===World 4 Statue Costs===
+<tabber>World 4 Normal Statue Cost=
+{| class="wikitable lighttable text-align-center"
+|+ World 4 Normal Statue Costs
+|-
+!Number
+!Bar 1
+!Bar 2
+!Bar 3
+!Star
+!Vein
+!Gems 
+|-
+|1
+|{{ShortNum|95|oc}} {{Sprite|Chronite Bar||x20|Chronite Bars}}
+|{{ShortNum|75|oc}} {{Sprite|Hattium Bar||x20|Hattium Bars}}
+|{{ShortNum|55|oc}} {{Sprite|Pishalvite Bar||x20|Pishalvite Bars}}
+|{{ShortNum|1|t}} {{Sprite|Sagittarius||x20|Sagittarius}}
+|{{ShortNum|55|t}} {{Sprite|Wonderland Vein||x20|Wonderland Veins}}
+|{{Gems|500000}}
+|-
+|2
+|{{ShortNum|755|oc}} {{Sprite|Pishalvite Bar||x20|Pishalvite Bars}}
+|{{ShortNum|725|oc}} {{Sprite|Teatimium Bar||x20|Teatimium Bars}}
+|{{ShortNum|625|oc}} {{Sprite|Rumium Bar||x20|Rumium Bars}}
+|{{ShortNum|3.1|t}} {{Sprite|Cetus||x20|Cetus}}
+|{{ShortNum|195|t}} {{Sprite|Wonderland Vein||x20|Wonderland Veins}}
+|{{Gems|750000}}
+|-
+|3
+|{{ShortNum|8.75|no}} {{Sprite|Rumium Bar||x20|Rumium Bars}}
+|{{ShortNum|7.45|no}} {{Sprite|Anchorium Bar||x20|Anchorium Bars}}
+|{{ShortNum|5.95|no}} {{Sprite|Mateyum Bar||x20|Mateyum Bars}}
+|{{ShortNum|6|t}} {{Sprite|Sagittarius||x20|Sagittarius}}
+|{{ShortNum|825|t}} {{Sprite|Wonderland Vein||x20|Wonderland Veins}}
+|{{Gems|1000000}}
+|-
+|4
+|{{ShortNum|375|no}} {{Sprite|Hattium Bar||x20|Hattium Bars}}
+|{{ShortNum|275|no}} {{Sprite|Anchorium Bar||x20|Anchorium Bars}}
+|{{ShortNum|250|no}} {{Sprite|Hookite Bar||x20|Hookite Bars}}
+|{{ShortNum|18|t}} {{Sprite|Hercules||x20|Hercules}}
+|{{ShortNum|2|q}} {{Sprite|Pirate Vein||x20|Pirate Veins}}
+|{{Gems|1250000}}
+|-
+|5
+|{{ShortNum|2.85|dc}} {{Sprite|Pishalvite Bar||x20|Pishalvite Bars}}
+|{{ShortNum|2.65|dc}} {{Sprite|Rumium Bar||x20|Rumium Bars}}
+|{{ShortNum|2.45|dc}} {{Sprite|Carpetite Bar||x20|Carpetite Bars}}
+|{{ShortNum|35|t}} {{Sprite|Ophiuchus||x20|Ophiuchus}}
+|{{ShortNum|4.45|q}} {{Sprite|Pirate Vein||x20|Pirate Veins}}
+|{{Gems|1500000}}
+|-
+|6
+|{{ShortNum|32.2|dc}} {{Sprite|Anchorium Bar||x20|Anchorium Bars}}
+|{{ShortNum|28.7|dc}} {{Sprite|Mateyum Bar||x20|Mateyum Bars}}
+|{{ShortNum|24.9|dc}} {{Sprite|Carpetite Bar||x20|Carpetite Bars}}
+|{{ShortNum|5|t}} {{Sprite|Eridanus||x20|Eridanus}}
+|{{ShortNum|10.3|q}} {{Sprite|Pirate Vein||x20|Pirate Veins}}
+|{{Gems|1750000}}
+|-
+|7
+|{{ShortNum|315|dc}} {{Sprite|Mateyum Bar||x20|Mateyum Bars}}
+|{{ShortNum|275|dc}} {{Sprite|Carpetite Bar||x20|Carpetite Bars}}
+|{{ShortNum|245|dc}} {{Sprite|Djinnium Bar||x20|Djinnium Bars}}
+|{{ShortNum|155|t}} {{Sprite|Cetus||x20|Cetus}}
+|{{ShortNum|18.3|q}} {{Sprite|Arabian Vein||x20|Arabian Veins}}
+|{{Gems|2000000}}
+|-
+|8
+|{{ShortNum|8.88|udc}} {{Sprite|Carpetite Bar||x20|Carpetite Bars}}
+|{{ShortNum|8.88|udc}} {{Sprite|Djinnium Bar||x20|Djinnium Bars}}
+|{{ShortNum|8.88|udc}} {{Sprite|Sinbadium Bar||x20|Sinbadium Bars}}
+|{{ShortNum|275|t}} {{Sprite|Draco||x20|Draco}}
+|{{ShortNum|27.6|q}} {{Sprite|Arabian Vein||x20|Arabian Veins}}
+|{{Gems|2250000}}
+|-
+|9
+|{{ShortNum|99.9|udc}} {{Sprite|Djinnium Bar||x20|Djinnium Bars}}
+|{{ShortNum|99.9|udc}} {{Sprite|Sinbadium Bar||x20|Sinbadium Bars}}
+|{{ShortNum|99.9|udc}} {{Sprite|Turbanite Bar||x20|Turbanite Bars}}
+|{{ShortNum|399|t}} {{Sprite|Eridanus||x20|Eridanus}}
+|{{ShortNum|35.5|q}} {{Sprite|Arabian Vein||x20|Arabian Veins}}
+|{{Gems|2500000}}
+|}
+|-|
+World 4 Gilded Statue Cost=
+{| class="wikitable lighttable text-align-center"
+|+ World 4 Gilded Statue Costs
+|-
+!Number
+!Bar 1
+!Bar 2
+!Bar 3
+!Star
+!Vein
+!Gems 
+|-
+|1
+|{{ShortNum|50|tdc}} {{Sprite|Mateyum Bar||x20|Mateyum Bars}}
+|{{ShortNum|30|tdc}} {{Sprite|Sinbadium Bar||x20|Sinbadium Bars}}
+|{{ShortNum|200|ddc}} {{Sprite|Carriagum Bar||x20|Carriagum Bars}}
+|{{ShortNum|475|t}} {{Sprite|Eridanus||x20|Eridanus}}
+|{{ShortNum|2|qi}} {{Sprite|Enchanted Vein||x20|Enchanted Veins}}
+|{{Gems|2000000}}
+|-
+|2
+|{{ShortNum|3|tdc}} {{Sprite|Crystal-Rose Bar||x20|Crystal-Rose Bars}}
+|{{ShortNum|2.5|tdc}} {{Sprite|Frogstone Bar||x20|Frogstone Bars}}
+|{{ShortNum|2|tdc}} {{Sprite|Jellystone Bar||x20|Jellystone Bars}}
+|{{ShortNum|800|t}} {{Sprite|Lynx||x20|Lynx}}
+|{{ShortNum|20|qi}} {{Sprite|Enchanted Vein||x20|Enchanted Veins}}
+|{{Gems|4000000}}
+|-
+|3
+|{{ShortNum|27|tdc}} {{Sprite|Lollipopite Bar||x20|Lollipopite Bars}}
+|{{ShortNum|23|tdc}} {{Sprite|Mintium Bar||x20|Mintium Bars}}
+|{{ShortNum|18|tdc}} {{Sprite|Neopolium Bar||x20|Neopolium Bars}}
+|{{ShortNum|1.5|q}} {{Sprite|Vulpecula||x20|Vulpecula}}
+|{{ShortNum|250|qi}} {{Sprite|Candyland Vein||x20|Candyland Veins}}
+|{{Gems|6000000}}
+|-
+|4
+|{{ShortNum|70|qadc}} {{Sprite|Carpetite Bar||x20|Carpetite Bars}}
+|{{ShortNum|210|tdc}} {{Sprite|Carriagum Bar||x20|Carriagum Bars}}
+|{{ShortNum|180|tdc}} {{Sprite|Slipperite Bar||x20|Slipperite Bars}}
+|{{ShortNum|4|q}} {{Sprite|Eridanus||x20|Eridanus}}
+|{{ShortNum|1.5|sx}} {{Sprite|Candyland Vein||x20|Candyland Veins}}
+|{{Gems|8000000}}
+|-
+|5
+|{{ShortNum|40|qadc}} {{Sprite|Crystal-Rose Bar||x20|Crystal-Rose Bars}}
+|{{ShortNum|35|qadc}} {{Sprite|Frogstone Bar||x20|Frogstone Bars}}
+|{{ShortNum|30|qadc}} {{Sprite|Jellystone Bar||x20|Jellystone Bars}}
+|{{ShortNum|15|q}} {{Sprite|Orion||x20|Orion}}
+|{{ShortNum|10|sx}} {{Sprite|Enchanted Vein||x20|Enchanted Veins}}
+|{{Gems|10000000}}
+|-
+|6
+|{{ShortNum|10|qidc}} {{Sprite|Chronite Bar||x20|Chronite Bars}}
+|{{ShortNum|300|qadc}} {{Sprite|Slipperite Bar||x20|Slipperite Bars}}
+|{{ShortNum|270|qadc}} {{Sprite|Mintium Bar||x20|Mintium Bars}}
+|{{ShortNum|25|q}} {{Sprite|Lynx||x20|Lynx}}
+|{{ShortNum|150|sx}} {{Sprite|Wonderland Vein||x20|Wonderland Veins}}
+|{{Gems|12000000}}
+|-
+|7
+|{{ShortNum|2.5|qidc}} {{Sprite|Carriagum Bar||x20|Carriagum Bars}}
+|{{ShortNum|2.3|qidc}} {{Sprite|Lollipopite Bar||x20|Lollipopite Bars}}
+|{{ShortNum|2.1|qidc}} {{Sprite|Neopolium Bar||x20|Neopolium Bars}}
+|{{ShortNum|60|q}} {{Sprite|Vulpecula||x20|Vulpecula}}
+|{{ShortNum|200|sx}} {{Sprite|Candyland Vein||x20|Candyland Veins}}
+|{{Gems|14000000}}
+|-
+|8
+|{{ShortNum|475|qidc}} {{Sprite|Frogstone Bar||x20|Frogstone Bars}}
+|{{ShortNum|450|qidc}} {{Sprite|Jellystone Bar||x20|Jellystone Bars}}
+|{{ShortNum|425|qidc}} {{Sprite|Crystal-Rose Bar||x20|Crystal-Rose Bars}}
+|{{ShortNum|150|q}} {{Sprite|Phoenix||x20|Phoenix}}
+|{{ShortNum|1|sp}} {{Sprite|Arabian Vein||x20|Arabian Veins}}
+|{{Gems|16000000}}
+|-
+|9
+|{{ShortNum|5|sxdc}} {{Sprite|Turbanite Bar||x20|Turbanite Bars}}
+|{{ShortNum|4.5|sxdc}} {{Sprite|Slipperite Bar||x20|Slipperite Bars}}
+|{{ShortNum|4|sxdc}} {{Sprite|Neopolium Bar||x20|Neopolium Bars}}
+|{{ShortNum|350|q}} {{Sprite|Lynx||x20|Lynx}}
+|{{ShortNum|3|sp}} {{Sprite|Enchanted Vein||x20|Enchanted Veins}}
+|{{Gems|18000000}}
+|}
+|-|</tabber>
+
+==Monuments==
+Monuments are major milestone purchases. Building a monument unlocks a new world and grants access to the next set of floors along with new ores and upgrades. World 2 contains floors 43-72, World 3 contains floors 73-102 and World 4 contains floors 103-132.
+{| class="wikitable lighttable text-align-center"
+|+ World Unlocks
+|-
+! colspan=2 | World 
+!Gem Cost !!Vein 1 Cost !!Vein 2 Cost !!Vein 3 Cost
+|-
+| World 2 || [[File:World 2 monument.png]] 
+|{{Gems|2000}}
+|{{ShortNum|2|k}} {{Sprite|Stone Vein||x20|Stone Veins}} 
+|{{ShortNum|2|k}} {{Sprite|Magma Vein||x20|Magma Veins}} 
+|{{ShortNum|2|k}} {{Sprite|Virtual Vein||x20|Virtual Veins}} 
+|-
+| World 3 ||[[File:World 3 monument.png]]
+|{{Gems|7500}}
+|{{ShortNum|750|k}} {{Sprite|Valley Vein||x20|Valley Veins}}
+|{{ShortNum|750|k}} {{Sprite|Jungle Vein||x20|Jungle Veins}}
+|{{ShortNum|750|k}} {{Sprite|Volcano Vein||x20|Volcano Veins}}
+|-
+| World 4 ||[[File:World 4 monument.png]]
+|{{Gems|1000000}}
+|{{ShortNum|1|q}} {{Sprite|Industrial Vein||x20|Industrial Veins}}
+|{{ShortNum|1|q}} {{Sprite|Warfront Vein||x20|Warfront Veins}}
+|{{ShortNum|1|q}} {{Sprite|Neon Vein||x20|Neon Veins}}
+|}
+
+=== Recommendations ===
+Since [[Update:V2.2.20]], World 3 and World 4 Monuments have some in-game recommended levels: 
+* W3
+** [[Guides/Platinize_Statues|Plat Statues]]: All 9 of them 
+** Challenges: 68 (that's [[Challenges#tabber-Extreme|Extreme 19]])
+** [[Pisces]] Star 4
+** [[Elixir]] Grade 25
+** [[Fuel generator]] 20
+* W4: 
+** [[Black hole]] 14
+** [[Butterfly]] Pet 5 (unlocking requires either Black Hole 12 or [[Storm serpent]] Tribute 1)
+** [[Fuel generator]] 30
+** Fishing:
+*** First 4 Inf Legns  (see [[Legendary]] and [[Infernal]], requires [[Laviathan]] Tribute 2)
+*** Tier 2 Tributes 9 (see [[Tribute]])
+
+==Navigation==
+{{Menu}}

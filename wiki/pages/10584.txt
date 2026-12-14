@@ -1,0 +1,6 @@
+{{Disambiguation}}
+'''Vein spawn''' may refer to:
+*[[Veins#Vein_Spawn_Rate|Vein spawn rate mechanics]]
+*[[Veins#Vein_Spawn_Mechanics|Vein spawn mechanics]]
+*[[Veins#Veins|Vein spawn rarity list]]
+*[[Stats#tabber-Vein_Spawn_Rate_Multiplier|Vein Spawn Rate Multiplier]]

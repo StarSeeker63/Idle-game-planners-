@@ -1,5 +1,9 @@
 # Engineering roadmap — current handoff, 2026-12-13
 
+Phase 2 began with the [experimental Workshop replay](WORKSHOP.md). Run `node tools/plan-workshop.mjs` to compare automated and greedy routes on synthetic inputs. The browser planner is unchanged.
+
+Phase 1 (2026-12-14) supersedes earlier startup tasks. Start with game-index.json and DATABASE.md. Keep the malformed Fishing Aquarium table flagged. Use coverage.json to identify unmodeled prerequisites. Defer game accuracy checks, including five bar upgrades, to an authorized broad review.
+
 ## Current baseline
 Pre-handoff commit: 71ce56b7acfc09123e63a1b73c1c9ac10744d0d3. Existing browser planner works as a partial candidate model, not a complete game simulator. Main and fictional demo share ES modules; no build tool. Existing optimizer handles daily schedule and start phase, accumulation, affordability, spending, beam/greedy search, floor routing, two crafting reinvestments and a fixed-unlock milestone comparison. Wiki-backed craft EV is connected. New wiki cost/floor/offline primitives are reference functions, not fully wired in. The armor threshold is not a victory prediction. Browser deployment and real-game calibration remain unverified.
 
@@ -43,3 +47,4 @@ P5 continuation: bounded lootbug banking and expected free/golden tangible rewar
 P5 continuation: bounded joint vein production with earlier-ore portal routing, powered/unpowered Veinseeker profiles and explicit active pre-clear Veinmorpher cast/quality expectations. 66 Node tests, six Python, CLI and benchmarks passed on isolated branch; combined portal/morph, actual targeting, fuel-save and temporary effects still open. See FORMULA_VALIDATION.md and PROGRESSION_CHECKLIST.md.
 
 P5 continuation: opt-in expected fuel-saving debit and source-supported additive Coal upgrade, with known save percentage adapter. Isolated 71 Node tests, six Python, CLI and benchmarks passed. Remaining: risk-aware/actual outcome validation, combined mining/support targeting, temporary effects, dynamic production stat graphs, later passive systems, interface and prestige.
+Consolidated P5 and workshop-loop. Next inventory and import coverage.

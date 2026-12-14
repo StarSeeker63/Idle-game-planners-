@@ -1,0 +1,1 @@
+<includeonly>[[Lootfrogs|{{#img:|src={{filepath:Lootfrog{{#ifexpr: ({{#time: U}} mod 132) >= 66 | _Golden }}{{#ifexpr: ({{#time: U}} mod 66) > 0 | _{{#expr: {{#time: U}} mod 66}} }}.png}}|size={{{size|}}}}}]]</includeonly><noinclude>{{Documentation}}</noinclude>

@@ -1,0 +1,495 @@
+local p = {}
+
+local _frame
+local upgradeName, maxLevel, costScaling, tableAttributes, scalingType
+local useArchaeologyNumberFormatting, startingLevelOffset, maxCost, useDateTimeCalculation
+local formula
+local skipThirdNA	
+
+
+local suffixMultipliers = {
+	k = 1e3,	m = 1e6,	b = 1e9,	t = 1e12,
+	q = 1e15,	qi = 1e18,	sx = 1e21,	sp = 1e24,
+	oc = 1e27,	no = 1e30,	dc = 1e33,	udc = 1e36,
+	ddc = 1e39,	tdc = 1e42,	qadc = 1e45,	qidc = 1e48,
+	sxdc = 1e51,	spdc = 1e54,	ocdc = 1e57,	nvdc = 1e60
+}
+
+local upgradeCosts = {}
+local costSprites = {}
+local costTypes = {}
+local totalCosts = {}
+local overrideLevel = {}
+local overrideScaling = {}
+local overrideCostType = {}
+local computedCosts = {}
+
+local costCount = 0
+
+local missingArgumentString = "<strong class=\"error\"><span class=\"scribunto-error\">Missing argument %s, see [[Template:CostTable/doc]] for more information.</span></strong>[[Category:Pages with script errors]]"
+local missingCostArgumentString = "<strong class=\"error\"><span class=\"scribunto-error\">Missing one or more argument in cost block %s, see [[Template:CostTable/doc]] for more information.</span></strong>[[Category:Pages with script errors]]"
+local unrecognizedScalingTypeString = "<strong class=\"error\"><span class=\"scribunto-error\">ScalingType not recognized, see [[Template:CostTable/doc]] for more information.</span></strong>[[Category:Pages with script errors]]"
+
+local function exponentialStep(prev, activeScaling) return prev * activeScaling end
+local function linearStep(prev, activeScaling) return prev + activeScaling end
+local stepFuncs = { exponential = exponentialStep, linear = linearStep }
+
+local function trim(s) return (s and s:gsub("^%s*(.-)%s*$", "%1")) or "" end
+
+local function parseAmount(str)
+	if not str then return nil end
+	str = trim(str)
+	local numPart, suffix = str:match("^([%d%.]+)%s*([%a]*)$")
+	if not numPart then numPart = str:match("([%d%.]+)") end
+	local n = tonumber(numPart) or 0
+	if suffix and suffix ~= "" then
+		suffix = suffix:lower()
+		local mult = suffixMultipliers[suffix]
+		if mult then
+			n = n * mult
+		end
+	end
+	return n
+end
+
+local function evalFormula(n, baseCost)
+    local expr = formula
+
+	--would be easier if we could simply use load from lua 5.3, but we can't
+    expr = expr:gsub("baseCost", tostring(baseCost))
+    expr = expr:gsub("costScaling", tostring(costScaling))
+    expr = expr:gsub("n", tostring(n))
+
+    return tonumber(_frame:callParserFunction("#expr", expr)) or baseCost
+end
+
+local function formatTime(hours)
+	local totalMinutes = math.floor(hours * 60 + 0.5)
+	local days = math.floor(totalMinutes / (60 * 24))
+	local remainingMinutes = totalMinutes - days * 60 * 24
+	local hrs = math.floor(remainingMinutes / 60)
+	local mins = remainingMinutes - hrs * 60
+
+	if days > 0 then
+		return string.format("%dd%02dh", days, hrs)
+	elseif hrs > 0 then
+		return string.format("%dh%02dm", hrs, mins)
+	else
+		return string.format("%dm", mins)
+	end
+end
+
+local function renderSprite(name, size, label)
+	if not name or name == "" then return "" end
+	local file = string.format("[[File:%s.png|frameless|link=", name)
+	if size and size ~= "" then file = file .. "|" .. size end
+	file = file .. "]]"
+	label = (label and label ~= "") and label or name
+	return string.format("<span>%s %s</span>", file, label)
+end
+
+local function split(s, sep)
+	local t = {}
+	if not s or s == "" then return t end
+	local pat = "([^" .. sep .. "]+)"
+	for part in s:gmatch(pat) do table.insert(t, trim(part)) end
+	return t
+end
+
+local function parseOverrides(arg, startingOffset, maxLevelVal, costCountVal)
+	local t = {}
+	if not arg or arg == "" then return t end
+	for entry in arg:gmatch("([^,]+)") do
+		entry = trim(entry)
+		local lvlStr, valsStr = entry:match("^(%d+)%s*=%s*(.+)$")
+		if lvlStr and valsStr then
+			local displayedLvl = tonumber(lvlStr)
+			if displayedLvl then
+				local internalIdx = displayedLvl - (startingOffset or 0)
+				local maxInternal = (maxLevelVal or 0) - (startingOffset or 0)
+				if internalIdx >= 1 and internalIdx <= maxInternal then
+					t[internalIdx] = t[internalIdx] or {}
+					local parts = {}
+					if valsStr:find("|") then parts = split(valsStr, "|")
+					elseif valsStr:find(":") then parts = split(valsStr, ":")
+					else parts = { trim(valsStr) } end
+					for iPart, part in ipairs(parts) do
+						if iPart <= (costCountVal or 1) then
+							local valNum = parseAmount(part)
+							t[internalIdx][iPart] = valNum
+						end
+					end
+				end
+			end
+		end
+	end
+	return t
+end
+
+local function parseoverrideScaling(arg, startingOffset, maxLevelVal)
+	local t = {}
+	if not arg or arg == "" then return t end
+	for entry in arg:gmatch("([^,]+)") do
+		entry = trim(entry)
+		local lvlStr, valStr = entry:match("^(%d+)%s*=%s*(.+)$")
+		if lvlStr and valStr then
+			local displayedLvl = tonumber(lvlStr)
+			if displayedLvl then
+				local internalIdx = displayedLvl - (startingOffset or 0)
+				local maxInternal = (maxLevelVal or 0) - (startingOffset or 0)
+				if internalIdx >= 1 and internalIdx <= maxInternal then
+					t[internalIdx] = tonumber(trim(valStr)) or nil
+				end
+			end
+		end
+	end
+	return t
+end
+
+local function parseOverrideType(arg, startingOffset, maxLevelVal)
+	local t = {}
+	if not arg or arg == "" then return t end
+	for entry in arg:gmatch("([^,]+)") do
+		entry = trim(entry)
+		local lvlStr, valStr = entry:match("^(%d+)%s*=%s*(.+)$")
+		if lvlStr and valStr then
+			local displayedLvl = tonumber(lvlStr)
+			if displayedLvl then
+				local internalIdx = displayedLvl - (startingOffset or 0)
+				local maxInternal = (maxLevelVal or 0) - (startingOffset or 0)
+				if internalIdx >= 1 and internalIdx <= maxInternal then
+					t[internalIdx] = trim(valStr)
+				end
+			end
+		end
+	end
+	return t
+end
+
+local function getScalingForLevel(level)
+	local active = costScaling
+	local highestOverrideLevel = -math.huge
+
+	for idx, v in pairs(overrideScaling) do
+		if v and idx <= level and idx > highestOverrideLevel then
+			active = v
+			highestOverrideLevel = idx
+		end
+	end
+
+	return active
+end
+
+
+local function roundAndCap(cost)
+	if not useDateTimeCalculation and not useArchaeologyNumberFormatting then
+		if rounding == "round" then
+			cost = math.floor(cost + 0.5)
+		elseif rounding == "ceil" then
+			cost = math.ceil(cost)
+		else
+			cost = math.floor(cost)
+		end
+	end
+
+	return math.min(cost, maxCost)
+end
+
+local function computeAllCosts()
+	computedCosts = {}
+	totalCosts = {}
+
+	local maxInternal = (maxLevel or 0) - (startingLevelOffset or 0)
+	if maxInternal < 1 then return end
+
+	for j = 1, costCount do
+		computedCosts[j] = {}
+		totalCosts[j] = 0
+		local prev
+
+		for lvl = 1, maxInternal do
+			local overrideVal = overrideLevel[lvl] and overrideLevel[lvl][j]
+			local raw
+
+			if overrideVal then
+				raw = overrideVal
+			elseif scalingType == "formula" then
+				raw = evalFormula(lvl - 1, upgradeCosts[j] or 0)
+			elseif lvl == 1 then
+				raw = upgradeCosts[j] or 0
+			else
+				raw = stepFuncs[scalingType](prev, getScalingForLevel(lvl))
+			end
+
+			-- Keep scaling from the raw previous cost, not the displayed/rounded one.
+			prev = raw
+
+			local cost = roundAndCap(raw)
+			computedCosts[j][lvl] = cost
+			totalCosts[j] = totalCosts[j] + cost
+		end
+	end
+end
+
+local function getComputedCost(level, costIndex)
+	return computedCosts[costIndex] and computedCosts[costIndex][level] or 0
+end
+
+local function getComputedCost(level, costIndex)
+	if not computedCosts[costIndex] then return 0 end
+	local computed = computedCosts[costIndex][level]
+	if not useDateTimeCalculation then
+		if not useArchaeologyNumberFormatting then 
+	    	if rounding == "round" then
+	        	computed = math.floor(computed + 0.5)
+	    	elseif rounding == "ceil" then
+        		computed = math.ceil(computed)
+        	else
+	        	computed = math.floor(computed)
+	    	end
+	    end
+    end
+	return computed or 0
+end
+
+local function getCostString(level, costIndex)
+    local rawCost = getComputedCost(level, costIndex)
+
+    local currencyType, spriteImage
+    if overrideCostType[level] then
+        currencyType = overrideCostType[level]
+        spriteImage = overrideCostType[level]
+    else
+        currencyType = costTypes[costIndex]
+        spriteImage = costSprites[costIndex]
+    end
+
+    local displayValue
+    if useDateTimeCalculation then
+        displayValue = formatTime(rawCost)
+    else
+        displayValue = '<data value=' .. rawCost .. '>' .. rawCost .. '</data>'
+    end
+
+    local sprite = currencyType
+	if spriteImage ~= "" then
+		sprite = renderSprite(spriteImage, "16x16px", currencyType)
+	end
+    return string.format("|| %s %s ", displayValue, sprite)
+end
+
+local function renderTotalRow(multiplier)
+	if (maxLevel - startingLevelOffset) <= 1 then return "" end
+
+	local rowString = "| style=\"text-align:center;\" | '''Total cost'''"
+
+	if costCount == 1 then
+		local total = totalCosts[1] or 0
+		local displayValue
+
+		if useDateTimeCalculation then
+			displayValue = formatTime(total)
+		else
+		displayValue = '<data value=' .. total .. '>' .. total .. '</data>'
+		end
+
+		local sprite = costTypes[1]
+		if costSprites[1] ~= "" then
+			sprite = renderSprite(costSprites[1] or '', "16x16px", costTypes[1] or '')
+		end
+
+		local amountCell = string.format("'''%s %s'''", displayValue, sprite)
+
+		if multiplier > 1 then
+			local colspan = (1 + costCount) * multiplier - 1
+			rowString = rowString .. string.format(
+				'|| colspan=%d style="text-align:center;" | %s ',
+				colspan,
+				amountCell
+			)
+		else
+			rowString = rowString .. string.format(
+				'|| style="text-align:center;" | %s ',
+				amountCell
+			)
+		end
+	else
+		for j = 1, costCount do
+			local total = totalCosts[j] or 0
+
+			local displayValue
+			if useDateTimeCalculation then
+				displayValue = formatTime(total)
+			else
+			displayValue = '<data value=' .. total .. '>' .. total .. '</data>'
+			end
+
+			local sprite = renderSprite(costSprites[j] or '', "16x16px", costTypes[j] or '')
+
+			rowString = rowString .. string.format(
+				"|| '''%s %s''' ",
+				displayValue,
+				sprite
+			)
+		end
+	end
+
+	rowString = rowString .. "\n|-\n"
+	return rowString
+end
+
+local function normalLayout()
+	local tableString = ""
+	for i = 1, maxLevel - startingLevelOffset do
+		tableString = tableString .. "| " .. (i + startingLevelOffset)
+		for j = 1, costCount do tableString = tableString .. getCostString(i, j) end
+		tableString = tableString .. "\n|-\n"
+	end
+	return tableString
+end
+
+local function doubleLayout()
+	local tableString = ""
+	local offset = math.ceil((maxLevel - startingLevelOffset) / 2)
+	for i = 1, offset do
+		tableString = tableString .. "| " .. (i + startingLevelOffset)
+		for j = 1, costCount do
+			tableString = tableString .. getCostString(i, j)
+			if (i + startingLevelOffset + offset <= maxLevel) then
+				tableString = tableString .. "|| " .. (i + startingLevelOffset + offset)
+				tableString = tableString .. getCostString(i + offset, j)
+				tableString = tableString .. "\n|-\n"
+			else
+				tableString = tableString .. "||" .. _frame:expandTemplate{ title = 'NA', args = { [1] = '', colspan = '2' } }
+				tableString = tableString .. "\n|-\n"
+			end
+		end
+	end
+	return tableString
+end
+
+local function tripleLayout()
+	
+	local tableString = ""
+	local offset = math.ceil((maxLevel - startingLevelOffset) / 3)
+	for i = 1, offset do
+		tableString = tableString .. "| " .. (i + startingLevelOffset)
+
+		for j = 1, costCount do
+			tableString = tableString .. getCostString(i, j)
+
+			if (i + startingLevelOffset + offset <= maxLevel) then
+				tableString = tableString .. "|| " .. (i + startingLevelOffset + offset)
+				tableString = tableString .. getCostString(i + offset, j)
+			else
+				tableString = tableString .. "||" .. _frame:expandTemplate{ title = 'NA', args = { [1] = '', colspan = '2' } }
+			end
+
+			local thirdLevel = i + startingLevelOffset + offset * 2
+			
+			if thirdLevel <= maxLevel then
+				tableString = tableString .. "|| " .. thirdLevel
+				tableString = tableString .. getCostString(i + offset * 2, j)
+			elseif not skipThirdNA then
+				local nextThirdLevel = thirdLevel + 1
+			
+				if nextThirdLevel > maxLevel and i < offset then
+					tableString = tableString .. "||" .. _frame:expandTemplate{ title = 'NA', args = { [1] = '', colspan = '2', rowspan = '2' }
+					}
+					skipThirdNA = true
+				else
+					tableString = tableString .. "||" .. _frame:expandTemplate{ title = 'NA', args = { [1] = '', colspan = '2' }
+					}
+				end
+			end
+
+			tableString = tableString .. "\n|-\n"
+		end
+	end
+	return tableString
+end
+
+function p.main(frame)
+	_frame = frame
+	local args = frame:getParent().args or {}
+	rounding = args.rounding or "floor"
+	skipThirdNA = false
+	
+	for i = 1, 5 do if args[i] == nil then return string.format(missingArgumentString, i) end end
+	for i = 6, 18, 3 do
+		if args[i] ~= nil then
+			if args[i+1] == nil or args[i+2] == nil then
+				return string.format(missingCostArgumentString, math.floor((i-6)/3)+1)
+			end
+		end
+	end
+	upgradeName = args[1]
+	maxLevel = tonumber(args[2]) or 0
+	costScaling = parseAmount(args[3]) or 1
+	tableAttributes = args[4] or ""
+	scalingType = args[5]
+	formula = args.formula
+
+	local showTotalCost = args.showTotalCost
+	showTotalCost = not (showTotalCost == "no" or showTotalCost == "false")
+	local useArg = args.useArchaeologyNumberFormatting
+	useArchaeologyNumberFormatting = (useArg == true or useArg=='true' or useArg=='yes' or useArg=='1') and true or false
+	local useDateTimeArg = args.useDateTimeCalculation
+	useDateTimeCalculation = (useDateTimeArg == true or useDateTimeArg=='true' or useDateTimeArg=='yes' or useDateTimeArg=='1') and true or false
+	startingLevelOffset = tonumber(args.startingLevelOffset) or 0
+	maxCost = tonumber(args.maxCost) or math.huge
+	if stepFuncs[scalingType] == nil and scalingType ~= "formula" then return unrecognizedScalingTypeString end
+	upgradeCosts = {}
+	costSprites = {}
+	costTypes = {}
+	costCount = 0
+	for i = 1, 5 do
+		local indexOffset = 6 + (i - 1) * 3
+		if args[indexOffset] then
+			upgradeCosts[i] = parseAmount(args[indexOffset]) or 0
+			costSprites[i] = args[indexOffset + 1] or ""
+			costTypes[i] = args[indexOffset + 2] or ""
+			costCount = costCount + 1
+		end
+	end
+	overrideLevel = parseOverrides(args.overrideLevel, startingLevelOffset, maxLevel, costCount)
+	overrideScaling = parseoverrideScaling(args.overrideScaling, startingLevelOffset, maxLevel)
+	overrideCostType = parseOverrideType(args.overrideCostType, startingLevelOffset, maxLevel)
+	computeAllCosts()
+
+	local tableString = "{| " .. tableAttributes .. "\n|+ " .. upgradeName .. "\n"
+	local headerString = "! Level "
+	if next(overrideCostType) then
+	    for i = 1, costCount do
+	        headerString = headerString .. "!! Cost"
+	    end
+	else
+	    for i = 1, costCount do
+	        headerString = headerString .. "!! " .. (costTypes[i] or "") .. " Cost"
+	    end
+	end
+	
+	local hasOverrideCostType = next(overrideCostType) ~= nil
+	
+	if costCount == 1 and maxLevel > 40 then
+		tableString = tableString .. "! Level !! " .. (costTypes[1] or "") .. " Cost !! Level !! " .. (costTypes[1] or "") .. " Cost !! Level !! " .. (costTypes[1] or "") .. " Cost\n|-\n" .. tripleLayout()
+			if showTotalCost and not hasOverrideCostType then
+			    tableString = tableString .. renderTotalRow(3)
+			end
+	elseif costCount == 1 and maxLevel > 10 then
+		tableString = tableString .. "! Level !! " .. (costTypes[1] or "") .. " Cost" .. " !! Level !! " .. (costTypes[1] or "") .. " Cost"	.. "\n|-\n"	.. doubleLayout()
+			if showTotalCost and not hasOverrideCostType then
+			    tableString = tableString .. renderTotalRow(2)
+			end
+	else
+		tableString = tableString .. headerString .. "\n|-\n" .. normalLayout()
+		if showTotalCost and not hasOverrideCostType then
+		    tableString = tableString .. renderTotalRow(1)
+		end
+	end
+	
+	tableString = tableString .. "\n|}"
+	return tableString
+end
+
+return p

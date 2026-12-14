@@ -1,0 +1,9 @@
+<tabber>
+Ores Per Screen=
+{{Stat|Ores Per Screen|The max amount of ores that spawn per floor.
+| '''Base'''|10
+| '''Skill-Tree''' <math>+</math>|
+[[File:More Ore More Problems.png|16px]] [[Skill-Tree#MoreOreMoreProblems|More Ore More Problems]]
+|spriteOverride=More Ore More Problems
+}}
+</tabber>

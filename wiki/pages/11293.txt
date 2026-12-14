@@ -1,0 +1,50 @@
+Page containing gild costs of all cards, divided by card type.
+
+==Gilded Card Costs==
+<tabber class="sticky-header">
+Ore=
+{{:Cards/Card Costs/Ores}}
+|-|
+Bars=
+{{:Cards/Card Costs/Bars}}
+|-|
+Bombs=
+{{:Cards/Card Costs/Bombs}}
+|-|
+Misc=
+{{:Cards/Card Costs/Misc}}
+|-|
+Drones=
+{{:Cards/Card Costs/Drones}}
+|-|
+Pets=
+{{:Cards/Card Costs/Pets}}
+|-|
+Veins=
+{{:Cards/Card Costs/Veins}}
+|-|
+Stars=
+{{:Cards/Card Costs/Stars}}
+|-|
+Archaeology=
+{{:Cards/Card Costs/Archaeology}}
+|-|
+Fish=
+{{:Cards/Card Costs/Fish}}
+|-|
+Legendary Fish=
+{{:Cards/Card Costs/Legendary Fish}}
+|-|
+Essences=
+{{:Cards/Card Costs/Essences}}
+|-|
+Runes=
+{{:Cards/Card Costs/Runes}}
+|-|
+Spells=
+{{:Cards/Card Costs/Spells}}
+|-|
+Orbs=
+{{:Cards/Card Costs/Orbs}}
+</tabber>
+<references/>

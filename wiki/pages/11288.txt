@@ -1,0 +1,91 @@
+{| class="wikitable text-align-center align-left-2 sticky-header"
+! colspan="2" | Card !! Gold [[File:Gold Coin.png|16px]] !! PP [[File:Prestige Point.png|16px]] !! Gems [[File:Gem.png|16px]]
+|-
+| [[File:Guppy.png|32x32px]] || Guppy || {{ShortNum|25|m}} || {{ShortNum|1|b}} || {{ShortNum|1|k}}
+|-
+| [[File:Bass.png|32x32px]] || Bass || {{ShortNum|25|m}} || {{ShortNum|1.25|b}} || {{ShortNum|1.25|k}}
+|-
+| [[File:Catfish.png|32x32px]] || Catfish || {{ShortNum|25|m}} || {{ShortNum|1.5|b}} || {{ShortNum|1.5|k}}
+|-
+| [[File:Golden Trout.png|32x32px]] || Golden Trout || {{ShortNum|25|m}} || {{ShortNum|1.75|b}} || {{ShortNum|1.75|k}}
+|-
+| [[File:Sandscale Carp.png|32x32px]] || Sandscale Carp || {{ShortNum|25|m}} || {{ShortNum|2|b}} || {{ShortNum|2|k}}
+|-
+| [[File:Armored Roller.png|32x32px]] || Armored Roller || {{ShortNum|25|m}} || {{ShortNum|2.25|b}} || {{ShortNum|2.25|k}}
+|-
+| [[File:Spiny Puffer.png|32x32px]] || Spiny Puffer || {{ShortNum|25|m}} || {{ShortNum|2.5|b}} || {{ShortNum|2.5|k}}
+|-
+| [[File:Scarabshoe Crab.png|32x32px]] || Scarabshoe Crab || {{ShortNum|25|m}} || {{ShortNum|2.75|b}} || {{ShortNum|2.75|k}}
+|-
+| [[File:Snow-bellied Swarmer.png|32x32px]] || Snow-bellied Swarmer || {{ShortNum|25|m}} || {{ShortNum|3|b}} || {{ShortNum|3|k}}
+|-
+| [[File:Frostshell Crab.png|32x32px]] || Frostshell Crab || {{ShortNum|25|m}} || {{ShortNum|3.25|b}} || {{ShortNum|3.25|k}}
+|-
+| [[File:Frostdrip Spearfish.png|32x32px]] || Frostdrip Spearfish || {{ShortNum|25|m}} || {{ShortNum|3.5|b}} || {{ShortNum|3.5|k}}
+|-
+| [[File:Auroreel.png|32x32px]] || Auroreel || {{ShortNum|25|m}} || {{ShortNum|3.75|b}} || {{ShortNum|3.75|k}}
+|-
+| [[File:Coralstar.png|32x32px]] || Coralstar || {{ShortNum|25|m}} || {{ShortNum|4|b}} || {{ShortNum|4|k}}
+|-
+| [[File:Anchorfin Stingray.png|32x32px]] || Anchorfin Stingray || {{ShortNum|25|m}} || {{ShortNum|4.25|b}} || {{ShortNum|4.25|k}}
+|-
+| [[File:Pearlescent Tetra.png|32x32px]] || Pearlescent Tetra || {{ShortNum|25|m}} || {{ShortNum|4.5|b}} || {{ShortNum|4.5|k}}
+|-
+| [[File:Gem Whale.png|32x32px]] || Gem Whale || {{ShortNum|25|m}} || {{ShortNum|4.75|b}} || {{ShortNum|4.75|k}}
+|-
+| [[File:Ionizing Eel.png|32x32px]] || Ionizing Eel || {{ShortNum|25|m}} || {{ShortNum|5|b}} || {{ShortNum|5|k}}
+|-
+| [[File:Gammangler Fish.png|32x32px]] || Gammangler Fish || {{ShortNum|25|m}} || {{ShortNum|5.25|b}} || {{ShortNum|5.25|k}}
+|-
+| [[File:Elephant's Blob.png|32x32px]] || Elephant's Blob || {{ShortNum|25|m}} || {{ShortNum|5.5|b}} || {{ShortNum|5.5|k}}
+|-
+| [[File:Wastefish.png|32x32px]] || Wastefish || {{ShortNum|25|m}} || {{ShortNum|5.75|b}} || {{ShortNum|5.75|k}}
+|-
+| [[File:Hadal Crusher.png|32x32px]] || Hadal Crusher || {{ShortNum|25|m}} || {{ShortNum|6|b}} || {{ShortNum|6|k}}
+|-
+| [[File:Live Sea Mine.png|32x32px]] || Live Sea Mine || {{ShortNum|25|m}} || {{ShortNum|6.25|b}} || {{ShortNum|6.25|k}}
+|-
+| [[File:Ventilator Remora.png|32x32px]] || Ventilator Remora || {{ShortNum|25|m}} || {{ShortNum|6.5|b}} || {{ShortNum|6.5|k}}
+|-
+| [[File:Wreckshell Pilferer.png|32x32px]] || Wreckshell Pilferer || {{ShortNum|25|m}} || {{ShortNum|6.75|b}} || {{ShortNum|6.75|k}}
+|-
+| [[File:Stonescale Carp.png|32x32px]] || Stonescale Carp || {{ShortNum|25|m}} || {{ShortNum|7|b}} || {{ShortNum|7|k}}
+|-
+| [[File:Sturgem.png|32x32px]] || Sturgem || {{ShortNum|25|m}} || {{ShortNum|7.25|b}} || {{ShortNum|7.25|k}}
+|-
+| [[File:Conductive Eel.png|32x32px]] || Conductive Eel || {{ShortNum|25|m}} || {{ShortNum|7.5|b}} || {{ShortNum|7.5|k}}
+|-
+| [[File:Arapaim-al.png|32x32px]] || Arapaim-al || {{ShortNum|25|m}} || {{ShortNum|7.75|b}} || {{ShortNum|7.75|k}}
+|-
+| [[File:Molten Archerfish.png|32x32px]] || Molten Archerfish || {{ShortNum|25|m}} || {{ShortNum|8|b}} || {{ShortNum|8|k}}
+|-
+| [[File:Lava Snail.png|32x32px]] || Lava Snail || {{ShortNum|25|m}} || {{ShortNum|8.25|b}} || {{ShortNum|8.25|k}}
+|-
+| [[File:Obsidian-Tooth Barracuda.png|32x32px]] || Obsidian-Tooth Barracuda || {{ShortNum|25|m}} || {{ShortNum|8.5|b}} || {{ShortNum|8.5|k}}
+|-
+| [[File:Basalturtle.png|32x32px]] || Basalturtle || {{ShortNum|25|m}} || {{ShortNum|8.75|b}} || {{ShortNum|8.75|k}}
+|-
+| [[File:Sunglazed Flying Fish.png|32x32px]] || Sunglazed Flying Fish || {{ShortNum|25|m}} || {{ShortNum|9|b}} || {{ShortNum|9|k}}
+|-
+| [[File:Cloudcutter Manta.png|32x32px]] || Cloudcutter Manta || {{ShortNum|25|m}} || {{ShortNum|9.25|b}} || {{ShortNum|9.25|k}}
+|-
+| [[File:Shocksailfish.png|32x32px]] || Shocksailfish || {{ShortNum|25|m}} || {{ShortNum|9.5|b}} || {{ShortNum|9.5|k}}
+|-
+| [[File:Lunar Sunfish.png|32x32px]] || Lunar Sunfish || {{ShortNum|25|m}} || {{ShortNum|9.75|b}} || {{ShortNum|9.75|k}}
+|-
+| [[File:Lanternfish Comet.png|32x32px]] || Lanternfish Comet || {{ShortNum|25|m}} || {{ShortNum|10|b}} || {{ShortNum|10|k}}
+|-
+| [[File:UFO.png|32x32px]] || UFO || {{ShortNum|25|m}} || {{ShortNum|10.25|b}} || {{ShortNum|10.25|k}}
+|-
+| [[File:Sub-Solar Squid.png|32x32px]] || Sub-Solar Squid || {{ShortNum|25|m}} || {{ShortNum|10.5|b}} || {{ShortNum|10.5|k}}
+|-
+| [[File:Planetary Jellyfish.png|32x32px]] || Planetary Jellyfish || {{ShortNum|25|m}} || {{ShortNum|10.75|b}} || {{ShortNum|10.75|k}}
+|-
+| [[File:Heliocentric Clam.png|32x32px]] || Heliocentric Clam || {{ShortNum|25|m}} || {{ShortNum|11|b}} || {{ShortNum|11|k}}
+|-
+| [[File:Gamma Rayburst Shrimp.png|32x32px]] || Gamma Rayburst Shrimp || {{ShortNum|25|m}} || {{ShortNum|11.25|b}} || {{ShortNum|11.25|k}}
+|-
+| [[File:Galaxia Whale.png|32x32px]] || Galaxia Whale || {{ShortNum|25|m}} || {{ShortNum|11.5|b}} || {{ShortNum|11.5|k}}
+|-
+| [[File:Dark Matter Blackdragon.png|32x32px]] || Dark Matter Blackdragon || {{ShortNum|25|m}} || {{ShortNum|11.75|b}} || {{ShortNum|11.75|k}}
+|}

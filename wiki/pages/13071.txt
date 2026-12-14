@@ -1,0 +1,3 @@
+<includeonly>{{#vardefine:out|{{#dpl:category={{{1|{{{category}}}}}}|namespace=File|randomcount=1|format=,%TITLE%,,}}}}
+{{Yesno|1={{{path|{{{link|{{{url|}}}}}}}}}|yes={{#var:out}}|no=
+{{#img:|src={{filepath:{{#var:out}}}}}}}}</includeonly><noinclude>{{Documentation}}</noinclude>

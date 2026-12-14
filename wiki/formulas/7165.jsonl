@@ -1,0 +1,2 @@
+{"heading":"[[File:Common Fragment.png]] Fragment upgrades","line":111,"kind":"costtable_formula","expression":"baseCost*(costScaling-((n)/3250))^(n)","end_line":111}
+{"heading":"[[File:Archaeology Exp.png]] Experience per Level","line":421,"kind":"costtable_formula","expression":"baseCost*(costScaling^(n+1))","end_line":421,"slice":[17,220]}

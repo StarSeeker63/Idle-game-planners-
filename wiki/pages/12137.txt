@@ -1,0 +1,6 @@
+<includeonly><span style="display:grid;justify-items: center"><span style="grid-row:1;padding:3px 4px 2px;line-height:1em;background-color:var(--iom-text-background);border-radius:4px;color:#fff">{{{1}}}</span>{{#img:
+|src={{filepath:{{{2}}}}}
+|height=32px
+|width=auto
+|style=grid-row: 2;margin:8px;
+}}<span style="grid-row:3;padding:3px 4px 2px;line-height:1em;background-color:var(--iom-text-background);border-radius:4px;color:{{#if:{{{4|}}}|{{{4}}}|#fff}}">{{{3}}}</span></span></includeonly><noinclude>{{Documentation}}</noinclude>

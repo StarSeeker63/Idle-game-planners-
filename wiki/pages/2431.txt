@@ -1,0 +1,1 @@
+<includeonly>{{#vardefine:ArtifactTier4CapIncrease|20}}{{#expr: {{GetArtifactCap|{{{1|}}} + {{ #var: ArtifactTier4CapIncrease}}}}}}</includeonly><noinclude>{{Documentation}}</noinclude>

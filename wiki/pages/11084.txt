@@ -1,0 +1,14 @@
+<div style="display: flex; gap: 20px; align-items: flex-start;flex-wrap: wrap;flex-direction: row-reverse;justify-content: flex-end;">
+<div style="flex: 1">Prerequisites: Unlock Misc Infernal Cards
+# Tap the 4 dots
+# Tap Options
+# Go to Display, Pets and make sure Pets are visiable, disable Free Roam to make it easier. 
+# Go to your Main Screen 
+# Go to Deep Sea Zone. 
+# Pet Crab, Duck, Penguin, Axolotl, Whale, Starfish, Nibbles, in that order.
+</div>
+<div style="flex: 0 0 auto;">[[File:Pet Pet Misc Infernal.mp4]]</div>
+</div>
+
+[[Category:Cards]]
+[[Category:Video Guides]]

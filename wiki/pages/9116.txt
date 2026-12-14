@@ -1,0 +1,6 @@
+<includeonly>
+{| class="cdx-message--block cdx-message--{{{type|warning}}}" style="height:min-content; padding:0 10px; margin: 1em auto; border-radius: 15px; border:double 3px var(--border-color-{{{type|warning}}}); {{#if:{{{background|}}}| background-color:var(--background-color-{{{background}}})}}"
+|-
+{{#if:{{{image|}}}|{{!}} <span style="padding:0px clamp(5px,10%,15px); display:flex; align-items:center; height:100%;">{{{image}}}</span>}}
+{{#if:{{{title|}}}|! <big>{{{title|}}}</big><br><div style="text-align:{{{align|center}}};font-weight:400">{{{text|}}}</div>|{{!}}<div style="text-align:{{{align|center}}};">{{{text|}}}</div>}}
+|}</includeonly><noinclude>{{Documentation}}</noinclude>

@@ -1,0 +1,1 @@
+<includeonly><templatestyles src="Template:NoTabber/styles.css" />{{#invoke:NoTabber|main|vertical={{{vertical|false}}}}}</includeonly><noinclude>{{Documentation}}</noinclude>

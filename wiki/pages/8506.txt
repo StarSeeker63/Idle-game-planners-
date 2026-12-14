@@ -1,0 +1,70 @@
+<tabber>
+|-|
+Shiny Essence Chance=
+{{Stat|Shiny Essence Chance|The chance for {{Sprite|Essence|Arcanist|16x16}} to be Shiny, providing extra loot
+| '''Store''' <math>+</math>| The {{Sprite|Arcanist VP|Store#ArcanistBundle|16x16|Arcanist Bundle}}
+| '''Skill-Tree''' <math>+</math>| The {{Sprite|Straight Outta Yanille|Skill-Tree#StraightOuttaYanille|16x16|Straight Outta Yanille}} skill
+| '''Pets''' <math>+</math>| The {{Sprite|Rhino_Quest|Pets#tabber-Rhino_2|16x16|Rhino Quest Skin}}
+| '''Arcanist''' <math>+</math>|
+The {{Sprite|White Orb|Arcanist#EssenceUpgrade_ShinyChance|16x16|Shiny Chance}} Essence Orb Upgrade
+<br>The {{Sprite|White Orb|Arcanist#EssenceUpgrade_ShinyChanceAndBrittleChance|16x16|Shiny Chance/Brittle Chance}} Essence Orb Upgrade
+<br>The {{Sprite|White Orb|Arcanist#EssenceUpgrade_ShinyChanceAndUltraShinyChance|16x16|Shiny Chance, Ultra Shiny Chance}} Essence Orb Upgrade
+<br>The [[File:Runic_Surge.png|16px]] [[Arcanist#RunicSurge|Runic Surge]] spell's Passive effect
+| '''Floors''' <math>+</math>|The [[File:Rhino_Icon.png|16px]] [[Floors#WQ25|25th World Quest Reward]]
+}}
+|-|
+Shiny Essence Multi=
+{{Stat|Shiny Essence Multi|Multiplies the amount of {{Sprite|Essence|Arcanist|16x16}} essence gained from Shiny Essence Blocks.
+}}
+|-|
+Super Shiny Essence Chance=
+{{Stat|Super Shiny Essence Chance|The chance for {{Sprite|Essence|Arcanist|16x16}} to be Super Shiny, providing extra loot
+| '''Cards''' <math>+</math>|
+{{Card|cardType=Standard|cardImage=Rhino Icon.png}}[[Cards#CardEffects_Pets_Rhino|Rhino Pet Card]]
+| '''Construct''' <math>+</math>| [[File:22 Statue Nature Gilded.png|16px]] [[Construct#FanqGilded|World 4: Gilded Statue of Nature]]
+| '''Arcanist''' <math>+</math>|
+The {{Sprite|White Orb|Arcanist#EssenceUpgrade_SuperShinyChance|16x16|Shiny Essence Chance}} Essence Orb Upgrade
+<br>The {{Sprite|White Orb|Arcanist#EssenceUpgrade_SuperShinyChanceAndAttackSpeed|16x16|Super Shiny Chance, Attack Speed}} Essence Orb Upgrade
+| '''Floors''' <math>+</math>|
+The [[File:Rhino Icon.png|16px]] [[Floors#WQ29|29th World Quest Reward]]
+}}
+|-|
+Ultra Shiny Essence Chance=
+{{Stat|Ultra Shiny Essence Chance|The chance for {{Sprite|Essence|Arcanist|16x16}} to be Ultra Super Shiny, providing extra loot
+| '''Cards''' <math>+</math>|
+{{Card|cardType=Infernal|cardImage=Rhino Icon.png}}[[Cards#CardEffects_Pets_Rhino|Infernal Rhino Pet Card]]
+| '''Arcanist''' <math>+</math>|
+The {{Sprite|White Orb|Arcanist#EssenceUpgrade_ShinyChanceAndUltraShinyChance|16x16|Shiny Chance, Ultra Shiny Chance}} Essence Orb Upgrade
+}}
+|-|
+Brittle Essence Chance=
+{{Stat|Brittle Essence Chance|The chance for an {{Sprite|Essence|Arcanist|16x16}} to be Brittle
+| '''Store''' <math>+</math> | The {{Sprite|Arcanist VP|Store#ArcanistBundle|16x16|Arcanist Bundle}}
+| '''Skill-Tree''' <math>+</math>| The {{Sprite|Straight Outta Yanille|Skill-Tree#StraightOuttaYanille|16x16|Straight Outta Yanille}} Skill
+| '''Pets''' <math>+</math> | The {{Sprite|Rhino Default|Pets#tabber-Rhino_2|16x16|Rhino}} Pet's Level
+| '''Arcanist''' <math>+</math>|
+The {{Sprite|White Orb|Arcanist#EssenceUpgrade_FlatDamageAndBrittleChance_1|16x16|1st Flat Damage/Brittle Chance}} Essence Orb Upgrade
+<br>The {{Sprite|White Orb|Arcanist#EssenceUpgrade_ShinyChanceAndBrittleChance|16x16|Shiny Chance/Brittle Chance}} Essence Orb Upgrade
+<br>The {{Sprite|White Orb|Arcanist#EssenceUpgrade_FlatDamageAndBrittleChance_2|16x16|2nd Flat Damage, Brittle Chance}} Essence Orb Upgrade
+}}
+|-|
+Party Wizard Multi=
+{{Stat|Party Wizard Multi| The multiplier an exchange wizard gives on their trade after a night of heavy partying.
+| '''Base''' | 3x
+| '''Arcanist''' <math>+</math>|
+The [[File:Party_Fever.png|16px]] [[Arcanist#PartyFever|Party Fever]] spell's Passive effect
+<br>The {{Sprite|White Orb|Arcanist#ExchangeUpgrade_PartyWizardMulti|16x16|Party Wizard Multi}} Exchange Upgrade
+}}
+|-|
+Mana Cap=
+{{Stat|Mana Cap|Increases the total Mana Cap
+| '''Cards''' | The [[Cards#CardEffects_Misc_Mana|Mana Misc Card]]
+| '''Stargazing''' |
+The [[File:Corvus_Full.png|16px]] [[Stargazing#Corvus|Corvus]] Star
+<br>The [[File:BlackHole.png|16px]] [[Stargazing#BH27|27th Black Hole Bonus]]
+| '''Arcanist''' |
+The [[File:Manaflow.png|16px]] [[Arcanist#Manaflow|Manaflow]] spell's Passive effect
+<br>The [[File:White_Orb.png|16px]] [[Arcanist#ExchangeUpgrade_ManaCapManaRegen|Mana Cap / Mana Regen]] Exchange Upgrade
+|spriteOverride=Mana
+}}
+</tabber>

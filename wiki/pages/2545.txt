@@ -1,0 +1,114 @@
+local p = {}
+
+-- Terrible table render
+local function renderTable(data)
+	local function safeValue(val)
+		if val == nil or val == '' then
+			return '{{Edit button|text=? }}'
+		else
+			return val
+		end
+	end
+	
+	local leveling = 'Leveling'
+	if (data.questBonus ~= nil) then
+		leveling = 'Rank Up'
+	end
+	
+	local tbl = {}
+	table.insert(tbl, '{| class="wikitable"')
+	table.insert(tbl, string.format('! colspan="2" style="padding-top:8px" | \'\'\'%s\'\'\'', safeValue(data.version)))
+	table.insert(tbl, '|-')
+	table.insert(tbl, string.format('| colspan="2" style="text-align:center;" | %s', safeValue(data.image)))
+	table.insert(tbl, '|-')
+	table.insert(tbl, string.format('! colspan="2" | %s', safeValue(data.unlockLabel)))
+	table.insert(tbl, '|-')
+	table.insert(tbl, string.format('| colspan="2" style="text-align:center;" | \'\'Level %s\'\'', safeValue(data.levelReq)))
+	table.insert(tbl, '|-')
+	table.insert(tbl, '! colspan="2" | \'\'\'Stats\'\'\'')
+
+	if data.description ~= nil then
+		table.insert(tbl, '|-')
+		table.insert(tbl, string.format('| \'\'\'' .. leveling .. '\'\'\' || \'\'%s\'\'{{CollapsedDescription|%s}}', safeValue(data.leveling), safeValue(data.description)))
+	else
+		table.insert(tbl, '|-')
+		table.insert(tbl, string.format('| \'\'\'' .. leveling .. '\'\'\' || \'\'%s\'\'', safeValue(data.leveling)))
+	end
+	
+	table.insert(tbl, '|-')
+	table.insert(tbl, string.format('| \'\'\'Price\'\'\' || \'\'{{gems|%s}}\'\'', safeValue(data.price)))
+	table.insert(tbl, '|-')
+	table.insert(tbl, string.format('| \'\'\'Bonus\'\'\' || \'\'%s\'\'', safeValue(data.bonus)))
+
+	if data.questBonus ~= nil then
+		table.insert(tbl, '|-')
+		table.insert(tbl, string.format('| \'\'\'Quest Bonus\'\'\' || \'\'%s\'\'', safeValue(data.questBonus)))
+	end
+
+	table.insert(tbl, '|}')
+	return table.concat(tbl, '\n')
+end
+
+function p.main(frame)
+	local args = frame:getParent().args
+
+	local tabs = {}
+
+	-- Tab 1 - Base
+	table.insert(tabs, {
+		text = args.version1 or '{{Edit button}}',
+		item = renderTable{
+			version = args.version1,
+			image = args.image1,
+			unlockLabel = "Total pet level required to unlock",
+			levelReq = args.lvlreq or '—',
+			leveling = args.leveling1,
+			price = args.price1,
+			bonus = args.bonus1,
+			description = args.description,
+		}
+	})
+
+	-- Tab - 2 Skin
+	table.insert(tabs, {
+		text = (args.version1 or '') .. ' Skin',
+		item = renderTable{
+			version = args.version2,
+			image = args.image2,
+			unlockLabel = (args.version1 or '{{Edit button|text=? }}') .. " level required to unlock",
+			levelReq = '5',
+			leveling = (args.leveling2 and args.leveling2 ~= '') and args.leveling2 or args.leveling1,
+			price = args.price2,
+			bonus = args.bonus2,
+		}
+	})
+
+	-- Tab 3 - Quest Skin (optional)
+	if args.version3 then
+		table.insert(tabs, {
+			text = (args.version1 or '') .. ' Quest Skin',
+			item = renderTable{
+				version = args.version3,
+				image = args.image3,
+				unlockLabel = (args.version1 or '{{Edit button|text=? }}') .. " level required to unlock",
+				levelReq = '10',
+				leveling = args.leveling3,
+				price = args.price3,
+				bonus = args.bonus3,
+				questBonus = args.questBonus,
+			}
+		})
+	end
+
+	local tabberContent = {}
+	for i, tab in ipairs(tabs) do
+		table.insert(tabberContent, tab.text .. "=" .. tab.item)
+	end
+
+	return frame:callParserFunction{
+		name = "#tag",
+		args = { "tabber", table.concat(tabberContent, "|-|") }
+	}
+end
+
+return p

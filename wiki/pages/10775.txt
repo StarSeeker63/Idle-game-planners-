@@ -1,0 +1,94 @@
+=== Notice Upgrade Cost ===
+==== Tier 1 Notice Upgrade Costs ====
+<tabber>|-|
+Golden Floor Multiplier=
+{{CostTable|{{Sprite|Golden Floor Multiplier|Stats#tabber-Golden Floor Multiplier|16}}|{{GetT1NoticeCap|25}}|1.25|class{{=}}"wikitable lighttable multi-column-lighttable text-align-center"|exponential|20|Tier 1 Notice Token|Tier 1 Notice Token}}
+
+|-|
+Rainbow Vein Multiplier=
+{{CostTable|{{Sprite|Rainbow Vein Multiplier|Stats#tabber-Rainbow Vein Multiplier|16}}|{{GetT1NoticeCap|25}}|1.25|class{{=}}"wikitable lighttable multi-column-lighttable text-align-center"|exponential|30|Tier 1 Notice Token|Tier 1 Notice Token}}
+
+|-|
+Pickaxe & Bomb Damage=
+{{CostTable|{{Sprite|Pickaxe Damage|Stats#tabber-Pickaxe Damage|16|Pickaxe}} & {{Sprite|Bomb Damage|Stats#tabber-Bomb Damage|16}}|{{GetT1NoticeCap|25}}|1.25|class{{=}}"wikitable lighttable multi-column-lighttable text-align-center"|exponential|40|Tier 1 Notice Token|Tier 1 Notice Token}}
+
+|-|
+All Star Multiplier=
+{{CostTable|{{Sprite|All Star Multiplier|Stats#tabber-All Star Multiplier|16|All Star Multiplier}}|{{GetT1NoticeCap|20}}|1.25|class{{=}}"wikitable lighttable multi-column-lighttable text-align-center"|exponential|55|Tier 1 Notice Token|Tier 1 Notice Token}}
+
+|-|
+Rainbow Floor Chance=
+{{CostTable|{{Sprite|Rainbow Floor Chance|Stats#tabber-Rainbow Floor Chance|16}}|1|1.25|class{{=}}"wikitable lighttable multi-column-lighttable text-align-center"|exponential|750|Tier 1 Notice Token|Tier 1 Notice Token}}
+
+|-|
+Experience Gain=
+{{CostTable|{{Sprite|Experience Gain Multiplier|Stats#tabber-Experience Gain Multiplier|16|Experience Gain}}|{{GetT1NoticeCap|30}}|1.25|class{{=}}"wikitable lighttable multi-column-lighttable text-align-center"|exponential|85|Tier 1 Notice Token|Tier 1 Notice Token}}
+
+|-|
+Triple Contract Chance=
+{{CostTable|{{Sprite|Triple Contract Point Chance|Stats#tabber-Triple Contract Point Chance|16|Triple Contract Chance}}|{{GetT1NoticeCap|15}}|1.25|class{{=}}"wikitable lighttable multi-column-lighttable text-align-center"|exponential|100|Tier 1 Notice Token|Tier 1 Notice Token}}
+
+|-|
+Pet Level Up Chance=
+{{CostTable|{{Sprite|Pet Level Up Chance|Stats#tabber-Pet Level Up Chance|16}}|{{GetT1NoticeCap|20}}|1.25|class{{=}}"wikitable lighttable multi-column-lighttable text-align-center"|exponential|120|Tier 1 Notice Token|Tier 1 Notice Token}}
+
+|-|
+Super Star Supernova Multi=
+{{CostTable|{{Sprite|Super Star Supernova Multiplier|Stats#tabber-Super Star Supernova Multiplier|16|Super Star Supernova Multiplier}}|{{GetT1NoticeCap|15}}|1.25|class{{=}}"wikitable lighttable multi-column-lighttable text-align-center"|exponential|150|Tier 1 Notice Token|Tier 1 Notice Token}}
+
+|-|
+All Floor Multipliers=
+{{CostTable|{{Sprite|All_Floor_Multis_(Gold,Rainbow,Galactic)|Stats#tabber-All Floor Multis|16|All Floor Multipliers}}|1|1.25|class{{=}}"wikitable lighttable multi-column-lighttable text-align-center"|exponential|1500|Tier 1 Notice Token|Tier 1 Notice Token}}
+
+|-|
+Bomb Recharge Rate=
+{{CostTable|{{Sprite|Bomb Recharge Speed|Stats#tabber-Bomb Recharge Speed|16|Bomb Recharge Rate}}|{{GetT1NoticeCap|20}}|1.25|class{{=}}"wikitable lighttable multi-column-lighttable text-align-center"|exponential|200|Tier 1 Notice Token|Tier 1 Notice Token}}
+
+|-|
+Golden Vein Multiplier=
+{{CostTable|{{Sprite|Golden Vein Multiplier|Stats#tabber-Golden Vein Multiplier|16}}|{{GetT1NoticeCap|25}}|1.25|class{{=}}"wikitable lighttable multi-column-lighttable text-align-center"|exponential|240|Tier 1 Notice Token|Tier 1 Notice Token}}
+
+|-|
+Star Supernova Multiplier=
+{{CostTable|{{Sprite|Star Supernova Multiplier|Stats#tabber-Star Supernova Multiplier|16}}|{{GetT1NoticeCap|3}}|1.5|class{{=}}"wikitable lighttable multi-column-lighttable text-align-center"|exponential|500|Tier 1 Notice Token|Tier 1 Notice Token}}
+
+|-|
+10x Craft Chance=
+{{CostTable|{{Sprite|10x Craft Chance|Stats#tabber-10x Craft Chance|16}}|{{GetT1NoticeCap|10}}|1.25|class{{=}}"wikitable lighttable multi-column-lighttable text-align-center"|exponential|300|Tier 1 Notice Token|Tier 1 Notice Token}}
+
+|-|
+Remove World 3 -30% Game Speed Mod=
+{{CostTable|{{Sprite|Remove World 3 -30% Game Speed Mod||16}}|1|1.25|class{{=}}"wikitable lighttable multi-column-lighttable text-align-center"|exponential|2500|Tier 1 Notice Token|Tier 1 Notice Token}}</tabber>
+
+==== Tier 2 Notice Upgrade Costs ====
+<tabber>|-|
+10x Contract Chance=
+{{CostTable|10x Contract Chance|{{GetT2NoticeCap|25}}|1.25|class{{=}}"wikitable lighttable multi-column-lighttable text-align-center"|exponential|80|Tier 2 Notice Token|Tier 2 Notice Token}}
+
+|-|
+Veinseeker Grade Cap=
+{{CostTable|[[Drones|Veinseeker]] Grade Cap|{{GetT2NoticeCap|25}}|1.25|class{{=}}"wikitable lighttable multi-column-lighttable text-align-center"|exponential|125|Tier 2 Notice Token|Tier 2 Notice Token}}
+
+|-|
+100x Craft Chance=
+{{CostTable|100x [[Craft#Craft_Chance|Craft Chance]]|{{GetT2NoticeCap|15}}|1.25|class{{=}}"wikitable lighttable multi-column-lighttable text-align-center"|exponential|250|Tier 2 Notice Token|Tier 2 Notice Token}}
+
+|-|
+Star Supergiant Chance=
+{{CostTable|[[Stargazing|Star]] Supergiant Chance|{{GetT2NoticeCap|25}}|1.25|class{{=}}"wikitable lighttable multi-column-lighttable text-align-center"|exponential|175|Tier 2 Notice Token|Tier 2 Notice Token}}
+
+|-|
+Midas Drone Enhancement=
+{{CostTable|[[Drones|Midas Drone]] Enhancement|1|1.25|class{{=}}"wikitable lighttable multi-column-lighttable text-align-center"|exponential|3000|Tier 2 Notice Token|Tier 2 Notice Token}}
+
+|-|
+Freebie Jackpot Chance=
+{{CostTable|[[Store#Freebie|Freebie]] Jackpot Chance|{{GetT2NoticeCap|25}}|1.25|class{{=}}"wikitable lighttable multi-column-lighttable text-align-center"|exponential|315|Tier 2 Notice Token|Tier 2 Notice Token}}
+
+|-|
+Tier 1 Notice Upgrade Cap=
+{{CostTable|Tier 1 Notice Upgrade Cap|{{GetT2NoticeCap|5}}|1.5|class{{=}}"wikitable lighttable multi-column-lighttable text-align-center"|exponential|1500|Tier 2 Notice Token|Tier 2 Notice Token}}
+
+|-|
+Lasagna: Golden Ore Multi=
+{{CostTable|[[Fishing#Lasagna|Lasagna]]: Golden Ore Multi|{{GetT2NoticeCap|25}}|1.25|class{{=}}"wikitable lighttable multi-column-lighttable text-align-center"|exponential|335|Tier 2 Notice Token|Tier 2 Notice Token}}</tabber>

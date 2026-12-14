@@ -1,0 +1,13 @@
+{{JSCalculator}}
+{| class="wikitable"
+|+ The Prestige Point Calculator
+|-
+| Level || {{calculator|id=ppLevel|size=18|default=100|min=1|inputmode=numeric}}
+|-
+| Prestige Point Gain Multiplier || {{calculator|id=prestige_point_multi|size=18|default=1|min=1|inputmode=numeric}}
+|-
+| '''Prestige Points''' || {{calculator|id=prestigePoints|type=plain|style=font-weight:bold|formula=round(ifless(ppLevel,20,0,floor(12*pow(1.084, ppLevel - 10) * ifgreater(ppLevel,200, 1 + 0.05*(ppLevel - 200), 1)) * prestige_point_multi))|class=formatNumber|NaN-text=Missing value|default=17.1k
+  }}
+|}<noinclude>
+==Navigation==
+{{CalculatorsNav}}{{Menu}}</noinclude>

@@ -1,0 +1,12 @@
+{|class="wikitable navigation mw-collapsible autocollapse centered text-align-center" style="width:100%; table-layout: auto;"
+|+ [[Calculators]]
+! General
+| colspan="4" | {{#dpl:
+ |namespace = Calculator
+ |ordermethod = title
+ |order = ascending
+ |skipthispage=false
+ |replaceintitle = /Calculator:/,
+ |format = ,<span style="white-space: nowrap;">²{*}² [[%PAGE%|%TITLE%]]</span> , ,
+}}
+|}

@@ -1,0 +1,422 @@
+{{Version|2.2.23}}
+[[File:Drones Button.png|frameless|left]]
+'''Drones''' are unlocked during the tutorial, and will automatically gather [[ores]] and [[veins]] even while offline. Drones can be equipped with various '''Drone Suits''', each providing different bonuses when equipped, and further bonuses beyond when [[File:Fuel.png|16px]] '''fuelled'''. These fuelled bonuses also apply offline, granting their buffs and consuming the appropriate amount of fuel for the time spent offline. The drones menu is also home to the [[Drones#Generator|Generator]] and its associated '''Coal Upgades''', which provide progression well into the later Obelisk levels. 
+
+Currently, up to 5 mining drones can be unlocked and running at the same time.
+# After [[Obelisk]] Level 2, one can be purchased from the Drones menu
+# Unlocked in {{Sprite|Misc Store|Store#Gem_Unlocks|16|Store}} for 250 [[File:Gem.png|frameless|x20px]] Gems
+# After [[Obelisk]] Level 26 via the {{Sprite|Three's A Crowd|Skill-Tree#ThreesACrowd|16|Three's A Crowd}} skill, for 40 {{Sprite|Skill Point|Skills|16|Skill Points}}
+# [[Fishing#CthulhuTribute|Cthulhu]] rank 2 fishing tribute {{Sprite|Abyss_Legendary_Fish|Fishing#CthulhuTribute|16|Tribute D6T2}}
+# [[Fishing#BlackenedBaskerTribute|Blackened Basker]] rank 2 fishing tribute {{Sprite|Galaxy Legendary Fish|Fishing#BlackenedBaskerTribute|16|Tribute D11T2}}
+== [[File:Drone Upgrades Button Icon.png|32px]] Drone Upgrades ==
+<section id="Drone Upgrades"></section>The '''Drone Upgrades''' sub-menu provides access to upgrades for all drones, as well as purchasing new '''Drone Suits'''.
+
+===[[File:Drone Point.png|20px]] Drone Points===
+'''Drone Points''' are the currency used for buying various [[#Upgrades|Drone upgrades]], unlocking the [[#Drone_Suits|Drone Suits]], and [[#Drone_Suit_Upgrades|upgrading Drone Suits]]. They can be purchased with {{Sprite|Gold Coin||16x16|Gold Coins}}, with the cost increasing by 1 gold for every two points bought.  The initial purchases available are shown in the table below.
+
+{| class="wikitable align-center-2 align-center-3"
+!  Upgrade !!  Bonus per level !!  Max level 
+|-
+| [[File:Number Of Drones.png|20px]] Unlock Drone ||  Unlock your first drone || 1
+|-
+| [[File:Drone Damage.png|20px]] Drone Damage (Pickaxe %)<ref>Drone base damage is a percentage of the [[File:Pickaxe Damage.png|16px]][[Stats#Pickaxe Damage| Pickaxe Damage]] stat and its applicable crit chances and multipliers</ref> || 20% || 10
+|-
+| [[File:Drone Radius.png|20px]] Drone Radius || +12% || 10
+|-
+| [[File:Drone Movespeed.png|20px]] Drone Movespeed || +10% || 10
+|-
+| [[File:Drone Attack Speed.png|20px]] Drone Attack Speed || +10% || 10
+|-
+| [[File:Drone Triple Damage.png|20px]] Drone Triple Damage Chance || +2% || 15
+|-
+| [[File:Drone Rapid Fire Chance.png|20px]] Drone Rapid Fire Chance || +2% || 15
+|}
+<references/>
+Unlocking "Drone Triple Damage Chance" requires Obelisk Level 1. Unlocking "Drone Rapid Fire Chance" requires Obelisk Level 2.
+For a full breakdown of their costs and a calculator to work out how many coins are needed, check the [[Drones/Costs#Base_Drone_Upgrade_Costs|Costs subpage]]
+
+==[[File:Bear Drone Icon.png|32px]] Drone Suits==
+<section id="Drone Suits"></section>
+Drone suits are unlocked progressively with higher [[Obelisk|Obelisk levels]]. At first only the basic drone is available. More suits are unlocked with higher Obelisk levels, providing new abilities to help the player progress through more content.
+
+Drone suits can be further '''upgraded''' using drone points to improve the suit's abilities. By default, the maximum upgrade level is 5. This max can be raised by 3 by unlocking the [[File: Mechanical Evolution.png|16px]] [[Skills#MechanicalEvolution|Mechanical Evolution skill]], another +7 through [[File:Generator.png|16px]] [[Drones#Coal Upgrades|Coal Upgrades]], with 2 base points increased by a further 5 from the [[File:Workshop Upgrade Cap Increase.png|16px]] Coal Upgrade Cap Increase granted by the [[File:Dionysus Idol.png|16px]] [[Archaeology#Dionysus|Dionysus Idol]] for a max level of 15.
+{| class="wikitable sticky-header" style="font-size:0.9em;text-align:center"
+|-
+|+ Drone Suit Abilties and Leveling
+! Suit !! Ability & Level Up Bonus !! Unlock Req !! Level Upgrade Costs 
+|-
+! [[File:Basic Drone Animated.png|x50px]]<br/>{{IOMText|Basic Suit}} 
+| No Bonus  || {{NA}} || {{NA}}
+|- id="Bear_Drone"
+![[File:Bomb Bear Drone Animated.png|x50px]]<br/>{{IOMText|Bomb Bear Suit}}
+| Automatically fires a basic bomb if at max capacity<br/>[[File:Bomb Damage.png|16px]] [[Stats#Bomb_Damage|Bomb Damage]] When Equipped +15% → <span style="color:green">+{{#expr:15 * 15}}%</span> || [[File:Drone Point.png|16px|text-middle]] 100<br/>[[File:Padlock.png|14px|text-middle]] {{IOMText|OB 2|Yellow}} || {{CostDetails|{{CostTable|Bomb Bear Upgrade|15|60|class{{=}}"wikitable lighttable multi-column-lighttable text-align-center sticky-header"|linear|60|Drone Point| Drone Points|overrideLevel=11=3300,12=5760,13=8580,14=11760,15=15300}}}}
+|- id="Chain_Drone"
+! [[File:Chain Drone Animated.png|x50px]]<br/>{{IOMText|Chain Bomber Suit}} 
+| Automatically fires a chain bomb if at max capacity<br/>[[File:Chain Bomb.png|16px]] Chance For 2x [[Bombs#Chain_Bomb|Chain]] Size +4% → <span style="color:green">+60%</span> || [[File:Drone Point.png|16px|text-middle]] 250<br/>[[File:Padlock.png|14px|text-middle]] {{IOMText|OB 4|Yellow}}  || {{CostDetails|{{CostTable|Chain Bomber Upgrade|15|150|class{{=}}"wikitable lighttable multi-column-lighttable text-align-center sticky-header"|linear|150|Drone Point| Drone Points|overrideLevel=11=8250,12=14400,13=21450,14=29400,15=38250}}}}
+|- id="Midas_Drone"
+! [[File:Midas Drone Animated.png|x50px]]<br/>{{IOMText|Midas Suit}} 
+| Gain 10% of an ores value in gold when destroyed<br/>[[File:Gold Coin.png|16px]] Ore Value Gained +1% → <span style="color:green">+60%</span> || [[File:Drone Point.png|16px|text-middle]] 500<br/>[[File:Padlock.png|14px|text-middle]] {{IOMText|OB 6|Yellow}} || {{CostDetails|{{CostTable|Midas Upgrade|15|300|class{{=}}"wikitable lighttable multi-column-lighttable text-align-center sticky-header"|linear|300|Drone Point| Drone Points|overrideLevel=11=16500,12=28800,13=42900,14=58800,15=76500}}}}
+|- id="Frogger_Drone"
+! [[File:frogger Drone Animated.png|x50px]]<br/>{{IOMText|Frogger Suit}} 
+| Fires a random<ref>Rolls a random bomb, even from unbought bombs. Rerolls if any locked bomb is rolled or it has 0 charges. If no valid bomb is rolled after 30 rolls, it fires no bombs.</ref> bomb every 30 seconds<br/>Time Between Autofires -1.5s → <span style="color:green">{{#expr:-1.5 * 15}}s</span> || [[File:Drone Point.png|16px|text-middle]] {{ShortNum|1|k}}<br/>[[File:Padlock.png|14px|text-middle]] {{IOMText|OB 8|Yellow}} || {{CostDetails|{{CostTable|Frogger Upgrade|15|480|class{{=}}"wikitable lighttable multi-column-lighttable text-align-center sticky-header"|linear|480|Drone Point| Drone Points|overrideLevel=11=26400,12=46080,13=68640,14=94080,15=122400}}}}
+|- id="Veinseeker_Drone"
+! [[File:Veinseeker Drone Animated.png|x50px]]<br/>{{IOMText|Veinseeker Suit}} 
+| Increases [[File:Vein Spawn Rate Multiplier.png|16px]] [[Stats#Vein_Spawn_Rate|Vein Spawn Rate]] by 10%<br/>Vein Spawn Rate +2% → <span style="color:green">+30%</span> || [[File:Drone Point.png|16px|text-middle]] {{ShortNum|1|m}}<br/>[[File:Padlock.png|14px|text-middle]] {{IOMText|OB 19|Yellow}} || {{CostDetails|{{CostTable|Veinseeker Upgrade|15|100k|class{{=}}"wikitable lighttable multi-column-lighttable text-align-center sticky-header"|linear|100k|Drone Point| Drone Points|overrideLevel=11=5.5m,12=9.6m,13=14.3m,14=19.6m,15=25.5m}}}}
+|- id="Starburst_Drone"
+! [[File:Starburst Drone Animated.png|x50px]]<br/>{{IOMText|Starburst Suit}} 
+| Increases [[File:Star Triple Spawn Chance.png|16px]] [[Stats#Triple_Star_Chance| Triple Star Chance]] by 6%<br/>Triple Star Chance +1% → <span style="color:green">+15%</span> || [[File:Drone Point.png|16px|text-middle]] {{ShortNum|2.5|m}}<br/>[[File:Padlock.png|14px|text-middle]] {{IOMText|OB 23|Yellow}} || {{CostDetails|{{CostTable|Starburst Upgrade|15|200k|class{{=}}"wikitable lighttable multi-column-lighttable text-align-center sticky-header"|linear|200k|Drone Point| Drone Points|overrideLevel=11=11m,12=19.2m,13=28.6m,14=39.2m,15=51m}}}}
+|- id="Elixir_Drone"
+! [[File:Elixir Drone Animated.png|x50px]]<br/>{{IOMText|Elixir Suit}} 
+| Activates a random [[Drones#Elixir_Drone_Buffs|buff]] every 360 seconds<br/>Time Between Buffs -15s → <span style="color:green">{{#expr:-15 * 15}}s</span> || [[File:Drone Point.png|16px|text-middle]] {{ShortNum|5|m}}<br/>[[File:Padlock.png|14px|text-middle]] {{IOMText|OB 23|Yellow}} || {{CostDetails|{{CostTable|Elixir Upgrade|15|500k|class{{=}}"wikitable lighttable multi-column-lighttable text-align-center sticky-header"|linear|500k|Drone Point| Drone Points|overrideLevel=11=27.5m,12=48m,13=71.5m,14=98m,15=127.5m}}}}
+|- id="Void_Drone"
+! [[File:Void Drone Animated.png|x50px]]<br/>{{IOMText|Void Suit}} 
+| [[File: Void Portal Chance.png|16px]] [[Drones#Void_Drone_Mechanics|Ore Portal]] Chance 10%<ref>If the Void Suit is unequipped, Void Portal chance is 0%, no matter how many other sources of the stat are owned</ref><br/>Portal Ore Chance +2% → <span style="color:green">+30%</span> || [[File:Drone Point.png|16px|text-middle]] {{ShortNum|10|m}}<br/>[[File:Padlock.png|14px|text-middle]] {{IOMText|OB 23|Yellow}} || {{CostDetails|{{CostTable|Void Upgrade|15|1m|class{{=}}"wikitable lighttable multi-column-lighttable text-align-center sticky-header"|linear|1m|Drone Point| Drone Points|overrideLevel=11=55m,12=96m,13=143m,14=196m,15=255m}}}}
+|- id="Angler_Drone"
+! [[File:Angler Drone Animated.png|x50px]]<br/>{{IOMText|Angler Suit}} 
+| Gives +2 [[File:Fishing Tick Reduction.png|16px]] [[Fishing]] Ticks every 1140 seconds<br/>Time Between Fishing Ticks -40s → <span style="color:green">{{#expr:-40 * 15}}s</span> || [[File:Drone Point.png|16px|text-middle]] {{ShortNum|5|b}}<br/>[[File:Padlock.png|14px|text-middle]] {{IOMText|OB 37|Yellow}} 
+| {{CostDetails|{{CostTable|Angler Upgrade|15|1b|class{{=}}"wikitable lighttable multi-column-lighttable text-align-center sticky-header"|linear|1b|Drone Point| Drone Points|overrideLevel=11=55b,12=96b,13=143b,14=196b,15=255b}}}}
+|- id="Prism_Drone"
+! [[File:Prism Drone Animated.png|x50px]]<br/>{{IOMText|Prism Suit}} 
+| [[File: Galactic Floor Chance.png|16px]] [[Stats#Galactic Floor Chance| Galactic Floor Chance]] +0.25%<br/>Galactic Floor Chance +0.25% → <span style="color:green">+{{#expr:0.25 * 15}}%</span> || [[File:Drone Point.png|16px|text-middle]] {{ShortNum|15|qi}}<br>[[File:Padlock.png|14px|text-middle]] {{IOMText|OB 64|Yellow}} || {{CostDetails|{{CostTable|Prism Upgrade|15|3qi|class{{=}}"wikitable lighttable multi-column-lighttable text-align-center sticky-header"|linear|3qi|Drone Point|Drone Points}}}}
+|- id="Minotaur_Drone"
+! [[File:Minotaur Drone Animated.png|x50px]]<br/>{{IOMText|Minotaur Suit}} 
+| [[File:Pickaxe and Bomb Damage.png|16px]] Pickaxe and Bomb Damage +30%<br/>Pickaxe and Bomb Damage +30% → <span style="color:green">+{{#expr:30 * 15}}%</span> || [[File:Drone Point.png|16px|text-middle]] {{ShortNum|5|sp}}<br/>[[File:Padlock.png|14px|text-middle]] {{IOMText|OB 70|Yellow}} || {{CostDetails|{{CostTable|Minotaur Upgrade|15|0.5sp|class{{=}}"wikitable lighttable multi-column-lighttable text-align-center sticky-header"|linear|0.5sp|Drone Point|Drone Points|overrideLevel=11=27.5sp,12=48sp,13=71.5sp,14=98sp,15=127sp|rounding=round}}}}
+|}
+<references/>
+
+==[[File:Fuel.png|32px]] Drone Fuel==
+<section id="Drone_Fuel"></section>
+{{MenuInfo
+| Menu Name = Fueled Drones
+| image = Fuel.png
+| image1 = Bear Drone Icon.png
+| image2 = Drone Upgrades Button Icon.png
+| image3 = Fuel.png
+| image4 = Coal.png
+| image5 = Fuel.png
+| image6 = Coal Production.png
+| header1 = Fuel your Drones for bonuses
+| header2 = Fueled Drones grow stronger
+| header3 = Only equipped Drones burn Fuel
+| header4 = Your Generator
+| header5 = Make Fuel from Coal
+| header6 = Coal Upgrades
+| description1 = Drones can be fueled for additional bonuses! Each Drone has different bonuses, shown in the Drone list.
+| description2 = While burning Fuel, a Drone earns XP towards its next Grade. High Grade Drones become very powerful - don't slack on them!
+| description3 = Each Fuel adds burn time to a Drone. Unequipped Drones keep their Fuel for later.
+| description4 = Upgrade your Generator with Fuel to make more Coal, raise the cap and unlock Coal Upgrades. Makes +[[File:My Car.png|12px]] Coal every [[File:My Car.png|12px]]s, up to a cap of [[File:My Car.png|12px]]
+| description5 = Each Fuel costs 50<ref>Reduced to 40 by the [[File:Hephaestus Idol.png|16px]] Hephaestus Idol</ref> Coal + 5 Gems. Use 1x / 10x / 100x / Max to make more at once.
+| description6 = Spend Coal on permanent bonuses. More of them unlock as your Generator levels up
+}}
+<references/>
+
+Drone Fuel is unlocked at Obelisk Level 18. Drone Fuel can be used to upgrade the generator level, or to fuel a specific drone suit for a set duration. While fueled, a drone suit receives an additional buff.
+
+Drone Fuel can be obtained by directly purchasing it in from the Generator or via the following methods:
+# Opening {{Sprite|Gift|Store#Gifts|20|Gifts}}
+# Opening {{Sprite|Supply Drop|Founder#Founder_Supply_Drop|20|Founder Supply Drops}}
+# Later in the game, by claiming [[File:Lootfrog 32.png|20px]] [[Lootfrogs]]
+
+===Fuel Grades===
+Every second a drone suit is equipped and fueled, EXP is added to the suits Grade level (if it has not been maxed yet). Drone EXP can be increased by having more [[Stats#tabber-Drone_Exp_Gain_Multiplier|Drone EXP Gain Multipliers]], or by increasing drone fuel consumption. Drone fuel consumption is affected by two sources: 
+#[[Stats#tabber-Game_Speed_Multiplier|Game speed Multipliers]] (higher multiplier means more fuel used per second)
+#After unlocking world 4 and being on one of the few floors that double fuel consumption, a "debuff" granted by [[File:Djinnium Ore Triple.png|20px]] Djinnium Ore on its natural floors, (see the Misc source under the [[Stats#tabber-Drone_Fuel_Duration_Multiplier|Drone Fuel Duration Multiplier]] stat). This is generally considered to be a buff at that point of game progression.
+
+{{#vardefine:bombBearCap|40}}{{#vardefine:chainBomberCap|257}}{{#vardefine:midasCap|150}}{{#vardefine:froggerCap|54}}{{#vardefine:veinseekerCap|166}}{{#vardefine:starburstCap|60}}{{#vardefine:elixirCap|45}}{{#vardefine:voidCap|157}}{{#vardefine:anglerCap|42}}{{#vardefine:prismCap|50}}{{#vardefine:minotaurCap|45}}
+
+{| class="wikitable" style="text-align: center;"
+! Drone & Max Grade !! Stats Gained
+|-
+! {{IOMText|Bomb Bear}}<br>{{Fuel Grade|Bomb Bear Drone Icon.png|{{#var:bombBearCap}}}}
+| style="text-align: left;" | [[File:Lootbug Spawn Rate Multiplier.png|20px]] Lootbug Spawn Rate: +30% +3% → <span style="color:green">+{{#expr: 30 + (3 * {{#var:bombBearCap}})}}%</span><br>[[File:Fuel.png|20px]] Fuel Duration: 4:00 +0:12 → <span style="color:green">{{#expr: floor(((4 * 60) + (12 * {{#var:bombBearCap}})) / 60)}}:{{padleft:{{#expr: ((4 * 60) + (12 * {{#var:bombBearCap}})) mod 60}}|2|0}}</span>
+|-
+! {{IOMText|Chain Bomber}}<br>{{Fuel Grade|Chain Drone Icon.png|{{#var:chainBomberCap}}}}
+| style="text-align: left;" | [[File:Golden Floor Multiplier.png|20x20px]] Golden Floor Multi: +50% +10% → <span style="color:green">+{{#expr: 50 + (10 * {{#var:chainBomberCap}})}}%</span><br>[[File:Fuel.png|20px]] Fuel Duration: 3:40 +0:11 → <span style="color:green">{{#expr: floor(((3 * 60 + 40) + (11 * {{#var:chainBomberCap}})) / 60)}}:{{padleft:{{#expr: ((3 * 60 + 40) + (11 * {{#var:chainBomberCap}})) mod 60}}|2|0}}</span>
+|-
+! {{IOMText|Midas}}<br>{{Fuel Grade|Midas Drone Icon.png|{{#var:midasCap}}}}
+| style="text-align: left;" | [[File:Gold Coin.png|20x20px]] Gold value when ore destroyed: +120% +18% → <span style="color:green">+{{#expr: 120 + (18 * {{#var:midasCap}})}}%</span><br>Enhancement: [[File:All Star Multiplier.png|20x20px]] All Star Multi: +0.5% +0.5% → <span style="color:green">+{{#expr: 0.5 + (0.5 * {{#var:midasCap}})}}%</span><ref>Midas Enhancement unlocked via [[Fishing#Upgrades_T2_MidasDroneEnhancement|Tier 2 Notice Upgrade]]</ref><br>[[File:Fuel.png|20px]] Fuel Duration: 3:20 +0:10 → <span style="color:green">{{#expr: floor(((3 * 60 + 20) + (10 * {{#var:midasCap}})) / 60)}}:{{padleft:{{#expr: ((3 * 60 + 20) + (10 * {{#var:midasCap}})) mod 60}}|2|0}}</span>
+|-
+! {{IOMText|Frogger}}<br>{{Fuel Grade|Frogger Drone Icon.png|{{#var:froggerCap}}}}
+| style="text-align: left;" | [[File:Basic Bomb.png|20x20px]] Bombs fired without consuming charges: 5 +1 → <span style="color:green">10-{{#expr: 5 + {{#var:froggerCap}}}} Bombs</span><br>Enhancement: [[File:Lootfrog.png|20x20px]] Chance To Spawn A Frog: 0% +0.003% → <span style="color:green">{{#expr: 0.003 * {{#var:froggerCap}}}}%</span><ref name="FroggerUpgrade">Frogger Enhancement unlocked via [[Stargazing#BH1|Black hole]]</ref><br>[[File:Fuel.png|20px]] Fuel Duration: 3:00 +0:09 → <span style="color:green">{{#expr: floor(((3 * 60) + (9 * {{#var:froggerCap}})) / 60)}}:{{padleft:{{#expr: ((3 * 60) + (9 * {{#var:froggerCap}})) mod 60}}|2|0}}</span>
+|-
+! {{IOMText|Veinseeker}}<br>{{Fuel Grade|Veinseeker Drone Icon.png|{{#var:veinseekerCap}}}}
+| style="text-align: left;" | [[File:Golden Vein Multiplier.png|20x20px]] Golden Vein Multi: +50% +10% → <span style="color:green">+{{#expr: 50 + (10 * {{#var:veinseekerCap}})}}%</span><br>[[File:Fuel.png|20px]] Fuel Duration: 2:40 +0:08 → <span style="color:green">{{#expr: floor(((2 * 60 + 40) + (8 * {{#var:veinseekerCap}})) / 60)}}:{{padleft:{{#expr: ((2 * 60 + 40) + (8 * {{#var:veinseekerCap}})) mod 60}}|2|0}}</span>
+|-
+! {{IOMText|Starburst}}<br>{{Fuel Grade|Starburst Drone Icon.png|{{#var:starburstCap}}}}
+| style="text-align: left;" | [[File:Auto-Catch Chance.png|20x20px]] Auto-catch: +100%<br>[[File:Star Spawn Rate Multiplier.png|20x20px]] Star Spawn Rate: +15% +3% → <span style="color:green">+{{#expr: 15 + (3 * {{#var:starburstCap}})}}%</span><br>[[File:Fuel.png|20px]] Fuel Duration: 2:20 +0:07 → <span style="color:green">{{#expr: floor(((2 * 60 + 20) + (7 * {{#var:starburstCap}})) / 60)}}:{{padleft:{{#expr: ((2 * 60 + 20) + (7 * {{#var:starburstCap}})) mod 60}}|2|0}}</span>
+|-
+! {{IOMText|Elixir}}<br>{{Fuel Grade|Elixir Drone Icon.png|{{#var:elixirCap}}}}
+| style="text-align: left;" | [[File:Time-Turner.png|20x20px]] Buff Duration: +60% +6% → <span style="color:green">+{{#expr: 60 + (6 * {{#var:elixirCap}})}}%</span><br>[[File:Fuel.png|20px]] Fuel Duration: 3:30 +0:10.5 → <span style="color:green">{{#expr: floor(((3 * 60 + 30) + (10.5 * {{#var:elixirCap}})) / 60)}}:{{padleft:{{#expr: ((3 * 60 + 30) + (10.5 * {{#var:elixirCap}})) mod 60}}|2|0}}</span>
+|-
+! {{IOMText|Void}}<br>{{Fuel Grade|Void Drone Icon.png|{{#var:voidCap}}}}
+| style="text-align: left;" | [[File:Void Portal Base Multiplier.png|20x20px]] Portal Resource Multi: +3x +1x → <span style="color:green">+{{#expr: 3 + (1 * {{#var:voidCap}})}}x</span><br>[[File:Fuel.png|20px]] Fuel Duration: 3:00 +0:09 → <span style="color:green">{{#expr: floor(((3 * 60) + (9 * {{#var:voidCap}})) / 60)}}:{{padleft:{{#expr: ((3 * 60) + (9 * {{#var:voidCap}})) mod 60}}|2|0}}</span>
+|-
+! {{IOMText|Angler}}<br>{{Fuel Grade|Angler Drone Icon.png|{{#var:anglerCap}}}}
+| style="text-align: left;" | [[File:Fishing Tick Reduction.png|20x20px]] Fishing Ticks (1% Chance): +6 +6 → <span style="color:green">+{{#expr: 6 + (6 * {{#var:anglerCap}})}} ticks</span><br>[[File:Lake Legendary Fish.png|20x20px]] Legendary Fish Chance: +2% +2% → <span style="color:green">+{{#expr: 2 + (2 * {{#var:anglerCap}})}}%</span><br>[[File:Fuel.png|20px]] Fuel Duration: 2:00 +0:06 → <span style="color:green">{{#expr: floor(((2 * 60) + (6 * {{#var:anglerCap}})) / 60)}}:{{padleft:{{#expr: ((2 * 60) + (6 * {{#var:anglerCap}})) mod 60}}|2|0}}</span>
+|-
+! {{IOMText|Prism}}<br>{{Fuel Grade|Prism Drone Icon.png|{{#var:prismCap}}}}
+| style="text-align: left;" | [[File:Prismatic Floor Chance.png|20x20px]] Prismatic Floor Chance: +0.35% +0.35% → <span style="color:green">+{{#expr: 0.35 + (0.35 * {{#var:prismCap}})}}%</span><br>[[File:Prismatic Floor Multi.png|20x20px]] Prismatic Floor Multi: +5% +5% → <span style="color:green">+{{#expr: 5 + (5 * {{#var:prismCap}})}}%</span><br>[[File:Fuel.png|20px]] Fuel Duration: 1:10 +0:03.5 → <span style="color:green">{{#expr: floor(((1 * 60 + 10) + (3.5 * {{#var:prismCap}})) / 60)}}:{{padleft:{{#expr: ((1 * 60 + 10) + (3.5 * {{#var:prismCap}})) mod 60}}|2|0}}</span>
+|-
+! {{IOMText|Minotaur}}<br>{{Fuel Grade|Minotaur Drone Icon.png|{{#var:minotaurCap}}}}
+| style="text-align: left;" | [[File:All_Void_Portal_Multis.png|20x20px]] All Portal Multi: +0.25% +0.25% → <span style="color:green">+{{#expr: 0.25 + (0.25 * {{#var:minotaurCap}})}}%</span><br>[[File:Bomb_Recharge_Speed.png|20x20px]] Bomb Recharge Rate: +0.25% +0.25% → <span style="color:green">+{{#expr: 0.25 + (0.25 * {{#var:minotaurCap}})}}%</span><br>[[File:Fuel.png|20px]] Fuel Duration: 1:05 +0:03.25 → <span style="color:green">{{#expr: floor(((1 * 60 + 5) + (3.25 * {{#var:minotaurCap}})) / 60)}}:{{padleft:{{#expr: ((1 * 60 + 5) + (3.25 * {{#var:minotaurCap}})) mod 60}}|2|0}}</span>
+|}
+<references/>
+
+===Drone Suit Grade Caps===
+<tabber>
+Bomb Bear=
+{{Stat|Bomb Bear|{{#var:bombBearCap}}
+|'''Base'''|10
+|'''Archaeology'''| [[Archaeology#Dionysus|Dionysus]]: 5
+|'''Cards'''|[[Cards#CardEffects_Drones_BearDrone|Card]]: 10
+|'''Fishing'''|[[Fishing#BlackenedBaskerTribute|Blackened Basker Tier 1 Tribute]]: 5
+|'''Stargazing'''|[[Stargazing#BH9|Black Hole Level 9]]: 10
+|imageSize=50x50px|spriteOverride=Drone Bear|descriptionName=Maximum Grade}}
+|-|
+Chain Bomber=
+{{Stat|Chain Bomber|{{#var:chainBomberCap}}
+|'''Base'''|10
+|'''Archaeology'''| [[Archaeology#Dionysus|Dionysus]]: 5
+|'''Cards'''|[[Cards#CardEffects_Drones_ChainDrone|Card]]: 10
+|'''Construct'''|[[Construct#Kromak|Statue of Rodentia]]: 108
+|'''Fishing'''|[[Fishing#BlackenedBaskerTribute|Blackened Basker Tier 1 Tribute]]: 5
+|'''Pets'''|
+[[Pets#tabber-Totem_2|Totem Pet Quest Skin]]: 24
+<br>[[Pets#tabber-Rhino_2|Rhino Pet]]: 60
+|'''Skill-Tree'''|[[Skill-Tree#IBuriedItHere|I Buried It Here Skill]]: 15
+|'''Stargazing'''|[[Stargazing#Phoenix|Phoenix]]: 20
+|imageSize=50x50px|spriteOverride=Drone Chain|descriptionName=Maximum Grade}}
+|-|
+Midas=
+{{Stat|Midas|{{#var:midasCap}}
+|'''Base'''|10
+|'''Archaeology'''| [[Archaeology#Dionysus|Dionysus]]: 5
+|'''Cards'''|[[Cards#CardEffects_Drones_MidasDrone|Card]]: 10
+|'''Construct'''|[[Construct#SatioPlatinized|Platinized Statue of Warmth]]: 25
+|'''Fishing'''|[[Fishing#Upgrades_T2_MidasDroneEnhancement|Tier 2 Notice Upgrade]]: 25<br>[[Fishing#BlackenedBaskerTribute|Blackened Basker Tier 1 Tribute]]: 5
+|'''Stargazing'''|[[Stargazing#Phoenix|Phoenix]]: 20
+|'''Arcanist'''|[[Arcanist#ExchangeUpgrade_MidasDroneGradeCap|Midas Drone Grade Cap  +2]]: 50
+|imageSize=50x50px|spriteOverride=Drone Midas|descriptionName=Maximum Grade}}
+|-|
+Frogger=
+{{Stat|Frogger|{{#var:froggerCap}}
+|'''Base'''|10
+|'''Archaeology'''| [[Archaeology#Dionysus|Dionysus]]: 5
+|'''Cards'''|[[Cards#CardEffects_Drones_FroggerDrone|Card]]: 10
+|'''Construct'''|[[Construct#Loop|Statue of Antagonism]]: 18
+|'''Fishing'''|[[Fishing#BlackenedBaskerTribute|Blackened Basker Tier 1 Tribute]]: 5
+|'''Skill-Tree'''|[[Skill-Tree#FrogFrenzy|Frog Frenzy Skill]]: 6
+|imageSize=50x50px|spriteOverride=Drone Frogger|descriptionName=Maximum Grade}}
+|-|
+Veinseeker=
+{{Stat|Veinseeker|{{#var:veinseekerCap}}
+|'''Base'''|10
+|'''Archaeology'''| [[Archaeology#Dionysus|Dionysus]]: 5
+|'''Cards'''|[[Cards#CardEffects_Drones_VeinseekerDrone|Card]]: 10
+|'''Construct'''|[[Construct#Berty|Statue of Fallacy]]: 54
+|'''Fishing'''|[[Fishing#Upgrades_T2_VeinseekerGradeCap|Tier 2 Notice Upgrade]]: 30<br>[[Fishing#BlackenedBaskerTribute|Blackened Basker Tier 1 Tribute]]: 5
+|'''Stargazing'''|[[Stargazing#Phoenix|Phoenix]]: 20
+|'''Workshop'''|[[Workshop#Upgrades_W4_VeinseekerDroneGradeCap|World 4 Workshop Upgrade]]: 32
+|imageSize=50x50px|spriteOverride=Drone Veinseeker|descriptionName=Maximum Grade}}
+|-|
+Starburst=
+{{Stat|Starburst|{{#var:starburstCap}}
+|'''Base'''|10
+|'''Archaeology'''| [[Archaeology#Dionysus|Dionysus]]: 5
+|'''Cards'''|[[Cards#CardEffects_Drones_StarburstDrone|Card]]: 10
+|'''Drones'''|[[Drones#CoalUpgrades_StarburstDroneGradeCap|Starburst Drone Grade Cap +1]]: 10
+|'''Fishing'''|[[Fishing#BlackenedBaskerTribute|Blackened Basker Tier 1 Tribute]]: 5
+|'''Stargazing'''|[[Stargazing#Phoenix|Phoenix]]: 20
+|imageSize=50x50px|spriteOverride=Drone Starburst|descriptionName=Maximum Grade}}
+|-|
+Elixir=
+{{Stat|Elixir|{{#var:elixirCap}}
+|'''Base'''|10
+|'''Archaeology'''| [[Archaeology#Dionysus|Dionysus]]: 5
+|'''Cards'''|[[Cards#CardEffects_Drones_ElixirDrone|Card]]: 10
+|'''Fishing'''|[[Fishing#BlackenedBaskerTribute|Blackened Basker Tier 1 Tribute]]: 5
+|'''Floors'''|[[Floors#WQ9|World Quest 9]]: 5
+|'''Stargazing'''|[[Stargazing#ElixirAndVoidGradeCap_SSUpgrade|Super Star Upgrade]]: 10
+|imageSize=50x50px|spriteOverride=Drone Elixir|descriptionName=Maximum Grade}}
+|-|
+Void=
+{{Stat|Void|{{#var:voidCap}}
+|'''Base'''|10
+|'''Archaeology'''| [[Archaeology#Dionysus|Dionysus]]: 5
+<br>[[Archaeology#Nyx|Nyx]]: 20
+|'''Cards'''|[[Cards#CardEffects_Drones_VoidDrone|Card]]: 10
+|'''Construct'''|[[Construct#Vak|Statue of Semblance]]: 30
+|'''Drones'''|[[Drones#CoalUpgrades_VoidDroneGradeCap|Void Drone Grade Cap +1]]: 20
+|'''Fishing'''|[[Fishing#GlacialShellstealerTribute|Glacial Shellstealer Tier 2 Tribute]]: 15<br>[[Fishing#BlackenedBaskerTribute|Blackened Basker Tier 1 Tribute]]: 5
+|'''Skill-Tree'''|[[Skill-Tree#CallOfTheVoid|Call Of The Void Skill]]: 12
+<br>[[Skill-Tree#PortalSchmortal|Portal Schmortal Skill]]: 20
+|'''Stargazing'''|[[Stargazing#ElixirAndVoidGradeCap_SSUpgrade|Super Star Upgrade]]: 10
+|imageSize=50x50px|spriteOverride=Drone Void|descriptionName=Maximum Grade}}
+|-|
+Angler=
+{{Stat|Angler|{{#var:anglerCap}}
+|'''Base'''|10
+|'''Archaeology'''| [[Archaeology#Dionysus|Dionysus]]: 5
+|'''Cards'''|[[Cards#CardEffects_Drones_AnglerDrone|Card]]: 10
+|'''Fishing'''|[[Fishing#BlackenedBaskerTribute|Blackened Basker Tier 1 Tribute]]: 5
+| '''Pets'''|[[Pets#tabber-Mr_Nibbles_2|Mr Nibbles Pet Quest Skin]]: 12
+|imageSize=50x50px|spriteOverride=Drone Angler|descriptionName=Maximum Grade}}
+|-|
+Prism=
+{{Stat|Prism|{{#var:prismCap}}
+|'''Base'''|10
+|'''Archaeology'''|[[Archaeology#Dionysus|Dionysus]]: 5
+<br>[[Archaeology#Mnemosyne|Mnemosyne]]: 5
+|'''Cards'''|[[Cards#CardEffects_Drones_PrismDrone|Card]]: 10
+|'''Challenges'''|[[Challenges#DivineReward_DwarfAndPrismDroneGradeCap|Divine Challenge Reward]]: 5
+|'''Construct'''|[[Construct#Vak|Statue of Semblance]]: 10
+|'''Fishing'''|[[Fishing#BlackenedBaskerTribute|Blackened Basker Tier 1 Tribute]]: 5
+|imageSize=50x50px|spriteOverride=Drone Prism|descriptionName=Maximum Grade}}
+|-|
+Minotaur=
+{{Stat|Minotaur|{{#var:minotaurCap}}
+|'''Base'''|10
+|'''Archaeology'''| [[Archaeology#Dionysus|Dionysus]]: 5
+|'''Cards'''|[[Cards#CardEffects_Drones_MinotaurDrone|Card]]: 10
+|'''Challenges'''|[[Challenges#DivineReward_MinotaurDroneGradeCap|Divine Challenge Reward]]: 3
+|'''Construct'''|[[Construct#VakGilded|Gilded Statue of Semblance]]: 9
+|'''Fishing'''|[[Fishing#BlackenedBaskerTribute|Blackened Basker Tier 1 Tribute]]: 5
+|'''Skill-Tree'''|[[Skill-Tree#MessWithTheBull|Mess With The Bull Skill]]: 3
+|imageSize=50x50px|spriteOverride=Drone Minotaur|descriptionName=Maximum Grade}}
+</tabber>
+
+===Drone Suit Grade Calculator===
+{{:Calculator:DroneGrade}}
+
+== Generator==
+{{Template:Coal Full}} The Generator produces Coal over time. Coal can be used directly for [[Drones#Coal Upgrades|coal upgrades]] or to purchase drone fuel. At generator level 16, along with the {{Sprite|Gasoline Guzzler|Skill-Tree#GasolineGuzzler|16|Gasoline Guzzler}} skill from the {{Sprite|Skill Point|Skills|16|Skill Tree}}, the maximum coal capacity is high enough to purchase all early game [[Drones#Coal Upgrades|coal upgrades]]. The generator initially produces coal at a rate of 1 coal per 90 seconds. The amount of coal produced is equal to the level of the generator. The  production time can be decreased from 90 seconds to 55 seconds per production cycle through coal upgrades and the Gasoline Guzzler skill. Production time is further affected by game speed and by a [[Drones#Elixir Drone Buffs|buff granted by the Elixir drone]]. 
+
+Coal Capacity for the Generator is calculated as <math>\text{Generator Level}\times 1000 \times \text{Coal Capacity Multiplier} + \text{Talos Idols} \times 50 </math> .
+
+There is technically no max generator level, but the cost quickly scales to unreasonable amounts. The highest amount required for an upgrade is level 34. 
+
+The generator's level is the unlock condition of several things in the game, including the {{Sprite|Nyx Idol|Archaeology#Nyx|16|Nyx}} Archaeology idol, which requires level 20, and the {{Sprite|Hephaestus Idol|Archaeology#Hephaestus|16|Hephaestus Idol}}, which requires level 31.
+
+{{See also|Drones/Costs#Generator_Level_Costs}}
+The cost of each generator level can be found using 
+
+<math>\lfloor{\text{currentLevel} - 1} + 1.5 ^ \text{currentLevel - 1}\rfloor{}</math>
+
+<code>math.floor((currentLevel - 1) + 1.5 ^ (currentLevel - 1))</code>
+
+<span class="calculatorgadget-enabled" style="display:none">{{Calculator|id=generator_level|default=1|min=1|size=4}} → {{Calculator|type=plain|formula=floor((generator_level - 1) + pow(1.5, generator_level - 1))|default=1}}</span>
+
+=== Coal Upgrades === 
+{{See also|Drones/Costs#Coal_Upgrade_Costs}}
+{| class="wikitable text-align-center align-left-2"
+! colspan=2 | Buff !! Max level !! Generator level
+|-
+|<div id="CoalUpgrades_CoalProduction"></div>[[File:Coal Production.png|link=Drones/Costs#Coal_Production]] || [[Drones/Costs#Coal_Production|Coal Production -1s / per lvl]] || 25 || {{NA}}
+|-
+|<div id="CoalUpgrades_FuelDuration"></div>[[File:Drone Fuel Duration Multiplier.png|link=Drones/Costs#Fuel_Duration]] || [[Drones/Costs#Fuel_Duration|Fuel Duration +1% / per lvl]] || 25 || 3
+|-
+|<div id="CoalUpgrades_CoalCapacity"></div>[[File:Coal Capacity Multiplier.png|link=Drones/Costs#Coal_Capacity]] || [[Drones/Costs#Coal_Capacity|Coal Capacity +10% / per lvl]] || 25 || 5
+|-
+|<div id="CoalUpgrades_FuelSaveChance"></div>[[File:Fuel Save Chance.png|link=Drones/Costs#Fuel_Save_Chance]] || [[Drones/Costs#Fuel_Save_Chance|Fuel Save Chance +1% / per lvl]] || 25 || 8
+|-
+|<div id="CoalUpgrades_DroneExpGain"></div>[[File:Drone Exp Gain Multiplier.png|link=Drones/Costs#Drone_Experience_Gain]] || [[Drones/Costs#Drone_Experience_Gain|Drone Exp Gain +5% / per lvl]] || 25 || 12
+|-
+|<div id="CoalUpgrades_DroneSuitUpgradeCap"></div>[[File:Drone Suit Upgrade Cap.png|link=Drones/Costs#Drone_Suit_Upgrade_Cap]] || [[Drones/Costs#Drone_Suit_Upgrade_Cap|Drone Suit Upgrade Cap +1 / per lvl]] || 7 || 15
+|-
+|<div id="CoalUpgrades_StarburstDroneGradeCap"></div>[[File:Starburst Drone Grade Cap.png|link=Drones/Costs#Starburst_Drone_Grade_Cap]] || [[Drones/Costs#Starburst_Drone_Grade_Cap|Starburst Drone Grade Cap +1]] || 10 || 22
+|-
+|<div id="CoalUpgrades_VoidPortalBaseMulti"></div>[[File:Void Portal Base Multiplier.png|link=Drones/Costs#Void_Portal_Base_Multi]] || [[Drones/Costs#Void_Portal_Base_Multi|Void Portal Base Multi +1%]] || 20 || 24
+|-
+|<div id="CoalUpgrades_GleamingVeinMultiplier"></div>[[File:Gleaming Vein Multiplier.png|link=Drones/Costs#Gleaming_Veins_Multiplier]] || [[Drones/Costs#Gleaming_Veins_Multiplier|Gleaming Veins Multiplier +6%]] || 20 || 28
+|-
+|<div id="CoalUpgrades_Lootfrog10xSpawnChance"></div>[[File:Lootfrog 10x Spawn Chance.png|link=Drones/Costs#Lootfrog_10x_Spawn_Chance]] || [[Drones/Costs#Lootfrog_10x_Spawn_Chance|Lootfrog 10x Spawn Chance +0.05%]] || 20 || 29
+|-
+|<div id="CoalUpgrades_UnlockDroneInfernalCards"></div>[[File:Unlock Drone Infernal Cards.png|link=Drones/Costs#Unlock_Drone_Infernal_Cards]] || [[Drones/Costs#Unlock_Drone_Infernal_Cards|Unlock Drone Infernal Cards]] || 1 || 30
+|-
+|<div id="CoalUpgrades_VoidDroneGradeCap"></div>[[File:Drone Grade Cap.png]] || [[Drones/Costs#Void Drone Grade Cap|Void Drone Grade Cap +1]] || 20 || 32
+|-
+|<div id="CoalUpgrades_AllVoidPortalMultiplier"></div>[[File:All Void Portal Multis.png]] || [[Drones/Costs#All Void Portal Multis|All Void Portal Multis +0.50%]] || 20 || 33
+|-
+|<div id="CoalUpgrades_GemsFromLootfrogs"></div>[[File:Gems from Lootfrogs.png]] || [[Drones/Costs#Gems from Lootfrogs|Gems from Lootfrogs +10%]] || 20 || 33
+|-
+|<div id="CoalUpgrades_LootbugLootMultiplier"></div>[[File:Lootbug Loot Multi.png]] || [[Drones/Costs#Lootbug Loot Multi|Lootbug Loot Multi +0.75%]] || 20 || 34
+|-
+|<div id="CoalUpgrades_UnlockSpellBugMagnet"></div>[[File:Bug Magnet.png]] || [[Drones/Costs#Unlock Spell Bug Magnet|Unlock Spell: Bug Magnet]] || 1 || 34
+|}
+
+== Elixir Drone Buffs==
+When using the {{Sprite|Drone Elixir|Drones#Drone_Suits|16|Elixir drone suit}}, Elixir Drone buffs are activated every 360 seconds (reduced by the suit's [[Drones#Drone Suit Upgrades|Upgrade Level]]). Elixir Drone buffs can have a critical multiplier applied to their duration upon completing the {{Sprite|Desert Legendary Fish|Fishing#DunesEelwormTribute|16|Dune's Eelworm legendary fish}} {{Sprite|Tribute Rank 1|Fishing#DunesEelwormTribute|16|1st Tribute}}. The base critical multiplier gives 3x duration, but can be further improved with the [[Cards#CardEffects_Drones_ElixirDrone|Infernal Elixir Drone Card]]
+
+A random buff will be selected from the list below with all possibilities having an equal outcome if the requirements are met.
+{| class="wikitable sortable align-center-1"
+! colspan=2 |  Buff
+!  Duration 
+|-
+|<div id="ElixirDroneBuffs_2xGameSpeed"></div>[[File:Game Speed Multiplier.png]] ||  2x Game Speed || <code>2 minutes</code><ref> Duration decreases by half the current game speed. 2x Game Speed buff doesn't affect its own duration.</ref>
+|-
+|<div id="ElixirDroneBuffs_10xBombRecharge"></div>[[File:Bomb Recharge Speed 10x Buff.png]] || 10x Bomb Recharge || <code>1 minute</code>
+|-
+|<div id="ElixirDroneBuffs_3xCoalProductionSpeed"></div>[[File:3x Coal Production Speed Buff.png]] ||  3x Coal Production Speed ||  <code>4 minutes</code>
+|-
+|<div id="ElixirDroneBuffs_2xOre"></div>[[File:2x Ore Income Buff.png]] ||  2x Ore ||  <code>3 minutes</code>
+|-
+|<div id="ElixirDroneBuffs_3xVeinSpawnRate"></div>[[File:3x Vein Spawn Rate Buff.png]] ||  3x Vein Spawn Rate ||  <code>3 minutes</code>
+|-
+|<div id="ElixirDroneBuffs_100PercentStarAutocatch"></div>[[File:Auto-Catch Chance.png]] ||  100% Star Auto-Catch<ref> Replaced with another chance to get 3x Experience when 75% Auto-Catch is reached without buffs.</ref> ||  <code>5 minutes</code>
+|-
+|<div id="ElixirDroneBuffs_2xStarSpawnRate"></div>[[File:2x Spawn Rate Buff.png]] || 2x Star Spawn Rate ||  <code>3 minutes</code>
+|-
+|<div id="ElixirDroneBuffs_3xExperience"></div>[[File:3x Experience Buff.png]] ||  3x Experience || <code>4 minutes</code>
+|-
+|<div id="ElixirDroneBuffs_3xSuperStarSpawnRate"></div>[[File:Triple Super Star Chance Buff.png]] || 3x Super Star Spawn Rate || <code>3 minutes</code>
+|-
+|<div id="ElixirDroneBuffs_3xFishingTickSpeed"></div>[[File:Triple_Fish_Tick_Chance.png]] || 3x Fishing Tick Speed<ref>Unlocked at Obelisk 37</ref> || <code>2 Real-World Minutes</code><ref> Duration decreases according to real time only, it is not affected by Game Speed.</ref>
+|}
+<references/>
+== Void Drone Mechanics==
+Void Drone is essential when you want to gather multiple ores or veins at the same time, or farm a single ore more quickly. This is useful for completing [[contracts]] or the [[Obelisk:FAQ#Q:_What_is_the_"Plat_Strat"?|Plat Strat]].  When fueled, the resource multiplier applies to both ores and veins.
+
+# Ores spawn according to the floor's normal ore ratio.
+# Each ore has a chance of becoming a portal, based on Void Drone's suit level.
+# If an ore becomes a portal, the portal then brings a random ore, anything from Tin to the ore it started as (e.g. a Mithril ore becoming a portal can bring either Tin, Copper, or the initial Mithril ore).
+# Ore (and bar, and vein) income for that ore is multiplied by the [[Stats#tabber-Void_Portal_Base_Multiplier|VP Base Multi]], mostly based on Void Drone's grade.
+
+===Single-Ore Farming===
+While the "obvious" use of Void Drone is to conveniently farm many ores/veins at once (rather than manually moving between floors), as Void Portal Chance and Multi go up, Void Drone actually becomes better at farming ''individual'' ores than going without (the additional ores/veins from previous floors are just a bonus!).
+
+For example, if looking to farm Mithril, the third ore, the player would normally sit on floor 5 where it has an 80% chance of spawning mithril and a 20% chance of Adamant, the fourth ore. Using Void Drone, a portaled Mithril has a 1/3 chance of remaining Mithril, but with its ore multiplied by the VP Multi, while a portaled Adamant has a 1/4 chance of becoming a Mithril, again with its ore multiplied by the VP Multi. As long as VP Multi is at least 4x (which is possible with Grade 1, before other multipliers), running Void Drone will actually increase Mithril gain (and also give Tin and Copper, without hurting Adamant gain either). Meanwhile, if farming Radion-73, the 25th ore, it requires a VP multi of at least 25x for it to be strictly positive on floor 41 compared to without Void Drone. 
+
+Note: Once Golden Portals are unlocked, the combined effective multiplier is virtually always enough to make Void Drone useful, so no needs to calculate further gains/loses.
+
+Single-ore Farming is ''almost always'' requires to farm on the floor where the targeted ore shows up 80% of the time, and the 20% ore is the next ore (which can still portal into the targeted ore). The only exception is if that floor has bad modifiers, in which case farming at a later floor with better mods is globally better.
+
+If farming the ''last'' ore in a zone, though, that 80% ore floor doesn't exist. Instead, whether its better to farm on that ore's 50% floor (where half the ores are a ''previous'' ore, which can't portal into the targeted ore) or the first floor of the ''next'' zone (where you ''only'' get your target ore from portals, but all of the ores ''can'' portal into your target) depends on the ore and your portal stats. There are calculators in [[External_Resources#Decision-Making_Calculators|External Resources]], but you can also simply test both of them for a few minutes offline and see which gives you more ores per hour.
+
+===Veins===
+A portaled ore has a chance to become a vein, as normal for that ore type (not the floor you're actually on). That is, a Cranium ore on floor 42 that is portaled into a Tin ore can become a Stone Vein, using the Stone Vein rarity (rather than the Atomic Vein rarity). Vein income is multiplied by the portal in the same way ores are.
+
+Note: Runite is the only ore that exists in two different zones, both Stone and Magma. While a ''natural'' Runite ore will become a Stone or Magma vein depending on which zone you're actually in, a ''portaled in'' Runite ore will always become a Stone vein. (Even if it ''started'' as a natural Runite on floor 9 in the Magma Zone!)
+
+Because there are much fewer veins to choose from than ores, Void Drone is ''virtually always'' effective when vein farming, with its power maximized on the last floor of that zone. For example, if you want Atomic veins, sitting on floor 42 gives you a 50% chance of Radion-73 ore and 50% of Cranium ore. The Radion-73 ore can portal into 25 different ores, 3 of which will still generate an Atomic vein, for a 3/25 (12%) chance of getting a Portal-boosted Atomic vein, while the Cranium ore can become 26 ores, 4 of which will generate an Atomic vein, for a 4/26 (~15%) chance of getting a Portal-boosting Atomic vein. This means that a Portal multiplier of just 8x (a '''grade 5''' Void Drone, before any other multipliers) will cause Void Drone to increase your Atomic vein gain, ''while also'' giving you all preceding veins as well.
+
+===Modifiers===
+Some ore modifiers do not apply when an ore appears in a portal. If an ore modifier changes your stats (For example: Golden floor = 50%, Game Speed -30%, Bomb recharge 0.40x), it has no effect when portaled in. If the modifier applies only to the ore, it applies as usual. (For example: Super crit+ only, Health +300%.)
+
+===Golden Void Portal===
+{{See also|Stats#tabber-Golden_Void_Portal_Multi}}
+If an ore successfully rolls a Void Portal, it then has a chance to upgrade that into a Golden Void Portal based on the [[Stats#tabber-Golden_Void_Portal_Chance|Golden Void Portal Chance]], providing an additional multiplier on top of your base VP Multi. This additional multiplier starts at x5 and can be increased in numerous ways.
+
+===Rainbow Void Portal===
+{{See also|Stats#tabber-Rainbow_Void_Portal_Multi}}
+If a Void Portal successfully upgrades into a Golden Void Portal, it then has a chance to ''further'' upgrade into a Rainbow Void Portal based on the [[Stats#tabber-Rainbow_Void_Portal_Chance|Rainbow Void Portal Chance]], providing ''even more'' multiplier on top of the base and golden multi. This additional multiplier also starts at x5 (so x25 compared to a regular Void Portal), which can also be increased even further in numerous ways.
+
+===Galactic Void Portal===
+{{See also|Stats#tabber-Galactic_Void_Portal_Multi}}
+If a Golden Void Portal successfully upgrades into a Rainbow Void Portal, it then has a chance to ''further'' upgrade into a Galactic Void Portal based on the [[Stats#tabber-Galactic_Void_Portal_Chance|Galactic Void Portal Chance]], providing ''even more'' multiplier on top of the base, golden, and rainbow multi. This additional multiplier also starts at x5 (so x125 compared to a regular Void Portal), which can also be increased even further in numerous ways.
+
+==Trivia==
+* Before the drone got upgraded to seek out ores, the drone just swayed from left and right making it harder to destroy an ore.
+* There are two upgrades that got nerfed after an update which is the Drone Radius (+20%) and Drone Movespeed (+15%).
+
+==Navigation==
+{{Menu}}

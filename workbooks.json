@@ -1,0 +1,463 @@
+[
+  {
+    "id": "C01",
+    "sha256": "e82db3b3303dc7e540414b547151e8a1f4269ecf6de70f90d95ce2c5ca7f6ac8",
+    "sheets": [
+      {
+        "name": "How to use",
+        "formulas": 0,
+        "values": 13
+      },
+      {
+        "name": "Json",
+        "formulas": 187,
+        "values": 418
+      },
+      {
+        "name": "Gains Calc",
+        "formulas": 337,
+        "values": 701
+      },
+      {
+        "name": "Total Needed",
+        "formulas": 590,
+        "values": 1226
+      },
+      {
+        "name": "Obelisks",
+        "formulas": 75,
+        "values": 405
+      },
+      {
+        "name": "Stats",
+        "formulas": 482,
+        "values": 5179
+      },
+      {
+        "name": "Bombs",
+        "formulas": 39,
+        "values": 83
+      },
+      {
+        "name": "Upgrades",
+        "formulas": 122,
+        "values": 426
+      },
+      {
+        "name": "Contracts",
+        "formulas": 153,
+        "values": 222
+      },
+      {
+        "name": "Prestige",
+        "formulas": 77,
+        "values": 183
+      },
+      {
+        "name": "Items",
+        "formulas": 53,
+        "values": 163
+      },
+      {
+        "name": "Skins",
+        "formulas": 38,
+        "values": 102
+      },
+      {
+        "name": "Store",
+        "formulas": 168,
+        "values": 596
+      },
+      {
+        "name": "Drone",
+        "formulas": 219,
+        "values": 500
+      },
+      {
+        "name": "Relics",
+        "formulas": 43,
+        "values": 125
+      },
+      {
+        "name": "Workshop",
+        "formulas": 410,
+        "values": 730
+      },
+      {
+        "name": "Skills",
+        "formulas": 242,
+        "values": 598
+      },
+      {
+        "name": "Challenge",
+        "formulas": 127,
+        "values": 312
+      },
+      {
+        "name": "Cards",
+        "formulas": 3670,
+        "values": 6678
+      },
+      {
+        "name": "Pets",
+        "formulas": 190,
+        "values": 455
+      },
+      {
+        "name": "Construct",
+        "formulas": 1394,
+        "values": 2623
+      },
+      {
+        "name": "Stars",
+        "formulas": 565,
+        "values": 1310
+      },
+      {
+        "name": "Arch",
+        "formulas": 495,
+        "values": 1010
+      },
+      {
+        "name": "Fish",
+        "formulas": 905,
+        "values": 1356
+      },
+      {
+        "name": "Arcanist",
+        "formulas": 604,
+        "values": 1713
+      },
+      {
+        "name": "Jason",
+        "formulas": 1624,
+        "values": 7130
+      },
+      {
+        "name": "Compcalc",
+        "formulas": 536,
+        "values": 799
+      },
+      {
+        "name": "Version History",
+        "formulas": 1,
+        "values": 663
+      },
+      {
+        "name": "Statmath",
+        "formulas": 4067,
+        "values": 4552
+      },
+      {
+        "name": "n",
+        "formulas": 2770,
+        "values": 7199
+      },
+      {
+        "name": "calcs",
+        "formulas": 1711,
+        "values": 2485
+      },
+      {
+        "name": "Veincalc",
+        "formulas": 107,
+        "values": 987
+      },
+      {
+        "name": "Orecalc",
+        "formulas": 666,
+        "values": 2529
+      },
+      {
+        "name": "Starcalc",
+        "formulas": 127,
+        "values": 617
+      },
+      {
+        "name": "Fishcalc",
+        "formulas": 589,
+        "values": 880
+      },
+      {
+        "name": "arch data",
+        "formulas": 37608,
+        "values": 39239
+      },
+      {
+        "name": "fish data",
+        "formulas": 4227,
+        "values": 6682
+      },
+      {
+        "name": "Images",
+        "formulas": 0,
+        "values": 0
+      }
+    ]
+  },
+  {
+    "id": "C02",
+    "sha256": "d12eb5347b0f6eced32522c80eb9a278003c0503fa0408052ebbffd72c5db2a0",
+    "sheets": [
+      {
+        "name": "How to use",
+        "formulas": 0,
+        "values": 4
+      },
+      {
+        "name": "Total Needed",
+        "formulas": 447,
+        "values": 927
+      },
+      {
+        "name": "ToC",
+        "formulas": 0,
+        "values": 16
+      },
+      {
+        "name": "obelisks",
+        "formulas": 0,
+        "values": 124
+      },
+      {
+        "name": "upgrades",
+        "formulas": 74,
+        "values": 309
+      },
+      {
+        "name": "contracts",
+        "formulas": 75,
+        "values": 146
+      },
+      {
+        "name": "prestige",
+        "formulas": 59,
+        "values": 172
+      },
+      {
+        "name": "store",
+        "formulas": 25,
+        "values": 51
+      },
+      {
+        "name": "drone",
+        "formulas": 108,
+        "values": 257
+      },
+      {
+        "name": "relics",
+        "formulas": 29,
+        "values": 139
+      },
+      {
+        "name": "workshop",
+        "formulas": 203,
+        "values": 429
+      },
+      {
+        "name": "skills",
+        "formulas": 76,
+        "values": 294
+      },
+      {
+        "name": "stats",
+        "formulas": 108,
+        "values": 389
+      },
+      {
+        "name": "challenge",
+        "formulas": 65,
+        "values": 201
+      },
+      {
+        "name": "cards",
+        "formulas": 1083,
+        "values": 2259
+      },
+      {
+        "name": "pets",
+        "formulas": 64,
+        "values": 307
+      },
+      {
+        "name": "construct",
+        "formulas": 452,
+        "values": 1073
+      },
+      {
+        "name": "stars",
+        "formulas": 310,
+        "values": 1049
+      },
+      {
+        "name": "arch",
+        "formulas": 145,
+        "values": 322
+      },
+      {
+        "name": "fish",
+        "formulas": 741,
+        "values": 1124
+      },
+      {
+        "name": "Version History",
+        "formulas": 0,
+        "values": 98
+      },
+      {
+        "name": "n",
+        "formulas": 87,
+        "values": 513
+      },
+      {
+        "name": "arch data",
+        "formulas": 15442,
+        "values": 15722
+      },
+      {
+        "name": "fish data",
+        "formulas": 4246,
+        "values": 6681
+      }
+    ]
+  },
+  {
+    "id": "C03",
+    "sha256": "f6ce0665c2196e8a1fe93803041f98650a7d9519062fb5e486a6a6cfbe1c0f20",
+    "sheets": [
+      {
+        "name": "Main",
+        "formulas": 4,
+        "values": 51
+      },
+      {
+        "name": "Skills",
+        "formulas": 5,
+        "values": 387
+      },
+      {
+        "name": "Helpers",
+        "formulas": 1,
+        "values": 50500
+      }
+    ]
+  },
+  {
+    "id": "C04",
+    "sha256": "dc68a2c78cf62a4777bd224228b5835d8631b1a96f153561730468687d105d62",
+    "sheets": [
+      {
+        "name": "Sheet1",
+        "formulas": 100,
+        "values": 310
+      }
+    ]
+  },
+  {
+    "id": "C05",
+    "sha256": "f9878e567e41a631423fe4f656ec1b6bf37ee00a46ff1f5c633a8b9382d1fa5e",
+    "sheets": [
+      {
+        "name": "Main",
+        "formulas": 1312,
+        "values": 3118
+      },
+      {
+        "name": "Readme",
+        "formulas": 4,
+        "values": 90
+      },
+      {
+        "name": "Floors",
+        "formulas": 60762,
+        "values": 61357
+      },
+      {
+        "name": "Ore Stats",
+        "formulas": 173,
+        "values": 669
+      },
+      {
+        "name": "BoP vs Trans",
+        "formulas": 10,
+        "values": 54
+      },
+      {
+        "name": "Notation",
+        "formulas": 32,
+        "values": 52
+      }
+    ]
+  },
+  {
+    "id": "C06",
+    "sha256": "c2fd6aa4b8891ab44de9f2fdda719fdd21fc3826d350cb44a579a6379c4442db",
+    "sheets": [
+      {
+        "name": "Stats Input",
+        "formulas": 76,
+        "values": 255
+      },
+      {
+        "name": "Checklist",
+        "formulas": 777,
+        "values": 2378
+      },
+      {
+        "name": "Whats Left",
+        "formulas": 1162,
+        "values": 1183
+      },
+      {
+        "name": "Compare Tool",
+        "formulas": 244,
+        "values": 473
+      },
+      {
+        "name": "todo",
+        "formulas": 0,
+        "values": 68
+      },
+      {
+        "name": "stats",
+        "formulas": 282,
+        "values": 553
+      },
+      {
+        "name": "Sheet23",
+        "formulas": 0,
+        "values": 23
+      },
+      {
+        "name": "images",
+        "formulas": 0,
+        "values": 45
+      },
+      {
+        "name": "versions",
+        "formulas": 0,
+        "values": 34
+      },
+      {
+        "name": "dropdown",
+        "formulas": 2,
+        "values": 85
+      },
+      {
+        "name": "floors",
+        "formulas": 353,
+        "values": 793
+      },
+      {
+        "name": "odds",
+        "formulas": 69,
+        "values": 240
+      },
+      {
+        "name": "units",
+        "formulas": 0,
+        "values": 42
+      }
+    ]
+  }
+]

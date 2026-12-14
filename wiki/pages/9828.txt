@@ -1,0 +1,92 @@
+local p = {}
+local yesno = require("Module:Yesno")
+local Paramtest = require("Module:Paramtest")
+local TableTools = require("Module:TableTools")
+
+function p.main(frame)
+    local args = frame:getParent().args
+    local tabs = {}
+
+    for key, value in pairs(args) do
+        local field, number = tostring(key):match("^(%a+)(%d+)$")
+
+        if field then
+            local index = tonumber(number)
+            local tab = tabs[index] or {params = {}}
+            if field == "tab" or field == "image" or field == "class" or field == "style" or field == "content" then
+                tab[field] = value
+            else
+                tab.params[field] = value
+            end
+            tabs[index] = tab
+        end
+    end
+
+    return p.render(tabs, {
+        vertical = yesno(frame.args.vertical),
+        name = args.name,
+        class = args.class,
+        styles = args.styles,
+        background = args.background,
+        style = args.style,
+        template = args.template
+    })
+end
+
+function p.render(tabs, opts)
+    local frame = mw.getCurrentFrame()
+    local keys = TableTools.numKeys(tabs)
+    local name = opts.name or ("notabber-" .. mw.hash.hashValue("fnv1a32", mw.dumpObject(tabs)))
+    local out = mw.html.create("div"):addClass("notabber menu"):addClass(Paramtest.default_to(opts.class, "brown"))
+        :css("background-color", opts.background)
+    if opts.vertical then
+        out:addClass("vertical")
+    end
+
+    for position, key in ipairs(keys) do
+        local tab = tabs[key]
+        local image = tab.image or ""
+
+        if image ~= "" and image:sub(1, 2) ~= "[[" then
+            local file = image:gsub("^[Ff]ile:", "")
+            image = frame:extensionTag("img", "", {
+                src = frame:callParserFunction("filepath", file),
+                width = "24",
+                height = "24",
+                alt = ""
+            })
+        end
+
+        local text = tab.tab or ""
+        local button = mw.html.create("span")
+            :addClass("btn")
+            :addClass(tab.class)
+        local inner
+        if image ~= "" then
+            inner = tostring(button:wikitext(image)) .. tostring(mw.html.create("span"):wikitext(text))
+        else
+            inner = tostring(button:wikitext(text))
+        end
+        local summary = frame:extensionTag("summary", inner, {style = tab.style or opts.style})
+
+        local body = tab.content or ""
+        if opts.template and not tab.content then
+            body = frame:expandTemplate{title = opts.template, args = tab.params}
+        end
+        local content = mw.html.create("div"):wikitext(mw.text.unstripNoWiki(body))
+
+        out:wikitext(frame:extensionTag("details", summary .. tostring(content), {
+            class = "painezor-contents",
+            name = name,
+            open = position == 1 and "" or nil
+        }))
+    end
+
+    local styles = frame:extensionTag("templatestyles", "", {src = "Template:NoTabber/styles.css"})
+    if opts.styles then
+        styles = styles .. frame:extensionTag("templatestyles", "", {src = opts.styles})
+    end
+    return styles .. tostring(out)
+end
+
+return p

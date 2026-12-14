@@ -1,0 +1,5 @@
+{"heading":"Jackpots","line":176,"kind":"math_tag","expression":"\\text{HWM}","end_line":176,"slice":[2,25]}
+{"heading":"Jackpots","line":186,"kind":"math_tag","expression":"\\text{if }\\begin{cases}\\text{OB} \\ge 70 & 3\\\\\\text{OB} < 70 & 1 \\end{cases}\\times \\text{HWM} \\times (\\text{Obelisk Level} \\times 10 + 50)","end_line":186,"slice":[1,151]}
+{"heading":"Jackpots","line":188,"kind":"math_tag","expression":"\\text{if }\\begin{cases}\\text{OB} \\ge 70 & 3\\\\\\text{OB} < 70 & 1 \\end{cases}\\times \\text{HWM} \\times (\\text{Obelisk Level} \\times 0.1 + 0.5)","end_line":188,"slice":[1,153]}
+{"heading":"Jackpots","line":191,"kind":"math_tag","expression":"\\text{HWM} \\times (\\text{Obelisk Level} \\times 3 + 10)","end_line":191,"slice":[1,68]}
+{"heading":"Jackpots","line":192,"kind":"math_tag","expression":"\\text{HWM} \\times (\\text{Obelisk Level} \\times 0.006 + 0.02)","end_line":192,"slice":[1,74]}

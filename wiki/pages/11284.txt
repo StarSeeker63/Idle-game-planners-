@@ -1,0 +1,35 @@
+{| class="wikitable text-align-center align-left-2 sticky-header"
+! colspan="2" | Card !! Gold [[File:Gold Coin.png|16px]] !! PP [[File:Prestige Point.png|16px]] !! Gems [[File:Gem.png|16px]]
+|-
+| [[File:Crab Default.png|32x32px]] || Crab || {{ShortNum|25|m}} || {{ShortNum|3.5|m}} || {{ShortNum|750|0}}
+|-
+| [[File:Dwarf Default.png|32x32px]] || Dwarf || {{ShortNum|25|m}} || {{ShortNum|4.25|m}} || {{ShortNum|900|0}}
+|-
+| [[File:Duck Default.png|32x32px]] || Duck || {{ShortNum|25|m}} || {{ShortNum|5|m}} || {{ShortNum|1.05|k}}
+|-
+| [[File:Rabbit Default.png|32x32px]] || Rabbit || {{ShortNum|25|m}} || {{ShortNum|5.75|m}} || {{ShortNum|1.2|k}}
+|-
+| [[File:Penguin Default.png|32x32px]] || Penguin || {{ShortNum|25|m}} || {{ShortNum|6.5|m}} || {{ShortNum|1.35|k}}
+|-
+| [[File:Axolotl Default.png|32x32px]] || Axolotl || {{ShortNum|25|m}} || {{ShortNum|7.25|m}} || {{ShortNum|1.5|k}}
+|-
+| [[File:Whale Default.png|32x32px]] || Whale || {{ShortNum|25|m}} || {{ShortNum|8|m}} || {{ShortNum|1.65|k}}
+|-
+| [[File:Totem Default.png|32x32px]] || Totem || {{ShortNum|25|m}} || {{ShortNum|8.75|m}} || {{ShortNum|1.8|k}}
+|-
+| [[File:Happybot Default.png|32x32px]] || Happybot || {{ShortNum|25|m}} || {{ShortNum|9.5|m}} || {{ShortNum|1.95|k}}
+|-
+| [[File:Leprechaun Default.png|32x32px]] || Leprechaun || {{ShortNum|25|m}} || {{ShortNum|10.25|m}} || {{ShortNum|2.1|k}}
+|-
+| [[File:Starfish Default.png|32x32px]] || Starfish || {{ShortNum|25|m}} || {{ShortNum|11|m}} || {{ShortNum|2.25|k}}
+|-
+| [[File:Dino Default.png|32x32px]] || Dino || {{ShortNum|25|m}} || {{ShortNum|11.75|m}} || {{ShortNum|2.3|k}}
+|-
+| [[File:Mr Nibbles Default.png|32x32px]] || Mr Nibbles || {{ShortNum|25|m}} || {{ShortNum|12.5|m}} || {{ShortNum|2.55|k}}
+|-
+| [[File:Nagini Default.png|32x32px]] || Nagini || {{ShortNum|25|m}} || {{ShortNum|13.25|m}} || {{ShortNum|2.7|k}}
+|-
+| [[File:Butterfly Default.png|32x32px]] || Butterfly || {{ShortNum|25|m}} || {{ShortNum|14|m}} || {{ShortNum|125|k}}
+|-
+| [[File:Rhino Default.png|32x32px]] || Rhino || {{ShortNum|25|m}} || {{ShortNum|14.75|m}} || {{ShortNum|125|k}}
+|}

@@ -1,0 +1,105 @@
+local p = {}
+
+local function cleanVersion(input)
+	return input:match("%d+%.%d+%.?%d*") or input
+end
+
+local function splitString(inputstr, sep)
+	local t = {}
+	for str in string.gmatch(inputstr, "([^" .. sep .. "]+)") do
+		table.insert(t, str)
+	end
+	return t
+end
+
+function p.main(frame)
+	local upToDateString = "{| class=\"cdx-message--block cdx-message--success\" style=\"width:max-content; height:min-content; padding:0 10px; margin: 1em auto; border-radius: 15px; border: double, var(--border-color-success);\"\n! This page is up to date. (v%s)\n|}\n[[Category:Up to Date]]"
+	local partiallyUpToDateStringStart = "{| class=\"cdx-message--block cdx-message--success\" style=\"width:max-content; height:min-content; padding:0 10px; margin: 1em auto; border-radius: 15px; border: double, var(--border-color-success);\"\n! This page is %s%% up to date. Some information may be missing. (v%s)"
+	local partiallyUpToDateStringEnd = "\n|}\n[[Category:Out of Date]]"
+	local outOfDateString = "{| class=\"cdx-message--block cdx-message--error\" style=\"width:max-content; height:min-content; padding:0 10px; margin: 1em auto; border-radius: 15px; border: double, var(--border-color-error);\"\n! This page was last updated for v%s. It may be out of date.\n|}\n[[Category:Out of Date]]"
+	local missingInfoString = "<div class=\"mw-collapsible mw-collapsed\" style=\"text-align: left;\" data-expandtext=\"Show Missing Info\" data-collapsetext=\"Hide Missing Info\">%s"
+	local ratioUpdatedOutOfRangeString = "ratioUpdated should be between 0 and 1"
+
+	local args = frame:getParent().args
+	local pageVersion = cleanVersion(args[1] or "")
+	local ratioUpdated = tonumber(args[2]) or 1
+	local missingInfo = args[3]
+
+	if ratioUpdated > 1 then
+		mw.addWarning(ratioUpdatedOutOfRangeString)
+		error(ratioUpdatedOutOfRangeString)
+	end
+
+	local currentVersions = splitString(frame:expandTemplate{title = "CurrentVersion"}, "\n")
+
+	local newestVersion = cleanVersion(currentVersions[#currentVersions] or "")
+	local upToDate = false
+
+	for _, version in ipairs(currentVersions) do
+		if cleanVersion(version) == pageVersion then
+			upToDate = true
+			break
+		end
+	end
+
+	local returnString = string.format(outOfDateString, pageVersion)
+
+	if upToDate then
+		if ratioUpdated < 1 then
+			returnString = string.format(partiallyUpToDateStringStart, ratioUpdated * 100, newestVersion)
+
+			if missingInfo ~= nil then
+				returnString = returnString .. string.format(missingInfoString, missingInfo)
+			end
+
+			returnString = returnString .. partiallyUpToDateStringEnd
+		else
+			returnString = string.format(upToDateString, newestVersion)
+		end
+	end
+
+	return returnString
+end
+
+function p.version(frame)
+	local input = frame.args[1] or ""
+	return "Update:V" .. cleanVersion(input)
+end
+
+function p.raw(frame)
+	local input = frame.args[1] or ""
+	return cleanVersion(input)
+end
+
+function p.status(frame)
+	local currentVersionText = frame:preprocess('{{Template:CurrentVersion}}')
+	local targetVersion = cleanVersion(frame.args[1] or "1.0.0")
+
+	local versions = {}
+
+	for line in string.gmatch(currentVersionText, "[^\r\n]+") do
+		local cleanLine = line:gsub("%s+", "")
+
+		if cleanLine ~= "" then
+			table.insert(versions, cleanVersion(cleanLine))
+		end
+	end
+
+	if #versions == 0 then
+		return "🔴 Outdated Version"
+	end
+
+	if versions[#versions] == targetVersion then
+		return "🔵 Latest Version"
+	end
+
+	for _, version in ipairs(versions) do
+		if version == targetVersion then
+			return "⚪ Recent Version"
+		end
+	end
+
+	return "🔴 Outdated Version"
+end
+
+return p

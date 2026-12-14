@@ -1,0 +1,8 @@
+{{Disambiguation}}
+'''Floor multiplier''' may refer to:
+*[[Stats#tabber-Golden_Floor_Multiplier|Golden Floor Multiplier]]
+*[[Stats#tabber-Rainbow_Floor_Multiplier|Rainbow Floor Multiplier]]
+*[[Stats#tabber-Galactic_Rainbow_Floor_Multiplier|Galactic Floor Multi]]
+*[[Stats#tabber-Prismatic_Floor_Multi|Prismatic Floor Multi]]
+*[[Stats#tabber-All_Floor_Multis|All Floor Multis]]
+*[[Ores#tabber-World_2|Ore debuffs on Floor Multis]]

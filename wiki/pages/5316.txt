@@ -1,0 +1,10 @@
+{{JSCalculator}}
+{| class="wikitable"
+|+ Level Calculator
+|-
+| Target Level || {{calculator|id=level|size=4|default=100|max=400|min=1|inputmode=numeric}}
+|-
+| '''Total Experience needed''' || {{calculator|id=totalExp|type=plain|formula=round((pow(1.2, level-1)-1)*250)|style=font-weight:bold|default=17.3b|class=formatNumber|NaN-text=Missing value}}
+|}<noinclude>
+==Navigation==
+{{CalculatorsNav}}{{Menu}}</noinclude>

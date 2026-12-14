@@ -1,0 +1,4 @@
+{{Disambiguation}}
+'''Lootbug multi''' may refer to:
+* [[Stats#tabber-Lootbug_Spawn_Rate_Multiplier|Lootbug Spawn Rate Multiplier]]
+* [[Stats#tabber-Lootbug_Loot_Multiplier|Lootbug Loot Multiplier]]

@@ -145,7 +145,7 @@ export function discoverActions(sim,s,goal,{remainingHours=720,reserves={},allow
   if(p){
    const boundary=Math.min(remainingHours,p.untilBoundary,p.untilCap>0?p.untilCap:Infinity,p.untilSupport??Infinity,p.untilPush??Infinity,p.untilPassive??Infinity,p.untilLootbug??Infinity,
     info.combat&&!info.combat.expectedDefeated&&info.combat.readyAt>s.elapsedHours?info.combat.readyAt-s.elapsedHours:Infinity);
-   if(boundary>0)add('wait:boundary',[{type:'eventWait',maxHours:boundary}],'Advance to next schedule, support, cap or cooldown event');
+   if(boundary>0 && !(goal.kind==='workshop' && [...targets].some(([k,values])=>[...values].some(v=>{const dt=productionTargetWait(p,k,wallet[k],v);return dt>0&&dt<=boundary}))))add('wait:boundary',[{type:'eventWait',maxHours:boundary}],'Advance to next schedule, support, cap or cooldown event');
    for(const [k,values] of targets)if(boundary>0)for(const v of values){
     const dt=productionTargetWait(p,k,wallet[k],v);
     if(dt>0&&dt<=boundary)add('wait:'+k,[{type:'eventWait',maxHours:boundary,target:{[k]:v}}],'Farm until required resource is available');
@@ -174,11 +174,32 @@ export function planAutomatically({sim,goal,depth=16,beamWidth=40,maxTransitions
   if(goal.kind==='droneGrade'&&s.support?.drones[goal.drone])return [remaining(s),-(s.support.drones[goal.drone].gradeXP??0),s.elapsedHours];
   if(goal.kind==='floor'&&s.floorProgress)return [remaining(s),-s.floorProgress.clears,s.elapsedHours];
   if(goal.kind==='obelisk'&&s.combat)return [s.combat.remainingHealth,s.elapsedHours];
-  let q=sim.actionInfo(s).workshopQuote,short=0;
-  if(q)for(const [k,v] of Object.entries(q))short+=valid(s.balances[k])?Math.max(0,v-s.balances[k])/Math.max(1,v):1;
-  return [remaining(s),short,s.elapsedHours];
+ const info=sim.actionInfo(s);
+  const needs=goal.kind==='resource'?{[goal.resource]:goal.target}:info.workshopQuote;
+  let short=0,uncrafted=0,usefulRate=0;
+  let rates={}; // Incomplete joint profiles cannot supply a rate tie-breaker.
+  try{rates=sim.production(s).rates}catch(error){
+   if(!error.message.startsWith("No joint profile"))throw error;
+  }
+  for(const [k,v] of Object.entries(needs??{})){
+   const recipe=info.recipes.find(r=>r.bar===k);
+   if(!valid(s.balances[k])){short++;continue}
+   const available=s.balances[k]-(goal.kind==='resource'?0:reserves[k]??0);
+   const deficit=Math.max(0,v-available);
+   const ore=recipe?Math.max(0,s.balances[recipe.ore]-(reserves[recipe.ore]??0)):0;
+   const potential=recipe?ore/recipe.cost*recipe.barsPerPaidCraft:0;
+   if(deficit>0)usefulRate+=(rates[k]??0)/v;
+   if(recipe&&deficit>potential)usefulRate+=(rates[recipe.ore]??0)*recipe.barsPerPaidCraft/recipe.cost/v;
+   short+=Math.max(0,deficit-potential)/Math.max(1,v);
+   uncrafted+=deficit/Math.max(1,v);
+  }
+  return [remaining(s),short,uncrafted,s.elapsedHours,-usefulRate];
  }
- const cmp=(a,b)=>{const x=rank(a.state),y=rank(b.state);for(let i=0;i<x.length;i++){const v=x[i]-y[i];if(v)return v}return a.order-b.order};
+ const cmp=(a,b)=>{
+  const x=a.rank??=rank(a.state),y=b.rank??=rank(b.state);
+  for(let i=0;i<x.length;i++){const v=x[i]-y[i];if(v)return v}
+  return a.order-b.order;
+ };
  function run(width,limit=maxTransitions){
   let frontier=[{state:initial,commands:[],trace:[],order:0}],best=null,attempted=0,expanded=0,order=0,budget=false,depthCut=false;const visited=new Set(),blocked=new Set(),rejected=Object.create(null);
   if(reached(initial))best=frontier[0];

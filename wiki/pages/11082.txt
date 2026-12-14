@@ -1,0 +1,14 @@
+<div style="display: flex; gap: 20px; align-items: flex-start;flex-wrap: wrap;flex-direction: row-reverse;justify-content: flex-end;">
+<div style="flex: 1">
+# Tap the 4 dots
+# Tap Options
+# Go to Display, Pets and make sure Pets are visible, disable Free Roam to make it easier. 
+# Go to your Main Screen 
+# Repeatedly tap Pets
+## You have a small chance to get the card each time you tap, tap 2 or 3 different ones to speed up the process! 
+</div>
+<div style="flex: 0 0 auto;">[[File:Pet Pet Misc Card.mp4]]</div>
+</div>
+
+[[Category:Cards]]
+[[Category:Video Guides]]

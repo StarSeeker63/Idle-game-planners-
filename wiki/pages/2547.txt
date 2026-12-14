@@ -1,0 +1,94 @@
+local p = {}
+
+local function roundToNearest(n, multiple) --so apparently game rounds down to nearest value dividable by 5, also it seesm to disregard decimal values before rounding
+	local nInt = math.floor(n)
+	local remainder = nInt % multiple
+	if remainder < multiple / 2 then
+		return nInt - remainder
+	else
+		return nInt + (multiple - remainder)
+	end
+end
+
+function p.main(frame)
+	local args = frame:getParent().args
+	local name = args.name or '{{Edit button|text=?}}'
+	local image = args.image or '{{Edit button|text=?}}'
+	local lvlup = args.lvlup or '{{Edit button|text=?}}'
+	local bonus = args.bonus or '{{Edit button|text=?}}'
+	local baseprice = args.baseprice
+	local basechance = args.basechance or '{{Edit button|text=?}}'
+	local maxlevel = tonumber(args.maxlevel) or 10
+	local multiplier = tonumber(args.multiplier)
+	local levelType = args.levelType or 'Chance' --levelType, levelHeader and leveling are used to differentiate labels between normal pet levels and pet quest rank increases.
+	local levelHeader = 'Level'
+	local leveling = 'Leveling'
+	if levelType == 'Xp' then
+		levelHeader = 'Rank'
+		leveling = 'Rank Up'
+	end
+	
+	local tbl = {
+		'{| class="wikitable" style="text-align:center;"',
+		string.format('! colspan="%d" | %s %s', multiplier and 3 or 5, name, image),
+		'|-',
+		'| \'\'\'' .. leveling .. '\'\'\'',
+		string.format('| colspan="%d" | %s', multiplierVal and 3 or 5, frame:preprocess(lvlup .. '<ref name=baseRate>base rates before any modifiers.</ref>')),
+		'|-',
+		'| \'\'\'Bonus\'\'\'',
+		string.format('| colspan="%d" | %s', multiplierVal and 3 or 5, frame:preprocess(bonus))
+	}
+
+	if not multiplier then
+		table.insert(tbl, '|-')
+		table.insert(tbl, '! ' .. levelHeader .. ' !! ' .. levelType .. ' !! ' .. levelHeader .. ' !! '.. levelType)
+
+		local midpoint = math.ceil(maxlevel / 2)
+		for i = 1, midpoint do
+			table.insert(tbl, '|-')
+			for j = i, i + midpoint, midpoint do
+				if j <= maxlevel then
+					local chance
+					if j == 1 and baseprice and baseprice ~= '' then
+						chance = frame:preprocess(string.format('{{gems|%s}}', baseprice))
+					else
+						local linear = (baseprice and baseprice ~= '') and (j - 1) or j
+						local expr = string.format('%d * %s', linear, basechance)
+						local val = frame:preprocess('{{#expr:' .. expr .. '}}')
+						chance = '1/' .. '<data value=' .. val .. '>' .. val .. '</data>'
+					end
+					table.insert(tbl, string.format('| %d || %s', j, chance))
+				else
+					table.insert(tbl, frame:preprocess('| {{NA|colspan=2}}'))
+				end
+			end
+		end
+	else
+		table.insert(tbl, '|-')
+		table.insert(tbl, '! ' .. levelHeader .. ' !! ' .. levelType)
+
+		for i = 1, maxlevel do
+			local chance
+			if i == 1 and baseprice and baseprice ~= '' then
+				chance = frame:preprocess(string.format('{{gems|%s}}', baseprice))
+			else
+				local value = basechance * (multiplier ^ (i - 1))
+				local expr = roundToNearest(value, 5)
+				
+				if levelType == 'Chance' then
+					chance = '1/'
+				else
+					chance = ''
+				end
+				chance = chance .. '<data value=' .. expr .. '>' .. expr .. '</data>'
+			end
+			table.insert(tbl, '|-')
+			table.insert(tbl, string.format('| %d || %s', i, chance))
+		end
+	end
+
+	table.insert(tbl, '|}')
+	return table.concat(tbl, '\n')
+end
+
+return p

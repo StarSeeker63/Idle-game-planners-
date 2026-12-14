@@ -1,0 +1,8 @@
+{{Disambiguation}}
+'''Points''' may refer to:
+*[[Store#Skill_Bits|Skill Points]]
+*[[Drones#Drone_Points|Drone Points]]
+*[[Prestige#Prestige_Points|Prestige Points]]
+*[[Archaeology#Skills|Archaeology Stat Points]]
+*[[Contracts#Contract_upgrades|Contract Points]]
+*[[Founder#VIP_Lounge|Founder VIP Lounge Points]]

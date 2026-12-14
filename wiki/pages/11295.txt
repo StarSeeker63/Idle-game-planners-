@@ -1,0 +1,37 @@
+{| class="wikitable sticky-header text-align-center align-left-2"
+! colspan=2 | Pet !! 🔥 Infernal Base Chance 🔥
+|-
+| [[File:Crab_Default.png|x32px]] || Crab || 1 in {{ShortNum|75|m}}
+|-
+| [[File:Dwarf_Default.png|x32px]] || Dwarf || 1 in {{ShortNum|4|k}}
+|-
+| [[File:Duck_Default.png|x32px]] || Duck || 1 in {{ShortNum|25|m}}
+|-
+| [[File:Rabbit_Default.png|x32px]] || Rabbit || 1 in {{ShortNum|120|k}}
+|-
+| [[File:Penguin_Default.png|x32px]] || Penguin || 1 in {{ShortNum|8|m}}
+|-
+| [[File:Axolotl_Default.png|x32px]] || Axolotl || 1 in {{ShortNum|1|dc}}
+|-
+| [[File:Whale_Default.png|x32px]] || Whale || 1 in {{ShortNum|6.67|m}} <ref name="whaleOdds">Actual odds are 1 in 6.666.666 but rounded for wiki display purposes</ref>
+|-
+| [[File:Totem_Default.png|x32px]] || Totem || 1 in {{ShortNum|20|m}} 
+|-
+| [[File:Happybot_Default.png|x32px]] || Happy-Bot || 1 in {{ShortNum|150|k}}
+|-
+| [[File:Leprechaun_Default.png|x32px]] || Leprechaun || 1 in {{ShortNum|7|m}}
+|-
+| [[File:Starfish_Default.png|x32px]] || Starfish || 1 in {{ShortNum|325|m}}
+|-
+| [[File:Dino_Default.png|x32px]] || Dino || 1 in {{ShortNum|205|q}}
+|-
+| [[File:Mr_Nibbles_Default.png|x32px]] || Mr Nibbles || 1 in {{ShortNum|4|m}}
+|-
+| [[File:Nagini_Default.png|x32px]] || Nagini || 1 in {{ShortNum|16.5|m}}
+|-
+| [[File:Butterfly_Default.png|x32px]] || Butterfly || 1 in {{ShortNum|3|k}}
+|-
+| [[File:Rhino_Default.png|x32px]] || Rhino || 1 in 1500
+|-
+|}
+<references/>

@@ -1,0 +1,79 @@
+.menu-info a { color: #fe0; }
+.menu-info .flip { transform: scaleX(-1); }
+
+.menu-info:not([open]) > summary::after {
+    color: #fff; font-size: 12px; content: "-- tap to open --";
+    position: absolute; bottom: -4px; left: 0; right: 0;
+}
+
+.menu-info > .menu-info-content {
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.4s ease-out;
+}
+
+.menu-info[open] > .menu-info-content {
+    grid-template-rows: 1fr;
+}
+
+.menu-info[open] > .menu-info-div {
+    animation: menu-info-open 1s ease-out;
+}
+
+@keyframes menu-info-open {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.menu-info[open] > .menu-info-content .menu-info-div {
+    animation: menu-info-section-open 0.5s ease-out 0.2s both;
+}
+
+@keyframes menu-info-section-open {
+    from { clip-path: inset(0 100% 0 0); }
+    to { clip-path: inset(0 0 0 0); }
+}
+
+.menu-info[open] > .menu-info-content .menu-info-div > div > img {
+    animation: menu-info-image-open 2s ease-out 0.5s both;
+}
+
+@keyframes menu-info-image-open {
+    0% { opacity: 0; transform: translateY(-50%) scale(0.65) rotate(-360deg); }
+    30% { opacity: 1; transform: translateY(-50%) scale(1.25) rotate(20deg); }
+    52% { transform: translateY(-50%) scale(1) rotate(-10deg); }
+    72% { transform: translateY(-50%) scale(1.1) rotate(5deg); }
+    100% { opacity: 1; transform: translateY(-50%) scale(1) rotate(0); }
+}
+
+.menu-info[open] > .menu-info-content .menu-info-header,
+.menu-info[open] > .menu-info-content .menu-info-description {
+    animation: menu-info-text-open 0.6s steps(12, end) 1s both;
+}
+
+@keyframes menu-info-text-open {
+    from { clip-path: inset(0 100% 0 0); }
+    to { clip-path: inset(0 0 0 0); }
+}
+
+.menu-info:not([open]) > .menu-info-content,
+.menu-info:not([open]) > .menu-info-content .menu-info-div,
+.menu-info:not([open]) > .menu-info-content .menu-info-div > div > img,
+.menu-info:not([open]) > .menu-info-content .menu-info-header,
+.menu-info:not([open]) > .menu-info-content .menu-info-description {
+    animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .menu-info > .menu-info-content {
+        transition: none;
+    }
+
+    .menu-info[open] > .menu-info-content,
+    .menu-info[open] > .menu-info-div,
+    .menu-info[open] > .menu-info-content .menu-info-div,
+    .menu-info[open] > .menu-info-content .menu-info-div > div > img,
+    .menu-info[open] > .menu-info-content .menu-info-header,
+    .menu-info[open] > .menu-info-content .menu-info-description {
+        animation: none;
+    }
+}

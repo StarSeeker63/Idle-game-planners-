@@ -1,0 +1,14 @@
+{{Disambiguation}}
+'''Star Multiplier''' may refer to:
+*[[Items#Starfruit|Starfruit Item Bonus]]
+*[[Items#CosmicCandy|Cosmic Candy Item Bonus]]
+*[[Stats#tabber-Star_Spawn_Rate_Multiplier|Star Spawn Rate Multiplier]]
+*[[Stats#tabber-Super_Star_Spawn_Rate_Multiplier|Super Star Spawn Rate Multiplier]]
+*[[Stats#tabber-Star_Supernova_Multiplier|Star Supernova Multiplier]]
+*[[Stats#tabber-Super_Star_Supernova_Multiplier|Super Star Supernova Multiplier]]
+*[[Stats#tabber-Star_Supergiant_Multiplier|Star Supergiant Multiplier]]
+*[[Stats#tabber-Super_Star_Supergiant_Multiplier|Super Star Supergiant Multiplier]]
+*[[Stats#tabber-Star_Radiant_Multiplier|Star Radiant Multiplier]]
+*[[Stats#tabber-Super_Star_Radiant_Multiplier|Super Star Radiant Multiplier]]
+*[[Stats#tabber-All_Star_Multiplier|All Star Multiplier]]
+*[[Stats#tabber-Novagiant_Combo_Multiplier|Novagiant Combo Multiplier]]

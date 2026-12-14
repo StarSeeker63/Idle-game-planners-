@@ -1,0 +1,103 @@
+{| class="wikitable text-align-center align-left-2 sticky-header"
+! colspan="2" | Card !! Gold [[File:Gold Coin.png|16px]] !! PP [[File:Prestige Point.png|16px]] !! Gems [[File:Gem.png|16px]]
+|-
+| [[File:Misc Super Star.png|32x32px]] || Super Star || {{ShortNum|25|m}} || {{ShortNum|250|k}} || {{ShortNum|1.5|k}}
+|-
+| [[File:Misc Novagiant Combo.png|32x32px]] || Novagiant Combo || {{ShortNum|25|m}} || {{ShortNum|250|k}} || {{ShortNum|1.5|k}}
+|-
+| [[File:Misc Miner Name.png|32x32px]] || Miner Name || {{ShortNum|25|m}} || {{ShortNum|250|k}} || {{ShortNum|1.5|k}}
+|-
+| [[File:Misc Lootbug.png|32x32px]] || Lootbug || {{ShortNum|25|m}} || {{ShortNum|250|k}} || {{ShortNum|1.5|k}}
+|-
+| [[File:Misc Golden Lootbug.png|32x32px]] || Golden Lootbug || {{ShortNum|25|m}} || {{ShortNum|250|k}} || {{ShortNum|1.5|k}}
+|-
+| [[File:Misc Prestige.png|32x32px]] || Prestige || {{ShortNum|25|m}} || {{ShortNum|250|k}} || {{ShortNum|1.5|k}}
+|-
+| [[File:Misc Freebie.png|32x32px]] || Freebie || {{ShortNum|25|m}} || {{ShortNum|250|k}} || {{ShortNum|1.5|k}}
+|-
+| [[File:Misc Stonks.png|32x32px]] || Stonks || {{ShortNum|25|m}} || {{ShortNum|250|k}} || {{ShortNum|1.5|k}}
+|-
+| [[File:Misc Super Stonks.png|32x32px]] || Super Stonks || {{ShortNum|25|m}} || {{ShortNum|250|k}} || {{ShortNum|1.5|k}}
+|-
+| [[File:Misc Ultra Stonks.png|32x32px]] || Ultra Stonks || {{ShortNum|25|m}} || {{ShortNum|250|k}} || {{ShortNum|1.5|k}}
+|-
+| [[File:Misc Contract.png|32x32px]] || Contract || {{ShortNum|25|m}} || {{ShortNum|250|k}} || {{ShortNum|1.5|k}}
+|-
+| [[File:Misc Void.png|32x32px]] || Void Portal || {{ShortNum|25|m}} || {{ShortNum|250|k}} || {{ShortNum|1.5|k}}
+|-
+| [[File:Misc Golden Void.png|32x32px]] || Golden Void Portal || {{ShortNum|25|m}} || {{ShortNum|250|k}} || {{ShortNum|1.5|k}}
+|-
+| [[File:Misc Rainbow Void.png|32x32px]] || Rainbow Void Portal || {{ShortNum|25|m}} || {{ShortNum|250|k}} || {{ShortNum|1.5|k}}
+|-
+| [[File:Misc Galactic Void Portal.png|32x32px]] || Galactic Void Portal || {{ShortNum|25|m}} || {{ShortNum|250|k}} || {{ShortNum|1.5|k}}
+|-
+| [[File:Misc World 1.png|32x32px]] || World 1 || {{ShortNum|25|m}} || {{ShortNum|250|k}} || {{ShortNum|1.5|k}}
+|-
+| [[File:Misc World 2.png|32x32px]] || World 2 || {{ShortNum|25|m}} || {{ShortNum|250|k}} || {{ShortNum|1.5|k}}
+|-
+| [[File:Misc World 3.png|32x32px]] || World 3 || {{ShortNum|25|m}} || {{ShortNum|250|k}} || {{ShortNum|1.5|k}}
+|-
+| [[File:Misc World 4.png|32x32px]] || World 4 || {{ShortNum|25|m}} || {{ShortNum|250|k}} || {{ShortNum|1.5|k}}
+|-
+| [[File:Misc Golden Ore.png|32x32px]] || Golden Ore || {{ShortNum|25|m}} || {{ShortNum|250|k}} || {{ShortNum|1.5|k}}
+|-
+| [[File:Misc Rainbow Ore.png|32x32px]] || Rainbow Ore || {{ShortNum|25|m}} || {{ShortNum|250|k}} || {{ShortNum|1.5|k}}
+|-
+| [[File:Misc Sushi.png|32x32px]] || Sushi || {{ShortNum|25|m}} || {{ShortNum|250|k}} || {{ShortNum|1.5|k}}
+|-
+| [[File:Misc Arch Ability.png|32x32px]] || Arch Ability || {{ShortNum|25|m}} || {{ShortNum|250|k}} || {{ShortNum|1.5|k}}
+|-
+| [[File:Misc Golden Vein.png|32x32px]] || Golden Vein || {{ShortNum|25|m}} || {{ShortNum|250|k}} || {{ShortNum|1.5|k}}
+|-
+| [[File:Misc Rainbow Vein.png|32x32px]] || Rainbow Vein || {{ShortNum|25|m}} || {{ShortNum|250|k}} || {{ShortNum|1.5|k}}
+|-
+| [[File:Misc Gleaming Vein.png|32x32px]] || Gleaming Vein || {{ShortNum|25|m}} || {{ShortNum|250|k}} || {{ShortNum|1.5|k}}
+|-
+| [[File:Misc Fuel.png|32x32px]] || Fuel || {{ShortNum|25|m}} || {{ShortNum|250|k}} || {{ShortNum|1.5|k}}
+|-
+| [[File:Misc Blue Cow.png|32x32px]] || Blue Cow || {{ShortNum|25|m}} || {{ShortNum|250|k}} || {{ShortNum|1.5|k}}
+|-
+| [[File:Misc Alex.png|32x32px]] || Alex || {{ShortNum|25|m}} || {{ShortNum|250|k}} || {{ShortNum|1.5|k}}
+|-
+| [[File:Misc FrozenAra.png|32x32px]] || FrozenAra || {{ShortNum|25|m}} || {{ShortNum|250|k}} || {{ShortNum|1.5|k}}
+|-
+| [[File:Misc Celio's Hat.png|32x32px]] || Celio's Hat || {{ShortNum|25|m}} || {{ShortNum|250|k}} || {{ShortNum|1.5|k}}
+|-
+| [[File:Misc Vydn.png|32x32px]] || Vydn || {{ShortNum|25|m}} || {{ShortNum|250|k}} || {{ShortNum|1.5|k}}
+|-
+| [[File:Misc Lute.png|32x32px]] || Lute || {{ShortNum|25|m}} || {{ShortNum|250|k}} || {{ShortNum|1.5|k}}
+|-
+| [[File:Misc Julk.png|32x32px]] || Julk || {{ShortNum|25|m}} || {{ShortNum|250|k}} || {{ShortNum|1.5|k}}
+|-
+| [[File:Misc Tellacon.png|32x32px]] || Tellacon || {{ShortNum|25|m}} || {{ShortNum|250|k}} || {{ShortNum|1.5|k}}
+|-
+| [[File:Misc Buns.png|32x32px]] || Buns || {{ShortNum|25|m}} || {{ShortNum|250|k}} || {{ShortNum|1.5|k}}
+|-
+| [[File:Misc Fishing Rod.png|32x32px]] || Fishing Rod || {{ShortNum|25|m}} || {{ShortNum|250|k}} || {{ShortNum|1.5|k}}
+|-
+| [[File:Misc Tap Tap.png|32x32px]] || Tap Tap || {{ShortNum|25|m}} || {{ShortNum|250|k}} || {{ShortNum|1.5|k}}
+|-
+| [[File:Misc Code.png|32x32px]] || Code || {{ShortNum|25|m}} || {{ShortNum|250|k}} || {{ShortNum|1.5|k}}
+|-
+| [[File:Misc Yummy Pizza.png|32x32px]] || Yummy Pizza || {{ShortNum|25|m}} || {{ShortNum|250|k}} || {{ShortNum|1.5|k}}
+|-
+| [[File:Misc Lootfrog.png|32x32px]] || Lootfrog || {{ShortNum|25|m}} || {{ShortNum|250|k}} || {{ShortNum|1.5|k}}
+|-
+| [[File:Misc Golden Lootfrog.png|32x32px]] || Golden Lootfrog || {{ShortNum|25|m}} || {{ShortNum|250|k}} || {{ShortNum|1.5|k}}
+|-
+| [[File:Misc Big Frog.png|32x32px]] || Big Lootfrog || {{ShortNum|25|m}} || {{ShortNum|250|k}} || {{ShortNum|1.5|k}}
+|-
+| [[File:Misc Massive Frog.png|32x32px]] || Massive Lootfrog || {{ShortNum|25|m}} || {{ShortNum|250|k}} || {{ShortNum|1.5|k}}
+|-
+| [[File:Misc Floor 73.png|32x32px]] || Floor 73 || {{ShortNum|25|m}} || {{ShortNum|250|k}} || {{ShortNum|1.5|k}}
+|-
+| [[File:Misc Relic.png|32x32px]] || Relic || {{ShortNum|25|m}} || {{ShortNum|250|k}} || {{ShortNum|1.5|k}}
+|-
+| [[File:Misc Bone.png|32x32px]] || Bone || {{ShortNum|25|m}} || {{ShortNum|250|k}} || {{ShortNum|1.5|k}}
+|-
+| [[File:Misc Store.png|32x32px]] || Store || {{ShortNum|25|m}} || {{ShortNum|250|k}} || {{ShortNum|1.5|k}}
+|-
+| [[File:Misc Cookie Clicker.png|32x32px]] || Cookie Clicker || {{ShortNum|25|m}} || {{ShortNum|250|k}} || {{ShortNum|1.5|k}}
+|-
+| [[File:Misc Mana.png|32x32px]] || Mana || {{ShortNum|25|m}} || {{ShortNum|250|k}} || {{ShortNum|1.5|k}}
+|}

@@ -1,0 +1,1 @@
+<includeonly><span>[[File:{{{1}}}.png|{{#if:{{{3|}}}|{{{3}}}|16}}px]] {{#if:{{{2|}}}|[[{{{2}}}|{{{4|{{{1}}}}}}]]|{{{4|{{{1}}}}}}}}</span></includeonly><noinclude>{{Documentation}}</noinclude>

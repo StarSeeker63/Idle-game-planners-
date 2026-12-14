@@ -1,5 +1,7 @@
 # Formula validation queue (2026-12-12)
 
+2026-12-13 inventory only. wiki_xml_20261213 contains 684 math tags plus 14 explicit CostTable formulas. All 529 cost calls remain unevaluated. Preserve conflicting evidence and unknowns. No model status changed.
+
 Source: recovered Idle_Obelisk_Master_Reference.md in ChatGPT project Library. This document distinguishes calculator evidence from observed in-game validation.
 
 ## Known save states (do not merge)
@@ -101,3 +103,5 @@ D01 read from the original export in the Library; lossless full export round-tri
 - Veinmorpher expected yield: independent per-cast morph and forced-gold probabilities, repeat across an explicitly integer number of casts before clear. For non-golden originals, track unconverted U and regular R; converted=U*m; U decreases by converted; R=(R+converted)*(1-f) for morph-then-gold or R=R*(1-f)+converted for gold-then-morph; forced-gold fraction is 1-U-R. Original golden mass g*(1-U) retains conditional rainbow, and gleaming expectation multiplies independently. Source does not establish within-cast ordering; both explicit candidate alternatives provided. Effective chances supplied (including any golden bomb upgrade), no guessed targeting or cast distribution. Active manual continuous charge model only, requires feasible fire rate=casts*clears and rejects combined Void/morph, Elixir and saturation; not exact discrete game RNG. No actual game validation.
 
 - Fuel save: Stats/Drones rev31215; Calculator:DroneGrade rev27293 uses ceil(duration-equivalent fuel*(1-p)) for aggregate estimate; Drones rev35036 and Drones/Costs rev32835 give +1pp per Coal upgrade, price 1500*l, cap25, gate generator8. Explicit expected-debit-full-stock candidate uses fractional expected inventory after a refuel; duration increments by full attempted count, debit count*(1-p), require full batch available in current expected wallet. Additive delta from starting effective chance, reject potential modeled above-one probability. Initial stock integer, fuel craft and generator costs unchanged. No stochastic outcome or guaranteed availability; conservative legacy mode consumes all attempted units. Export percentage mapping opt-in only, unknown values not substituted. Actual batch semantics, chance saturation and observed outcomes remain unverified.
+## 2026-12-14 source inventory
+Workbook SHA-256 and per-book formula counts agree with the private Core register and extracts. See DATABASE.md for skill label conflicts and the Aquarium parser warning. No new accuracy evidence or change to prior verification status.

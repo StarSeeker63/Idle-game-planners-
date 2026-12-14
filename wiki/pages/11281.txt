@@ -1,0 +1,29 @@
+{| class="wikitable text-align-center align-left-2 sticky-header"
+! colspan="2" | Card !! Gold [[File:Gold Coin.png|16px]] !! PP [[File:Prestige Point.png|16px]] !! Gems [[File:Gem.png|16px]]
+|-
+| [[File:Basic Bomb.png|32x32px]] || Basic Bomb || {{ShortNum|25|m}} || {{ShortNum|250|k}} || {{ShortNum|100|0}}
+|-
+| [[File:Chain Bomb.png|32x32px]] || Chain Bomb || {{ShortNum|25|m}} || {{ShortNum|250|k}} || {{ShortNum|125|0}}
+|-
+| [[File:Bomb of Plenty.png|32x32px]] || Bomb of Plenty || {{ShortNum|25|m}} || {{ShortNum|250|k}} || {{ShortNum|150|0}}
+|-
+| [[File:Exp Bomb.png|32x32px]] || Exp Bomb || {{ShortNum|25|m}} || {{ShortNum|250|k}} || {{ShortNum|175|0}}
+|-
+| [[File:MEGABOMB.png|32x32px]] || MEGABOMB || {{ShortNum|25|m}} || {{ShortNum|250|k}} || {{ShortNum|200|0}}
+|-
+| [[File:Infinity Bomb.png|32x32px]] || Infinity Bomb || {{ShortNum|25|m}} || {{ShortNum|250|k}} || {{ShortNum|225|0}}
+|-
+| [[File:Transmuter Bomb.png|32x32px]] || Transmuter Bomb || {{ShortNum|25|m}} || {{ShortNum|250|k}} || {{ShortNum|250|0}}
+|-
+| [[File:Gem Bomb.png|32x32px]] || Gem Bomb || {{ShortNum|25|m}} || {{ShortNum|250|k}} || {{ShortNum|275|0}}
+|-
+| [[File:Cherry Bomb.png|32x32px]] || Cherry Bomb || {{ShortNum|25|m}} || {{ShortNum|250|k}} || {{ShortNum|300|0}}
+|-
+| [[File:Battery Bomb.png|32x32px]] || Battery Bomb || {{ShortNum|25|m}} || {{ShortNum|250|k}} || {{ShortNum|325|0}}
+|-
+| [[File:D20 Bomb.png|32x32px]] || D20 Bomb || {{ShortNum|25|m}} || {{ShortNum|250|k}} || {{ShortNum|350|0}}
+|-
+| [[File:Founders Bomb.png|32x32px]] || Founders Bomb || {{ShortNum|25|m}} || {{ShortNum|250|k}} || {{ShortNum|375|0}}
+|-
+| [[File:Veinmorpher Bomb.png|32x32px]] || Veinmorpher Bomb || {{ShortNum|25|m}} || {{ShortNum|250|k}} || {{ShortNum|400|0}}
+|}

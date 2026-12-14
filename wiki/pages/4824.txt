@@ -1,0 +1,279 @@
+{{WIP}}
+
+==General Tips - Everybody read these!==
+*Tap the 4 dots menu then the Cloud icon. Ensure that you are signed into the Checkbox Account system to avoid losing your save.
+*Enter all [[Codes]]. Gifts get better with higher Obelisk level. Stickers unlock at Obelisk 3. Star buffs unlock at Obelisk 30.
+*Follow the Guide "[[Guides/Gem_Spending_Guide|How should I spend my Gems?]]".
+*Claim the Freebie Pack in the Store as often as you can. Freebies will be your biggest source of gems in the early game and the Treasure Hunter skill will turn it into your main source of [[Chests#Relic Chests|Relic Chests]] for the entire game. (Buy the banked freebie cap increase in store for Freebie Packs).
+*You unlock [[Cards]] at Obelisk 15. There are a few impactful [[Cards#Misc_card_odds|Misc Cards]] you can get immediately.
+
+=== Discord Pins ===
+* Join the [https://discord.com/invite/t6Y6QRa Official Discord]
+* On the "Progression Based Chat" section, select your current Obelisk Level (and to be thorough, the ones from the levels below, and maybe the one above, if you're close). 
+* Check the "Pinned Messages" for each channel's curated tips. 
+
+== World 1 ==
+
+===Obelisk 0 to Obelisk 9===
+*Unlock the bombs in the [[Workshop]] and buy the Battery Bomb from the store. Fire Cherry bomb then use the charges on Battery bomb.
+*You unlock [[Challenges]] at Obelisk 10. Work on them whenever you can and always buy the bottom upgrade in the list so you can get to the best upgrades at the bottom. But if they are too hard it's good to focus on other areas of the game and come back to them later.
+
+===Obelisk 10 to Obelisk 19===
+*At first you will still be progressing through obelisks easily. When you start to slow down, take a break to work on [[Prestige]] and [[Challenges]].
+*People often feel like they have spare gems at this point and spend them on skill points for the [[Skill-Tree]] to boost their income. Skills can be expensive so you should avoid buying side skills that don't work towards improving your gem economy. The gem-spending guide lists major milestone skills to work towards.
+*At Obelisk 15 you unlock [[Cards]]. You can easily get a few cards by using all your bombs, but ore and bar cards will take too long for now. Most cards are not worth gilding at this stage. The Freebie and Stonks Misc Cards are valuable gilds. Check out [[Cards#Misc_card_odds|Misc Cards]], there are several cards you can obtain immediately that provide good bonuses.
+*If you're struggling to reach Obelisk 17, work on [[Prestige]], the Pickaxe Damage upgrade in the [[Store]], [[Upgrades]] and [[Contracts]].
+*At Obelisk 17 you unlock [[Pets]]. You can easily level the Crab pet by equipping the bear drone suit. Buy pets as soon as you can. Some take a long time to level, but Total Pet Level is required to unlock later pets.
+*At Obelisk 18 you unlock [[Drones#Drone_Fuel|Drone Fuel]]. To use drone fuel efficiently it's important to buy all the coal upgrades before fueling drones. It will take a long time to do this, so spend a few gems on generator upgrades when you can. You'll have enough max coal for now when your generator is level 16 and you have the Gasoline Guzzler skill.
+*If you're struggling to reach Obelisk 19, make sure to do the following:
+**Max Pickaxe Damage in the Store
+**Level up Dwarf Pet
+**Max Obelisk Armor Reduction from Prestige Tier 3
+**Get Obelisk Armor Reduction from Challenges
+**Spend some time buying Upgrades
+**Spend some time doing Contracts
+
+===[[Construct]] (World 1)===
+*At Obelisk 19 you unlock [[Construct]]. This is the first major wall in the game, it's normal to feel like the game slows down at this point. The focus should be less on beating obelisks and more on filling out progress in all the menus you've unlocked so far. As you unlock veins and build statues you will start to get ore and bar cards. You should gild them if you're going to be waiting for bars longer than gems. Gild ore cards first: this increases the amount of gold you get and they are needed for a challenge. It is generally not worth rushing to unlock World 2. It is much harder than World 1 and people who unlock it too soon often return to World 1 without much to show for it. The two major reasons to unlock World 2 early are rewards from the event doubling (except for gifts and mythic chests) and unlocking bomb damage and vein spawn rate contracts.
+*Here are the main ways you can increase your bar income:
+**Unlock the Penguin Pet
+**Continue to claim the Freebie Pack with the Treasure Hunter skill to get more Relic Chests
+**Unlock and upgrade the Transmuter Bomb in the workshop
+**Combine the buffs from Transmuter and Bomb of Plenty, see [[Obelisk:FAQ#What_is_the_best_way_to_get_bars?|FAQ: Best ways to get bars?]] (Optional)
+*You'll need to unlock the Stone Vein from the research tab in the construct menu before you can see the other 2 tabs.
+*You should follow the recommendations before you build the World 2 monument. But you can stop at challenge 39 and wait until you have coal upgrades maxed.
+*Work on unlocking veins and building statues.
+*The 2x Vein Spawn Rate research can be useful if you are waiting for veins longer than gems, but are not a mandatory purchase.
+*After you have built all 9 statues, you could gild them before going to World 2, but the World 2 contract upgrades and early regular upgrades significantly increase vein gain, thus making gilding statues after building the World 2 monument a lot easier.
+
+==World 2==
+*After you've built 9 statues and have 39 challenges done you can go to world 2 by building the monument in the Monument tab of the Construct menu. It costs 2,000 gems plus some veins, so it's not recommended to build it before this point as you still have a lot you should do in world 1.
+*You unlock some good contracts but you may not have enough points to get very many of them yet.
+*You can get some bomb damage from the workshop to help beat world 2 ores.
+
+===[[Construct]] (World 2), Gilded Statues===
+*If you didn't already, gild all 9 statues.
+*Continue working on pets, with the goal of unlocking Pet 8.
+*You will unlock Stargazing at Obelisk 23, but it's best to gild all statues first to give you time to get your Vein Spawn Rate up through Prestige tier 4, gilded Statue of Randomness and Pet 8. You can work on it a little when you get a free buff from lootbugs.
+
+===[[Stargazing]] (World 2)===
+*The first thing to do is unlock a star. Upgrade the telescope in the Upgrades tab, then unlock the star at the top of the Stars menu. After you unlock it you will be able to see which floor it is on in the Stars tab or on the floor select menu. Stars will move to one of 5 preset locations at x:00 and x:30 on your device's clock.
+*When you first start stargazing your only source of Auto-Catch will be from lootbug buffs. This means stars will fly across the screen without being caught unless you manually tap them. There are 3 ways to make progress at this stage:
+**Manually tap stars
+**Collect Veins and upgrade Auto-Catch in the Upgrades tab
+**Fuel Starburst drone for 100% Auto-Catch (doesn't count for offline gains)
+*You will still need to change floors when the stars move every 30 minutes, but you can automate this by unlocking 'Ctrl+F Stars' in the Skill-Tree.
+*For the Upgrades tab you should focus on Auto-Catch and Star Spawn Rate. Star spawn rate also increases the amount of Super Stars you get. The main barrier to progress in Upgrades will be Super Stars, you need these for several levels in each Upgrade. It's best to avoid spending them in the Super Stars tab until you've bought all the Upgrades that need them.
+*To make efficient progress in Stargazing you should work on Upgrades and focus on stars that increase star gain such as Taurus, Gemini, Virgo and Scorpio. Other stars that provide some indirect benefit to star gain are Cancer, Libra and Sagittarius.
+*The main goal in Stargazing is to upgrade the 12th Star. It will help you unlock the 10th pet.
+
+===[[Archaeology]] (World 2)===
+*For a more in depth info about the menu see [[Archaeology]].
+*When you first unlock Archaeology, you shouldn't spend many gems on it. You will have other things that give more immediate gains for less gems. The ultimate goal in Archaeology is to max out the Idols which give buffs to the main game. Maxing these Idols takes a long time, so it's best to buy all the Upgrades first to increase how fast you gain fragments.
+*Your main goal initially, after buying all the Upgrades that need epic fragments, is to max Dionysus. Dionysus provides very strong buffs to drones. Dionysus' quest requires grade 15 void drone. You can get 15 void drone grade cap either by gilding the card or getting some levels in Nyx, the legendary Idol. Nyx requires level 20 generator, but you'll need level 20 generator to take full advantage of the buffs from Dionysus.
+*There are several other Idols that provide strong buffs. Buy some gem purchases for Archaeology when you feel like your other gem spending options are under control.
+*See [https://discord.com/channels/496455472581312512/1536570050671288410/1536700899693568020 Discord tips] on saving Arch seconds for after buying the Gems upgrades (total cost 132k gems, probable to do after Plat Strat)
+
+===Plat W1 Statue===
+* Unlock Polychrome cards from the Skill-Tree.
+* Gild all ore and bar cards up through floor 60.
+* Equip and fuel Void and Chain drones.
+* Auto fire Bomb of Plenty on floor 60.
+* Pause drones so bombs hit.
+* When Plat is done, focus on unlocking [[Fishing]] and farming everything.
+
+=== [[Fishing]] (World 2) ===
+* You'll have to start slowly. Focus on getting all upgrades on dock 1, and gild all fish cards as you progress.
+* Repeat until at least unlocking dock 4.
+* Then, you can choose between two methods:
+** "Slow" method: if you don't have the Poseidon Idol maxed, DO NOT choose this way.
+*** Go back to dock 1 to poly Guppy. This unlocks Poseidon Idol's huge +166% drone fishing power improvement.
+*** Unlock the [[Skill-Tree#FishingWithFriends|Skill "Fishing With Friends"]] and max it (level 3).
+*** You can continue with the "quick but expensive" method with improved stats, speeding up your fishing progress.
+** "Quick but expensive" method: Follow this method if you can't do the slow version because you rushed in.
+*** Start dock 4 and continue improving upgrades and cards. It'll become expensive quickly.
+*** Unlock the [[Skill-Tree#WithThisFishISummonTwoMoreFish|Skill "With This Fish I Summon Two More Fish"]] and max it (level 3).
+*** At the end of Tier 1, if not done yet, don't forget to poly Guppy.
+* When all upgrades are done, go to Notice page and turn in fish for maingame boosts.
+
+===[[Construct#Monuments|World 3 Monument]]===
+* Don't rush it. There is time for everything. That said, you probably have everything you need for it (except the gems) just from getting platinum statues, or close.
+* Similar to W2 versus W1, the W3 ores are much stronger than W2, so you won't be able to make much progress for a while if you open it early. Also, the global -30% game speed debuff in W3 makes it bad to idle in (due to slowing down both freebies and bomb recharge).
+* There are useful upgrades you can get from mining in the early W3 stages, so just monitor your speed in gaining the needed W3 resource and skip it if it will take several days.
+
+== World 3 ==
+By now, if not earlier, you should really be doing everything at once, all the time. Many of these sections can be worked in parallel. You should specially parallelize Fishing, Archaeology and Stargazing.  
+
+=== The lootbug trade ===
+[[Lootbugs]] allow for spending gems on several upgrades. A few of them them are better served with the [[Elixir]] drone, but a few you should spend gems on (starting when your gem income shoots up, after the [[plat strat]]). You may need to activate and deactivate these as you throttle the need for the extra resources with the need for gems, but don't skimp too much, or you'll end up underleveled in some required sections. ([https://discord.com/channels/496455472581312512/1415149721495928942/1535387453484044298 source])
+# 10x bomb recharge rate (you should be buying these since the beginning, as they're gem-positive)
+# Relic chests 
+#* The Pickaxe +3% and Pickaxe +10% upgrades are uncapped, and an important part of total damage from now on. With enough Relics it's quite possible to reach OB66 and the Arch Ascension before World 4. See also  [[Ascension guide]], but this is a stretch goal. F2P players should specially consider this, as Founder rewards start to become important at this point.
+#* More Relic chests will mean more Divines (see below)
+# Extra [[fishing]] ticks. 
+#* For maximum impact, change to Angler drone before buy when grinding Legendaries. 
+#* Unless you idle a lot, you gain many more Fishing ticks from Bomb Bear Drone extra Lootbugs, than from Angler drone. 
+# Extra [[archaeology]] banked seconds. This is a very important source of progress (see below)
+
+=== [[Construct]] (World 3), Base Statues ===
+*Unlocks veins and progress in the first three zones.
+** If the game feels hard, don't forget the [[Workshop]] upgrades, and new [[Omega Chances]], [[Pickaxe Damage]] and [[Bomb Damage]] are unlockable in the [[Contracts]].
+* Buy [[Skill-Tree#PleaseSirDontMakeMePrestigeAgain|"Please Sir Don't Make Me Prestige Again" skill]] to get new Contracts re-spec.
+** Reminder: a Re-spec removes ALL current contracts upgrades and gives you back all the contracts points for free, but they are limited in number.
+
+=== [[Fishing]] (World 3, part 1) ===
+* Farm Mr.Nibbles pet, buy Mr.Nibbles' Quest.
+* Equip Angler's drone, max Angler's upgrade and Angler's grade.
+* Don't forget Notices, unlock the W3 Debuff asap.
+* Follow the [[External Resources#Gems Calculators|fishing sheet]] for optimal fish and gem upgrades, using your own judgment for which dock(s) to focus on for the fish upgrades. With all the Tier 1 docks unlocked, you should be able to get Fishing Rod to level 50 and max out all the other upgrades. The last boat upgrade (that unlocks the first Tier 2 dock) costs 2M of the last dock 6 fish (Wreckshell Pilferer).
+** When 2 of your notices require the same fish, it is impossible for the third notice to require that fish. You can set 2 of your notice slots to require Wreckshell Pilferer which will allow you to avoid spending it on your third notice slot while you farm up the necessary amount of fish to get to Tier 2.
+* Get your first legendary fish on docks 1, 2, and 4.
+** Between card and tribute bonuses, Rainbow Trout (dock 1) primarily buffs ore and bar gain, Dune's Eelworm (dock 2) primarily buffs golden portals while the second tribute allows elixir buffs to crit, and Megalodon (dock 4) gives huge buffs to star income. Glacial Shellstealer (dock 3) focuses almost entirely on vein income which isn't as important at this stage. If you feel like you need veins, you can aim for the dock 3 legendary, but otherwise you can skip it and instead prioritize working towards the 6th legendary fish (Cthulhu), which will be very important later on.
+
+=== [[Stargazing]] (World 3) ===
+* Unlock all w3 veins.
+* If not done yet, buy all your missing w3 stars.
+* Farm stars and buy all stargazing upgrade except "Super Star Supergiant Chance" and "All Star Multipliers", they are very costly so avoid them for now.
+* Hercules and Phoenix will increase your overall star gain with supernova chance and starburst grade, respectively. Prioritize these if you're not working towards a more immediate goal.
+* A few [[Archaeology]] idols are locked behind W3 star/vein milestones. The more of these idols you have, the more you should focus on getting these milestones if you haven't already:
+** Polychrome Orion for more Orion and Hercules levels
+** Polychrome Cetus for more stars and fishing ticks
+** Polychrome Neon Veins for increased vein income
+
+=== [[Construct]] (World 3), Gild and Plat Statue ===
+* This step generally requires doing two statues, then farming something else before doing two more statues, and so on.
+** Start getting all first three legendary fish in Tribute 1, Rainbow Trout in Tribute 2, and unlock all Dock 1 legendary fishes.
+*** Keep your drones on the first three docks, so you'll get enough of those docks' last fish to tribute
+** Don't forget your stars, you'll quickly unlock some new level so you'll have to keep the pace on these too.
+** Between 8th gilded Statue and 3rd plat Statue, unlock [[Black hole]].
+*** When [[Black hole]] is unlocked, follow the required stars and veins and unlock [[Lootfrogs]]. If you usually use Frogger Drone, this would be very efficient. See below for more on the Black Hole
+
+=== The 4th Drone ===
+* The Tribute 2 of [[Cthulhu]], Legendary fish of Dock 6 (Abyss), unlocks the 4th Drone. This should be prioritized. 
+* Complete Rainbow Trout and Dune's Eelworm Tributes (both of them), then go all-in to Cthulhu T2 before doing the rest of Tributes. The 750k gems will sting, but they're worth it. 
+* This allows many drones strategies for optimizing your yields, including the ability to keep Elixir Drone and Frogger Drone active at nearly all times while farming the late W3 stars, specially after the [[Fishing#Upgrades_T2_MidasDroneEnhancement|Midas drone enhacement]]. This also allows the increased [[Bomb bear]] drone use for Lootbugs (see above)
+
+=== Divine Chests and rerolling ===
+Base rate of Divine relics is  1/25,000 base rate. But you'll soon have 100k chests, and then 200k, etc. Once you get enough Gems and total chests, Reroll regularly to get your Divines up to a higher average (1/12k to 1/15k is a good rate). There's a good calculator for rerolling (The Ultimate Gem Calculator) on [[External Resources]]. After you reach 10 Divines, you may also reroll for a better distribution of boosts: you want to cap Supernova Multipliers when farming stars and the Rainbow Floor Multi +20% when grinding ore and bars. If possible, get the Fishing Ticks running. Only the Rainbow Floor Chance +1% is uncapped. You should keep this as low as possible, except when grinding bars. 
+
+=== Obelisks 62 to 66, the armor wall === 
+* This section spans mid-to-end of World 3 
+* After OB 61 to 62, you'll reach the end of the easily accessible sources of pickaxe damage. Expect your Obelisk level progress to grind to a halt. You can (and should) power through OB64 for the Skill Tree nodes, but leave 65-66 for later. See above for extra Relics from Lootbugs for extra damage. 
+
+=== Infernal Cards ===
+* Much like polychrome cards, these require grinding (10 shards per card), so it's useful to unlock the [[infernal]] cards ASAP. 
+* First ones available are for Veins and Stars (on [[Skill-Tree]], after OB60), you should reach this soon. Buy, buy, buy! Infernal Vein cards are needed to reach W4 monument requirements in a reasonable time, and Infernal Star cards are needed for the Black Hole levels beyond the very first ones. This will take time. 
+* The rest of them can (and should) wait
+** For Drones, [[Fuel generator]] 30 is required, plus around 600 [[Talos]] idols, so you'll need to work towards this, too. This will take quite longer. 
+** Infernal Ore and Bar are on D8T1 ([[Laviathan]]), while Infernal Fish and Infernal Legendary Fish are on D8T2. 
+
+=== Archaeology, idols and Ascension preparation ===
+[[Ascension]] is unlocked on Obelisk 66. But before this '''you should make sure to complete as many preparations as you can'''. A good "Ascension 0" (all the upgrades before Ascension 1) may even shorten Ascension 1 on the way to the final Ascension 2. 
+* As Archaeology speed cannot be affected by game speed, progress will depend on real-world time, plus seconds bought from Lootbugs (see above). This is a very important source of progress. 
+* Fragment gain will be improved by [[Glimmering geoduck]] (Dock 7, Tribute 1). You should save Arch seconds when you're close to unlocking this. 
+* You should also buy as many Idols as possible (up to the cap), so new Idols are unlocked right away. 
+* You will need, specifically, a high level of Talos (around 600) for the Fuel Cap to unlock the Infernal Drone cards. Ideally, you want to time this to be ready for Generator 30 (see below)
+* You should aim for a high level of the [[Dino]] pet quest (8 to 10) before Ascending. The usual advice is to grind on a Fragment build (Perception/Luck/Strength) until Aphrodite 400 or so, then change to a Dino Quest build (See [[External Resources]] for calculators and simulators). 
+
+=== Fuel generator ===
+* Cost is steep, but it has to be paid. See also the [[Guides/Gem_Spending_Guide]]
+* After Cthulhu, increase this. You'll need to reach level 30 for quite a few advancements. But there is no rush. Plan in advance for [[Drones/Costs#Generator_Level_Costs|gem spending]]. Coal is plentiful once your [[elixir]] drone is able to crit ([[Fishing#tabber-Dune's_Eelworm|Dune's Eelworm]], D2T2), just keep it on for infinite coal with the 3x generation speed. 
+* From generator level 22, the costs are: 
+** From 22 to 24: 12,511 fuel (62,555 gems)
+** From 24 to 28: 91,789 fuel (458,945 gems)
+** 29: 56,809 fuel (284,045 gems)
+** 30: 85,214 fuel (426,070 gems). 
+** Accumulated cost: 1,231,615 gems. That's about 1 week of your full gem production once you're well into late World 3, and not much more than the W4 Monument requirement, so keep calm and carry on. 
+
+=== Black Hole and oh, my, it's full of stars ===
+* It's usual to have the Black Hole a little (or a lot) underdeveloped by this point (specially if you haven't got your Infernal Star Cards yet). This must be corrected. 
+* The drone setup for Star grinding is Elixir + Starburst + Midas (after enhancement, which should be prioritized). Before enhancement, use Frogger. Elixir must be active, not for the 2x Star Spawn (you should be able to stack a few days' worth of this at this point), but for the 3x Super Stars buff (that, even with crits, is not sustainable at this point). This makes a good combo with the 3x coal generation for the Fuel Generator, so try to do both at the same time when possible. 
+* The 4th drone slot for Frogger is also extremely desirable (see above). 
+* Stack Starfruit and Ice Cream always when grinding. Save the Cosmic Candy for when you get a 3x Super Stars Crit for 10-20 min of effect so you can get the most use of it. 
+* It's the same procedure for Legendary fish Tributes requirements. 
+* There is a handy late W3 Star Calculator on [[External Resources]]
+
+=== Pets and Divine Challenges ===
+* There are several brusque steps in the [[Pets]] progression. Dino and Mr. Nibbles are a bit hard. Nagini is quite harder. But the [[Pets#tabber-Butterfly_2|Butterfly]] hits hardest. After maxxing all possible unlocked pet levels, and all possible sources of extra caps, you'll reach 308 out of 310 total pet levels needed. 
+* There are two possible ways out: One is the [[Black hole]] level 12 (Mr. Nibbles Pet Cap +2), which is the usual/recommended way, and the other is the [[Storm serpent]] (Dock 9, Tribute 1, Crab Pet Cap +5). Depending on your style of play, one of this may be accessible way before the other. Keep in mind ''the BH12 path requires maxxing every other possible pet level'' possible at this stage. 
+* Remember the [[Challenges]]!: EC 19 (total 68) requires you to Prestige 10 times at level >200, DC 4 (total 79), requires to prestige 12 times on floor 102, and DC8 requires to Prestige 33 times at or above level 330 ([[Cards#CardEffects_LegFish_RadioactiveSlug|Radioactive Slug card]] probably needed). Use these to your advantage when leveling the Dwarf/Rabbit/Happy Bot pets (specially Happy Bot, which is usually the last).
+
+== World 4 ==
+
+=== Speed debuff ===
+* World 4 starts with a -80% debuff to game speed (though it's quickly lowered to -70%). Thus, it's '''very much not recommended''' to unlock it early, even if you could grind out the requirements. See the in-game [[Construct#Recommendations|recommendations]]. You'll need to complete [[Floors#World_Quests|World Quests]] to reduce it, and that will take long. This isn't like W2 or W3. Don't rush. Although there are a few early useful Contracts. 
+
+=== General Early Advice ===
+* All World 4 floors have painful individual debuffs, but 115 and 121 are the best of the worst. 115 is easier to attack early on, and you can wish lock the [[Stargazing#Eridanus|Eridanus]] star to it. The fuel consumption debuff on 115 can help farm drone card shards, although W3 drone shard farming will still be faster until you get the W4 speed debuff to 50% (after [[world quest]] 7), and won't improve over W4 until debuff -40% (World Quest 12). 
+* To grind ores and veins on the first part, equip Chain, Veinseeker, Void and Prism (if underleveled on Prism, you're not ready, go back to W3 and grind grade levels for it, you want it at near max before grinding W4 ores). 
+* Of the last 4 fish tributes ([[Fishing|Melting Gibbous]] "Cheese" T1 & T2, [[Fishing|Blackened Basker]] T1 & T2), both Cheese T1 and Basker T2 are considered very good, while Cheese T2 is considered comparatively mediocre. So, a good farming order is Cheese T1 -> Basker T1 -> Basker T2. Both Basker T2 and Cheese T2 unlock the [[Archaeology|Hades]] idol in archaeology. In the meantime you can bank arch archaeology seconds to unlock many archaeology infernal cards immediately after Hades is unlocked and before you move to archaeology ascension 2.
+
+=== The hump (a look ahead) ===
+Worlds 2, 3, and 4 have been released in two batches, so they have a noticeable "hump" between the first and the second part, where requirements are much higher and progress is much slower. In World 4, the first part is Wonderland, Pirate and Arabian (floors 103 to 120), and the second part (related to [[arcanist]]) is Enchanted and Candyland (121 to 132). The second part is roughly aligned with OB70+ (although its first [[upgrades]] are unlocked on OB67, those will be impossible to buy so early). As advance is slow (several hundred floor clears each, further hampered from the mentioned speed debuff), there is no need to progress your Floor level past 120 before OB70. 
+* Possible exception: to reach level 127 to unlock the [[Cards#Misc_card_odds|Cookie Clicker Misc card]]. Its effect won't directly help you yet, but its Poly and Infernal bonus will ''slightly'' improve the other Misc cards. 
+
+=== Speed on W4, part 2 ===
+* If at any moment you're limited by gems, go back to W3. Speed is key. Don't farm gems on W4. 
+* Also remember Fishing and  Archaeology progress will suffer, for lower speed means less lootbugs and anyway, at the beginning you don't want Bear on W4. 
+* Use the time on W3 for these grinds plus Stargazing. 
+* After Ascending, you may want to stop buying Arch seconds from lootbugs for a while to save gems, until you reach a reasonable floor (around 100), because the price is unchanged, but the loot is much lower than before.
+* Keep Frogger active as much as you can after unlocking Butterfly, in order to improve both ore production, Butterfly level and Butterfly quest. Lv 20 is required for Rhino, and the quest is almost mandatory for DC 15 and WQ 18. This is also best done outside of W4
+* Obelisk fights will also take longer. As (at least some of) OB65-70 will take some... dozens... or even hundreds... of fights, the extra time really adds up. 
+* If you're Founder (and specially if you've been very active and you've bought the extra speed VP), you may find yourself somewhat to very underleveled in Fishing (as it's time-gated). A good part of W4 is hard to to without the last two docks' Tributes. Go back, if needed, and fish. 
+
+=== The World Quests, part 1 ===
+Depending on your preparations from World 3, you may have underdeveloped sections, or else have overhangs, so your mileage may vary considerably. A few World Quests '''up to WQ13''' are relatively quick if you have such overhangs. 
+* Grinding setup is as recommended above (Chain, Veinseeker, Void and Prism, follow the recommended grind floors until Eridanus, then switch to floor 115). 
+* WQ1 (prestige on 104) is quick. WQ2 is also quick, unless you're bottlenecked by Neon veins, and prepares the way for WQ5. 
+* WQ3 should be quick if your [[Frogger]] is well developed
+* WQ4 (25oc pishalvite) is not quick, but it's straightforward, and if you grind as recommended above you'll probably have WQ5 (unlock [[Eridanus]]) ready to turn in just after that. Gilding the Wonderland Veins card is not needed, but 2x Wonderland Veins is useful. You'll probably move to floor 115 around here. Unlock Pirate veins ASAP, . 
+* WQ6 (first W4 statue) is a bit longer, but also straightforward. If grinding on Floor 115, you will probably get (and gild) Eridanus star card on the way, so WQ7 is just completed afterwards. At this point, W4 speed debuff is "just" -50%
+* WQ8 (second statue) will take a bit longer, but has no added complication. You may want to go back to W3 and grind some gems to start gilding Wonderland ore cards, if you haven't yet. This will both help with the grind and complete WQ9 on the way. WQ10 will also be complete by this time. 
+* WQ11 (butterfly lv 5) may or may not be completed, depending on your preparation. If not ready, go back to W3, grind stars and fish while grinding gems on Bear + elixir + frogger, probably grind some Prism levels on the way.
+* WQ12 requires a prestige, and this may be inconvenient if you're grinding for a statue or a [[tribute]]. If you're still on DC10 (Divine [[challenge]] of 5,000 Relic chests via Any Stonks Procs), and you're close, you may want to wait, as DC11 is relatively quick and DC12 will require a few Prestiges. 
+* WQ13, if you've followed the above advice, will be complete a long time ago. 
+* WQ14 is the first true "wall", no matter how good your pre-W4 preparation. 
+
+=== The first wall: WQ14 and DC13 ===
+* As Statues are random (you remember that, right?) your progress will depend on the previously unlocked ones. 
+* As you move up to several nonillion bars for the third, and then to hundreds of nonillions for the fourth, you will need a few old friends you may have also forgotten: '''Gilded''', and then '''polychromed''', cards. You will probably grind all of the required Poly cards below Simbadium while grinding for this. 
+* Upgrade to 2x Pirate Veins when possible, it will help a lot with 5th and 6th statues
+* Try to time it so it's done (at least partially) at the same time as the DC13 grind (Catch 12,500 Radiant Supernova Supergiant Eridanus Stars). Your [[Stats#tabber-Star_Radiant_Chance|radiant chance]], unless you get Timekeeping statue, will depend solely on the Super Stars upgrade, and the [[Cards#CardEffects_Pets_Starfish|Infernal Starfish Pet Card]]. Probably a good Stargazing grind is in order (will be useful for the [[Black hole]] too). D11T1 Tribute (Blackened Basker) is very useful, however, that one requires the Arabian Veins, which are unlocked around this moment. You may need to grind this on 116. DC13 will probably outlast this section, and even the next one. 
+
+=== After unlocking Arabian Veins ===
+An important set of [https://discord.com/channels/496455472581312512/1449552361985937418/1567340151166869556 hints from the Discord] (extracted, part of the advice is moved to other sections): 
+* 115 is a great floor until you can one shot 121. 115 will also be the best floor for veins until you unlock Arabian Veins. 121 will be better than 115 for ores as soon as you can one shot, and will be better for veins after Arabian
+* For pure Arabian vein farming, 118 is good, 125 is better if you can offline on it and don’t mind the bomb recharge debuff, 127 is better than 118 and doesn’t have a debuff.
+
+;Commentary
+Just after unlocking Arabian Veins you'll probably be a little weak for one-shotting 121 (it's just after the "hump", plus a +800% Health), but you may rescue an old-time tactic (only active play): Auto-bomb with Transmuter and pause your drones on Prismatic Floors (you remember that button, right?). Help your poor drones with your trusty old Pickaxe on the Prismatic. The -40% game speed will hurt, but (unlike on 115) you can help yourself too with a Gold Flake Steak. 
+* Floor 118 has a "golden floor = 30%" debuff which will '''kill''' your Ore grinding, so don't use it for farming Veins unless you'll all set on Ores (and change drones accordingly)
+
+=== A word on lumpy returns ===
+After some time in W4, you'll notice you'll have many times the amount of some ores than of others. Like, 10x or 100x more. This is the realm of the stacking. You're already familiar with how "simple" galactic rainbow floors are not cutting it anymore. In time, you'll need a jackpot of a combination of Rainbow Void Portal on a Prismatic floor, with a Golden ore, with all applicable Drones. Grind as long as you can, jackpots of this kind will just dominate. Which means that your old friend, the RNG, will be ''even'' more important from that point onwards. Prepare to grind for a while... not to accumulate what you need, bit by bit, but just waiting for your miracle to happen and for the Portal to bring you what you need. You can also consider offline time to smooth your results. Fortunately, you'll do most of your grinding on the least problematic floors anyway. 
+
+=== The World Quests, part 2 ===
+After WQ14, if you've followed this you'll be ready to turn both WQ15 and WQ16. WQ17 requires a very inconvenient Prestige, use discretion. WQ18 (catch a big frog) won't be hard if at a good level of Butterfly quest. It's better to save your [[Frogspawn]]for DC 15 (it requires a '''golden''' Big Frog, ~1/2000 chance)
+
+Statues 5th and 6th both only require the materials you can comfortably grind while on Floor 115. And while a few decillion bars will look like a lot at first, you'll be getting that and more after all ores and bars are polychromed. Gems will be the limiting factor (as always). Depending on your damage stats, building this might happen before OB70. So WQ19 is nearer at hand than you may think. WQ20 (poly Eridanus) may be advanced too while getting the 5t required for the 6th statue. You may want to save them for this instead of advancing the Eridanus upgrades. 
+
+=== Preparing for Arcanist ===
+Bear Drone Infernal Card is a must for OB70, in case you didn't need it earlier. To power it up, ideally you want all Drones cards to Infernal. 
+
+;The Black Hole
+[[Black hole]] 18 is required for [[Hyperion]] Arch Idol. After this, BH19 is the first BH Arcanist upgrade. 
+
+;Divine challenges
+The first Arcanist DC is DC16, but DC13 is required for Rhino. 
+
+;Rhino pet
+Requires max level Butterfly + the +5 Dwarf levels from DC13 OR the +5 Butterfly levels from WQ19. Still, leveling up Dwarf is probably easier.
+
+=== The World Quests, part 3 ===
+WQ20 jumps straight to Statue #9. Another good time to go back and farm more gems and Stars. You may not have DC13 yet if you haven't got D11T1, go back and farm that too.
+
+==Navigation==
+{{GuidesNav}}
+{{Menu}}
+
+[[Category:Guides]]

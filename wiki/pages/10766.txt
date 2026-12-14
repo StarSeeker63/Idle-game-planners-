@@ -1,0 +1,7 @@
+{{Disambiguation}}
+'''Void portal multi''' may refer to:
+*[[Stats#tabber-Void_Portal_Base_Multiplier|Void Portal Base Multiplier]]
+*[[Stats#tabber-Golden_Void_Portal_Multi|Golden Void Portal Multi]]
+*[[Stats#tabber-Rainbow_Void_Portal_Multi|Rainbow Void Portal Multi]]
+*[[Stats#tabber-Galactic_Void_Portal_Multi|Galactic Void Portal Multi]]
+*[[Stats#tabber-All_Void_Portal_Multipliers|All Void Portal Multipliers]]

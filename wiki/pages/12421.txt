@@ -1,0 +1,32 @@
+.event-skill-popup,
+.event-skill .cost-popup {
+	position: absolute;
+	grid-column: 1 / -1;
+	left: 0;
+	right: 0;
+	width: max-content;
+	max-width: 100%;
+	margin-inline: auto;
+}
+.event-skill .cost-popup {
+	max-height: 60vh;
+	overflow: auto;
+}
+@media (max-width: 640px) {
+	.event-skill-popup,
+	.event-skill .cost-popup {
+		width: auto;
+		transform: none;
+	}
+}
+.event-link {
+	background: #5a4630;
+}
+
+.event-chain:hover > .event-link {
+	background: #ffee00;
+}
+
+.event-chain:hover > .event-skill > details > summary {
+	filter: brightness(1.35) drop-shadow(0 0 4px #ffee00);
+}

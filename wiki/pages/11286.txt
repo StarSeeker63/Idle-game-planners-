@@ -1,0 +1,49 @@
+{| class="wikitable text-align-center align-left-2 sticky-header"
+! colspan="2" | Card !! Gold [[File:Gold Coin.png|16px]] !! PP [[File:Prestige Point.png|16px]] !! Gems [[File:Gem.png|16px]]
+|-
+| [[File:Aries.png|32x32px]] || Aries || {{ShortNum|25|m}} || {{ShortNum|100|m}} || {{ShortNum|1|k}}
+|-
+| [[File:Taurus.png|32x32px]] || Taurus || {{ShortNum|25|m}} || {{ShortNum|100|m}} || {{ShortNum|1|k}}
+|-
+| [[File:Gemini.png|32x32px]] || Gemini || {{ShortNum|25|m}} || {{ShortNum|100|m}} || {{ShortNum|1|k}}
+|-
+| [[File:Cancer.png|32x32px]] || Cancer || {{ShortNum|25|m}} || {{ShortNum|100|m}} || {{ShortNum|1|k}}
+|-
+| [[File:Leo.png|32x32px]] || Leo || {{ShortNum|25|m}} || {{ShortNum|100|m}} || {{ShortNum|1|k}}
+|-
+| [[File:Virgo.png|32x32px]] || Virgo || {{ShortNum|25|m}} || {{ShortNum|100|m}} || {{ShortNum|1|k}}
+|-
+| [[File:Libra.png|32x32px]] || Libra || {{ShortNum|25|m}} || {{ShortNum|100|m}} || {{ShortNum|1|k}}
+|-
+| [[File:Scorpio.png|32x32px]] || Scorpio || {{ShortNum|25|m}} || {{ShortNum|100|m}} || {{ShortNum|1|k}}
+|-
+| [[File:Sagittarius.png|32x32px]] || Sagittarius || {{ShortNum|25|m}} || {{ShortNum|100|m}} || {{ShortNum|1|k}}
+|-
+| [[File:Capricorn.png|32x32px]] || Capricorn || {{ShortNum|25|m}} || {{ShortNum|100|m}} || {{ShortNum|1|k}}
+|-
+| [[File:Aquarius.png|32x32px]] || Aquarius || {{ShortNum|25|m}} || {{ShortNum|100|m}} || {{ShortNum|1|k}}
+|-
+| [[File:Pisces.png|32x32px]] || Pisces || {{ShortNum|25|m}} || {{ShortNum|100|m}} || {{ShortNum|1|k}}
+|-
+| [[File:Ophiuchus.png|32x32px]] || Ophiuchus || {{ShortNum|25|m}} || {{ShortNum|100|m}} || {{ShortNum|1|k}}
+|-
+| [[File:Orion.png|32x32px]] || Orion || {{ShortNum|25|m}} || {{ShortNum|5.50|t}} || {{ShortNum|2.5|k}}
+|-
+| [[File:Hercules.png|32x32px]] || Hercules || {{ShortNum|25|m}} || {{ShortNum|5.50|t}} || {{ShortNum|2.5|k}}
+|-
+| [[File:Draco.png|32x32px]] || Draco || {{ShortNum|25|m}} || {{ShortNum|5.50|t}} || {{ShortNum|2.5|k}}
+|-
+| [[File:Cetus.png|32x32px]] || Cetus || {{ShortNum|25|m}} || {{ShortNum|5.50|t}} || {{ShortNum|2.5|k}}
+|-
+| [[File:Phoenix.png|32x32px]] || Phoenix || {{ShortNum|25|m}} || {{ShortNum|5.50|t}} || {{ShortNum|2.5|k}}
+|-
+| [[File:Eridanus.png|32x32px]] || Eridanus || {{ShortNum|25|m}} || {{ShortNum|5.50|t}} || {{ShortNum|250|k}}
+|-
+| [[File:Lynx.png|32x32px]] || Lynx || {{ShortNum|25|m}} || {{ShortNum|5.50|t}} || {{ShortNum|1|m}}
+|-
+| [[File:Vulpecula.png|32x32px]] || Vulpecula || {{ShortNum|25|m}} || {{ShortNum|5.50|t}} || {{ShortNum|2.5|m}}
+|-
+| [[File:Corvus.png|32x32px]] || Corvus || {{ShortNum|25|m}} || {{ShortNum|5.50|t}} || {{ShortNum|2.5|m}}
+|-
+| [[File:Hydra.png|32x32px]] || Hydra || {{ShortNum|25|m}} || {{ShortNum|5.50|t}} || {{ShortNum|2.5|m}}
+|}

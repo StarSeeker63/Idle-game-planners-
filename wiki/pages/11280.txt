@@ -1,0 +1,175 @@
+{| class="wikitable text-align-center align-left-2 sticky-header"
+! colspan="2" | Card !! Gold [[File:Gold Coin.png|16px]] !! PP [[File:Prestige Point.png|16px]] !! Gems [[File:Gem.png|16px]]
+|-
+| [[File:Tin Bar.png|32x32px]] || Tin Bar || {{ShortNum|25|m}} || {{ShortNum|250|k}} || {{ShortNum|50|0}}
+|-
+| [[File:Copper Bar.png|32x32px]] || Copper Bar || {{ShortNum|25|m}} || {{ShortNum|250|k}} || {{ShortNum|60|0}}
+|-
+| [[File:Mithril Bar.png|32x32px]] || Mithril Bar || {{ShortNum|25|m}} || {{ShortNum|250|k}} || {{ShortNum|70|0}}
+|-
+| [[File:Adamant Bar.png|32x32px]] || Adamant Bar || {{ShortNum|25|m}} || {{ShortNum|250|k}} || {{ShortNum|80|0}}
+|-
+| [[File:Runite Bar.png|32x32px]] || Runite Bar || {{ShortNum|25|m}} || {{ShortNum|250|k}} || {{ShortNum|90|0}}
+|-
+| [[File:Citrine Bar.png|32x32px]] || Citrine Bar || {{ShortNum|25|m}} || {{ShortNum|250|k}} || {{ShortNum|100|0}}
+|-
+| [[File:Amethyst Bar.png|32x32px]] || Amethyst Bar || {{ShortNum|25|m}} || {{ShortNum|250|k}} || {{ShortNum|110|0}}
+|-
+| [[File:Topaz Bar.png|32x32px]] || Topaz Bar || {{ShortNum|25|m}} || {{ShortNum|250|k}} || {{ShortNum|120|0}}
+|-
+| [[File:Obsidian Bar.png|32x32px]] || Obsidian Bar || {{ShortNum|25|m}} || {{ShortNum|250|k}} || {{ShortNum|130|0}}
+|-
+| [[File:Demonite Bar.png|32x32px]] || Demonite Bar || {{ShortNum|25|m}} || {{ShortNum|250|k}} || {{ShortNum|140|0}}
+|-
+| [[File:VR-Tin Bar.png|32x32px]] || VR-Tin Bar || {{ShortNum|25|m}} || {{ShortNum|250|k}} || {{ShortNum|150|0}}
+|-
+| [[File:VR-Amethyst Bar.png|32x32px]] || VR-Amethyst Bar || {{ShortNum|25|m}} || {{ShortNum|250|k}} || {{ShortNum|160|0}}
+|-
+| [[File:VR-Demonite Bar.png|32x32px]] || VR-Demonite Bar || {{ShortNum|25|m}} || {{ShortNum|250|k}} || {{ShortNum|170|0}}
+|-
+| [[File:VR-ERROR Bar.png|32x32px]] || VR-ERROR Bar || {{ShortNum|25|m}} || {{ShortNum|250|k}} || {{ShortNum|180|0}}
+|-
+| [[File:Lunarium Bar.png|32x32px]] || Lunarium Bar || {{ShortNum|25|m}} || {{ShortNum|250|k}} || {{ShortNum|190|0}}
+|-
+| [[File:Earth-C-137 Bar.png|32x32px]] || Earth-C-137 Bar || {{ShortNum|25|m}} || {{ShortNum|250|k}} || {{ShortNum|200|0}}
+|-
+| [[File:Meteorite Bar.png|32x32px]] || Meteorite Bar || {{ShortNum|25|m}} || {{ShortNum|250|k}} || {{ShortNum|210|0}}
+|-
+| [[File:Singularity Bar.png|32x32px]] || Singularity Bar || {{ShortNum|25|m}} || {{ShortNum|250|k}} || {{ShortNum|220|0}}
+|-
+| [[File:Halium Bar.png|32x32px]] || Halium Bar || {{ShortNum|25|m}} || {{ShortNum|250|k}} || {{ShortNum|230|0}}
+|-
+| [[File:Blasphemite Bar.png|32x32px]] || Blasphemite Bar || {{ShortNum|25|m}} || {{ShortNum|250|k}} || {{ShortNum|240|0}}
+|-
+| [[File:Angelite Bar.png|32x32px]] || Angelite Bar || {{ShortNum|25|m}} || {{ShortNum|250|k}} || {{ShortNum|250|0}}
+|-
+| [[File:Elysium Bar.png|32x32px]] || Elysium Bar || {{ShortNum|25|m}} || {{ShortNum|250|k}} || {{ShortNum|260|0}}
+|-
+| [[File:Enemite Bar.png|32x32px]] || Enemite Bar || {{ShortNum|25|m}} || {{ShortNum|250|k}} || {{ShortNum|270|0}}
+|-
+| [[File:Beepboopium Bar.png|32x32px]] || Beepboopium Bar || {{ShortNum|25|m}} || {{ShortNum|250|k}} || {{ShortNum|280|0}}
+|-
+| [[File:Radion-73 Bar.png|32x32px]] || Radion-73 Bar || {{ShortNum|25|m}} || {{ShortNum|250|k}} || {{ShortNum|290|0}}
+|-
+| [[File:Cranium Bar.png|32x32px]] || Cranium Bar || {{ShortNum|25|m}} || {{ShortNum|250|k}} || {{ShortNum|300|0}}
+|-
+| [[File:Lapis Bar.png|32x32px]] || Lapis Bar || {{ShortNum|25|m}} || {{ShortNum|250|k}} || {{ShortNum|310|0}}
+|-
+| [[File:Quartz Bar.png|32x32px]] || Quartz Bar || {{ShortNum|25|m}} || {{ShortNum|250|k}} || {{ShortNum|320|0}}
+|-
+| [[File:Glacialite Bar.png|32x32px]] || Glacialite Bar || {{ShortNum|25|m}} || {{ShortNum|250|k}} || {{ShortNum|330|0}}
+|-
+| [[File:Twinklestone Bar.png|32x32px]] || Twinklestone Bar || {{ShortNum|25|m}} || {{ShortNum|250|k}} || {{ShortNum|340|0}}
+|-
+| [[File:Sandcasium Bar.png|32x32px]] || Sandcasium Bar || {{ShortNum|25|m}} || {{ShortNum|250|k}} || {{ShortNum|350|0}}
+|-
+| [[File:Clamite Bar.png|32x32px]] || Clamite Bar || {{ShortNum|25|m}} || {{ShortNum|250|k}} || {{ShortNum|360|0}}
+|-
+| [[File:Thunderstone Bar.png|32x32px]] || Thunderstone Bar || {{ShortNum|25|m}} || {{ShortNum|250|k}} || {{ShortNum|370|0}}
+|-
+| [[File:Crabrock Bar.png|32x32px]] || Crabrock Bar || {{ShortNum|25|m}} || {{ShortNum|250|k}} || {{ShortNum|380|0}}
+|-
+| [[File:Hailstone Bar.png|32x32px]] || Hailstone Bar || {{ShortNum|25|m}} || {{ShortNum|250|k}} || {{ShortNum|390|0}}
+|-
+| [[File:Frostbite Bar.png|32x32px]] || Frostbite Bar || {{ShortNum|25|m}} || {{ShortNum|250|k}} || {{ShortNum|400|0}}
+|-
+| [[File:Icebloom Bar.png|32x32px]] || Icebloom Bar || {{ShortNum|25|m}} || {{ShortNum|250|k}} || {{ShortNum|410|0}}
+|-
+| [[File:Pinguinus Bar.png|32x32px]] || Pinguinus Bar || {{ShortNum|25|m}} || {{ShortNum|250|k}} || {{ShortNum|420|0}}
+|-
+| [[File:Macawrock Bar.png|32x32px]] || Macawrock Bar || {{ShortNum|25|m}} || {{ShortNum|250|k}} || {{ShortNum|430|0}}
+|-
+| [[File:Cocore Bar.png|32x32px]] || Cocore Bar || {{ShortNum|25|m}} || {{ShortNum|250|k}} || {{ShortNum|440|0}}
+|-
+| [[File:Rafflenium Bar.png|32x32px]] || Rafflenium Bar || {{ShortNum|25|m}} || {{ShortNum|250|k}} || {{ShortNum|450|0}}
+|-
+| [[File:Carnivorian Bar.png|32x32px]] || Carnivorian Bar || {{ShortNum|25|m}} || {{ShortNum|250|k}} || {{ShortNum|460|0}}
+|-
+| [[File:Infernite Bar.png|32x32px]] || Infernite Bar || {{ShortNum|25|m}} || {{ShortNum|250|k}} || {{ShortNum|470|0}}
+|-
+| [[File:Blood-Onyx Bar.png|32x32px]] || Blood-Onyx Bar || {{ShortNum|25|m}} || {{ShortNum|250|k}} || {{ShortNum|480|0}}
+|-
+| [[File:Cyrogem Bar.png|32x32px]] || Cyrogem Bar || {{ShortNum|25|m}} || {{ShortNum|250|k}} || {{ShortNum|490|0}}
+|-
+| [[File:Pinnaclite Bar.png|32x32px]] || Pinnaclite Bar || {{ShortNum|25|m}} || {{ShortNum|250|k}} || {{ShortNum|500|0}}
+|-
+| [[File:Omeletite Bar.png|32x32px]] || Omeletite Bar || {{ShortNum|25|m}} || {{ShortNum|2.5|t}} || {{ShortNum|1.5|k}}
+|-
+| [[File:Resinite Bar.png|32x32px]] || Resinite Bar || {{ShortNum|25|m}} || {{ShortNum|2.5|t}} || {{ShortNum|1.5|k}}
+|-
+| [[File:Impactium Bar.png|32x32px]] || Impactium Bar || {{ShortNum|25|m}} || {{ShortNum|2.5|t}} || {{ShortNum|1.5|k}}
+|-
+| [[File:Tricerastone Bar.png|32x32px]] || Tricerastone Bar || {{ShortNum|25|m}} || {{ShortNum|2.5|t}} || {{ShortNum|1.5|k}}
+|-
+| [[File:Duelysium Bar.png|32x32px]] || Duelysium Bar || {{ShortNum|25|m}} || {{ShortNum|2.5|t}} || {{ShortNum|1.5|k}}
+|-
+| [[File:Arcusite Bar.png|32x32px]] || Arcusite Bar || {{ShortNum|25|m}} || {{ShortNum|2.5|t}} || {{ShortNum|1.5|k}}
+|-
+| [[File:Phalanxite Bar.png|32x32px]] || Phalanxite Bar || {{ShortNum|25|m}} || {{ShortNum|2.5|t}} || {{ShortNum|1.5|k}}
+|-
+| [[File:Guardium Bar.png|32x32px]] || Guardium Bar || {{ShortNum|25|m}} || {{ShortNum|2.5|t}} || {{ShortNum|1.5|k}}
+|-
+| [[File:Cognite Bar.png|32x32px]] || Cognite Bar || {{ShortNum|25|m}} || {{ShortNum|2.5|t}} || {{ShortNum|1.5|k}}
+|-
+| [[File:Telophite Bar.png|32x32px]] || Telophite Bar || {{ShortNum|25|m}} || {{ShortNum|2.5|t}} || {{ShortNum|1.5|k}}
+|-
+| [[File:Steamstone Bar.png|32x32px]] || Steamstone Bar || {{ShortNum|25|m}} || {{ShortNum|2.5|t}} || {{ShortNum|1.5|k}}
+|-
+| [[File:Equinine Bar.png|32x32px]] || Equinine Bar || {{ShortNum|25|m}} || {{ShortNum|2.5|t}} || {{ShortNum|1.5|k}}
+|-
+| [[File:Dynamite Bar.png|32x32px]] || Dynamite Bar || {{ShortNum|25|m}} || {{ShortNum|2.5|t}} || {{ShortNum|1.5|k}}
+|-
+| [[File:Genevium Bar.png|32x32px]] || Genevium Bar || {{ShortNum|25|m}} || {{ShortNum|2.5|t}} || {{ShortNum|1.5|k}}
+|-
+| [[File:Manhattite Bar.png|32x32px]] || Manhattite Bar || {{ShortNum|25|m}} || {{ShortNum|2.5|t}} || {{ShortNum|1.5|k}}
+|-
+| [[File:Rationium Bar.png|32x32px]] || Rationium Bar || {{ShortNum|25|m}} || {{ShortNum|2.5|t}} || {{ShortNum|1.5|k}}
+|-
+| [[File:Vaporium Bar.png|32x32px]] || Vaporium Bar || {{ShortNum|25|m}} || {{ShortNum|2.5|t}} || {{ShortNum|1.5|k}}
+|-
+| [[File:Palmite Bar.png|32x32px]] || Palmite Bar || {{ShortNum|25|m}} || {{ShortNum|2.5|t}} || {{ShortNum|1.5|k}}
+|-
+| [[File:Ransomite Bar.png|32x32px]] || Ransomite Bar || {{ShortNum|25|m}} || {{ShortNum|2.5|t}} || {{ShortNum|1.5|k}}
+|-
+| [[File:MVPD-1988 Bar.png|32x32px]] || MVPD-1988 Bar || {{ShortNum|25|m}} || {{ShortNum|2.5|t}} || {{ShortNum|1.5|k}}
+|-
+| [[File:Chronite Bar.png|32x32px]] || Chronite Bar || {{ShortNum|25|m}} || {{ShortNum|2.5|t}} || {{ShortNum|125|k}}
+|-
+| [[File:Hattium Bar.png|32x32px]] || Hattium Bar || {{ShortNum|25|m}} || {{ShortNum|2.5|t}} || {{ShortNum|125|k}}
+|-
+| [[File:Pishalvite Bar.png|32x32px]] || Pishalvite Bar || {{ShortNum|25|m}} || {{ShortNum|2.5|t}} || {{ShortNum|125|k}}
+|-
+| [[File:Teatimium Bar.png|32x32px]] || Teatimium Bar || {{ShortNum|25|m}} || {{ShortNum|2.5|t}} || {{ShortNum|125|k}}
+|-
+| [[File:Rumium Bar.png|32x32px]] || Rumium Bar || {{ShortNum|25|m}} || {{ShortNum|2.5|t}} || {{ShortNum|125|k}}
+|-
+| [[File:Anchorium Bar.png|32x32px]] || Anchorium Bar || {{ShortNum|25|m}} || {{ShortNum|2.5|t}} || {{ShortNum|125|k}}
+|-
+| [[File:Mateyum Bar.png|32x32px]] || Mateyum Bar || {{ShortNum|25|m}} || {{ShortNum|2.5|t}} || {{ShortNum|125|k}}
+|-
+| [[File:Hookite Bar.png|32x32px]] || Hookite Bar || {{ShortNum|25|m}} || {{ShortNum|2.5|t}} || {{ShortNum|125|k}}
+|-
+| [[File:Carpetite Bar.png|32x32px]] || Carpetite Bar || {{ShortNum|25|m}} || {{ShortNum|2.5|t}} || {{ShortNum|125|k}}
+|-
+| [[File:Djinnium Bar.png|32x32px]] || Djinnium Bar || {{ShortNum|25|m}} || {{ShortNum|2.5|t}} || {{ShortNum|125|k}}
+|-
+| [[File:Sinbadium Bar.png|32x32px]] || Sinbadium Bar || {{ShortNum|25|m}} || {{ShortNum|2.5|t}} || {{ShortNum|125|k}}
+|-
+| [[File:Turbanite Bar.png|32x32px]] || Turbanite Bar || {{ShortNum|25|m}} || {{ShortNum|2.5|t}} || {{ShortNum|125|k}}
+|-
+| [[File:Carriagum Bar.png|32x32px]] || Carriagum Bar || {{ShortNum|25|m}} || {{ShortNum|2.5|t}} || {{ShortNum|1.25|m}}
+|-
+| [[File:Crystal-Rose Bar.png|32x32px]] || Crystal-Rose Bar || {{ShortNum|25|m}} || {{ShortNum|2.5|t}} || {{ShortNum|1.25|m}}
+|-
+| [[File:Frogstone Bar.png|32x32px]] || Frogstone Bar || {{ShortNum|25|m}} || {{ShortNum|2.5|t}} || {{ShortNum|1.25|m}}
+|-
+| [[File:Slipperite Bar.png|32x32px]] || Slipperite Bar || {{ShortNum|25|m}} || {{ShortNum|2.5|t}} || {{ShortNum|1.25|m}}
+|-
+| [[File:Jellystone Bar.png|32x32px]] || Jellystone Bar || {{ShortNum|25|m}} || {{ShortNum|2.5|t}} || {{ShortNum|1.25|m}}
+|-
+| [[File:Lollipopite Bar.png|32x32px]] || Lollipopite Bar || {{ShortNum|25|m}} || {{ShortNum|2.5|t}} || {{ShortNum|1.25|m}}
+|-
+| [[File:Mintium Bar.png|32x32px]] || Mintium Bar || {{ShortNum|25|m}} || {{ShortNum|2.5|t}} || {{ShortNum|1.25|m}}
+|-
+| [[File:Neopolium Bar.png|32x32px]] || Neopolium Bar || {{ShortNum|25|m}} || {{ShortNum|2.5|t}} || {{ShortNum|1.25|m}}
+|}

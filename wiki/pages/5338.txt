@@ -1,0 +1,1 @@
+<includeonly><div class="calculator-notice"><div class="calculatorgadget-fallback">{{Notice|type=warning|text='''Your browser has JavaScript disabled. This calculator uses JavaScript to function, please enable it.'''}}</div><div class="calculatorgadget-enabled" style="display:none"></div></div></includeonly><noinclude>{{Documentation}}</noinclude>

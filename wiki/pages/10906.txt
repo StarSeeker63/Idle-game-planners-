@@ -1,0 +1,38 @@
+{{Disambiguation}}
+'''Critical''' may refer to:
+*[[Stats#Crit_Damage_Calculations|Critical Damage Calculations]]
+*Pickaxe
+**[[Stats#Pickaxe_Crit_Chance|Pickaxe Crit Chance]]
+**[[Stats#Pickaxe_Crit_Damage|Pickaxe Crit Damage]]
+**[[Stats#Pickaxe_Super_Crit_Chance|Pickaxe Super Crit Chance]]
+**[[Stats#Pickaxe_Super_Crit_Damage|Pickaxe Super Crit Damage]]
+**[[Stats#Pickaxe_Ultra_Crit_Chance|Pickaxe Ultra Crit Chance]]
+**[[Stats#Pickaxe_Ultra_Crit_Damage|Pickaxe Ultra Crit Damage]]
+**[[Stats#Pickaxe_Omega_Crit_Chance|Pickaxe Omega Crit Chance]]
+**[[Stats#Pickaxe_Omega_Crit_Damage|Pickaxe Omega Crit Damage]]
+*Bombs
+**[[Stats#Bomb_Crit_Chance|Bomb Crit Chance]]
+**[[Stats#Bomb_Crit_Damage|Bomb Crit Damage]]
+**[[Stats#Bomb_Super_Crit_Chance|Bomb Super Crit Chance]]
+**[[Stats#Bomb_Super_Crit_Damage|Bomb Super Crit Damage]]
+**[[Stats#Bomb_Ultra_Crit_Chance|Bomb Ultra Crit Chance]]
+**[[Stats#Bomb_Ultra_Crit_Damage|Bomb Ultra Crit Damage]]
+**[[Stats#Bomb_Omega_Crit_Chance|Bomb Omega Crit Chance]]
+**[[Stats#Bomb_Omega_Crit_Damage|Bomb Omega Crit Damage]]
+*Drones
+**[[Stats#Elixir_Crit_Chance|Elixir Drone buff Crit Chance]]
+**[[Stats#Elixir_Crit_Multi|Elixir Drone buff Crit Multi]]
+*Arcanist
+**[[Arcanist|Arcanist Crit Chance]]
+**[[Arcanist|Arcanist Crit Damage]]
+**[[Arcanist|Arcanist Super Crit Chance]]
+**[[Arcanist|Arcanist Super Crit Damage]]
+**[[Arcanist|Arcanist Ultra Crit Damage]]
+**[[Arcanist|Arcanist Ultra Crit Damage]]
+*Archaeology
+**[[Archaeology|Arch Crit Chance]]
+**[[Archaeology|Arch Crit Damage]]
+**[[Archaeology|Arch Super Crit Chance]]
+**[[Archaeology|Arch Super Crit Damage]]
+**[[Archaeology|Arch Ultra Crit Damage]]
+**[[Archaeology|Arch Ultra Crit Damage]]

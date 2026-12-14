@@ -1,0 +1,10 @@
+{{Disambiguation}}
+'''Super critical''' may refer to:
+*[[Stats#tabber-Pickaxe_Super_Crit_Chance|Pickaxe Super Crit Chance]]
+*[[Stats#tabber-Pickaxe_Super_Crit_Damage|Pickaxe Super Crit Damage]]
+*[[Stats#tabber-Bomb_Super_Crit_Chance|Bomb Super Crit Chance]]
+*[[Stats#tabber-Bomb_Super_Crit_Damage|Bomb Super Crit Damage]]
+*[[Arcanist#EssenceUpgrade_SuperCritChanceAndSuperCritDamage|Arcanist Super Crit Chance]]
+*[[Arcanist#EssenceUpgrade_SuperCritChanceAndSuperCritDamage|Arcanist Super Crit Damage]]
+*[[Archaeology#Skills|Archaeology Super Crit Chance]]
+*[[Archaeology#Skills|Archaeology Super Crit Damage]]

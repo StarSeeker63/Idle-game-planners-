@@ -1,0 +1,7 @@
+{{Disambiguation}}
+'''Star radiant''' may refer to:
+*[[Stats#tabber-Star_Radiant_Chance|Star Radiant Chance]]
+*[[Stats#tabber-Star_Radiant_Multiplier|Star Radiant Multiplier]]
+*[[Stats#tabber-Super_Star_Radiant_Chance|Super Star Radiant Chance]]
+*[[Stats#tabber-Super_Star_Radiant_Multiplier|Super Star Radiant Multiplier]]
+*[[Store#StargazingRadiantBundle|Stargazing Radiant Bundle]]

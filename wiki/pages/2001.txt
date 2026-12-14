@@ -1,0 +1,656 @@
+{{PageHeader|image=Gift320.png|text='''Gifts''' are consumable sources of items, relics, gems, and other in-game boons such as [[Skins]] and [[Stickers]].}}
+==Obtaining Gifts==
+Throughout a player's progress through the game, sources of gifts expand, and their relative value declines and grows with access to new menus and Obelisk Levels bringing access to new Loot. 
+
+The first source of Gifts many players will come across will be the [[Obelisk]] Level 5 reward, granting them 5 Gifts, along with {{Gems|120}} and 5 [[File:Primal Meat.png|16px]], later Obelisk Levels provide more Gifts, usually when reaching certain Milestones. 
+Many smarter, handsome, and incredibly talented players choose to visit <abbr title="I really hope you know how you got here">'''The Official Idle Obelisk Miner Wiki'''</abbr> and it's curated directory of in-game codes on the dedicated <span class="iom-button red" style="display:inline;border-width:4px">[[File:Gift.png|16px]] [[Codes]]</span> page.
+
+The [[Events]] menu also is a large source of gifts once every two months, especially if players take the time to check in every so often.
+
+Upon gaining access to World 3, the [[File:18 Statue Soprano Normal.png|16px]] [[Construct|Statue of Soprano]] is part of the pool of constructable statues, and among it's rewards are a small chance upon claiming freebies to gain a gift, and an even smaller, but still not astronomically small chance of getting 100 gifts at the same time from a freebie claim.
+
+Finally, there are several [[Store|In-App Purchases]] which include gifts.
+
+==Rolling Mechanics==
+The gift pool is split into two categories. '''Base Loot''', and '''Rare Loot'''. The mechanics for gift rolling are shown below:
+
+===The Base Pool===
+Throughout the game, there are 12 core slots in the base pool, and every gift opening starts by picking one of those 12 slots as the base reward. Rewards available in these slots will change to match the player's progression. The tabs below show the base pool at various progression points.
+
+{{NoTabber
+|vertical=true
+|tab1=Initial Pool
+|image1=File:Gift.png
+|content1=<nowiki>
+{| class="wikitable borderless text-align-center centered"
+|+ Obelisk Level 1 Base Gift Pool
+|- 
+! 1 !! 2 !! 3 !! 4 !!
+|- style="border-top: 1px solid grey; border-bottom: 1px solid grey"
+|{{Loot|Relic Chests|Relic Chest.png|3-5x}}||{{Loot|Relic Chests|Relic Chest.png|5-10x}}
+|{{Loot|Gems|Gem.png|20-40x}} || {{Loot|Gems|Gem.png|35-60x}}
+|- 
+! 5 !! 6 !! 7 !! 8
+|- style="border-top: 1px solid grey; border-bottom: 1px solid grey"
+|{{Loot|Skill Bits|Skill Bit.png|2-5x}}||{{Loot|Chaos Totems|Chaos Totem.png|10-15x}}
+|{{Loot|Primal Meat|Primal Meat.png|6-12x}}||{{Loot|Charge Magnets|Charge Magnet.png|2-5x}}
+|- 
+! 9 !! 10 !! 11 !! 12
+|- style="border-top: 1px solid grey; border-bottom: 1px solid grey"
+| {{Loot|Blue Cow|Blue Cow.png|2-4x}}||{{Loot|2x Game Speed|Game Speed Multiplier.png|20-45 Minutes}}
+| {{Loot|Item Chests|Item Chest.png|25-40x}}||{{Loot|2x Ore Income|2x Ore Income.png|60-120 Minutes}}
+|}
+</nowiki>
+----
+|tab2=OB30
+|image2=Arch Icon.png
+|content2=<nowiki>
+{| class="wikitable borderless text-align-center centered"
+|+ Obelisk Level 30 Base Gift Pool
+|- 
+! 1 !! 2 !! 3 !! 4 !!
+|- style="border-top: 1px solid grey; border-bottom: 1px solid grey"
+|{{Loot|Relic Chests|Relic Chest.png|3-5x}}||{{Loot|Relic Chests|Relic Chest.png|5-10x}}
+|{{Loot|Gems|Gem.png|20-40x}} || {{Loot|Gems|Gem.png|35-60x}}
+|- 
+! 5 !! 6 !! 7 !! 8
+|- style="border-top: 1px solid grey; border-bottom: 1px solid grey"
+|{{Loot|Skill Bits|Skill Bit.png|2-5x}}||{{Loot|5x Fragment Gain|5x Fragment Gain Buff.png|10-15 minutes}}
+|{{Loot|Primal Meat|Primal Meat.png|6-12x}}||{{Loot|Charge Magnets|Charge Magnet.png|2-5x}}
+|- 
+! 9 !! 10 !! 11 !! 12
+|- style="border-top: 1px solid grey; border-bottom: 1px solid grey"
+| {{Loot|Blue Cow|Blue Cow.png|2-4x}}||{{Loot|2x Game Speed|Game Speed Multiplier.png|20-45 Minutes}}
+| {{Loot|Item Chests|Item Chest.png|25-40x}}||{{Loot|2x Ore Income|2x Ore Income Buff.png|60-120 Minutes}}
+|}
+
+Upon reaching [[Obelisk|Obelisk Level 30]], players gain access to the [[Archaeology]] Menu. 
+* Gift rolls for '''Slot 6''' ([[File: Chaos Totem.png|16px]] Chaos Totems) are replaced with 10-15 minutes (600-900 Archaeology Seconds) of [[File:5x Fragment Gain Buff.png|16px]] 5x Archaeology Fragment Gain. 
+
+Note: Archaeology's banked seconds are consumed per tick of Archaeology, meaning that when used, banked seconds will be almost instantly consumed. This is the intended behavior.
+</nowiki>
+----
+|tab3=OB37
+|image3=Fishing Docks Icon.png
+|content3=<nowiki>
+{| class="wikitable borderless text-align-center centered"
+|+ Fishing Unlocked Base Gift Pool
+|- 
+! 1 !! 2 !! 3 !! 4 
+|- style="border-top: 1px solid grey; border-bottom: 1px solid grey"
+|{{Loot|Relic Chests|Relic Chest.png|3-5x}}||{{Loot|Relic Chests|Relic Chest.png|5-10x}}
+|{{Loot|Gems|Gem.png|20-40x}} || {{Loot|Gems|Gem.png|35-60x}}
+|- 
+! 5 !! 6 !! 7 !! 8
+|- style="border-top: 1px solid grey; border-bottom: 1px solid grey"
+|{{Loot|Skill Bits|Skill Bit.png|2-5x}}
+|{{Loot|5x Fragment Gain|5x Fragment Gain Buff.png|10-15 minutes}}
+|{{Loot|Sushi|Sushi.png|4-6x}}
+|{{Loot|5x Tick Chance|5x Fishing Tick Chance Buff.png|10-15 minutes}}
+|- 
+! 9 !! 10 !! 11 !! 12
+|- style="border-top: 1px solid grey; border-bottom: 1px solid grey"
+| {{Loot|Tier 2 Items|Tier 2 Items.png|2-5x}} ||{{Loot|2x Game Speed|Game Speed Multiplier.png|20-45 Minutes}}
+| {{Loot|Item Chests|Item Chest.png|25-40x}}||{{Loot|2x Ore Income|2x Ore Income Buff.png|60-120 Minutes}}
+|}
+
+Upon reaching [[Obelisk|Obelisk Level 37]], players gain access to the [[Fishing]] Menu.
+* Gift rolls for '''Slot 7''' ([[File:Primal Meat.png|16px]] Primal Meat) are replaced with 4-6x [[File:Sushi.png|16px]] [[Items#Sushi|Sushi]], which directly grant [[File:Fishing Tick Reduction.png|16px]] [[Fishing#Fishing_Ticks|Fishing Ticks]], accelerating progress through the Fishing menu.
+* Gift rolls for '''Slot 8''' ([[File:Charge Magnet.png|16px]] Charge Magnets) are replaced with a 10-15 Minute Buff that grants [[File:5x Fishing Tick Chance Buff.png|16px]] +25% to the [[Stats#tabber-5x_Fish_Tick_Chance|5x Fishing Tick Chance]] stat.
+* After opening the Fishing Menu for the first time, gift rolls for '''Slot 9''' ([[File:Blue Cow.png|16px]] Blue Cows) are replaced with 2-5x [[File:Tier 2 Items.png|16px]] [[Items#Tier_2_Items.png|Tier 2 Items]], which grants access to the powerful buffs from [[file:Yummy Pizza.png|16px]] [[Items#Yummy Pizza|Yummy Pizza]], [[File:Rainbow Lollipop.png|16px]] [[Items#Rainbow Lollipop|Rainbow Lollipops]], and more.
+</nowiki>
+----
+|tab4=World 3
+|image4=World 3 monument.png
+|content4=<nowiki>
+{| class="wikitable borderless text-align-center centered"
+|+ World 3 Gift Pool
+|- 
+! 1 !! 2 !! 3 !! 4 
+|- style="border-top: 1px solid grey; border-bottom: 1px solid grey"
+|{{Loot|Relic Chests|Relic Chest.png|3-5x}}||{{Loot|Relic Chests|Relic Chest.png|5-10x}}
+|{{Loot|Gems|Gem.png|20-40x}} || {{Loot|Gems|Gem.png|35-60x}}
+|- 
+! 5 !! 6 !! 7 !! 8
+|- style="border-top: 1px solid grey; border-bottom: 1px solid grey"
+|{{Loot|Skill Bits|Skill Bit.png|2-5x}}||{{Loot|5x Fragment Gain|5x Fragment Gain Buff.png|10-15 minutes}}
+|{{Loot|Sushi|Sushi.png|4-6x}}||{{Loot|5x Tick Chance|5x Fishing Tick Chance Buff.png|10-15 minutes}}
+|- 
+! 9 !! 10 !! 11 !! 12
+|- style="border-top: 1px solid grey; border-bottom: 1px solid grey"
+| {{Loot|Tier 2 Items|Tier 2 Items.png|2-5x}}||{{Loot|Cherry Charges|Cherry Bomb.png|1500-2700x}}
+| {{Loot|Gold Flake Steak|Gold Flake Steak.png|1-2x}}||{{Loot|Gems|Gem.png|90-150x}}
+|}
+
+The final sets of changes to the Base pool happen during World 3 progression. 
+* Upon construction of the [[Construct#Monuments|World 3 Monument]], gift rolls for '''Slot 10''' ([[File:Game Speed Multiplier.png|16px]] 2x Game Speed) are replaced with 1500-2700x [[File:Cherry Bomb.png|16px]] [[Bombs#tabber-Cherry_Bomb|Cherry Charges]].
+* Upon reaching 3% [[File:Golden Ore Chance.png|16px]] [[Stats#tabber-Golden_Ore_Chance|Golden Ore Chance]], gift rolls for '''Slot 11''' ([[File:Item_Chest.png|16px]] Item Chests) are replaced with 1-2x [[File:Gold Flake Steak.png|16px]] [[Items#Gold_Flake_Steak|Gold Flake Steak]].
+* Upon reaching [[Obelisk|Obelisk Level 60]], gift rolls for '''Slot 12''' ([[File:2x Ore Income Buff.png|16px]] 2x Ore Income Buff) are replaced with 90-150x [[File:Gem.png|16px]] Gems.
+</nowiki>
+----
+}}
+
+===Rare Loot===
+After the initial roll is determined, the game then rolls sequentially through every available member of the ''rare'' loot pool. It is entirely possible to hit one Rare loot roll, then override it with another. The rolls take place in a fixed order, but the roll is skipped if the player is not eligible.
+{{NoTabber
+|name=rares
+|tab1=Initial Rares
+|image1=File:Gift.png
+|content1=<nowiki>
+{| class="wikitable borderless text-align-center centered background-image:https://static.wikitide.net/shminerwiki/thumb/a/aa/Gift320.png/64px-Gift320.png"
+|+ Obelisk Level 1 Rare Loot Pool
+|- style="border-top: 1px solid grey; border-bottom: 1px solid grey"
+! 1 !! 2 !! 3 !! 4
+|-
+| {{Loot|Locked|Skill Normal Locked.png|Requires OB30|green}} || {{Loot|3x Gifts|Gift.png|1/40|green}} || {{Loot|80-130x Gems|Gem.png|1/45|green}} || {{Loot|Locked|Skill Normal Locked.png|Requires OB37|green}}
+|- style="border-top: 1px solid grey; border-bottom: 1px solid grey"
+! 5 !! 6 !! 7 !! 8
+|-
+| {{Loot|30x Drone Fuel|Fuel.png|1/30|green}} || {{Loot|Locked|Skill Normal Locked.png|Requires OB30|green}} || {{Loot|Locked|Skill Normal Locked.png|Requires OB37|green}} || {{Loot|1x Mythic Chest|Mythic Chest.png|1/100|green}}
+|- style="border-top: 1px solid grey; border-bottom: 1px solid grey"
+! 9 !! 10 !! 11 !! 12
+|-
+| {{Loot|Locked|Skill Normal Locked.png|Requires OB60|green}} || {{Loot|Locked|Skill Normal Locked.png|Requires OB60|yellow}} || {{Loot|Locked|Skill Normal Locked.png|Requires Black Hole 1|green}} || {{Loot|Locked|Skill Normal Locked.png|Requires OB60|green}}
+|- style="border-top: 1px solid grey; border-bottom: 1px solid grey"
+! 13 !! 14 !! 15 !! 16
+|-
+| {{Loot|Locked|Skill Normal Locked.png|Requires OB3|green}} || {{Loot|1-2x Buttery Lobster|Buttery Lobster.png|1/250|orange}} || {{Loot|Locked|Skill Normal Locked.png|Requires OB37|yellow}} || {{Loot|Locked|Skill Normal Locked.png|Requires OB70|orange}}
+|- style="border-top: 1px solid grey; border-bottom: 1px solid grey"
+! 17 !! 18 !! 19 !! 20
+|-
+| {{Loot|Locked|Skill Normal Locked.png|Requires OB60|orange}} || {{Loot|1x Miner Skin|Gift Skin Icon 0.png|1/200|purple}} || {{Loot|Gilded Miner Skin*|Gilded Gift Skin Icon 0.png|1/2000|red}} || {{Loot|Divine Chest|Divine Chest.png|1/2500|red}}
+|}
+On initial unlock, the above rolls are checked, with each roll sequentially replacing the last.
+</nowiki>
+----
+|tab2=OB3 - Stickers
+|image2=File:Gem Sticker.png
+|content2=<nowiki>
+{| class="wikitable borderless text-align-center centered"
+|+ Obelisk Level 3 Rare Loot Pool
+|- style="border-top: 1px solid grey; border-bottom: 1px solid grey"
+! 1 !! 2 !! 3 !! 4
+|-
+| {{Loot|Locked|Skill Normal Locked.png|Requires OB30|green}} || {{Loot|3x Gifts|Gift.png|1/40|green}} || {{Loot|80-130x Gems|Gem.png|1/45|green}} || {{Loot|Locked|Skill Normal Locked.png|Requires OB37|green}}
+|- style="border-top: 1px solid grey; border-bottom: 1px solid grey"
+! 5 !! 6 !! 7 !! 8
+|-
+| {{Loot|30x Drone Fuel|Fuel.png|1/30|green}} || {{Loot|Locked|Skill Normal Locked.png|Requires OB30|green}} || {{Loot|Locked|Skill Normal Locked.png|Requires OB37|green}} || {{Loot|1x Mythic Chest|Mythic Chest.png|1/100|green}}
+|- style="border-top: 1px solid grey; border-bottom: 1px solid grey"
+! 9 !! 10 !! 11 !! 12
+|-
+| {{Loot|Locked|Skill Normal Locked.png|Requires OB60|green}} || {{Loot|Locked|Skill Normal Locked.png|Requires OB60|yellow}} || {{Loot|Locked|Skill Normal Locked.png|Requires Black Hole 1|green}} || {{Loot|Locked|Skill Normal Locked.png|Requires OB60|green}}
+|- style="border-top: 1px solid grey; border-bottom: 1px solid grey"
+! 13 !! 14 !! 15 !! 16
+|-
+| {{Loot|1-2x Stickers|Gem Sticker.png|1/85|green}} || {{Loot|1-2x Buttery Lobster|Buttery Lobster.png|1/250|orange}} || {{Loot|Locked|Skill Normal Locked.png|Requires OB37|yellow}} || {{Loot|Locked|Skill Normal Locked.png|Requires OB70|orange}}
+|- style="border-top: 1px solid grey; border-bottom: 1px solid grey"
+! 17 !! 18 !! 19 !! 20
+|-
+| {{Loot|Locked|Skill Normal Locked.png|Requires OB60|orange}} || {{Loot|1x Miner Skin|Gift Skin Icon 0.png|1/200|purple}} || {{Loot|Gilded Miner Skin*|Gilded Gift Skin Icon 0.png|1/2000|red}} || {{Loot|Divine Chest|Divine Chest.png|1/2500|red}}
+|}
+
+At Obelisk Level 3, [[Gifts#Stickers|Stickers]] are unlocked, with the following initial Stickers available.
+
+{| class="wikitable"
+|+ OB 3 Initial Stickers
+! Image !! Name !! Effect !! Cap
+|- id="Gem_Sticker"
+! [[File:Gem Sticker.png|32px]] 
+| Gem Sticker || +0.5% chance for 10x [[File:Gem.png|16px]] Gems from Gifts || +75%
+|- id="Freebie_Sticker"
+! [[File:Freebie Sticker.png|32px]]
+| Banked Freebie Sticker || +1 [[File:Banked Freebie Cap.png|16px]] [[Stats#Banked_Freebie_Cap|Banked Freebie Cap]] || +150
+|- id="Lootbug_Sticker"
+! [[File:Lootbug Sticker.png|32px]]
+| Banked Lootbugs Sticker || +1 [[File:Banked Lootbug Cap.png|16px]] [[Stats#Banked_Lootbug_Cap|Banked Lootbug Cap]] || +150
+|- id="Relic_Sticker"
+! [[File:Relic Sticker.png|32px]]
+| Relic Sticker || +0.5% for 10x [[File:Relic Chest.png|16px]] Relics from Gifts || +75%
+|- id="Fuel_Sticker"
+! [[File:Fuel Sticker.png|32px]]
+| Fuel Sticker || +0.5% for 10x [[File:Fuel.png|16px]] Fuel from Gifts || +75%
+|- id="Skill_Bit_Sticker"
+! [[File:Skill Bit Sticker.png|32px]]
+| Skill Bits || +0.5% for 10x [[File:Skill Bit.png|16px]] Skill Bits from Gifts || +75%
+|}
+</nowiki>
+----
+|tab3=OB30
+|image3=File:Arch Icon.png
+|content3=<nowiki>
+{| class="wikitable borderless text-align-center centered"
+|+ Obelisk Level 30 Rare Loot Pool
+|- style="border-top: 1px solid grey; border-bottom: 1px solid grey"
+! 1 !! 2 !! 3 !! 4
+|-
+| {{Loot|120-180m 2x Stars|Star Spawn Rate Multiplier.png|1/35|green}} || {{Loot|3x Gifts|Gift.png|1/40|green}} || {{Loot|80-130x Gems|Gem.png|1/45|green}} || {{Loot|Locked|Skill Normal Locked.png|Requires OB37|green}}
+|- style="border-top: 1px solid grey; border-bottom: 1px solid grey"
+! 5 !! 6 !! 7 !! 8
+|-
+| {{Loot|30x Drone Fuel|Fuel.png|1/30|green}} || {{Loot|1-3x Idol Tokens|Idol Token.png|1/33|green}} || {{Loot|Locked|Skill Normal Locked.png|Requires OB37|green}} || {{Loot|1x Mythic Chest|Mythic Chest.png|1/100|green}}
+|- style="border-top: 1px solid grey; border-bottom: 1px solid grey"
+! 9 !! 10 !! 11 !! 12
+|-
+| {{Loot|Locked|Skill Normal Locked.png|Requires OB60|green}} || {{Loot|Locked|Skill Normal Locked.png|Requires OB60|yellow}} || {{Loot|Locked|Skill Normal Locked.png|Requires Black Hole 1|green}} || {{Loot|Locked|Skill Normal Locked.png|Requires OB60|green}}
+|- style="border-top: 1px solid grey; border-bottom: 1px solid grey"
+! 13 !! 14 !! 15 !! 16
+|-
+| {{Loot|1-2x Stickers|Gem Sticker.png|1/85|green}} || {{Loot|1-2x Buttery Lobster|Buttery Lobster.png|1/250|orange}} || {{Loot|Locked|Skill Normal Locked.png|Requires OB37|yellow}} || {{Loot|Locked|Skill Normal Locked.png|Requires OB70|orange}}
+|- style="border-top: 1px solid grey; border-bottom: 1px solid grey"
+! 17 !! 18 !! 19 !! 20
+|-
+| {{Loot|Locked|Skill Normal Locked.png|Requires OB60|orange}} || {{Loot|1x Miner Skin|Gift Skin Icon 0.png|1/200|purple}} || {{Loot|Gilded Miner Skin*|Gilded Gift Skin Icon 0.png|1/2000|red}} || {{Loot|Divine Chest|Divine Chest.png|1/2500|red}}
+|}
+
+At Obelisk Level 30, the roll in Slot 1 for 120-180 minutes of the [[File:Star Spawn Rate Multiplier.png|16px]] 2x [[Stargazing|Star Spawn Rate]] buff is added to the pool at 1/35 odds. This roll remains available until Obelisk Level 60, at which point it is skipped. Slot 6 also unlocks a 1/33 chance to receive 1-3 [[File:Idol Token.png|16px]] [[Archaeology#Idol_Token|Idol Tokens]].
+</nowiki>
+----
+|tab4=OB37
+|image4=File:Fishing Docks Icon.png
+|content4=<nowiki>
+{| class="wikitable borderless text-align-center centered"
+|+ Obelisk Level 37 Rare Loot Pool
+|- style="border-top: 1px solid grey; border-bottom: 1px solid grey"
+! 1 !! 2 !! 3 !! 4
+|-
+| {{Loot|120-180m 2x Stars|Star Spawn Rate Multiplier.png|1/35|green}} || {{Loot|3x Gifts|Gift.png|1/40|green}} || {{Loot|80-130x Gems|Gem.png|1/45|green}} || {{Loot|6-12x Tier 2 Items|T2 Item Box.png|1/37|green}}
+|- style="border-top: 1px solid grey; border-bottom: 1px solid grey"
+! 5 !! 6 !! 7 !! 8
+|-
+| {{Loot|30x Drone Fuel|Fuel.png|1/30|green}} || {{Loot|1-3x Idol Tokens|Idol Token.png|1/33|green}} || {{Loot|15-24x Sushi|Sushi.png|1/45|green}} || {{Loot|1x Mythic Chest|Mythic Chest.png|1/100|green}}
+|- style="border-top: 1px solid grey; border-bottom: 1px solid grey"
+! 9 !! 10 !! 11 !! 12
+|-
+| {{Loot|Locked|Skill Normal Locked.png|Requires OB60|green}} || {{Loot|Locked|Skill Normal Locked.png|Requires OB60|yellow}} || {{Loot|Locked|Skill Normal Locked.png|Requires Black Hole 1|green}} || {{Loot|Locked|Skill Normal Locked.png|Requires OB60|green}}
+|- style="border-top: 1px solid grey; border-bottom: 1px solid grey"
+! 13 !! 14 !! 15 !! 16
+|-
+| {{Loot|1-2x Stickers|Gem Sticker.png|1/85|green}} || {{Loot|1-2x Buttery Lobster|Buttery Lobster.png|1/250|orange}} || {{Loot|50-60x Sushi|Sushi.png|1/175|yellow}} || {{Loot|Locked|Skill Normal Locked.png|Requires OB70|orange}}
+|- style="border-top: 1px solid grey; border-bottom: 1px solid grey"
+! 17 !! 18 !! 19 !! 20
+|-
+| {{Loot|Locked|Skill Normal Locked.png|Requires OB60|orange}} || {{Loot|1x Miner Skin|Gift Skin Icon 0.png|1/200|purple}} || {{Loot|Gilded Miner Skin*|Gilded Gift Skin Icon 0.png|1/2000|red}} || {{Loot|Divine Chest|Divine Chest.png|1/2500|red}}
+|}
+
+At Obelisk Level 37, the rolls in Slots 4, 7 and 15 are added to the pool, granting 6-12 [[File:T2 Item Box.png|16px]] [[Items#Tier_2_Items|Tier 2 Items]], 15-24 [[File:Sushi.png|16px]] [[Items#Sushi|Sushi]] and 50-60 Sushi respectively.
+
+The [[File:Sushi Sticker.png|16px]] Sushi Sticker is also added to the Sticker roll pool.
+
+{| class="wikitable centered"
+|+ Fishing Unlocked Stickers
+|-
+! Image !! Name !! Effect !! Cap
+|-
+! [[File:Sushi Sticker.png|32px]] 
+| Sushi Sticker || +0.5% Chance for 10x Sushi from Gifts || +75%
+|}
+</nowiki>
+----
+|tab5=World 3
+|image5=File:Large_gem_pack.png
+|content5=<nowiki>
+{| class="wikitable borderless text-align-center centered"
+|+ Obelisk Level 60 Rare Loot Pool
+|- style="border-top: 1px solid grey; border-bottom: 1px solid grey"
+! 1 !! 2 !! 3 !! 4
+|-
+| {{Loot|Skipped|Star Spawn Rate Multiplier.png|OB ≤ 60|grey}} || {{Loot|3x Gifts|Gift.png|1/40|green}} || {{Loot|80-130x Gems|Gem.png|1/45|green}} || {{Loot|6-12x Tier 2 Items|T2 Item Box.png|1/37|green}}
+|- style="border-top: 1px solid grey; border-bottom: 1px solid grey"
+! 5 !! 6 !! 7 !! 8
+|-
+| {{Loot|30x Drone Fuel|Fuel.png|1/30|green}} || {{Loot|1-3x Idol Tokens|Idol Token.png|1/33|green}} || {{Loot|15-24x Sushi|Sushi.png|1/45|green}} || {{Loot|1x Mythic Chest|Mythic Chest.png|1/100|green}}
+|- style="border-top: 1px solid grey; border-bottom: 1px solid grey"
+! 9 !! 10 !! 11 !! 12
+|-
+| {{Loot|Gem Chest|Large_gem_pack.png|1/25|green}} || {{Loot|Relic Chest Chest|Large Relic Chest.png|1/125|yellow}} || {{Loot|1-3x Frogspawn|Frogspawn.png|1/25|green}} || {{Loot|1-2x Cosmic Candy|Cosmic Candy.png|1/30|green}}
+|- style="border-top: 1px solid grey; border-bottom: 1px solid grey"
+! 13 !! 14 !! 15 !! 16
+|-
+| {{Loot|1-2x Stickers|Gem Sticker.png|1/85|green}} || {{Loot|1-2x Buttery Lobster|Buttery Lobster.png|1/250|orange}} || {{Loot|50-60x Sushi|Sushi.png|1/175|yellow}} || {{Loot|Locked|Skill Normal Locked.png|Requires OB70|orange}}
+|- style="border-top: 1px solid grey; border-bottom: 1px solid grey"
+! 17 !! 18 !! 19 !! 20
+|-
+| {{Loot|1x Forbidden Sushi|Forbidden Sushi.png|1/1000|orange}} || {{Loot|1x Miner Skin|Gift Skin Icon 0.png|1/200|purple}} || {{Loot|Gilded Miner Skin*|Gilded Gift Skin Icon 0.png|1/2000|red}} || {{Loot|Divine Chest|Divine Chest.png|1/2500|red}}
+|}
+
+Over the course of World 3 progression, several new drops are added to the rare roll pool, and one is removed.
+* As World 3 is unlocked, the [[File:Cherry Sticker.png|16px]] Cherry Charges Sticker is added to the Sticker pool
+* Upon hitting 3% [[File:Golden Ore Chance.png|16px]] [[Stats#Golden_Ore_Chance|Golden Ore Chance]] (excluding [[File:Lasagna.png|16px]] [[Items#Lasagna|Lasagna]]) the Steak Sticker is added to the Sticker pool. 
+* Upon reaching Obelisk Level 60, three rolls are added to the Rare rolls table.
+ * 1/25 for [[File:Gem Chest.png|16px]] a Gem Chest, containing 15k-25k gems
+ * 1/125 for a  [[File:Relic Chest Chest.png|16px]] Relic Chest Chest, containing 1000-2000 Relics.
+ * 1/30 for 1-2 [[File:Cosmic Candy.png|16px]] [[Items#Cosmic_Candy|Cosmic Candy]], greatly increasing your Star gain temporarily, with a secondary permanent component. It's associated [[File:Candy Sticker.png]] Sticker is also added to the sticker pool.
+ * 1/2000 for 1-2 [[File:Forbidden Sushi.png|16px]] [[Items#Forbidden Sushi|Forbidden Sushi]], granting a large chunk of Fishing Ticks, and increasing base Sushi Ticks by +1 (capped to 10)
+ - The roll for the [[File:Star Spawn Rate Multiplier.png|16px]] Star Spawn Rate buff is removed
+* Upon Completing [[File:Black Hole.png|16px]] [[Stargazing#Black Hole|Black Hole 1]], a roll for 1-3x [[File:Frogspawn.png|16px]] and it's associated [[File:Frogspawn Sticker.png|16px]] Frogspawn Sticker and  [[File:Golden Frog Sticker.png|16px]] Golden Frog Sticker are added, with Frogspawn spawning the player's [[File:Banked Lootfrog Cap.png|16px]] Lootfrog Cap worth of frogs instantly, as well as triggering 3x and 10x Lootfrog chances, and completing the full list of available stickers.
+
+{| class="wikitable centered"
+|+ World 3 Stickers
+|-
+! Image !! Name !! Effect !! Cap
+|- id="Cherry_Sticker"
+! [[File:Cherry Sticker.png|32px]] || Cherry Sticker || +0.5% Chance to gain 10x Cherry Charges from gifts || +75%
+|- id="Steak_Sticker"
+! [[File:Steak Sticker.png|32px]] || Steak Sticker || +0.5% Chance to gain 10x Steak from gifts || +75%
+|- id="Candy_Sticker"
+! [[File:Candy Sticker.png|32px]] || Candy Sticker || +0.5% Chance to gain 10x Cosmic Candy from gifts || +75%
+|- id="Frogspawn_Sticker"
+! [[File:Frogspawn Sticker.png|32px]] || Frogspawn Sticker || +0.5% Chance to gain 10x [[File:Frogspawn.png|16px]] [[Items#Frogspawn|Frogspawn]] from gifts ||
+|- id="Golden_Frog_Sticker"
+! [[File:Golden Frog Sticker.png|32px]] || Golden Frog Sticker || +0.01% [[File:Golden Lootfrog Chance.png|16px]] [[Stats#Golden_Lootfrog_Chance.png]] Golden Lootfrog Chance || +1.5%
+|}
+</nowiki>
+----
+|tab6=OB70
+|image6=File:Huge gem pack.png
+|content6=<nowiki>
+{| class="wikitable borderless text-align-center centered"
+|+ Obelisk Level 70 Rare Loot Pool
+|- style="border-top: 1px solid grey; border-bottom: 1px solid grey"
+! 1 !! 2 !! 3 !! 4
+|-
+| {{Loot|Skipped|Star Spawn Rate Multiplier.png|OB ≤ 60|grey}} || {{Loot|3x Gifts|Gift.png|1/40|green}} || {{Loot|80-130x Gems|Gem.png|1/45|green}} || {{Loot|6-12x Tier 2 Items|T2 Item Box.png|1/37|green}}
+|- style="border-top: 1px solid grey; border-bottom: 1px solid grey"
+! 5 !! 6 !! 7 !! 8
+|-
+| {{Loot|30x Drone Fuel|Fuel.png|1/30|green}} || {{Loot|1-3x Idol Tokens|Idol Token.png|1/33|green}} || {{Loot|15-24x Sushi|Sushi.png|1/45|green}} || {{Loot|1x Mythic Chest|Mythic Chest.png|1/100|green}}
+|- style="border-top: 1px solid grey; border-bottom: 1px solid grey"
+! 9 !! 10 !! 11 !! 12
+|-
+| {{Loot|Gem Chest|Large_gem_pack.png|1/25|green}} || {{Loot|Relic Chest Chest|Large Relic Chest.png|1/125|yellow}} || {{Loot|1-3x Frogspawn|Frogspawn.png|1/25|green}} || {{Loot|1-2x Cosmic Candy|Cosmic Candy.png|1/30|green}}
+|- style="border-top: 1px solid grey; border-bottom: 1px solid grey"
+! 13 !! 14 !! 15 !! 16
+|-
+| {{Loot|1-2x Stickers|Gem Sticker.png|1/85|green}} || {{Loot|1-2x Buttery Lobster|Buttery Lobster.png|1/250|orange}} || {{Loot|50-60x Sushi|Sushi.png|1/175|yellow}} || {{Loot|200k-300k Gemcano|Gemcano.png|1/250|orange}}
+|- style="border-top: 1px solid grey; border-bottom: 1px solid grey"
+! 17 !! 18 !! 19 !! 20
+|-
+| {{Loot|1x Forbidden Sushi|Forbidden Sushi.png|1/1000|orange}} || {{Loot|1x Miner Skin|Gift Skin Icon 0.png|1/200|purple}} || {{Loot|Gilded Miner Skin*|Gilded Gift Skin Icon 0.png|1/2000|red}} || {{Loot|Divine Chest|Divine Chest.png|1/2500|red}}
+|}
+
+The final rare drop added to the pool is at Obelisk level 70, with a 1/250 chance for the '''Gemcano''', dropping {{ShortNum|200|k}} - {{ShortNum|300|k}} [[File:Gem.png|16px]] Gems.
+</nowiki>
+----
+}}
+
+===Gift Skins===
+There are currently 13 Gift Skins available. If all 13 are owned and the 1/200 roll for a base skin is triggered, the player receives the 80-130 Gem Bundle from slot 3 of the regular pool. If a player has no Skins owned that they do not have the Gilded variant of already, and they roll the 1/2000 chance for a gilded skin, they will receive compensation of 25x [[File:Gift.png|16px]] Gifts.
+
+<details><summary class="iom-button red">Show Skins</summary>
+<table class="wikitable text-align-center no-inner-borders centered">
+<caption>Gift Skins</caption>
+<tr><th rowspan=2>#</th><th rowspan=2>Not Owned</th><th colspan=2>Skin</th><th colspan=2>Gilded</th></tr>
+<tr><th>Type A</th><th>Type B</th><th>Type A</th><th>Type B</th></tr>
+{{#loop:i|0|13|{{#vardefine:f|{{padleft:{{#expr:{{#var:i}}+8}}|2|0}}}}{{#vardefine:no|{{#var:no}}skin{{#var:i}}no+}}{{#vardefine:own|{{#var:own}}skin{{#var:i}}own+}}<tr><th rowspan=2>{{#var:i}}</th><td>{{calculator label|for=skin{{#var:i}}no|label=[[File:00 Male Default Gilded.png|link=]]}}</td><td colspan=2>{{calculator label|for=skin{{#var:i}}own|label=[[File:{{#var:f}} Male Gift Skin.png|link=]] [[File:{{#var:f}} Female Gift Skin.png|link=]]}}</td><td colspan=2>{{calculator label|for=skin{{#var:i}}gild|label=[[File:{{#var:f}} Male Gift Skin Gilded.png|link=]] [[File:{{#var:f}} Female Gift Skin Gilded.png|link=]]}}</td></tr><tr><td>{{calculator|id=skin{{#var:i}}no|type=radio|name=skin{{#var:i}}|value=1|checked=1}} {{calculator label|for=skin{{#var:i}}no|label=Not Owned}}</td><td colspan=2>{{calculator label|for=skin{{#var:i}}own|label=[[File:Gift Skin Icon {{#var:i}}.png|link=]]}} {{calculator|id=skin{{#var:i}}own|type=radio|name=skin{{#var:i}}|value=1}} {{calculator label|for=skin{{#var:i}}own|label=Owned}}</td><td colspan=2>{{calculator label|for=skin{{#var:i}}gild|label=[[File:Gilded Gift Skin Icon {{#var:i}}.png|link=]]}} {{calculator|id=skin{{#var:i}}gild|type=radio|name=skin{{#var:i}}|value=1}} {{calculator label|for=skin{{#var:i}}gild|label=Gilded}}</td></tr>}}
+<tr><th colspan=3>Regular skins available</th><td colspan=3>{{calculator|id=SkinsAvailable|type=plain|default=13|formula={{#var:no}}0}}</td></tr>
+<tr><th colspan=3>Gilded skins available</th><td colspan=3>{{calculator|id=GildedSkinsAvailable|type=plain|default=0|formula={{#var:own}}0}}</td></tr>
+</table>
+</details>
+
+===Scaling===
+Some categories of loot have an additional multiplier for their drops.
+<div class="calculator-container" data-calculator-refresh-on-load="true">
+{| class="wikitable" style="width:auto;margin:0 auto"
+|+ Enter your stats with JavaScript enabled
+|-
+! style="white-space:nowrap" | {{Calculator label|codex=true|label=OB Level|for=obelisk_level}}
+| style="white-space:nowrap" | {{calculator|id=obelisk_level|type=number|default=60|size=3|step=1}}
+! style="white-space:nowrap" | {{Calculator label|codex=true|label=[[File:Ascension.png|16px]] Ascension|for=ASC}}
+| style="white-space:nowrap" | {{calculator
+ |id=ASC
+ |type=select
+ |mapping={"0":0,"1":1,"2":2}
+ |default=0
+ |value=0
+ }}
+! style="white-space:nowrap" | {{Calculator label|codex=true|label=World|for=worlds_unlocked}}
+| style="white-space:nowrap" | {{calculator
+ |id=worlds_unlocked
+ |type=select
+ |mapping={"1":1,"2":2,"3":3,"4":4}
+ |default=3
+ |value=3
+ }}
+|-
+! style="white-space:nowrap" | {{Calculator label|codex=true|label=Bomb Capacity|for=BombMantissa}}
+| style="white-space:nowrap" | {{calculator|id=BombMantissa|type=number|default=12|size=3|step=any|formula=bomb_capacity/BombScale}}{{calculator
+ |id=BombScale |type=select |class=notation-scale |aria-label=Bomb Capacity notation
+ |mapping={"1":1,"k":1e3,"m":1e6,"b":1e9,"t":1e12,"q":1e15,"qi":1e18,"sx":1e21,"sp":1e24,"oc":1e27,"no":1e30,"dc":1e33,"udc":1e36,"ddc":1e39,"tdc":1e42,"qadc":1e45,"qidc":1e48,"sxdc":1e51,"spdc":1e54,"ocdc":1e57,"nvdc":1e60}
+ |default=1000000 |value=1000000
+ }}{{calculator|id=bomb_capacity|type=hidden|default=12000000|formula=BombMantissa*BombScale}}
+! style="white-space:nowrap" | {{Calculator label|codex=true|label=[[File:Golden Ore Chance.png|16px]] Golden Ore Chance|for=golden_ore_chance}}
+| style="white-space:nowrap" | {{calculator|id=golden_ore_chance|type=number|default=3|size=3|step=any}}%
+! style="white-space:nowrap" | {{Calculator label|codex=true|label=[[File:Black Hole.png|16px]] Black Hole Level|for=black_hole_level}}
+| style="white-space:nowrap" | {{calculator|id=black_hole_level|type=number|default=0|size=3|step=1}}
+|-
+! style="white-space:nowrap" | Fishing
+| colspan=5 style="white-space:nowrap" | {{calculator|id=FishingStarted|type=checkbox|default=1}} {{calculator label|for=FishingStarted|label=Opened}}
+|}
+
+{{NoTabber
+|tab1=Multiplier Summary
+|image1=Happybot Icon.png
+|content1=<nowiki>
+{| class="wikitable"
+! colspan="2" | Loot
+! Formula
+! colspan="2" | OB Level Bonuses
+! Multiplier
+|-
+! [[File:Relic Chest.png|32px]]
+| Relic Chests || 1 + OB * 0.08 
+! OB 64
+| 3x
+|×{{calculator|id=RelicMulti|type=plain|default=5.8|formula=round((1+obelisk_level*0.08)*ifgreaterorequal(obelisk_level,64,3,1),2)}}
+|-
+! [[File:Gem.png|32px]]
+| Gems || 1 + OB * 0.08
+! OB 64
+| 5x
+| ×{{calculator|id=GemMulti|type=plain|default=5.8|formula=round((1+obelisk_level*0.08)*ifgreaterorequal(obelisk_level,64,5,1),2)}}
+|-
+! rowspan="3" | [[File:Skill Bit.png|32px]]
+| rowspan="3" | Skill Bits
+| rowspan="3" | 1 + OB * 0.08
+! OB 60
+| 2x
+| rowspan="3" | ×{{calculator|id=SkillBitMulti|type=plain|default=11.6|formula=round((1+obelisk_level*0.08)*ifgreaterorequal(obelisk_level,60,2,1)*ifgreaterorequal(obelisk_level,64,2,1)*ifgreaterorequal(obelisk_level,70,3,1),2)}}
+|-
+! OB 64
+| 4x
+|-
+! OB 70
+| 12x
+|-
+! [[File:Cherry Bomb.png|32px]]
+| Cherry Charges
+| colspan="3" | (OB - 36) / 6
+| ×{{calculator|id=CherryMulti|type=plain|default=4|formula=round((obelisk_level-36)/6,2)}}
+|-
+! [[File:Idol Token.png|32px]]
+| Idol Tokens
+| colspan="3" | [[File:Ascension.png|16px]] Ascension Level + 1
+| ×{{calculator|id=IdolMulti|type=plain|default=1|formula=ASC+1}}
+|-
+! [[File:Tier 2 Items.png|32px]]
+| Tier 2 Items
+! OB 64
+| colspan="2" | 3x
+| ×{{calculator|id=TierTwoMulti|type=plain|default=1|formula=ifgreaterorequal(obelisk_level,64,3,1)}}
+|-
+! [[File:Gem Chest.png|32px]]
+| Gem Chest
+! OB 70
+| colspan="2" | 2x
+| ×{{calculator|id=GemChestMulti|type=plain|default=1|formula=ifgreaterorequal(obelisk_level,70,2,1)}}
+|}
+</nowiki>
+|tab2=Base Pool Scaled Rolls
+|image2=HappyBot Skin Icon.png
+|content2=<nowiki>
+{| class="wikitable"
+! Slot
+! colspan="2" | Drop !! Min !! Max
+|-
+! 1 !! [[File:Relic Chest.png|32px]]
+| Relic Chests
+| {{calculator|type=plain|class=formatNumber|default=17|formula=round(3*RelicMulti)}}
+| {{calculator|type=plain|class=formatNumber|default=29|formula=round(5*RelicMulti)}}
+|-
+! 2 !! [[File:Relic Chest.png|32px]]
+| Relic Chests
+| {{calculator|type=plain|class=formatNumber|default=29|formula=round(5*RelicMulti)}}
+| {{calculator|type=plain|class=formatNumber|default=58|formula=round(10*RelicMulti)}}
+|-
+! 3 !! [[File:Gem.png|32px]]
+| Gems
+| {{calculator|type=plain|class=formatNumber|default=116|formula=round(20*GemMulti)}}
+| {{calculator|type=plain|class=formatNumber|default=232|formula=round(40*GemMulti)}}
+|-
+! 4 !! [[File:Gem.png|32px]]
+| Gems
+| {{calculator|type=plain|class=formatNumber|default=203|formula=round(35*GemMulti)}}
+| {{calculator|type=plain|class=formatNumber|default=348|formula=round(60*GemMulti)}}
+|-
+! 5 !! [[File:Skill Bit.png|32px]]
+| Skill Bits
+| {{calculator|type=plain|class=formatNumber|default=23|formula=round(2*SkillBitMulti)}}
+| {{calculator|type=plain|class=formatNumber|default=58|formula=round(5*SkillBitMulti)}}
+|-
+! 6 
+! {{Calculator-hideifzero|formula=ifless(obelisk_level,30,1,0)|starthidden=1|text=[[File:Chaos Totem.png|32px]]}}{{Calculator-hideifzero|formula=ifgreaterorequal(obelisk_level,30,1,0)|text=[[File:5x Fragment Gain Buff.png|32px]]}}
+| {{Calculator-hideifzero|formula=ifless(obelisk_level,30,1,0)|starthidden=1|text=Chaos Totems}}{{Calculator-hideifzero|formula=ifgreaterorequal(obelisk_level,30,1,0)|text=5x Fragment Gain (minutes)}}
+| 10 || 15
+|-
+! 7
+! {{Calculator-hideifzero|formula=ifless(obelisk_level,37,1,0)|starthidden=1|text=[[File:Primal Meat.png|32px]]}}{{Calculator-hideifzero|formula=ifgreaterorequal(obelisk_level,37,1,0)|text=[[File:Sushi.png|32px]]}}
+| {{Calculator-hideifzero|formula=ifless(obelisk_level,37,1,0)|starthidden=1|text=Primal Meat}}{{Calculator-hideifzero|formula=ifgreaterorequal(obelisk_level,37,1,0)|text=Sushi}}
+| {{Calculator-hideifzero|formula=ifless(obelisk_level,37,1,0)|starthidden=1|text=6}}{{Calculator-hideifzero|formula=ifgreaterorequal(obelisk_level,37,1,0)|text=4}}
+| {{Calculator-hideifzero|formula=ifless(obelisk_level,37,1,0)|starthidden=1|text=12}}{{Calculator-hideifzero|formula=ifgreaterorequal(obelisk_level,37,1,0)|text=6}}
+|-
+! 8
+! {{Calculator-hideifzero|formula=ifless(obelisk_level,37,1,0)|starthidden=1|text=[[File:Charge Magnet.png|32px]]}}{{Calculator-hideifzero|formula=ifgreaterorequal(obelisk_level,37,1,0)|text=[[File:5x Fishing Tick Chance Buff.png|32px]]}}
+| {{Calculator-hideifzero|formula=ifless(obelisk_level,37,1,0)|starthidden=1|text=Charge Magnets}}{{Calculator-hideifzero|formula=ifgreaterorequal(obelisk_level,37,1,0)|text=5x Tick Chance (minutes)}}
+| {{Calculator-hideifzero|formula=ifless(obelisk_level,37,1,0)|starthidden=1|text=12}}{{Calculator-hideifzero|formula=ifgreaterorequal(obelisk_level,37,1,0)|text=10}}
+| {{Calculator-hideifzero|formula=ifless(obelisk_level,37,1,0)|starthidden=1|text=20}}{{Calculator-hideifzero|formula=ifgreaterorequal(obelisk_level,37,1,0)|text=15}}
+|-
+! 9
+! {{Calculator-hideifzero|formula=ifzero(FishingStarted,1,0)|starthidden=1|text=[[File:Blue Cow.png|32px]]}}{{Calculator-hideifzero|formula=FishingStarted|text=[[File:Tier 2 Items.png|32px]]}}
+| {{Calculator-hideifzero|formula=ifzero(FishingStarted,1,0)|starthidden=1|text=Blue Cow}}{{Calculator-hideifzero|formula=FishingStarted|text=Tier 2 Items}}
+| {{Calculator-hideifzero|formula=ifzero(FishingStarted,1,0)|starthidden=1|text=2}}{{Calculator-hideifzero|formula=FishingStarted|text={{calculator|type=plain|class=formatNumber|default=3|formula=round(3*TierTwoMulti)}}}}
+| {{Calculator-hideifzero|formula=ifzero(FishingStarted,1,0)|starthidden=1|text=4}}{{Calculator-hideifzero|formula=FishingStarted|text={{calculator|type=plain|class=formatNumber|default=5|formula=round(5*TierTwoMulti)}}}}
+|-
+! 10
+! {{Calculator-hideifzero|formula=ifless(worlds_unlocked,3,1,0)|starthidden=1|text=[[File:Game Speed Multiplier.png|32px]]}}{{Calculator-hideifzero|formula=ifgreaterorequal(worlds_unlocked,3,1,0)|text=[[File:Cherry Bomb.png|32px]]}}
+| {{Calculator-hideifzero|formula=ifless(worlds_unlocked,3,1,0)|starthidden=1|text=2x Game Speed (minutes)}}{{Calculator-hideifzero|formula=ifgreaterorequal(worlds_unlocked,3,1,0)|text=Cherry Charges}}
+| {{Calculator-hideifzero|formula=ifless(worlds_unlocked,3,1,0)|starthidden=1|text=20}}{{Calculator-hideifzero|formula=ifgreaterorequal(worlds_unlocked,3,1,0)|text={{calculator|type=plain|class=formatNumber|default=126000|formula=round(1500*CherryMulti)+round(bomb_capacity/100)}}}}
+| {{Calculator-hideifzero|formula=ifless(worlds_unlocked,3,1,0)|starthidden=1|text=45}}{{Calculator-hideifzero|formula=ifgreaterorequal(worlds_unlocked,3,1,0)|text={{calculator|type=plain|class=formatNumber|default=131000|formula=round(2750*CherryMulti)+round(bomb_capacity/100)}}}}
+|-
+! 11
+! {{Calculator-hideifzero|formula=ifless(golden_ore_chance,3,1,0)|starthidden=1|text=[[File:Item Chest.png|32px]]}}{{Calculator-hideifzero|formula=ifgreaterorequal(golden_ore_chance,3,1,0)|text=[[File:Gold Flake Steak.png|32px]]}}
+| {{Calculator-hideifzero|formula=ifless(golden_ore_chance,3,1,0)|starthidden=1|text=Item Chests}}{{Calculator-hideifzero|formula=ifgreaterorequal(golden_ore_chance,3,1,0)|text=Gold Flake Steak}}
+| {{Calculator-hideifzero|formula=ifless(golden_ore_chance,3,1,0)|starthidden=1|text=25}}{{Calculator-hideifzero|formula=ifgreaterorequal(golden_ore_chance,3,1,0)|text=1}}
+| {{Calculator-hideifzero|formula=ifless(golden_ore_chance,3,1,0)|starthidden=1|text=40}}{{Calculator-hideifzero|formula=ifgreaterorequal(golden_ore_chance,3,1,0)|text=2}}
+|-
+! 12
+! {{Calculator-hideifzero|formula=ifless(obelisk_level,60,1,0)|starthidden=1|text=[[File:2x Ore Income Buff.png|32px]]}}{{Calculator-hideifzero|formula=ifgreaterorequal(obelisk_level,60,1,0)|text=[[File:Gem.png|32px]]}}
+| {{Calculator-hideifzero|formula=ifless(obelisk_level,60,1,0)|starthidden=1|text=2x Ore Income (minutes)}}{{Calculator-hideifzero|formula=ifgreaterorequal(obelisk_level,60,1,0)|text=Gems}}
+| {{Calculator-hideifzero|formula=ifless(obelisk_level,60,1,0)|starthidden=1|text=60}}{{Calculator-hideifzero|formula=ifgreaterorequal(obelisk_level,60,1,0)|text={{calculator|type=plain|class=formatNumber|default=522|formula=round(90*GemMulti)}}}}
+| {{Calculator-hideifzero|formula=ifless(obelisk_level,60,1,0)|starthidden=1|text=120}}{{Calculator-hideifzero|formula=ifgreaterorequal(obelisk_level,60,1,0)|text={{calculator|type=plain|class=formatNumber|default=870|formula=round(150*GemMulti)}}}}
+|}
+</nowiki>
+|tab3=Rare Pool Scaled Rolls
+|image3=HappyBot Quest Icon.png
+|content3=<nowiki>
+{| class="wikitable"
+! Slot !! colspan="2" | Drop !! Odds !! Min !! Max
+|- class="calculator-field calculator-hideifzero calculator-value-false" data-calculator-type="passthru" data-calculator-formula="ifbetween(obelisk_level,30,59)"
+! 1 !! [[File:Star Spawn Rate Multiplier.png|32px]]
+| 2x Star Spawn Rate || 1/35 || 120 mins || 180 mins
+|-
+! 2 !! [[File:Gift.png|32px]]
+| Gifts || 1/40 || colspan=2 | 3
+|-
+! 3 !! [[File:Gem.png|32px]]
+| Gems || 1/45
+| {{calculator|type=plain|class=formatNumber|default=464|formula=round(80*GemMulti)}}
+| {{calculator|type=plain|class=formatNumber|default=754|formula=round(130*GemMulti)}}
+|- class="calculator-field calculator-hideifzero" data-calculator-type="passthru" data-calculator-formula="ifgreaterorequal(obelisk_level,37,1,0)"
+! 4 !! [[File:T2 Item Box.png|32px]]
+| Tier 2 Items || 1/37
+| {{calculator|type=plain|class=formatNumber|default=6|formula=round(6*TierTwoMulti)}}
+| {{calculator|type=plain|class=formatNumber|default=12|formula=round(12*TierTwoMulti)}}
+|-
+! 5 !! [[File:Fuel.png|32px]]
+| Drone Fuel || 1/30
+| {{calculator|type=plain|class=formatNumber|default=115|formula=max(30,41+round((obelisk_level-18)*2)-10)}}
+| {{calculator|type=plain|class=formatNumber|default=135|formula=max(30,41+round((obelisk_level-18)*2)+10)}}
+|- class="calculator-field calculator-hideifzero" data-calculator-type="passthru" data-calculator-formula="ifgreaterorequal(obelisk_level,30,1,0)"
+! 6 !! [[File:Idol Token.png|32px]]
+| Idol Tokens || 1/33
+| {{calculator|type=plain|class=formatNumber|default=1|formula=IdolMulti}}
+| {{calculator|type=plain|class=formatNumber|default=3|formula=3*IdolMulti}}
+|- class="calculator-field calculator-hideifzero" data-calculator-type="passthru" data-calculator-formula="ifgreaterorequal(obelisk_level,37,1,0)"
+! 7 !! [[File:Sushi.png|32px]]
+| Sushi || 1/45 || 15 || 24
+|-
+! 8 !! [[File:Mythic Chest.png|32px]]
+| Mythic Chest || 1/100 || colspan=2 | 1
+|- class="calculator-field calculator-hideifzero" data-calculator-type="passthru" data-calculator-formula="ifgreaterorequal(obelisk_level,60,1,0)"
+! 9 !! [[File:Large_gem_pack.png|32px]]
+| Gem Chest || 1/25
+| {{calculator|type=plain|class=formatNumber|default=15000|formula=round(15000*GemChestMulti)}}
+| {{calculator|type=plain|class=formatNumber|default=25000|formula=round(25000*GemChestMulti)}}
+|- class="calculator-field calculator-hideifzero" data-calculator-type="passthru" data-calculator-formula="ifgreaterorequal(obelisk_level,60,1,0)"
+! 10 !! [[File:Large Relic Chest.png|32px]]
+| Relic Chest Chest || 1/125 || 1,000 || 2,000
+|- class="calculator-field calculator-hideifzero calculator-value-false" data-calculator-type="passthru" data-calculator-formula="ifgreaterorequal(black_hole_level,1,1,0)"
+! 11 !! [[File:Frogspawn.png|32px]]
+| Frogspawn || 1/25 || 1 || 3
+|- class="calculator-field calculator-hideifzero" data-calculator-type="passthru" data-calculator-formula="ifgreaterorequal(obelisk_level,60,1,0)"
+! 12 !! [[File:Cosmic Candy.png|32px]]
+| Cosmic Candy || 1/30 || 1 || 2
+|- class="calculator-field calculator-hideifzero" data-calculator-type="passthru" data-calculator-formula="ifgreaterorequal(obelisk_level,3,1,0)"
+! 13 !! [[File:Gem Sticker.png|32px]]
+| Sticker || 1/85 || 1 || 2
+|-
+! 14 !! [[File:Buttery Lobster.png|32px]]
+| Buttery Lobster || 1/250 || 1 || 2
+|- class="calculator-field calculator-hideifzero" data-calculator-type="passthru" data-calculator-formula="ifgreaterorequal(obelisk_level,37,1,0)"
+! 15 !! [[File:Sushi.png|32px]]
+| Sushi || 1/175 || 50 || 60
+|- class="calculator-field calculator-hideifzero calculator-value-false" data-calculator-type="passthru" data-calculator-formula="ifgreaterorequal(obelisk_level,70,1,0)"
+! 16 !! [[File:Gemcano.png|32px]]
+| Gemcano || 1/250
+| {{calculator|type=plain|class=formatNumber|default=200000|formula=200000}}
+| {{calculator|type=plain|class=formatNumber|default=300000|formula=300000}}
+|- class="calculator-field calculator-hideifzero" data-calculator-type="passthru" data-calculator-formula="ifgreaterorequal(obelisk_level,60,1,0)"
+! 17 !! [[File:Forbidden Sushi.png|32px]]
+| Forbidden Sushi || 1/1000 || colspan=2 | 1
+|-
+! 18 !! [[File:Gift Skin Icon 0.png|32px]]
+| Miner Skin || 1/200 || colspan=2 | 1
+|-
+! 19 !! [[File:Gilded Gift Skin Icon 0.png|32px]]
+| Gilded Miner Skin || 1/2000 || colspan=2 | 1
+|-
+! 20 !! [[File:Divine Chest.png|32px]]
+| Divine Chest || 1/2500 || colspan=2 | 1
+|}
+</nowiki>
+}}
+</div>
+
+=== Multipliers ===
+Finally, there are some additional rolls for 3x, 10x, and 50x loot.
+
+Skins cannot roll these multipliers, but the compensation from them can.
+
+There is a 1/20 chance to roll a 3x multiplier and a 1/2500 chance to roll a 50x multiplier. These rolls can stack, granting a 1/50000 chance of a 150x Multiplier.
+
+Additionally, the 10x roll from stickers may also stack with these multipliers, making for a grand total of a 1500x multiplier. Landing this on an Obelisk Level 75 Gemcano roll could produce almost enough gems to trade for 3x [[File:White Orb.png|16px]] in late game Arcanist trades.
+
+== Trivia ==
+* [[File: Buttery Lobster.png|16px]] Buttery Lobsters have a 1/25 chance of dropping as "Luttery Bobsters"
+* It is entirely possible to roll a Gilded Skin, and receive it's compensation, before owning a Skin, as without owning a skin first, one cannot be gilded.

@@ -1,0 +1,62 @@
+{| class="wikitable navigation" style="width:100%; margin:0; text-align:left"
+|+ style="padding:0 32px; text-align:center" | [[Obelisk_Miner_Wiki#Content|Menu]]
+! style="width:4.5em; padding:4px; text-align:center" | Permanent
+| <div style="display:grid; grid-template-columns:repeat(auto-fill,minmax(9em,1fr)); gap:4px 8px; white-space:nowrap">
+<div>[[File:Prestige Point.png|link=Prestige|20px]]&nbsp;[[Prestige|Prestige]]</div>
+<div>[[File:Obelisk Level 1 Icon.png|link=Obelisk|18px]]&nbsp;[[Obelisk]]</div>
+<div>[[File:Drone Icon.png|link=Drones|20px]]&nbsp;[[Drones|Drones]]</div>
+<div>[[File:Chest Meter Gain Multiplier.png|link=Chests|20px]]&nbsp;[[Chests|Chests]]</div>
+<div>[[File:Misc Store.png|link=Store|20px]]&nbsp;[[Store|Store]]</div>
+<div>[[File:Workshop Icon.png|link=Workshop|20px]]&nbsp;[[Workshop|Workshop]]</div>
+<div>[[File:SkillTreeIcon.png|link=Skill-Tree|20px]]&nbsp;[[Skill-Tree|Skill-Tree]]</div>
+<div>[[File:Challenge Coin.png|link=Challenges|20px]]&nbsp;[[Challenges|Challenges]]</div>
+<div>[[File:Pickaxe Damage Per Card Owned.png|link=Cards|20px]]&nbsp;[[Cards|Cards]]</div>
+<div>[[File:Crab Skin.png|link=Pets|20px]]&nbsp;[[Pets|Pets]]</div>
+<div>[[File:Statue Icon.png|link=Construct|20px]]&nbsp;[[Construct|Construct]]</div>
+<div>[[File:Stargazing Icon.png|link=Stargazing|20px]]&nbsp;[[Stargazing|Stargazing]]</div>
+<div>[[File:Arch Icon.png|link=Archaeology|20px]]&nbsp;[[Archaeology|Archaeology]]</div>
+<div>[[File:Fishing Tab Docks.png|link=Fishing|20px]]&nbsp;[[Fishing|Fishing]]</div>
+<div>[[File:Arcanist Icon.png|link=Arcanist|20px]]&nbsp;[[Arcanist|Arcanist]]</div>
+<div>[[File:FounderIcon.png|20px]]&nbsp;[[Founder]]</div>
+</div>
+|-
+! style="width:4.5em; padding:4px; text-align:center" | This Prestige
+| <div style="display:grid; grid-template-columns:repeat(auto-fill,minmax(9em,1fr)); gap:4px 8px; white-space:nowrap">
+<div>[[File:Craft Icon.png|link=Craft|20px]]&nbsp;[[Craft]]</div>
+<div>[[File:Upgrades Icon.png|link=Upgrades|20px]]&nbsp;[[Upgrades|Upgrades]]</div>
+<div>[[File:Sell Icon.png|link=Sell|20px]]&nbsp;[[Sell]]</div>
+<div>[[File:Contracts Icon.png|link=Contracts|20px]]&nbsp;[[Contracts]]</div>
+</div>
+|-
+! style="width:4.5em; padding:4px; text-align:center" | Resources
+| <div style="display:grid; grid-template-columns:repeat(auto-fill,minmax(9em,1fr)); gap:4px 8px; white-space:nowrap">
+<div>[[File:Tin Ore.png|20px]]&nbsp;[[Ores]]</div>
+<div>[[File:Stone Vein.png|20px]]&nbsp;[[Veins]]</div>
+<div>[[File:Apple.png|20px]]&nbsp;[[Items]]</div>
+<div>[[File:01 Male Valentines Event.png|20px]]&nbsp;[[Skins]]</div>
+<div>[[File:Lootbug Sticker.png|20px]]&nbsp;[[Stickers]]</div>
+<div>[[File:Lootbug Default.png|20px]]&nbsp;[[Lootbugs]]</div>
+<div>[[File:Lootfrog 1.png|20px]]&nbsp;[[Lootfrogs]]</div>
+<div>[[File:Basic Bomb.png|20px]]&nbsp;[[Bombs]]</div>
+<div>[[File:Rainbow Floor Icon.png|20px]]&nbsp;[[Floors]]</div>
+<div>{{CurrentEventImage|size=20px|link=Events}}&nbsp;[[Events]]</div>
+</div>
+|-
+! style="width:4.5em; padding:4px; text-align:center" | Others
+| <div style="display:grid; grid-template-columns:repeat(auto-fill,minmax(9em,1fr)); gap:4px 8px; white-space:nowrap">
+<div>[[File:Stats Icon.png|link=Stats|20px]]&nbsp;[[Stats]]</div>
+<div>[[File:Options Icon.png|20px]]&nbsp;[[Options]]</div>
+<div>[[File:Cloud Icon.png|link=Cloud|20px]]&nbsp;[[Cloud]]</div>
+<div>[[File:Gift.png|20px]]&nbsp;[[Codes]]</div>
+<div>{{#fas:bed}}&nbsp;[[Offline]]</div>
+</div>
+|-
+! style="width:4.5em; padding:4px; text-align:center" | Wiki
+| <div style="display:grid; grid-template-columns:repeat(auto-fill,minmax(9em,1fr)); gap:4px 8px; white-space:nowrap">
+<div>{{#fas:calculator}}&nbsp;[[Calculators]]</div>
+<div>{{#fas:book-open}}&nbsp;[[Guides]]</div>
+<div>{{#fas:circle-question}}&nbsp;[[Obelisk:FAQ]]</div>
+<div>{{#fas:comment}}&nbsp;[[Obelisk:Contact|Contact Us]]</div>
+<div>{{#fas:link}}&nbsp;[[External Resources]]</div>
+</div>
+|}

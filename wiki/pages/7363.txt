@@ -1,0 +1,20 @@
+<div class="cdx-message cdx-message--block cdx-message--error" role="alert" style="display:block">
+<div style="display:flex; align-items:center; gap:12px; margin-bottom:12px;">
+<div style="flex-shrink:0">[[File:Happybot Skin Animated.png|64px|link=]]</div>
+<div style="flex:1 1 auto; min-width:0;">
+<h1 style="margin:0; font-size:2em;">Incident Reported</h1>
+<div style="text-align:left">{{#mobileonly:{{#time:H:i, j F Y}}, your IP address has been forwarded along with relevant details.}}</div>
+</div>
+</div>
+<div class="cdx-message__content" style="margin-left:0">
+<p style="margin:0">Per the wiki team's agreements with [https://www.urbandictionary.com/define.php?term=your%20mom Your parents], your request has been logged and sent to them for trying to cheat at video games instead of doing your school work, along with your {{#ifanon:IP address|username {{USERNAME}}}}.</p>
+<p style="margin:0">Per our agreement, our automated system noticed that you searched for an <strong>Autoclicker</strong> on our wiki.</p>
+<p style="margin:0">Note that macros in any form are forbidden and using them is a groundable offence, without an option to appeal.</p>
+<p style="margin:0">This incident has been recorded against your permanent record and escalated to the appropriate enforcement channel (dad's busy at work). No further action is required from you.</p>
+<div style="margin:8px 0 0; padding:8px 10px; background:var(--background-color-interactive-subtle); border:1px solid var(--border-color-base); font-family:monospace; font-size:0.85em; line-height:1.5; white-space:pre; overflow-x:auto;">&#91;{{#time:Y-m-d\TH:i:s\Z}}&#93; INFO  incident.forward      status=ACK       ref=CB-8f4a21c9  dest=team-checkbox/api/v2/telemetry
+&#91;{{#time:Y-m-d\TH:i:s\Z}}&#93; INFO  enforcement.dispatch  status=QUEUED    ref=CB-8f4a21c9  unit=local
+&#91;{{#time:Y-m-d\TH:i:s\Z}}&#93; WARN  user.session          flag=AUTOCLICKER_SEARCH  action=LOGGED
+&#91;{{#time:Y-m-d\TH:i:s\Z}}&#93; DONE  0 errors, 0 warnings suppressed</div>
+<div style="margin-top:12px"><span class="plainlinks">[{{fullurl:{{TALKPAGENAME}}|action=edit&section=new&preloadtitle=Autoclicker+Ban+Appeal}} <span class="cdx-button cdx-button--fake-button cdx-button--fake-button--enabled cdx-button--weight-primary cdx-button--action-destructive">Submit Ban Appeal</span>]</span></div>
+</div>
+</div>

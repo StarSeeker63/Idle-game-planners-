@@ -1,0 +1,16 @@
+<includeonly>{{#invoke:RandomImage|main |size={{{size|}}}|link=Lootbugs|position=center
+ | img1=Lootbug Christmas.png
+ | img2=Lootbug Default.png
+ | img3=Lootbug Easter.png
+ | img4=Lootbug Halloween.png
+ | img5=Lootbug Magma.png
+ | img6=Lootbug Summer.png
+ | img7=Lootbug Valentines.png
+ | img8=Lootbug Christmas Golden.png
+ | img9=Lootbug Default Golden.png
+ | img10=Lootbug Easter Golden.png
+ | img11=Lootbug Halloween Golden.png
+ | img12=Lootbug Magma Golden.png
+ | img13=Lootbug Summer Golden.png
+ | img14=Lootbug Valentines Golden.png
+}}</includeonly><noinclude>{{Documentation}}</noinclude>

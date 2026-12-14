@@ -1,0 +1,48 @@
+{"line":4,"target":"Cards"}
+{"line":6,"target":"Contracts"}
+{"line":6,"target":"Upgrades"}
+{"line":8,"target":"Chests#Relic chests"}
+{"line":8,"target":"Prestige#Artifacts"}
+{"line":8,"target":"Construct#Veins"}
+{"line":8,"target":"Drones"}
+{"line":8,"target":"bombs"}
+{"line":8,"target":"Challenges"}
+{"line":8,"target":"Chests#List of items"}
+{"line":10,"target":"Prestige#Artifacts","occurrences":4}
+{"line":14,"target":"Stats#tabber-Prestige_Point_Gain_Multiplier"}
+{"line":24,"target":"Resource pack"}
+{"line":30,"target":"Skill-Tree#TakeItBackNowYall"}
+{"line":30,"target":"Challenges"}
+{"line":30,"target":"Pets#tabber-Happy-Bot_2"}
+{"line":59,"target":"Upgrades"}
+{"line":59,"target":"Stats#tabber-Experience_Gain_Multiplier"}
+{"line":59,"target":"Drones#Void_Drone_Mechanics"}
+{"line":62,"target":"Obelisk","occurrences":2}
+{"line":127,"target":"Obelisk"}
+{"line":132,"target":"Stats#tabber-Artifact_Upgrade_Cap_Increase"}
+{"line":132,"target":"Stats#tabber-Artifact_Tier_4_Cap_Increase"}
+{"line":142,"target":"Prestige/Costs#Pickaxe Damage"}
+{"line":146,"target":"Prestige/Costs#Pickaxe Cost"}
+{"line":150,"target":"Prestige/Costs#Experience Gain Multiplier"}
+{"line":154,"target":"Prestige/Costs#Free Craft Chance"}
+{"line":158,"target":"Prestige/Costs#Triple Craft Chance"}
+{"line":162,"target":"Prestige/Costs#Pickaxe Radius"}
+{"line":166,"target":"Prestige/Costs#Ore Sell Price Multiplier"}
+{"line":170,"target":"Prestige/Costs#Item Duration Multiplier"}
+{"line":174,"target":"Prestige/Costs#Bomb Damage"}
+{"line":178,"target":"Prestige/Costs#Obelisk Cooldown"}
+{"line":189,"target":"Prestige/Costs#Pickaxe Damage_2"}
+{"line":193,"target":"Prestige/Costs#Bomb Damage_2"}
+{"line":197,"target":"Prestige/Costs#Prestige Point Gain Multiplier"}
+{"line":201,"target":"Prestige/Costs#Pickaxe Super Crit Chance"}
+{"line":205,"target":"Prestige/Costs#Floor Clear Requirement"}
+{"line":216,"target":"Prestige/Costs#Pickaxe Damage_3"}
+{"line":220,"target":"Prestige/Costs#Bomb Damage_3"}
+{"line":224,"target":"Prestige/Costs#Bomb Super Crit Chance"}
+{"line":228,"target":"Prestige/Costs#Obelisk Armor Reduction"}
+{"line":232,"target":"Prestige/Costs#Bomb Capacity"}
+{"line":243,"target":"Prestige/Costs#Pickaxe Damage Per Statue Owned"}
+{"line":247,"target":"Prestige/Costs#Bomb Damage Per Statue Owned"}
+{"line":251,"target":"Prestige/Costs#Pickaxe Omega Crit Chance"}
+{"line":255,"target":"Prestige/Costs#Bar Output Multiplier"}
+{"line":259,"target":"Prestige/Costs#Vein Spawn Rate Multiplier"}

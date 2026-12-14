@@ -1,0 +1,139 @@
+{
+  "schema": 2,
+  "authority": "GitHub for operational evidence and implementations. Drive for originals, backups and private history.",
+  "wiki": {
+    "id": "wiki_xml_20261213",
+    "status": "community source-extracted, unverified. Check warnings, conflicts and version before modeling. Missing means unknown.",
+    "registry": "wiki/source.json",
+    "lookup": "wiki/lookup/{first lowercase ASCII letter or other}.json maps titles, headings, upgrades and currencies to candidate page IDs",
+    "page": "wiki/pages/{id}.json contains revision_url, redirect, warning_templates and available rows",
+    "records": "wiki/{sections|tables|links|formulas|costs|assets}/{id}.jsonl in source order. Assets are filenames. Links are references, not proven dependencies.",
+    "raw": "wiki/pages/{id}.txt, inert data. Lines 1-based inclusive. Apply optional UTF-16 slice [start,end) to LF-joined span. occurrences defaults to 1.",
+    "query": "node tools/wiki.mjs \"Workshop/Costs\" costs \"Bomb of Plenty!\"",
+    "license": "wiki/NOTICE.md"
+  },
+  "evidence": [
+    "SOURCE_GUIDE.md",
+    "WIKI_INTEGRATION.md",
+    "FORMULA_VALIDATION.md"
+  ],
+  "runtime": {
+    "wiki-mechanics.js": [
+      "wikiSource",
+      "wikiCraftProcYield",
+      "wikiCostAt",
+      "wikiCostExamples",
+      "wikiObeliskFormula",
+      "wikiOfflineFactors",
+      "wikiFloorMultiplier",
+      "wikiRecipeLabels"
+    ],
+    "game-model.js": [
+      "inspectExport",
+      "baselineWorkshopBarCosts",
+      "baselineContractPointCost",
+      "contractBarCostMultiplier",
+      "completedContractBonus",
+      "orePerRealHour"
+    ],
+    "production-model.js": [
+      "recipes",
+      "craftYield",
+      "projectFloor"
+    ],
+    "floor-economy.js": [
+      "oreCatalog",
+      "floorCatalog",
+      "buildFloorScenarios"
+    ],
+    "farm-routing.js": [
+      "acquireWithRoutes"
+    ],
+    "rate-inference.js": [
+      "inferOreRate",
+      "inferBarEquivalentRate"
+    ],
+    "optimizer-core.js": [
+      "beamSearch",
+      "scheduledWait",
+      "purchaseAfterWait"
+    ],
+    "planner-search.js": [
+      "comparePlans",
+      "compareMilestones"
+    ],
+    "obelisk-objective.js": [
+      "obeliskObjective"
+    ],
+    "simulation-catalog.js": [
+      "sliceCatalog",
+      "validateCatalog",
+      "workshopPrices"
+    ],
+    "event-simulator.js": [
+      "createSliceSimulator"
+    ],
+    "mining-model.js": [
+      "rockCatalog",
+      "calculateMining",
+      "estimateFloorPush"
+    ],
+    "combat-model.js": [
+      "obeliskBase",
+      "expectedObeliskAttempt"
+    ],
+    "stat-graph.js": [
+      "compileStatGraph"
+    ],
+    "autonomous-planner.js": [
+      "discoverActions",
+      "planAutomatically"
+    ]
+  },
+  "catalog": {
+    "guide": "DATABASE.md",
+    "inventory": "coverage.json",
+    "workbooks": "workbooks.json",
+    "fields": "save-schema.json",
+    "query": "node tools/catalog.mjs <mechanic|upgrade|resource|dependency|effect|formula|asset|save|source|link|record|status> <term> [limit]",
+    "status": "simulation=partial, optimization=partial, website=partial or validation=unknown (one per query)",
+    "records": "skill:<id> or <kind>:<page>:<1-based row> within wiki_xml_20261213"
+  },
+  "sources": [
+    {
+      "id": "D02",
+      "schema": "save-schema.json",
+      "version": "v2.2.62",
+      "scope": "Field labels, types and prior grouping only. Private originals D01 and D02."
+    },
+    {
+      "id": "D03-D04",
+      "scope": "Private icon catalogs and Core extracted/assets. Website import in index.html."
+    },
+    {
+      "id": "research",
+      "scope": "Drive 03 - Formula References, master reference and three reports. See SOURCE_GUIDE.md."
+    },
+    {
+      "id": "simulator-p5",
+      "revision": "b251901ef57e8719c6bc0aea01e87eebca49771b",
+      "paths": [
+        "simulation-catalog.js",
+        "economy-ledger.js",
+        "upgrade-registry.js",
+        "account-import.js",
+        "stat-graph.js",
+        "generator-model.js",
+        "PROGRESSION_CHECKLIST.md"
+      ],
+      "scope": "Separate GitHub implementation. Excluded from main coverage."
+    }
+  ],
+  "workshop": {
+    "record": "costs:7963:8",
+    "generate": "node tools/workshop.mjs",
+    "demo": "node tools/replay-workshop.mjs",
+    "status": "Bounded candidate search and replay. Price variants conflict. See WORKSHOP.md.",
+    "search": "node tools/plan-workshop.mjs"
+  }
+}

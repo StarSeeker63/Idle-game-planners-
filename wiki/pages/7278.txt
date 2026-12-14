@@ -1,0 +1,78 @@
+{{JSCalculator}}
+For the most accurate results use values provided by the EXPORTSTATS [[Codes#Export|code]]. Current fuel duration assumes that true timers are enabled in game settings. <br>
+Note that each Drone Suit grade increases the base fuel duration (by 5%), so it is recommended to fuel enough only to reach next grade and then fuel again, as the fueled duration is not added retroactively.
+{| class="wikitable no-inner-borders"
+|+ Drone Suit Grade Calculator
+|-
+| Drone Suit ||{{calculator|id=droneSuit|type=select|mapping={"Drone":{
+    "Bomb Bear":1,
+    "Chain Bomber":2,
+    "Midas":3,
+    "Frogger":4,
+    "Veinseeker":5,
+    "Starburst":6,
+    "Elixir":7,
+    "Void":8,
+    "Angler":9,
+    "Prism":10,
+    "Minotaur":11} }|default=0}}
+|-
+| Current Grade || {{calculator|id=currentGrade|size=18|default=0|min=0|step=1|inputmode=number}}
+|-
+| Desired Grade|| {{calculator|id=expectedGrade|size=18|default=1|min=1|step=1|inputmode=number}}
+|- <!--thanks, i hate this (technically just needs template but is more readable that way)-->
+| style="display:none" | Auxillary storage for Drone Exp
+| style="display:none" | {{calculator|id=baseExp|type=plain|size=18|formula=
+   ifequal(droneSuit,1,2000,
+   ifequal(droneSuit,2,2500,
+   ifequal(droneSuit,3,3000,
+   ifequal(droneSuit,4,3500,
+   ifequal(droneSuit,5,4000,
+   ifequal(droneSuit,6,4500,
+   ifequal(droneSuit,7,5000,
+   ifequal(droneSuit,8,5500,
+   ifequal(droneSuit,9,22500,
+   ifequal(droneSuit,10,255000,
+   765000)))))))))) }}
+|- <!--thanks, i hate this (technically just needs template but is more readable that way)-->
+| style="display:none" | Auxillary storage for Base Fuel Duration 
+| style="display:none" | {{calculator|id=baseFuelDuration|type=plain|size=18|formula=
+   ifequal(droneSuit,1,240,
+   ifequal(droneSuit,2,220,
+   ifequal(droneSuit,3,200,
+   ifequal(droneSuit,4,180,
+   ifequal(droneSuit,5,160,
+   ifequal(droneSuit,6,140,
+   ifequal(droneSuit,7,210,
+   ifequal(droneSuit,8,180,
+   ifequal(droneSuit,9,120,
+   ifequal(droneSuit,10,70,
+   65)))))))))) }}
+|-
+| <br>Game Speed Multiplier<ref name="exportStats">The values provided in the stats tab differ from the ones used in the calculations, use EXPORTSTATS code to see the actual values. Game Speed Multiplier - "game_speed_multi", Drone Exp Gain Multiplier - "coal_drone_exp_multi", Drone Fuel Duration Multiplier - "coal_fuel_duration_multi". </ref> || <br>{{calculator|id=game_speed_multi|size=18|default=1.00|min=1.00|step=0.1|inputmode=decimal}}
+|-
+| Drone Exp Gain Multiplier<ref name="exportStats"></ref> ||{{calculator|id=coal_drone_exp_multi|size=18|default=1.00|min=1.00|step=0.1|inputmode=decimal}}
+|-
+| Drone Fuel Duration Multiplier<ref name="exportStats"></ref> || {{calculator|id=coal_fuel_duration_multi|size=18|default=1.00|min=1.00|step=0.1|inputmode=decimal}}
+|-
+| style="display:none" | Auxillary storage for Base Fuel Duration
+| style="display:none" | {{calculator|id=fuelDuration|type=plain|size=18|default=0|class=formatTime|formula=floor((baseFuelDuration + ((baseFuelDuration / 20) * currentGrade)) * coal_fuel_duration_multi) }}
+|-
+| Current Fuel Duration || {{calculator|id=displayedFuelDuration|type=plain|size=18|default=0|class=formatTime|formula=fuelDuration / game_speed_multi}}
+|-
+| <br>{{calculator label|Include Fuel Save Chance?<ref name="randomFuelSave">Fuel save chance is random. Actual fuel usage may vary</ref>|for=showtext}} || <br>{{calculator|type=checkbox|id=showtext|style=text-align:right|default=0}} 
+|-
+| {{calculator-hideifzero|formula=showtext|starthidden=true|Fuel Save Chance}} || {{calculator-hideifzero|formula=showtext|starthidden=true|{{calculator|id=coal_fuel_save_chance|size=18|default=0|min=0|max=100|step=0.1|inputmode=decimal}}}}
+|-
+|<br>Total [[File:Xp_Level_Cap.png|16x16px]] experience needed
+|<br> {{calculator|id=xpNeeded|type=plain|formula=max(0, round(baseExp * ((expectedGrade*(expectedGrade+1) - currentGrade*(currentGrade+1)) / 2)))|default=0|class=formatNumber|NaN-text=Missing value}}
+|-
+| Time to reach expected grade ||{{calculator|id=timeNeeded|type=plain|formula=(xpNeeded / (1 * coal_drone_exp_multi * game_speed_multi))|default=0|class=formatTime|NaN-text=Missing value}}
+|-
+| Total {{Sprite|Fuel||16|}} needed ||{{calculator|id=fuelNeeded|type=plain|formula=ceil((xpNeeded / (fuelDuration * coal_drone_exp_multi )) * (1 - (ifequal(showtext,1,coal_fuel_save_chance,0) / 100)))|default=0|class=formatNumber|NaN-text=Missing value}}
+|-
+| Total {{Sprite|Gem||16|Gems}} needed || {{calculator|id=gemsNeeded|type=plain|formula=ceil(fuelNeeded *5)|default=0|class=formatNumber|NaN-text=Missing value}} 
+|}
+<references /><noinclude>
+==Navigation==
+{{CalculatorsNav}}{{Menu}}</noinclude>

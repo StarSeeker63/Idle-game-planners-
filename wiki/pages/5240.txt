@@ -1,0 +1,30 @@
+<includeonly>[[Category:Pages using gadget Calculator]]<!-- Category goes first for compat with codex--></includeonly><includeonly><span
+class="{{#if:{{{class|}}}|calculator-field {{{class}}}|calculator-field}}"
+{{#if:{{{id|}}}|id="calculator-field-{{{id}}}"}}
+data-calculator-type="{{{type|number}}}"
+{{#if:{{{style|}}}{{#ifeq:{{{type}}}|hidden|1}}|style="{{#ifeq:{{{type}}}|hidden|display:none;|}}{{{style|}}}"}}
+{{#if:{{{formula|}}}|data-calculator-formula="{{{formula}}}"}}
+{{#if:{{{readonly|}}}|data-calculator-readonly="{{{readonly}}}"}}
+{{#if:{{{size|}}}|data-calculator-size="{{{size}}}"}}
+{{#if:{{{max|}}}|data-calculator-max="{{{max}}}"}}
+{{#if:{{{min|}}}|data-calculator-min="{{{min}}}"}}
+{{#if:{{{placeholder|}}}|data-calculator-placeholder="{{{placeholder}}}"}}
+{{#if:{{{name|}}}|data-calculator-name="{{{name}}}"}}
+{{#if:{{{precision|}}}|data-calculator-precision="{{{precision}}}"}}
+{{#if:{{{exponential-precision|}}}|data-calculator-exponential-precision="{{{exponential-precision}}}"}}
+{{#if:{{{decimals|}}}|data-calculator-decimals="{{{decimals}}}"}}
+{{#if:{{{NaN-text|}}}|data-calculator-nan-text="{{{NaN-text}}}"}}
+{{#if:{{{class-live|}}}|data-calculator-class="{{{class-live}}}"}}
+{{#if:{{{aria-describedby|}}}|aria-describedby="{{{aria-describedby}}}"}}
+{{#if:{{{aria-labelledby|}}}|aria-labelledby="{{{aria-labelledby}}}"}}
+{{#if:{{{aria-label|}}}|aria-label="{{{aria-label}}}"}}
+{{#if:{{{enterkeyhint|}}}|data-calculator-enterkeyhint="{{{enterkeyhint}}}"}}
+{{#if:{{{mapping|}}}|data-calculator-mapping='{{{mapping}}}'}}
+{{#if:{{{role|}}}|data-calculator-aria-role="{{{role}}}"}}
+{{#if:{{{aria-atomic|}}}|data-calculator-aria-atomic="{{{aria-atomic}}}"}}
+{{#if:{{{aria-relevant|}}}|data-calculator-aria-relevant="{{{aria-relevant}}}"}}
+{{#if:{{{aria-live|}}}|data-calculator-aria-live="{{{aria-live}}}"}}
+{{#if:{{{checked|}}}|data-calculator-checked="{{{checked}}}"}}
+{{#if:{{{value|}}}|data-calculator-value="{{{value}}}"}}
+{{#if:{{{inputmode|}}}|data-calculator-inputmode="{{{inputmode}}}"|{{#ifeq:{{{type}}}{{{mapping|}}}|text|data-calculator-inputmode="numeric"}}}}
+{{#if:{{{step|}}}|data-calculator-step="{{{step}}}"}}>{{{default|}}}</span></includeonly><noinclude>{{Documentation}}</noinclude>

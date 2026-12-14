@@ -1,0 +1,67 @@
+local p = {}
+
+local threshold = 100000
+local _acc = 2
+local _abbrevstep = 3
+local notations = {"", "k", "m", "b", "t", "q", "qi", "sx", "sp", "oc", "no", "dc", "udc", "ddc", "tdc", "qadc", "qidc", "sxdc", "spdc", "ocdc", "nvdc"}
+
+function formatNumber(number, decimals)
+	number = tonumber(number)
+	decimals = tonumber(decimals) or 0
+	
+	if (number < threshold) then
+		return tostring(commaFormat(number, decimals))
+	end
+	
+	local oom = math.max(0, math.floor(math.log10(number)))
+	local notationIndex = math.floor(oom / _abbrevstep) + 1
+	local notation = notations[notationIndex] or ("e" .. (notationIndex - 1) * _abbrevstep)
+
+	local returnNumber = number / 10^((notationIndex - 1) * _abbrevstep)
+	local digitsToShow = _acc - (oom % _abbrevstep)
+	digitsToShow = math.max(0, digitsToShow)
+
+	if rounding == "floor" then
+		local multiplier = 10^digitsToShow
+		returnNumber = math.floor(returnNumber * multiplier) / multiplier
+	elseif rounding == "ceil" then
+		local multiplier = 10^digitsToShow
+		returnNumber = math.ceil(returnNumber * multiplier) / multiplier
+	end
+	
+	return string.format("%." .. digitsToShow .. "f", returnNumber) .. notation
+end
+
+function commaFormat(number, decimals)
+	number = tonumber(number)
+
+	local intPart, decPart = math.modf(number)
+	local formattedInt = tostring(math.abs(intPart))
+	formattedInt = formattedInt:reverse():gsub("(%d%d%d)", "%1,"):reverse():gsub("^,", "")
+	
+	if number < 0 then
+		formattedInt = "-" .. formattedInt
+	end
+
+	if decPart > 0 and decimals > 0 then
+		local decStr = string.format("%." .. decimals .. "f", decPart):sub(3)
+		return formattedInt .. "." .. decStr
+	else
+		return formattedInt
+	end
+end
+
+function p.main(frame)
+	local args = frame:getParent().args
+	local input = tonumber(args[1])
+
+	if not input then
+		return "Invalid number"
+	end
+	
+	local decimals = tonumber(args[2]) or 0
+	return formatNumber(input, decimals)
+end
+
+p.format = formatNumber
+return p

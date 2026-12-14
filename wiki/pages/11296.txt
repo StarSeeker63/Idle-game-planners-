@@ -1,0 +1,215 @@
+<tabber class="sticky-header">General=
+{| class="wikitable lighttable text-align-center align-left-2 align-left-3 sticky-header" style="font-size:0.80em"
+|+ Misc Cards
+! colspan=2| Card !! Unlocking !! Req. !! Standard Odds !! Polychrome Odds
+|-
+|<div id="CardOdds_Misc_General_SuperStar"></div>[[File:Misc Super Star.png|24x24px]] || Super Star || Gain Super Stars || Obelisk 23 || 1 in 37373 || 1 in 73737
+|-
+|<div id="CardOdds_Misc_General_NovagiantCombo"></div>[[File:Misc Novagiant Combo.png|24x24px]] || Novagiant Combo  || Collect Supernova Supergiant Stars || [[Stats#tabber-Star_Supernova_Chance|Star Supernova Chance]]<br>[[Stats#tabber-Star_Supergiant_Chance|Star Supergiant Chance]] || 1 in 350,000 || 1 in 350,000
+|-
+|<div id="CardOdds_Misc_General_MinerName"></div>[[File:Misc Miner Name.png|24x24px]] || Miner Name || Reroll Names || {{NA}} || 1 in 300 || 1 in 100
+|-
+|<div id="CardOdds_Misc_General_Lootbug"></div>[[File:Misc Lootbug.png|24x24px]] || Lootbug || Collect Lootbugs || {{NA}} || 1 in 2500 || 1 in 2500
+|-
+|<div id="CardOdds_Misc_General_GoldenLootbug"></div>[[File:Misc Golden Lootbug.png|24x24px]] || Golden Lootbug || Collect golden Lootbugs || Aquarius star || 1 in 10,000 || 1 in 10,000
+|-
+|<div id="CardOdds_Misc_General_Prestige"></div>[[File:Misc Prestige.png|24x24px]] || Prestige || Prestige || {{NA}} || 1 in 175 || 1 in 150
+|-
+|<div id="CardOdds_Misc_General_Freebie"></div>[[File:Misc Freebie.png|24x24px]] || Freebie || Claim Freebies || {{NA}} || 1 in 1750 || 1 in 4000
+|-
+|<div id="CardOdds_Misc_General_Stonks"></div>[[File:Misc Stonks.png|24x24px]] || Stonks || Roll Stonks, Super Stonks, or Ultra Stonks on Freebie Claim || [[Skill-Tree#Stonks|"Stonks" Skill]] || 1 in 125 || 1 in 250
+|-
+|<div id="CardOdds_Misc_General_SuperStonks"></div>[[File:Misc Super Stonks.png|24x24px]] || Super Stonks || Roll Super Stonks, or Ultra Stonks on Freebie Claim || [[Stats#tabber-Super_Stonks_Chance|Super Stonks Chance]] || 1 in 50 || 1 in 20
+|-
+|<div id="CardOdds_Misc_General_UltraStonks"></div>[[File:Misc Ultra Stonks.png|24x24px]] || Ultra Stonks || Roll Ultra Stonks on Freebie Claim || [[Stats#tabber-Ultra_Stonks_Chance|Ultra Stonks Chance]] || 1 in 3 || Guaranteed
+|-
+|<div id="CardOdds_Misc_General_Contract"></div>[[File:Misc Contract.png|24x24px]] || Contract || Complete Contracts || Obelisk 12 || 1 in 5000 || 1 in 15,000
+|-
+|<div id="CardOdds_Misc_General_VoidPortal"></div>[[File:Misc Void.png|24x24px]] || Void Portal || Deplete ores in Void Portals || [[Drones#Drone_Suits|Void Drone]] || 1 in 500,000 || 1 in 1,000,000
+|-
+|<div id="CardOdds_Misc_General_GoldenVoidPortal"></div>[[File:Misc Golden Void.png|24x24px]] || Golden Void Portal || Deplete ores in Golden Void Portals || [[Stats#tabber-Golden_Void_Portal_Chance|Golden Void Portal Chance]] || 1 in 500,000 || 1 in 500,000
+|-
+|<div id="CardOdds_Misc_General_RainbowVoidPortal"></div>[[File:Misc Rainbow Void.png|24x24px]] || Rainbow Void Portal || Deplete ores in Rainbow Void Portals || [[Stats#tabber-Rainbow_Void_Portal_Chance|Rainbow Void Portal Chance]] || 1 in 200,000 || 1 in 200,000
+|-
+|<div id="CardOdds_Misc_General_GalacticVoidPortal"></div>[[File:Misc Galactic Void Portal.png|24x24px]] || Galactic Void Portal || Deplete ores in Galactic Void Portals || [[Stats#tabber-Galactic_Void_Portal_Chance|Galactic Void Portal Chance]] || 1 in 100,000 || 1 in 100,000
+|-
+|<div id="CardOdds_Misc_General_World1"></div>[[File:Misc World 1.png|24x24px]] || World 1 || Clear World 1 Floors || {{NA}} || 1 in 100,000 || 1 in 200,000
+|-
+|<div id="CardOdds_Misc_General_World2"></div>[[File:Misc World 2.png|24x24px]] || World 2 || Clear World 2 Floors || [[Construct#Monuments|World 2 Monument]] || 1 in 200,000 || 1 in 200,000
+|-
+|<div id="CardOdds_Misc_General_World3"></div>[[File:Misc World 3.png|24x24px]] || World 3 || Clear World 3 Floors || [[Construct#Monuments|World 3 Monument]] || 1 in 250,000 || 1 in 250,000
+|-
+|<div id="CardOdds_Misc_General_World4"></div>[[File:Misc World 4.png|24x24px]] || World 4 || Clear World 4 Floors || [[Construct#Monuments|World 4 Monument]] || 1 in 250,000 || 1 in 250,000
+|-
+|<div id="CardOdds_Misc_General_GoldenOre"></div>[[File:Misc Golden Ore.png|24x24px]] || Golden Ore || Deplete Golden Ores || [[Stats#tabber-Golden_Ore_Chance|Golden Ore Chance]] || 1 in 500,000 || 1 in 1,500,000
+|-
+|<div id="CardOdds_Misc_General_RainbowOre"></div>[[File:Misc Rainbow Ore.png|24x24px]] || Rainbow Ore || Deplete Rainbow Ores || [[Stats#tabber-Rainbow_Ore_Chance|Rainbow Ore Chance]] || 1 in 350k || 1 in 1,000,000
+|-
+|<div id="CardOdds_Misc_General_Sushi"></div>[[File:Misc Sushi.png|24x24px]] || Sushi || Use Sushi || Obelisk 37 || 1 in 150<ref name=individualRoll/> || 1 in 300<ref name=individualRoll/>
+|-
+|<div id="CardOdds_Misc_General_ArchAbility"></div>[[File:Misc Arch Ability.png|24x24px]] || Arch Ability || Use Arch Abilities || Obelisk 30 || 1 in 25,000 || 1 in 20,000
+|-
+|<div id="CardOdds_Misc_General_GoldenVein"></div>[[File:Misc Golden Vein.png|24x24px]] || Golden Vein || Deplete Golden Veins || [[Stats#tabber-Golden_Vein_Chance|Golden Vein Chance]] || 1 in 250,000 || 1 in 500,000
+|-
+|<div id="CardOdds_Misc_General_RainbowVein"></div>[[File:Misc Rainbow Vein.png|24x24px]] || Rainbow Vein || Deplete Rainbow Veins || [[Stats#tabber-Rainbow_Vein_Chance|Rainbow Vein Chance]] || 1 in 250,000 || 1 in 500,000
+|-
+|<div id="CardOdds_Misc_General_GleamingVein"></div>[[File:Misc Gleaming Vein.png|24x24px]] || Gleaming Vein || Deplete Gleaming Veins || [[Stats#tabber-Gleaming_Vein_Chance|Gleaming Vein Chance]] || 1 in 500,000 || 1 in 100,000
+|-
+|<div id="CardOdds_Misc_General_Fuel"></div>[[File:Misc Fuel.png|24x24px]] || Fuel || Buy Fuel || Obelisk 18 || 1 in 2000 || 1 in 3000
+|-
+|<div id="CardOdds_Misc_General_BlueCow"></div>[[File:Misc Blue Cow.png|24x24px]] || Blue Cow || Use Blue Cows || {{NA}} || 1 in 100<ref name="individualRoll">Rolled individually, even if multiple are used at once.</ref> || 1 in 250<ref name="individualRoll"/>
+|-
+|<div id="CardOdds_Misc_General_Alex"></div>[[File:Misc Alex.png|24x24px]] || [[Guides/Cards/Alex|Alex ▶️]] || Click Alex (Character) in Credits  || {{NA}} || 1 in 169 || 1 in 69
+|-
+|<div id="CardOdds_Misc_General_FrozenAra"></div>[[File:Misc FrozenAra.png|24x24px]] || [[Guides/Cards/FrozenAra|FrozenAra ▶️]] || Open Relic Menu via Relic Chest Meter while being on Cloud Zone || {{NA}} || 1 in 100 || 1 in 35
+|-
+|<div id="CardOdds_Misc_General_CeliosHat"></div>[[File:Misc Celio's Hat.png|24x24px]] || [[Guides/Cards/Celios Hat|Celio's Hat ▶️]] || Click the Hat in Atomic Zone || {{NA}} || 1 in 100 || 1 in 50
+|-
+|<div id="CardOdds_Misc_General_Vydn"></div>[[File:Misc Vydn.png|24x24px]] || [[Guides/Cards/Vydn|Vydn ▶️]] || Select the Statue of Craftmanship.<ref name="Vydn Misc">The statue does not have to be built.</ref> Leave the construct menu open. || [[Construct#Monuments|World 3 Monument]] || 1 in 200<ref name="Vydn Misc Odds">Odds are rolled once every 5 seconds before Game Speed. Increasing Game Speed reduces the waiting time.</ref>|| 1 in 200<ref name="Vydn Misc Odds"/>
+|-
+|<div id="CardOdds_Misc_General_Lute"></div>[[File:Misc Lute.png|24x24px]] || Lute || Click the Bunny in Wonderland Zone(Floor 103-108) || [[Construct#Monuments|World 4 Monument]] || 1 in 250 || 1 in 100
+|-
+|<div id="CardOdds_Misc_General_Julk"></div>[[File:Misc Julk.png|24x24px]] || [[Guides/Cards/Julk|Julk ▶️]] || Click "Hide Maxed" Button in Card Menu || {{NA}} || 1 in 250 || 1 in 100
+|-
+|<div id="CardOdds_Misc_General_Tellacon"></div>[[File:Misc Tellacon.png|24x24px]] || [[Guides/Cards/Tellacon|Tellacon ▶️]] || Click "Stats" Menu Button {{CollapsedDescription|Pin the "Stats" Menu and click from there instead}}  || {{NA}} || 1 in 150 || 1 in 150
+|-
+|<div id="CardOdds_Misc_General_Buns"></div>[[File:Misc Buns.png|24x24px]] || Buns || Open Stargazing Menu, click the info icon at the top-right, then inside the info box repeatedly click the transparent rainbow star at the bottom-right. || [[Stargazing]] || 1 in 50 || 1 in 50
+|-
+|<div id="CardOdds_Misc_General_PetPet"></div>[[File:Misc Pet Pet.png|24x24px]] ||[[Guides/Cards/Pet Pet| Pet Pet ▶️]] || Tap your pets on the main screen || ??? || ???
+|-
+|<div id="CardOdds_Misc_General_FishingRod"></div>[[File:Misc Fishing Rod.png|24x24px]] || [[Guides/Cards/Fishing Rod|Fishing Rod ▶️]] || Assign Fisher
+| Obelisk 37 & Dock 2 || 1 in 150 || 1 in 35
+|-
+|<div id="CardOdds_Misc_General_Code"></div>[[File:Misc Code.png|24x24px]] || [[Guides/Cards/Code|Code ▶️]] || Enter Code CODE
+| {{NA}} || Guaranteed || Guaranteed
+|-
+|<div id="CardOdds_Misc_General_YummyPizza"></div>[[File:Misc Yummy Pizza.png|24x24px]] || [[Guides/Cards/Yummy Pizza|Yummy Pizza ▶️]] || Tap on Blue Cow card in the Card List || Blue Cow Card || 1 in 250 || 1 in 100
+|-
+|<div id="CardOdds_Misc_General_Lootfrog"></div>[[File:Misc Lootfrog.png|24x24px]] || Lootfrog || Collect Lootfrogs || [[Stargazing#Black_Hole|Black Hole 1]] || 1 in 200 || 1 in 200<ref name="Lootfrog Card Hat">Clicking on a frog with a card hat is guaranteed to give a shard.</ref>
+|-
+|<div id="CardOdds_Misc_General_GoldenLootfrog"></div>[[File:Misc Golden Lootfrog.png|24x24px]]  || Golden Lootfrog || Collect Golden Lootfrog || [[Stats#tabber-Golden_Lootfrog_Chance|Golden Lootfrog Chance]] || 1 in 50 || 1 in 50 <ref name="GLootfrog Card Hat">Clicking on a golden frog with a card hat is guaranteed to give a Polychrome shard.</ref>
+|-
+|<div id="CardOdds_Misc_General_BigLootfrog"></div>[[File:Misc Big Frog.png|24x24px]] || Big Lootfrog || Collect Big Lootfrogs || [[Stats#tabber-Big_Lootfrog_Chance|Big Lootfrog Chance]] || 1 in 10 || 1 in 10
+|-
+|<div id="CardOdds_Misc_General_MassiveLootfrog"></div>[[File:Misc Massive Frog.png|24x24px]] || Massive Lootfrog || Collect Massive Lootfrogs || [[Stats#tabber-Massive_Lootfrog_Chance|Massive Lootfrog Chance]] || Guaranteed  || Guaranteed
+|-
+|<div id="CardOdds_Misc_General_Floor73"></div>[[File:Misc Floor 73.png|24x24px]] || [[Guides/Cards/Floor 73|Floor 73 ▶️]] || Click Floor 73 on the floor select screen || [[Construct#Monuments|World 3 Monument]] || 1 in 73 || 1 in 7
+|-
+|<div id="CardOdds_Misc_General_Relic"></div>[[File:Misc Relic.png|frameless|24x24px]]|| [[Guides/Cards/Relic|Relic ▶️]] || Open exactly 69 Relic Chests<ref>Mythic or Divine Chests do not count</ref> at the same time using open all button || {{NA}} || Guaranteed || Guaranteed
+|-
+|<div id="CardOdds_Misc_General_Bone"></div>[[File:Misc Bone.png|24x24px]] || [[Guides/Cards/Bone|Bone ▶️]] || Click on the Bone in Jurassic Zone  || [[Construct#Monuments|World 3 Monument]] || 1 in 100 || 1 in 50
+|-
+|<div id="CardOdds_Misc_General_Store"></div>[[File:Misc Store.png|24x24px]] || [[Guides/Cards/Store|Store ▶️]] || Pin the store menu to the bottom left bar, without having any other pins. Click to open the store menu via pin. || {{NA}} || 1 in 125 || 1 in 10
+|-
+|<div id="CardOdds_Misc_General_CookieClicker"></div>[[File:Misc Cookie Clicker.png|24x24px]] || Cookie Clicker || Click on the "IOM" Cookie beside the Relic Chest Bar in Candyland Zone || [[Construct#Monuments|World 4 Monument]] || 1 in 50 || 1 in 50
+|-
+|<div id="CardOdds_Misc_General_Mana"></div>[[File:Misc Mana.png|24x24px]] || Mana || Cast any spells in the Arcanist Menu. {{CollapsedDescription|All spells have the same chance to get the card. Use the cheapest spell for the most rolls.}} || [[Arcanist#|Arcanist Menu]] || 1 in 2,500 || 1 in 2,500
+|}
+<references />
+|-|
+Infernal=
+{| class="wikitable lighttable text-align-center align-left-2 align-left-3 sticky-header" style="font-size:0.9em"
+|+ Misc Cards
+! colspan=2| Card !! 🔥 Infernal Unlocking !! Infernal Odds
+|-
+|<div id="CardOdds_Misc_Infernal_SuperStar"></div>[[File:Misc Super Star.png|24x24px]] || Super Star || Gain Super Stars || 1 in 5,000,000,000
+|-
+|<div id="CardOdds_Misc_Infernal_NovagiantCombo"></div>[[File:Misc Novagiant Combo.png|24x24px]] || Novagiant Combo || Collect Supernova Supergiant Stars || 1 in 700,000
+|-
+|<div id="CardOdds_Misc_Infernal_MinerName"></div>[[File:Misc Miner Name.png|24x24px]] || Miner Name || 🔥 Reroll names and get a 3-letter name. Must have exactly 3 stat points allocated to Luck in [[Archaeology]] <ref name="MinerInfernal">Refreshing Wizard trades with 3 stat points in luck also rolls for Miner Name Misc Infernal shards.</ref>|| Guaranteed
+|-
+|<div id="CardOdds_Misc_Infernal_Lootbug"></div>[[File:Misc Lootbug.png|24x24px]] || Lootbug || Collect Lootbugs || 1 in 10,000
+|-
+|<div id="CardOdds_Misc_Infernal_GoldenLootbug"></div>[[File:Misc Golden Lootbug.png|24x24px]] || Golden Lootbug || Collect golden Lootbugs|| 1 in 10,000
+|-
+|<div id="CardOdds_Misc_Infernal_Prestige"></div>[[File:Misc Prestige.png|24x24px]] || Prestige || 🔥 Reach miner level 300+, prestige on F# for the next required shard. E.g. first shard prestige Floor 1, second shard prestige Floor 2 and so on. || Guaranteed
+|-
+|<div id="CardOdds_Misc_Infernal_Freebie"></div>[[File:Misc Freebie.png|24x24px]] || Freebie || Claim Freebies || 1 in 10,000
+|-
+|<div id="CardOdds_Misc_Infernal_Stonks"></div>[[File:Misc Stonks.png|24x24px]] || Stonks || Roll Stonks, Super Stonks, or Ultra Stonks on Freebie Claim|| 1 in 250
+|-
+|<div id="CardOdds_Misc_Infernal_SuperStonks"></div>[[File:Super Stonks.png|24x24px]] || Super Stonks || Roll Super Stonks, or Ultra Stonks on Freebie Claim|| 1 in 30
+|-
+|<div id="CardOdds_Misc_Infernal_UltraStonks"></div>[[File:Misc Ultra Stonks.png|24x24px]] || Ultra Stonks || Roll Ultra Stonks on Freebie Claim|| 1 in 3
+|-
+|<div id="CardOdds_Misc_Infernal_Contract"></div>[[File:Misc Contract.png|24x24px]] || Contract || 🔥 Complete Contracts above 2500 || 1 in 15,000
+|-
+|<div id="CardOdds_Misc_Infernal_VoidPortal"></div>[[File:Misc Void.png|24x24px]] || Void Portal || Deplete ores in Void Portals|| 1 in 5,000,000
+|-
+|<div id="CardOdds_Misc_Infernal_GoldenVoidPortal"></div>[[File:Misc Golden Void.png|24x24px]] || Golden Void Portal || Deplete ores in Golden Void Portals|| 1 in 1,500,000
+|-
+|<div id="CardOdds_Misc_Infernal_RainbowVoidPortal"></div>[[File:Misc Rainbow Void.png|24x24px]] || Rainbow Void Portal || Deplete ores in Rainbow Void Portals|| 1 in 500,000
+|-
+|<div id="CardOdds_Misc_Infernal_GalacticVoidPortal"></div>[[File:Misc Galactic Void Portal.png|24x24px]] || Galactic Void Portal || Deplete ores in Galactic Void Portals|| 1 in 200,000
+|-
+|<div id="CardOdds_Misc_Infernal_World1"></div>[[File:Misc World 1.png|24x24px]] || World 1 || Clear World 1 Floors|| 1 in 200,000
+|-
+|<div id="CardOdds_Misc_Infernal_World2"></div>[[File:Misc World 2.png|24x24px]] || World 2 || Clear World 2 Floors|| 1 in 200,000
+|-
+|<div id="CardOdds_Misc_Infernal_World3"></div>[[File:Misc World 3.png|24x24px]] || World 3 || Clear World 3 Floors|| 1 in 250,000
+|-
+|<div id="CardOdds_Misc_Infernal_World4"></div>[[File:Misc World 4.png|24x24px]] || World 4 || Clear World 4 Floors || 1 in 250,000
+|-
+|<div id="CardOdds_Misc_Infernal_GoldenOre"></div>[[File:Misc Golden Ore.png|24x24px]] || Golden Ore || Deplete Golden Ores|| 1 in 15,000,000
+|-
+|<div id="CardOdds_Misc_Infernal_RainbowOre"></div>[[File:Misc Rainbow Ore.png|24x24px]] || Rainbow Ore || Deplete Rainbow Ores|| 1 in 5,000,000
+|-
+|<div id="CardOdds_Misc_Infernal_Sushi"></div>[[File:Misc Sushi.png|24x24px]] || Sushi || 🔥Assign fisher and all drones to Dock 5 (Nuclear) and use Sushi<ref name=onlySushiUsage>Only sushi usage is counted towards the card. Drones can be moved after spending the sushis to use the ticks on other docks. Make sure the "Fishing Ticks Process 10x Faster" option is unchecked if you do this.</ref> || 1 in 300<ref name=individualRoll/>
+|-
+|<div id="CardOdds_Misc_Infernal_ArchAbility"></div>[[File:Misc Arch Ability.png|24x24px]] || Arch Ability || Use Arch Abilities|| 1 in 50,000
+|-
+|<div id="CardOdds_Misc_Infernal_GoldenVein"></div>[[File:Misc Golden Vein.png|24x24px]] || Golden Vein || Deplete Golden Veins|| 1 in 5,000,000
+|-
+|<div id="CardOdds_Misc_Infernal_RainbowVein"></div>[[File:Misc Rainbow Vein.png|24x24px]] || Rainbow Vein || Deplete Rainbow Veins|| 1 in 5,000,000
+|-
+|<div id="CardOdds_Misc_Infernal_GleamingVein"></div>[[File:Misc Gleaming Vein.png|24x24px]] || Gleaming Vein || Deplete Gleaming Veins|| 1 in 2,500,000
+|-
+|<div id="CardOdds_Misc_Infernal_Fuel"></div>[[File:Misc Fuel.png|24x24px]] || Fuel|| Buy Fuel || 1 in 25,000
+|-
+|<div id="CardOdds_Misc_Infernal_BlueCow"></div>[[File:Misc Blue Cow.png|24x24px]] || Blue Cow || 🔥 Use Blue Cows on Floor 23 || 1 in 1,000<ref name="individualRoll">Rolled individually, even if multiple are used at once.</ref>
+|-
+|<div id="CardOdds_Misc_Infernal_Alex"></div>[[File:Misc Alex.png|24x24px]] || [[Guides/Cards/AlexInfernal|Alex ▶️]] || 🔥 Select Blue Cow [[File:Misc Blue Cow.png|16x16px]] from the item bag, be in Atomic Zone, and then click Alex in credits. || 1 in 50
+|-
+|<div id="CardOdds_Misc_Infernal_FrozenAra"></div>[[File:Misc FrozenAra.png|24x24px]] || [[Guides/Cards/FrozenAraInfernal|FrozenAra ▶️]] || 🔥 Click "Setup Pins", then spam clicks, where the Cloud icon would be. || 1 in 50
+|-
+|<div id="CardOdds_Misc_Infernal_CeliosHat"></div>[[File:Misc Celio's Hat.png|24x24px]] || Celio's Hat || 🔥 Click the middle crab skin in the [[Pets#Pet Skins|skin select]] menu. Must have pets visible || 1 in 50
+|-
+|<div id="CardOdds_Misc_Infernal_Vydn"></div>[[File:Misc Vydn.png|24x24px]] || Vydn || 🔥 Pin only [[Fishing]] menu and click the {{Sprite|Dark_Matter_Blackdragon||16|Dark Matter Blackdragon}} in the [[Fishing#tabber-Tier_2_Docks|Aquarium]] || 1 in 50
+|-
+|<div id="CardOdds_Misc_Infernal_Lute"></div>[[File:Misc Lute.png|24x24px]] || Lute || 🔥 Click {{Sprite|Apple||16|Apple}}, then {{Sprite|Strawberries||16|Strawberries}} in the Item bag. Then click the Bunny in the Wonderland Zone repeatedly (W4) || 1 in 5
+|-
+|<div id="CardOdds_Misc_Infernal_Julk"></div>[[File:Misc Julk.png|24x24px]] || Julk || 🔥 Pin only contracts and click Julk figure in Credits || 1 in 50
+|-
+|<div id="CardOdds_Misc_Infernal_Tellacon"></div>[[File:Misc Tellacon.png|x24px]] || Tellacon || 🔥 Open top right corner Stats Overlay while in proper Stats Menu || 1 in 50
+|-
+|<div id="CardOdds_Misc_Infernal_Buns"></div>[[File:Misc Buns.png|24x24px]] || Buns || 🔥 Have the Capybarry skin ([[Pets#tabber-Rhino_2|Rhino's]] Quest Skin) equipped. Open Stargazing Menu, click the info icon at the top-right, then inside the info box repeatedly click the transparent rainbow star at the bottom-right. || 1 in 50
+|-
+|<div id="CardOdds_Misc_Infernal_PetPet"></div>[[File:Misc Pet Pet.png|24x24px]] || [[Guides/Cards/Pet PetInfernal| Pet Pet ▶️]] || 🔥 Go to Deep Sea Zone. Pet Crab, Duck, Penguin, Axolotl, Whale, Starfish, Nibbles, in that order. || Guaranteed
+|-
+|<div id="CardOdds_Misc_Infernal_FishingRod"></div>[[File:Misc Fishing Rod.png|24x24px]] || [[Guides/Cards/Fishing RodInfernal|Fishing Rod ▶️]] || 🔥 Assign 24 drones on a dock, assign fisher there. Can be sped up by having two docks with 24 drones assigned to each. || 1 in 30
+|-
+|<div id="CardOdds_Misc_Infernal_Code"></div>[[File:Misc Code.png|24x24px]] || Code || 🔥 Enter following Codes in order:<br>INFERNALSHARDONE - INFERNALSHARDDEUX - INFERNALSHARDDREI - INFERNALSHARDCUATRO - INFERNALSHARDCINQUE - INFERNALSHARDKUUSI - INFERNALSHARDZEVEN - INFERNALSHARDOKTO - INFERNALSHARDDZIEWIEC - INFERNALSHARDZECE|| Guaranteed
+|-
+|<div id="CardOdds_Misc_Infernal_YummyPizza"></div>[[File:Misc Yummy Pizza.png|24x24px]] || Yummy Pizza || 🔥 Alternate clicking between {{Sprite|Primal Meat||16}} and {{Sprite|Yummy Pizza||16}} in the item bag || 1 in 50
+|-
+|<div id="CardOdds_Misc_Infernal_Lootfrog"></div>[[File:Misc Lootfrog.png|24x24px]] || Lootfrog || 🔥 Collect Lootfrogs that have flame hat on|| Guaranteed <ref name="Lootfrog on Fire">Chance is 1 to 100 to be on fire</ref>
+|-
+|<div id="CardOdds_Misc_Infernal_GoldenLootfrog"></div>[[File:Misc Golden Lootfrog.png|24x24px]]  || Golden Lootfrog || 🔥 Collect Golden Lootfrog that have flame hat on|| Guaranteed <ref name="Lootfrog on Fire">Chance is 1 to 100 to be on fire</ref>
+|-
+|<div id="CardOdds_Misc_Infernal_BigLootfrog"></div>[[File:Misc Big Frog.png|24x24px]] || Big Lootfrog || 🔥 Collect Big Lootfrogs that have flame hat on|| Guaranteed <ref name="Lootfrog on Fire">Chance is 1 to 100 to be on fire</ref>
+|-
+|<div id="CardOdds_Misc_Infernal_MassiveLootfrog"></div>[[File:Misc Massive Frog.png|24x24px]] || Massive Lootfrog || Collect Massive Lootfrogs|| 1 in 2
+|-
+|<div id="CardOdds_Misc_Infernal_Floor73"></div>[[File:Misc Floor 73.png|24x24px]] || Floor 73 || 🔥 Have 73 cherry charges<ref name="cherry">Cherry charges are the green number gained from firing cherry bombs, not the number of currently available cherry bombs.</ref> and 73 freebies banked<ref name="freebieclaim">Disabling the setting "One Click Claim all Banked Freebies" can help with having exactly 73 banked freebies.</ref>. Click the Floor 73 button on the floor select screen || 1 in 3
+|-
+|<div id="CardOdds_Misc_Infernal_Relic"></div>[[File:Misc Relic.png|frameless|24x24px]]|| [[Guides/Cards/RelicInfernal|Relic ▶️]]|| 🔥 Have 69 cherry charges<ref name="cherry"/> and be on Floor 69. Open exactly 69 Relic Chests<ref>Mythic or Divine Chests do not count</ref> at the same time using open all button || 1 in 3
+|-
+|<div id="CardOdds_Misc_Infernal_Bone"></div>[[File:Misc Bone.png|24x24px]] || Bone || 🔥 Click on the Bone in Jurassic Zone with exactly 36 stat points allocated in [[Archaeology]] || 1 in 50
+|-
+|<div id="CardOdds_Misc_Infernal_Store"></div>[[File:Misc Store.png|24x24px]] || [[Guides/Cards/StoreInfernal|Store ▶️]]|| 🔥 Open the store menu and scroll from top to bottom, back and forth. {{CollapsedDescription|Ticking the "Hide Maxed Upgrades" checkbox at the bottom and buying packs makes the store menu shorter to scroll}} || 1 in 25
+|-
+|<div id="CardOdds_Misc_Infernal_CookieClicker"></div>[[File:Misc Cookie Clicker.png|24x24px]] || Cookie Clicker|| 🔥 Click on the "IOM" Cookie beside the Relic Chest Bar in Candyland Zone at exactly 33 minutes past the hour (xx:33) || 1 in 50
+|-
+|<div id="CardOdds_Misc_Infernal_Mana"></div>[[File:Misc Mana.png|24x24px]] || Mana || Cast any spells in the Arcanist Menu. {{CollapsedDescription|All spells have the same chance to get the card. Use the cheapest spell for the most rolls.}} || 1 in 2,500
+|}
+<references /></tabber>

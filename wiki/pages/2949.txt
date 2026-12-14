@@ -1,0 +1,21 @@
+<includeonly><templatestyles src="RecentUpdateLine/style.css"/><details class="recent-update" style="display:block; width:100%; margin:0 0 1em; overflow:hidden; border:2px solid #6b5152; border-radius:4px; background:#352b2c; box-shadow:0 2px 6px rgba(0,0,0,.1)"><!--
+
+ALWAYS SHOWN SECTION STARTS HERE
+--><summary class="update-header" style="display:block; min-height:90px; overflow:hidden; background:#211b1c; cursor:pointer"><!--
+
+Main image styling
+-->{{#img:|src={{filepath:{{{image}}}}}|width=160px|link={{{link|}}}|class="update-image"|style=float:left; display:block; width:160px; height:90px; margin-right:1em; object-fit:cover;}}<!--
+
+Timestamp & IOM site patch notes
+--><span class="update-timestamp" style="color:gray; font-size:.7em; text-transform:uppercase"><!--
+-->{{#if:{{{date|}}}|{{#dateformat:{{{date}}}}}}}{{#if:{{{date|}}}|{{#if:{{{type|}}}|&nbsp;—&nbsp;}}}}{{{type|}}}{{#if:{{{type|}}}{{{date|}}}|{{#if:{{{website|}}}|&nbsp;·&nbsp;}}}}{{{website|}}}</span><!--
+
+
+Main Link
+--><span class="update-title" style="display:block; margin-top:.25em; font-size:1.2em; font-weight:bold; line-height:1.2">{{#if:{{{link|}}}|[[{{{link}}}{{!}}{{{title}}}]]|{{{title}}}}}</span><!--
+
+Update summary line
+-->{{#if:{{{summary|}}}|<h2 class="update-summary" style="display:block; margin-top:.25em; font-size:1.2em; font-weight:bold; line-height:1.2">{{{summary}}}</h2>}}</summary><!--
+
+ALWAYS SHOWN SECTION ENDS HERE, BELOW IS COLLAPSED.
+--><div class="update-description" style="padding:1em; background:#352b2c; color:#fff">{{{description}}}</div></details></includeonly><noinclude>{{Documentation}}</noinclude>

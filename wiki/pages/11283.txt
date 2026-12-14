@@ -1,0 +1,25 @@
+{| class="wikitable text-align-center align-left-2 sticky-header"
+! colspan="2" | Card !! Gold [[File:Gold Coin.png|16px]] !! PP [[File:Prestige Point.png|16px]] !! Gems [[File:Gem.png|16px]]
+|-
+| [[File:Drone Bear Icon.png|32x32px]] || Bomb Bear Drone || {{ShortNum|25|m}} || {{ShortNum|2|m}} || {{ShortNum|1|k}}
+|-
+| [[File:Drone Chain Icon.png|32x32px]] || Chain Drone || {{ShortNum|25|m}} || {{ShortNum|2.25|m}} || {{ShortNum|1|k}}
+|-
+| [[File:Drone Midas Icon.png|32x32px]] || Midas Drone || {{ShortNum|25|m}} || {{ShortNum|2.5|m}} || {{ShortNum|1|k}}
+|-
+| [[File:Drone Frogger Icon.png|32x32px]] || Frogger Drone || {{ShortNum|25|m}} || {{ShortNum|2.75|m}} || {{ShortNum|1|k}}
+|-
+| [[File:Drone Veinseeker Icon.png|32x32px]] || Veinseeker Drone || {{ShortNum|25|m}} || {{ShortNum|3|m}} || {{ShortNum|1|k}}
+|-
+| [[File:Drone Starburst Icon.png|32x32px]] || Starburst Drone || {{ShortNum|25|m}} || {{ShortNum|3.25|m}} || {{ShortNum|1|k}}
+|-
+| [[File:Drone Elixir Icon.png|32x32px]] || Elixir Drone || {{ShortNum|25|m}} || {{ShortNum|3.5|m}} || {{ShortNum|1|k}}
+|-
+| [[File:Drone Void Icon.png|32x32px]] || Void Drone || {{ShortNum|25|m}} || {{ShortNum|3.75|m}} || {{ShortNum|1|k}}
+|-
+| [[File:Drone Angler Icon.png|32x32px]] || Angler Drone || {{ShortNum|25|m}} || {{ShortNum|4|m}} || {{ShortNum|1|k}}
+|-
+| [[File:Drone Prism Icon.png|32x32px]] || Prism Drone || {{ShortNum|25|m}} || {{ShortNum|4.25|m}} || {{ShortNum|250|k}}
+|-
+| [[File:Drone Minotaur Icon.png|32x32px]] || Minotaur Drone || {{ShortNum|25|m}} || {{ShortNum|4.5|m}} || {{ShortNum|250|k}}
+|}

@@ -1,0 +1,16 @@
+<includeonly>{{#ifeq: {{{3|}}} | false
+  | {{#if: {{{2|}}}
+      | {{#ifexist:{{#invoke:Version|version|{{{1}}}}}
+          | {{#invoke:Version|status|{{{Version|{{{1|}}}}}}}}
+          | ⚫ Unknown Version
+        }} {{!}}
+      | Update
+    }} [[{{#invoke:Version|version|{{{1}}}}}|{{{Version|{{{1|}}}}}}]]
+  | <code>{{#if: {{{2|}}}
+      | {{#ifexist:{{#invoke:Version|version|{{{1}}}}}
+          | {{#invoke:Version|status|{{{Version|{{{1|}}}}}}}}
+          | ⚫ Unknown Version
+        }} {{!}}
+      | Update
+    }} [[{{#invoke:Version|version|{{{1}}}}}|{{{Version|{{{1|}}}}}}]]{{#if: {{{4|}}} | {{CollapsedDescription|{{{4}}}}} }}</code>
+}}</includeonly><noinclude>{{Documentation}}</noinclude>

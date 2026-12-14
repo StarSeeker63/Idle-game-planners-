@@ -1,0 +1,497 @@
+{{PageHeader|Snowflake (Corrupted).png|Corruption is an extension of the base [[Event]], functioning as a prestige system and providing extended reward sets, it can be unlocked after defeating wave 100, and resets the player's progress in most areas}}
+Corrupted Mode is unlocked after reaching level 100 on the new [[Events]].
+
+Entering Corrupted Mode is not automatic, and must be manually activated. Players can choose to delay this to collect more snow flakes with their existing golden and rainbow chances should they so desire.
+
+This is effectively similar to the Prestige mechanic from the base game. '''Most''' of the event is reset, with the Snowflake Auto Catch upgrade, and any Gem Bar Upgrades and owned bars being kept. All other progress is wiped, however in return several buffs are given to the player. Boon Points purchased with Gem bars are refunded, allowing the player to immediately choose 10.
+
+{{See also|Guides/Events_Guide}}
+
+== Summary of changes ==
+
+{{MenuInfo|Menu Name=Corrupted Mode
+|image=Snowflake (Corrupted).png
+|background=#632470
+|section-background=#3F1448
+|link1=#Training
+|event-bg=Event Background Christmas.png
+|event-bg-style=filter: hue-rotate(55deg)
+|header1=Corrupted mode Bonuses
+|image1=Christmas Coin (Corrupted).png
+|description1=Event Speed 1.30x, Resource Auto Mine +20%,  Starting Boons +5, Snowflake Auto Catch kept.
+|image2=Holly Bar.png
+|header2=New Resource Type
+|description2=Holly Bars can be unlocked at wave 51
+|image3=Nutcracker (Corrupted).png
+|header3=New Skills
+|description3=Master New skills to take on harder scaling enemies.
+|header4=More Loot
+|image4=Gift.png
+|description4=Waves continue with rewards every 50 waves until wave 500
+|header5=More Boons
+|image5=Snow King (Corrupted).png 
+|description5=Every Boss defeated now rewards 2 boons instead of one
+}}
+
+=== Additional ===
+* A new Ore (Holly), and the related Refinery, are unlocked on wave 51
+* Refinery: New levels and extra tiers are added to all existing Ores.
+* Training: Two new tiers are added to the tree, and Vitality cap is increased to 99.
+* Two Boons are awarded instead of one for each Boss defeated. Once Boons are maxed (floor 145 with no gems, 170 with max. 10 of them), each boon that would be granted instead adds a flat +2 Attack Damage and +5 Max HP.
+* Snowflakes: New levels on Passive Upgrades and Upgrades, and new tiers on Upgrades.
+* Rewards: Extra rewards every 50 floors until 250, and then on floors 300, 400 and 500.
+
+== Refinery ==
+
+=== Gem Bar Upgrades ===
+* All gem bar upgrades are kept. Stockpiled gem bars are also kept.
+* Gem Bars and Gem Bar Upgrades <b><u>do not reset</u></b> in Corrupted Mode.
+* Upgrades for Attack Damage (+5), Max Health (+15), and Coin Income (+20%) gain 5 extra levels with standard scaling; Boons gain 5 levels with unique scaling.
+* Two new upgrades are introduced: x1.1 Max Health and x1.05 Coin Income
+* Extra costs include 300 bars (Boons), 633 bars (Attack), 949 bars (Health), 177 bars (Income), 1250 bars (x1.1 Health), and 5500 bars (x1.05 Income). Total extra cost is 132,135 gems; max total cost is 152,130 gems. Note: 60k gems are allocated to the final 5 levels of x1.05 Coin Income. Total refining time for maxing is approximately <b>169 hours</b> at base refining speed.
+* Costs for the "Unlock a Boon" upgrade are shown on two different tables to account for the scaling. In-game both are seen as a single upgrade.
+
+{{NoTabber
+|vertical=false
+|tab1=Unlock a Boon
+|class=corrupter
+|image1=Gem.png
+|content1={{#invoke:Costs|linear|base=10|scaling=5|cap=5|image=Gem Bar.png|name=Gem Bars|caption=Unlock a Boon}}
+|tab2=+5 Attack Damage
+|content2={{#invoke:Costs|exponential|base=2|scaling=1.4|cap=15|image=Gem Bar.png|name=Gem Bars|caption=+5 Attack Damage}}
+|image2=Christmas Upgrade 0.png
+|tab3=+15 Max Health
+|image3=Christmas Upgrade 4.png
+|content3={{#invoke:Costs|exponential|base=3|scaling=1.4|cap=15|image=Gem Bar.png|name=Gem Bars|caption=+15 Max Health}}
+|tab4=+20% Coin Income
+|image4=Christmas Coin.png
+|content4={{#invoke:Costs|exponential|base=3|scaling=1.4|cap=10|image=Gem Bar.png|name=Gem Bars|caption=+20% Coin Income}}
+|tab5=+0.3% Lifesteal Chance
+|image5=Christmas Upgrade 15.png
+|content5={{#invoke:Costs|exponential|base=5|scaling=1.4|cap=15|image=Gem Bar.png|name=Gem Bars|caption=+0.3% Lifesteal Chance}}
+|tab6=+3% Resource Spawn Rate
+|image6=Bauble.png
+|content6={{#invoke:Costs|exponential|base=7|scaling=1.4|cap=10|image=Gem Bar.png|name=Gem Bars|caption=+3% Resource Spawn Rate}}
+|tab7=Unlocks Auto Gem Bar Refining
+|image7=Gem Bar.png
+|content7={{#invoke:Costs|linear|base=10|scaling=0|cap=1|image=Gem Bar.png|name=Gem Bars|caption=Unlocks Auto Gem Bar Refining}}
+|tab8=x1.1 Max Health
+|image8=Christmas Upgrade 4.png
+|content8={{#invoke:Costs|linear|base=50|scaling=100|cap=5|image=Gem Bar.png|name=Gem Bars|caption=x1.1 Max Health}}
+|tab9=x1.05 Coin Income
+|image9=Christmas Coin.png
+|content9={{#invoke:Costs|linear|base=100|scaling=100|cap=10|image=Gem Bar.png|name=Gem Bars|caption=x1.05 Coin Income}}
+|tab10=Unlock a Boon (Lv 6-10)
+|image10=Christmas Upgrade 12.png
+|content10={{#invoke:Costs|linear|base=50|scaling=5|cap=5|image=Gem Bar.png|name=Gem Bars|caption=Unlock a Boon (Lv 6-10)}}
+}}
+
+=== Bauble Bar Upgrades ===
+On Corruption, several upgrades get extra levels
+* +6 levels (12 to 18) on +1% Resource Auto Mine Chance
+* +5 levels (15 to 20) on +1 Attack Damage, +4 Max Health.
+And an additional tier is added (thus, Auto Bauble Bar Refining becomes mandatory).
+
+Total Bauble Bars up to max: 140 (+1 Resource Tap Damage) + 4259 (+1% Resource Auto Mine Chance) + 6268 (+1 Attack Damage) + 4179 (+4 Max Health) + 10 (Auto Bauble Bar Refining) + 3864 (+1 Armor) = 18720 Bauble Bars
+
+{{NoTabber
+|class=corrupter
+|vertical=false
+|tab1=+1 Resource Tap Damage
+|image1=Christmas Upgrade 3.png
+|content1={{#invoke:Costs|exponential|base=2|scaling=1.4|cap=10|image=Bauble Bar.png|name=Bauble Bars|caption=+1 Resource Tap Damage}}
+|tab2=+1% Resource Auto Mine Chance
+|image2=Christmas Upgrade 8.png
+|content2={{#invoke:Costs|exponential|base=4|scaling=1.4|cap=18|image=Bauble Bar.png|name=Bauble Bars|caption=+1% Resource Auto Mine Chance}}
+|tab3=+1 Attack Damage
+|image3=Christmas Upgrade 0.png
+|content3={{#invoke:Costs|exponential|base=3|scaling=1.4|cap=20|image=Bauble Bar.png|name=Bauble Bars|caption=+1 Attack Damage}}
+|tab4=+4 Max Health
+|image4=Christmas Upgrade 4.png
+|content4={{#invoke:Costs|exponential|base=2|scaling=1.4|cap=20|image=Bauble Bar.png|name=Bauble Bars|caption=+4 Max Health}}
+|tab5=Unlocks Auto Bauble Bar Refining
+|image5=Bauble Bar.png
+|content5={{#invoke:Costs|linear|base=10|scaling=0|cap=1|image=Bauble Bar.png|name=Bauble Bars|caption=Unlocks Auto Bauble Bar Refining}}
+|tab6=+1 Armor
+|image6=Christmas Upgrade 11.png
+|content6={{#invoke:Costs|exponential|base=10|scaling=1.4|cap=15|image=Bauble Bar.png|name=Bauble Bars|caption=+1 Armor}}
+}}
+
+=== Cookie Bar Upgrades ===
+On Corruption, several upgrades get extra levels
+* +5 levels (10 to 15) on +2 Attack Damage
+* +10 levels (5 to 15) on +7% Coin Income
+And an additional tier is added (thus, Auto Bar Refining becomes mandatory).
+
+Total Cookie Bars up to max: 773 (+2 Attack Damage) + 210 (+10% Refining Speed) + 1159 (+1% Crit Chance) + 1933 (+7% Coin Income) + 10 (Auto Cookie Bar Refining) + 413 (+6 Max Health) = 4498 Cookie Bars
+
+{{NoTabber
+|tab1=+2 Attack Damage
+|vertical=false
+|class=corrupter
+|image1=Christmas Upgrade 0.png
+|content1={{#invoke:Costs|exponential|base=2|scaling=1.4|cap=15|image=Cookie Bar.png|name=Cookie Bars|caption=+2 Attack Damage}}
+|tab2=+10% Refining Speed
+|image2=Christmas Upgrade 10.png
+|content2={{#invoke:Costs|exponential|base=3|scaling=1.4|cap=10|image=Cookie Bar.png|name=Cookie Bars|caption=+10% Refining Speed}}
+|tab3=+1% Crit Chance
+|image3=Christmas Upgrade 2.png
+|content3={{#invoke:Costs|exponential|base=3|scaling=1.4|cap=15|image=Cookie Bar.png|name=Cookie Bars|caption=+1% Crit Chance}}
+|tab4=+7% Coin Income
+|image4=Christmas Coin.png
+|content4={{#invoke:Costs|exponential|base=5|scaling=1.4|cap=15|image=Cookie Bar.png|name=Cookie Bars|caption=+7% Coin Income}}
+|tab5=Unlocks Auto Cookie Bar Refining
+|image5=Cookie Bar.png
+|content5={{#invoke:Costs|linear|base=10|scaling=0|cap=1|image=Cookie Bar.png|name=Cookie Bars|caption=Unlocks Auto Cookie Bar Refining}}
+|tab6=+6 Max Health
+|image6=Christmas Upgrade 4.png
+|content6={{#invoke:Costs|exponential|base=12|scaling=1.4|cap=8|image=Cookie Bar.png|name=Cookie Bars|caption=+6 Max Health}}
+}}
+
+=== Gingerbread Bar Upgrades ===
+
+On Corruption, one upgrade gets extra levels
+* +5 levels (15 to 20) on +0.05x Crit Damage
+And an additional tier is added (thus, Auto Bar Refining becomes mandatory).
+
+Total Gingerbread Bars to max: 49 (+1 Max Resources on Field) + 210 (+0.5% Golden Resource Chance)  + 8358 (+0.05x Crit Damage) + 77 (-0.4s Resource Spawn Time) + 10 (Auto Gingerbread Bar Refining) + 1047 (-1 Enemy Attack) = 9751 Gingerbread Bars.
+
+{{NoTabber
+|class=corrupter
+|vertical=false
+|tab1=+1 Max Resources on Field
+|image1=Christmas Upgrade 9.png
+|content1={{#invoke:Costs|exponential|base=3|scaling=1.4|cap=6|image=Gingerbread Bar.png|name=Gingerbread Bars|caption=+1 Max Resources on Field}}
+|image2=Golden Ore Chance.png
+|tab2=+0.5% Golden Resource Chance
+|content2={{#invoke:Costs|exponential|base=3|scaling=1.4|cap=10|image=Gingerbread Bar.png|name=Gingerbread Bars|caption=+0.5% Golden Resource Chance}}
+|tab3=+0.05x Crit Damage
+|image3=Christmas Upgrade 3.png
+|content3={{#invoke:Costs|exponential|base=4|scaling=1.4|cap=20|image=Gingerbread Bar.png|name=Gingerbread Bars|caption=+0.05x Crit Damage}}
+|tab4=-0.4s Resource Spawn Time
+|image4=Christmas Upgrade 9.png
+|content4={{#invoke:Costs|exponential|base=7|scaling=1.4|cap=5|image=Gingerbread Bar.png|name=Gingerbread Bars|caption=-0.4s Resource Spawn Time}}
+|tab5=Unlocks Auto Gingerbread Bar Refining
+|image5=Gingerbread Bar.png
+|content5={{#invoke:Costs|linear|base=10|scaling=0|cap=1|image=Gingerbread Bar.png|name=Gingerbread Bars|caption=Unlocks Auto Gingerbread Bar Refining}}
+|tab6=-1 Enemy Attack
+|image6=Christmas Upgrade 8.png
+|content6={{#invoke:Costs|exponential|base=15|scaling=1.4|cap=10|image=Gingerbread Bar.png|name=Gingerbread Bars|caption=-1 Enemy Attack}}
+}}
+
+=== Sleigh Bells Bar Upgrades ===
+On Corruption, several upgrades get extra levels
+* +5 levels (10 to 15) on +1 Armor
+* +10 levels (5 to 15) on +0.4/s Health Regen
+And an additional tier is added (thus, Auto Bar Refining becomes mandatory).
+
+Total Sleigh Bell Bars to max: 210 (+10% Coin Income) + 1546 (+1 Armor)  + 3091 (+0.4/s Health Regen)  + 205 (-0.02s Attack Time) + 10 (Auto Sleigh Bell Bar Refining) +3091 (+0.5% Dodge Chance) = 8153 Sleigh Bell Bars.
+
+{{NoTabber
+|class=corrupter
+|vertical=false
+|tab1=+10% Coin Income
+|image1=Christmas Coin.png
+|content1={{#invoke:Costs|exponential|base=3|scaling=1.4|cap=10|image=Sleigh Bell Bar.png|name=Sleigh Bell Bars|caption=+10% Coin Income}}
+|tab2=+1 Armor
+|image2=Christmas Upgrade 11.png
+|content2={{#invoke:Costs|exponential|base=4|scaling=1.4|cap=15|image=Sleigh Bell Bar.png|name=Sleigh Bell Bars|caption=+1 Armor}}
+|tab3=+0.4/s Health Regen
+|image3=Christmas Upgrade 4.png
+|content3={{#invoke:Costs|exponential|base=8|scaling=1.4|cap=15|image=Sleigh Bell Bar.png|name=Sleigh Bell Bars|caption=+0.4/s Health Regen}}
+|tab4=-0.02s Attack Time
+|image4=Padlock.png
+|content4={{#invoke:Costs|exponential|base=6|scaling=1.4|cap=8|image=Sleigh Bell Bar.png|name=Sleigh Bell Bars|caption=-0.02s Attack Time}}
+|tab5=Unlocks Auto Sleigh Bells Bar Refining
+|image5=Sleigh Bell Bar.png
+|content5={{#invoke:Costs|linear|base=10|scaling=0|cap=1|image=Sleigh Bell Bar.png|name=Sleigh Bell Bars|caption=Unlocks Auto Sleigh Bells Bar Refining}}
+|tab6=+0.5% Dodge Chance
+|image6=Christmas Upgrade 8.png
+|content6={{#invoke:Costs|exponential|base=8|scaling=1.4|cap=15|image=Sleigh Bell Bar.png|name=Sleigh Bell Bars|caption=+0.5% Dodge Chance}}
+}}
+
+=== Holly Bar Upgrades ===
+Unlocked in Corrupted mode at wave 51. HP: 200. Craft cost: 5
+
+Total Holly Bars to max: 1933 (+3 Attack Damage) + 835 (+8 Max Health) + 280 (+4 Resource Tap Damage) + 698 (x1.05 Coin Income) + 164 (x1.05 Max Health) + 10 (Auto Holly Bar Refining) = 3920 Holly Bars
+
+'''Holly Bar Upgrades'''
+{{NoTabber
+|vertical=false
+|class=corrupter
+|tab1=+3 Attack Damage
+|image1=Christmas Upgrade 0.png
+|content1={{#invoke:Costs|exponential|base=5|scaling=1.4|cap=15|image=Holly Bar.png|name=Holly Bars|caption=+3 Attack Damage}}
+|tab2=+8 Max Health
+|image2=Christmas Upgrade 4.png
+|content2={{#invoke:Costs|exponential|base=6|scaling=1.4|cap=12|image=Holly Bar.png|name=Holly Bars|caption=+8 Max Health}}
+|tab3=+4 Resource Tap Damage
+|image3=Christmas Upgrade 3.png
+|content3={{#invoke:Costs|exponential|base=4|scaling=1.4|cap=10|image=Holly Bar.png|name=Holly Bars|caption=+4 Resource Tap Damage}}
+|tab4=x1.05 Coin Income
+|image4=Christmas Coin.png
+|content4={{#invoke:Costs|exponential|base=10|scaling=1.4|cap=10|image=Holly Bar.png|name=Holly Bars|caption=x1.05 Coin Income}}
+|tab5=x1.05 Max Health
+|image5=Christmas Upgrade 4.png
+|content5={{#invoke:Costs|exponential|base=15|scaling=1.4|cap=5|image=Holly Bar.png|name=Holly Bars|caption=x1.05 Max Health}}
+|tab6=Unlocks Auto Holly Bar Refining
+|image6=Holly Bar.png
+|content6={{#invoke:Costs|linear|base=10|scaling=0|cap=1|image=Holly Bar.png|name=Holly Bars|caption=Unlocks Auto Holly Bar Refining}}
+}}
+
+== Training==
+
+=== Training Tree ===
+The first skill, Vitality, has its level cap increase by 69 (from 30 to 99). No other existing node is altered.
+
+Two new tiers of skills are unlocked.
+* Tier 10 at Wave 26 
+* Tier 11 at Wave 30
+* Two Boons are awarded instead of one for each Boss defeated. Once all boons are maxed boss kills will provide stats: +2 Attack Damage, +5 HP. As Corrupted Mode would give two Boons per Boss kill, this will effectively be +4 Attack Damage and +10 HP.
+
+<div style="display:grid; position:relative; grid-template-columns:repeat(4,minmax(0,1fr)); justify-items:center; width:400px; max-width:100%; text-align:center; margin: 0 auto; gap:16px"><!--
+row 1 -->{{EventSkill|name=Vitality|image=Vitality.png|row=1|col=2 / 4|description=Grants +4 Maximum Health per level|cap=99|cost=40|scaling=1.15}}<!--
+row 2 -->{{EventSkill|name=Strength|image=Strength.png|row=2|col=1 / 3|description=Grants +1 Attack Damage per level|cap=20|cost=80|scaling=1.15}}
+{{EventSkill|name=Swiftness|image=Swiftness.png|row=2|col=3 / 5|description=Grants +0.02 Attack Speed per level|cap=20|cost=110|scaling=1.2}}
+{{EventSkill|name=Toughness|image=Christmas Upgrade 11.png|row=3|col=1|description=+1 Armor per level|cap=15|cost=300|scaling=1.2}}<!--
+row 3-->{{EventSkill|name=Prospector|image=Christmas Coin.png|row=3|col=2|description=+3% Coin Income per level|cap=25|cost=220|scaling=1.2}}
+{{EventSkill|name=Keen Eye|image=Christmas Upgrade 2.png|row=3|col=3|description=+1% Accuracy Chance per level|cap=15|cost=240|scaling=1.2}}
+{{EventSkill|name=Precision|image=Christmas Upgrade 2.png|row=3|col=4|description=+1% Crit Chance per level|cap=25|cost=200|scaling=1.2}}<!--
+row 4-->{{EventSkill|name=Elf Employees|image=Christmas Upgrade 9.png|row=4|col=1|description=+0.5% Resource Auto Mine Chance per level|cap=15|cost=700|scaling=1.2}}
+{{EventSkill|name=Shiny Decorations|image=Golden Ore Chance.png|row=4|col=2|description=+0.5% Golden Resource Chance per level|cap=10|cost=500|scaling=1.25}}
+{{EventSkill|name=Armor Shred|image=Christmas Upgrade 11.png|row=4|col=3|description=-1 Enemy Armor per level|cap=10|cost=650}}
+{{EventSkill|name=Ferocity|image=Christmas Upgrade 3.png|row=4|col=4|description=+0.05x Crit Damage per level|cap=25|cost=800|scaling=1.2}}<!--
+row 5 -->{{EventSkill|name=Footwork|image=Christmas Upgrade 8.png|row=5|col=1|description=+1% Dodge Chance per level|cap=20|cost=1100|scaling=1.2}}
+{{EventSkill|name=Miner's Grit|image=Christmas Upgrade 3.png|row=5|col=2|description=+1 Resource Tap Damage per level|cap=15|cost=1000}}
+{{EventSkill|name=Bloodlust|image=Christmas Upgrade 7.png|row=5|col=3|description=+0.3% Lifesteal Chance per level|cap=15|cost=900}}
+{{EventSkill|name=Weary Enemies|image=Christmas Upgrade 8.png|row=5|col=4|description=-1 Enemy Attack Damage|cap=15|cost=1100}}<!--
+row 6-->{{EventSkillChoice
+    |skill1={{EventSkill|name=Juggernaut|image=Christmas Upgrade 4.png|row=6|col=1|description=+80 Max Health|unlock=Requires Footwork Lv. 10 or Miner's Grit Lv. 10|cost=8000|cap=1}}
+    |skill2={{EventSkill|name=Golden Touch
+        |image=Christmas Coin.png
+        |description=1.20x Coin Income
+        |unlock=Requires Footwork Lv. 10 or Miner's Grit Lv. 10
+        |cost=10000|row=6|col=2|cap=1}}
+|row=6|col=1 / 3}}
+{{EventSkillChoice
+    |skill1={{EventSkill|name=Berserker
+        |image=Christmas Upgrade 1.png
+        |description=-0.25s Attack Time
+        |unlock=Requires Bloodlust Lv. 10 or Weary Enemies Lv. 10
+        |cost=5000|row=6|col=1|cap=1}}
+    |skill2={{EventSkill|name=Executioner|image=Christmas Upgrade 3.png|row=6|col=2|description=+0.5x Crit Damage|unlock=Requires Bloodlust Lv. 10 or Weary Enemies Lv. 10|cost=7000|cap=1}}
+|row=6|col=3 / 5}}<!--
+row 7-->{{EventSkill|name=Gingerbread Armor|image=Christmas Upgrade 11.png|row=7|col=1|description=+3 Max Health, +1 Armor|cost=4000|cap=15|scaling=1.2}}
+{{EventSkill|name=Dowsing Bells|image=Christmas Coin.png|row=7|col=2|description=+5% Coin Income, -0.2s Resource Spawn|cost=6000|cap=10}}
+{{EventSkill|name=Recovery|image=Christmas Upgrade 15.png|row=7|col=3|description=+0.2/s Health Regen|cap=20|cost=1800|scaling=1.2}}
+{{EventSkill|name=Ice Plating|image=Christmas Upgrade 11.png|row=7|col=4|description=-0.05x Enemy Crit Damage|cap=10|cost=3000}}
+{{EventSkill|name=Quick Step|image=Christmas Upgrade 8.png|row=8|col=1|description=+0.5% Dodge, +0.5% Accuracy|unlock=Requires Gingerbread Armor Lv. 5 or Dowsing Bells Lv. 5|cap=20|cost=11000|scaling=1.2}}<!--
+row 8 -->{{EventSkill|name=Family Business|image=Christmas Upgrade 10.png|row=8|col=2|description=+0.5% Resource Auto Mine, +2% Refine Speed|unlock=Requires Gingerbread Armor Lv. 5 or Dowsing Bells Lv. 5|cap=20|cost=9000|scaling=1.2}}
+{{EventSkill|name=Lighter Blade|image=Christmas Upgrade 1.png|row=8|col=3|description=-0.03s Attack Time, +1 Attack Damage|unlock=Requires Recovery Lv. 5 or Ice Plating Lv. 5|cap=15|cost=17000|scaling=1.2}}
+{{EventSkill|name=Enemy of Christmas|image=Christmas Upgrade 0.png|row=8|col=4|description=+2 Attack Damage, +1% Crit Chance|unlock=Requires Recovery Lv. 5 or Ice Plating Lv. 5|cap=20|cost=15000|scaling=1.2}}<!--
+row 9 -->{{EventSkill|name=Bigger Body|image=Christmas Upgrade 4.png|row=9|col=1|description=+8 Max Health|unlock=Requires Quick Step Lv. 5|cap=20|cost=35000|scaling=1.2}}
+{{EventSkill|name=Bauble Knuckles|image=Christmas Upgrade 3.png|row=9|col=2|description=+1 Resource Tap Damage -0.1s Resource Spawn|unlock=Requires Family Business Lv. 5|cap=20|cost=40000|scaling=1.2}}
+{{EventSkill|name=Power Sap|image=Christmas Upgrade 11.png|row=9|col=3|description=-1 Enemy Attack Damage, -0.02x Enemy Crit Dmg|unlock=Requires Lighter Blade Lv. 5|cap=20|cost=44000|scaling=1.2}}
+{{EventSkill|name=Gingerbread Leech|image=Christmas Upgrade 7.png|row=9|col=4|description=+0.5% Lifesteal Amount, +0.02s Enemy Atk Time|unlock=Requires Enemy of Christmas Lv. 5|cap=20|cost=48000|scaling=1.2}}
+<!--
+Corrupted divider --><div style="grid-row:10; grid-column:1 / 5; justify-self:stretch; border-top:2px solid #A855E7; padding-top:4px; color:#A855E7; font-weight:bold">Corrupted Mode</div><!--
+row 10 -->{{EventSkill|name=Krampus Armor|image=Christmas Upgrade 11.png|row=11|col=1|description=1.05x Max Health, +2 Armor|unlock=Requires Bigger Body Lv. 5|cap=15|cost=150000|scaling=1.2}}
+{{EventSkill|name=Twisted Tools|image=Christmas Upgrade 3.png|row=11|col=2|description=1.05x Resource Tap Damage, 1.03x Coin Income|unlock=Requires Bauble Knuckles Lv. 5|cap=15|cost=120000|scaling=1.2}}
+{{EventSkill|name=Songbird's Melody|image=Christmas Upgrade 8.png|row=11|col=3|description=+4 Attack Damage, -2 Enemy Attack Damage|unlock=Requires Power Sap Lv. 5|cap=20|cost=160000|scaling=1.2}}
+{{EventSkill|name=Yule Power|image=Christmas Upgrade 0.png|row=11|col=4|description=1.03x Attack Damage, +0.5/s Health Regen|unlock=Requires Gingerbread Leech Lv. 5|cap=20|cost=140000|scaling=1.2}}<!--
+row 11 -->{{EventSkill|name=Magic Hat|image=Christmas Upgrade 4.png|row=12|col=1|description=1.10x Max Health, +0.5% Dodge|unlock=Requires Krampus Armor Lv. 5|cap=10|cost=600000|scaling=1.2}}
+{{EventSkill|name=Snowy Warehouse|image=Golden Ore Chance.png|row=12|col=2|description=+5% Golden Resource Multi|unlock=Requires Twisted Tools Lv. 5|cap=15|cost=500000|scaling=1.2}}
+{{EventSkill|name=Enchanted Coal|image=Christmas Upgrade 3.png|row=12|col=3|description=+5 Attack Damage, +0.1x Crit Damage|unlock=Requires Songbird's Melody Lv. 5|cap=15|cost=575000|scaling=1.2}}
+{{EventSkill|name=Healing Cookies|image=Christmas Upgrade 9.png|row=12|col=4|description=+1/s Health Regen, +0.1% Lifesteal Chance|unlock=Requires Yule Power Lv. 5|cap=20|cost=525000|scaling=1.2}}
+</div>
+
+== Snowflakes ==
+'''Corrupted Mode''': Snowflake Auto Catch upgrades '''<u>does not reset</u>''' in Corrupted mode (''unlocked after reaching wave 100''). All other Snowflake upgrades, and your Snowflakes, will reset. After entering Corrupted mode, you'll gain four more stat upgrades.
+
+Active upgrades (Snowball, Blizzard) and Event Buddies are unchanged.
+
+=== Passive Upgrades ===
+On Corruption, several upgrades get extra levels:
+* +10 levels (15 to 25) on +2% Golden Snowflake Chance
+* +10 levels (10 to 20) on +1x Golden Snowflake Multiplier and +1% Rainbow Snowflake Chance
+* +5 levels (15 to 20) on +1x Rainbow Snowflake Multiplier
+
+{{NoTabber
+|name=snowflakes
+|vertical=false
+|tab1=+4% Snowflake Auto Catch
+|image1=Snowflake (Corrupted).png
+|class=corrupt
+|content1={{#invoke:Costs|exponential|base=10|scaling=1.4|cap=25|image=Snowflake (Corrupted).png|name=Snowflakes|caption=+4% Snowflake Auto Catch}}
+|tab2=+5% Snowfall Rate
+|image2=Snowflake (Corrupted).png
+|content2={{#invoke:Costs|exponential|base=10|scaling=1.25|cap=20|image=Snowflake (Corrupted).png|name=Snowflakes|caption=+5% Snowfall Rate}}
+|tab3=+2% Golden Snowflake Chance
+|image3=Golden Snowflake.png
+|content3={{#invoke:Costs|exponential|base=100|scaling=1.4|cap=25|image=Snowflake (Corrupted).png|name=Snowflakes|caption=+2% Golden Snowflake Chance}}
+|tab4=+1x Golden Snowflake Multiplier
+|image4=Golden Snowflake.png
+|content4={{#invoke:Costs|exponential|base=250|scaling=1.4|cap=20|image=Snowflake (Corrupted).png|name=Snowflakes|caption=+1x Golden Snowflake Multiplier}}
+|tab5=+1% Rainbow Snowflake Chance
+|image5=Rainbow Snowflake.png
+|content5={{#invoke:Costs|exponential|base=500|scaling=1.4|cap=20|image=Snowflake (Corrupted).png|name=Snowflakes|caption=+1% Rainbow Snowflake Chance}}
+|tab6=+1x Rainbow Snowflake Multiplier
+|image6=Rainbow Snowflake.png
+|content6={{#invoke:Costs|exponential|base=1000|scaling=1.4|cap=20|image=Snowflake (Corrupted).png|name=Snowflakes|caption=+1x Rainbow Snowflake Multiplier}}
+}}
+
+
+=== Upgrades ===
+On Corruption, several upgrades get extra levels:
+* +10 levels (20 to 30) on +2 Attack Damage
+* +20 levels (10 to 30) on +1 Resource Tap Damage
+* +10 levels (25 to 35) on +6 Max Health
+And '''four''' additional Upgrades are added
+
+{{NoTabber
+|vertical=false
+|class=corrupt
+|tab1=+2 Attack Damage
+|name=upgrades
+|image1=Christmas Upgrade 0.png
+|content1={{#invoke:Costs|exponential|base=600|scaling=1.4|cap=30|image=Snowflake (Corrupted).png|name=Snowflakes|caption=+2 Attack Damage}}
+|tab2=+1 Resource Tap Damage
+|image2=Christmas Upgrade 3.png
+|content2={{#invoke:Costs|exponential|base=100|scaling=1.4|cap=30|image=Snowflake (Corrupted).png|name=Snowflakes|caption=+1 Resource Tap Damage}}
+|tab3=+6 Max Health
+|image3=Christmas Upgrade 4.png
+|content3={{#invoke:Costs|exponential|base=150|scaling=1.4|cap=35|image=Snowflake (Corrupted).png|name=Snowflakes|caption=+6 Max Health}}
+|tab4=+0.02x Crit Damage
+|image4=Christmas Upgrade 3.png
+|content4={{#invoke:Costs|exponential|base=800|scaling=1.4|cap=20|image=Snowflake (Corrupted).png|name=Snowflakes|caption=+0.02x Crit Damage}}
+|tab5=1.02x Max Health
+|image5=Christmas Upgrade 4.png
+|content5={{#invoke:Costs|exponential|base=5000|scaling=1.4|cap=15|image=Snowflake (Corrupted).png|name=Snowflakes|caption=1.02x Max Health}}
+|tab6=1.02x Attack Damage
+|image6=Christmas Upgrade 0.png
+|content6={{#invoke:Costs|exponential|base=8000|scaling=1.4|cap=15|image=Snowflake (Corrupted).png|name=Snowflakes|caption=1.02x Attack Damage}}
+|tab7=+4% Golden Resource Multi
+|image7=Golden Ore Chance.png
+|content7={{#invoke:Costs|exponential|base=7000|scaling=1.4|cap=10|image=Snowflake (Corrupted).png|name=Snowflakes|caption=+4% Golden Resource Multi}}
+|tab8=1.03x Coin Income
+|image8=Christmas Coin.png
+|content8={{#invoke:Costs|exponential|base=6000|scaling=1.4|cap=10|image=Snowflake (Corrupted).png|name=Snowflakes|caption=1.03x Coin Income}}
+}}
+
+== Rewards ==
+At the start of the Corrupted run, only the rewards up to Wave 250 are shown. The rest are shown one at a time, as you reach the (apparently) last one.
+
+<div style="display:flex; width:100%; gap: 8px; flex-wrap: wrap">
+{{EventReward
+|wave=50
+|class=corrupt
+|image1=Gift.png|reward1=5 Gifts|image2=Freebie Sticker.png|reward2=1 Freebie Sticker|image3=Relic Chest.png|reward3=200 Relic Chests
+|image4=Ice Cream.png|reward4=5 Ice Cream|image5=Sushi.png|reward5=150 Sushi|image6=Frogurt.png|reward6=2 Frogurt}}
+
+{{EventReward
+|wave=75
+|class=corrupt
+|image1=Gift.png|reward1=7 Gifts|image2=Gem.png|reward2=400 Gems|image3=Mythic Chest.png|reward3=1 Mythic Chest
+|image4=Yummy Pizza.png|reward4=1 Yummy Pizza|image5=Gold Flake Steak.png|reward5=3 Gold Flake Steak|image6=Frogspawn.png|reward6=2 Frogspawn}}
+
+{{EventReward
+|wave=100
+|class=corrupt
+|image1=Gift.png|reward1=10 Gifts|image2=Skill Bit.png|reward2=200 Skill Bits|image3=Buttery Lobster.png|reward3=2 Buttery Lobsters
+|image4=Lasagna.png|reward4=10 Lasagna|image5=Gem Sticker.png|reward5=2 Gem Stickers|image6=Mythic Chest.png|reward6=5 Mythic Chests}}
+
+{{EventReward
+|wave=150
+|class=corrupt
+|image1=Gift.png|reward1=15 Gifts|image2=Gem.png|reward2=800 Gems|image3=Item Chest.png|reward3=500 Item Chests
+|image4=Charge Magnet.png|reward4=300 Charge Magnets|image5=Sushi Sticker.png|reward5=3 Sushi Stickers|image6=Cosmic Candy.png|reward6=3 Cosmic Candy}}
+
+{{EventReward
+|wave=200
+|class=corrupt
+|image1=Gift.png|reward1=20 Gifts|image2=Freebie Sticker.png|reward2=2 Freebie Stickers|image3=Hamburger.png|reward3=10 Hamburgers
+|image4=Fuel.png|reward4=400 Fuel|image5=Sushi.png|reward5=400 Sushi|image6=Lootbug Sticker.png|reward6=5 Lootbug Stickers}}
+
+{{EventReward
+|wave=250
+|class=corrupt
+|image1=Gift.png|reward1=25 Gifts|image2=Blue Cow.png|reward2=100 Blue Cows|image3=Relic Chest.png|reward3=400 Relic Chests
+|image4=Rainbow Lollipop.png|reward4=5 Rainbow Lollipops|image5=Buttery Lobster.png|reward5=3 Buttery Lobsters|image6=Lootbug Lantern.png|reward6=10 Lootbug Lanterns}}
+
+{{EventReward
+|wave=300
+|class=corrupt
+|image1=Gift.png|reward1=30 Gifts|image2=Skill Bit.png|reward2=400 Skill Bits|image3=Item Chest.png|reward3=750 Item Chests
+|image4=Freebie Sticker.png|reward4=3 Freebie Stickers|image5=Lootbug Lantern.png|reward5=3 Lootbug Lanterns|image6=Frogurt.png|reward6=10 Frogurt}}
+
+{{EventReward
+|wave=400
+|class=corrupt
+|image1=Gift.png|reward1=40 Gifts|image2=Gem.png|reward2=2500 Gems|image3=Relic Chest.png|reward3=1000 Relic Chests
+|image4=Gem Sticker.png|reward4=3 Gem Stickers|image5=Forbidden Sushi.png|reward5=1 Forbidden Sushi|image6=Frogspawn.png|reward6=5 Frogspawn}}
+
+{{EventReward
+|wave=500
+|class=corrupt
+|image1=Gift.png|reward1=50 Gifts|image2=Divine Chest.png|reward2=1 Divine Chest|image3=Gold Flake Steak.png|reward3=2 Gold Flake Steak
+|image4=Fuel.png|reward4=1000 Fuel |image5=Frogspawn.png|reward5=5 Frogspawn|image6=Cosmic Candy.png|reward6=10 Cosmic Candy}}
+</div>
+
+The total rewards, when combined with the pre-Corruption rewards, are as follows: 
+
+World 1:
+* 337 Gifts
+* 5050 Gems
+* 920 Skill Bits
+* 2125 Relic Chests
+* 2025 Item Chests
+* 130 Blue Cows
+* 10 Hamburgers
+* 6 Freebie Stickers
+* 3 Lootbug Stickers
+* 2 Gem Stickers
+* 2 Mythic Chests
+* 2 Divine Chests
+* 2 Buttery Lobsters
+* 2 Gold Flake Steak 
+* Seasonal Skins 
+
+World 2: 
+All of the above, plus: 
+* 1610 Fuel 
+* 765 Charge Magnets
+* 125 Skill Bits 
+* 30 Chaos Totems
+* 10 Lasagna
+* 5 Rainbow Lollipops 
+* 5 Ice Cream 
+* 3 Starfruit
+* 3 Freebie Stickers
+* 3 Gem Stickers
+* 2 Hamburgers
+* 2 Mythic Chests
+* 1 Yummy Pizza
+
+World 3: 
+All of the above, plus: 
+* 690 Sushi
+* 60 Rainbow Lollipops
+* 30 Yummy Pizzas
+* 7 Gold Flake Steak 
+* 6 Buttery Lobsters
+* 7 Frogspawn
+* 4 Lootbug Lanterns
+* 3 Sushi Stickers
+* 2 Forbidden Sushi 
+
+World 4: 
+All of the above, plus: 
+* 23 Cosmic Candy
+* 10 Gold Flake Steak 
+* 16 Lootbug Lanterns
+* 13 Frogspawn 
+* 12 Frogurt
+* 5 Mythic Chests
+* 5 Lootbug Stickers
+* 3 Candy Stickers
+* 2 Frogspawn Stickers

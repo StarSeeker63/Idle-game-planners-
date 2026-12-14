@@ -1,0 +1,7 @@
+<includeonly><templatestyles src="Arch Idol/styles.css" /><div class="arch-idol">
+<span class="arch-idol-rarity-caption arch-idol-rarity-caption-{{lc:{{{1}}}}}">{{ucfirst:{{{1}}}}}</span>
+<img class="arch-idol-bg" src="{{#switch:{{lc:{{{1|common}}}}}|common={{filepath:Arch Idol Background Common.png}}|rare={{filepath:Arch Idol Background Rare.png}}|epic={{filepath:Arch Idol Background Epic.png}}|legendary={{filepath:Arch Idol Background Legendary.png}}|mythic={{filepath:Arch Idol Background Mythic.png}}|divine={{filepath:Arch Idol Background Divine.png}}|#default={{filepath:Arch Idol Background Common.png}}}}" />
+<div class="arch-idol-name">{{{2|}}}</div>
+<div class="arch-idol-icon">{{{3|}}}</div>
+<div class="arch-idol-caps"><span class="arch-idol-cap-base">{{{4|0}}}</span>{{#if: {{{5|}}} | &nbsp;→&nbsp;<span class="arch-idol-cap-max">{{{5}}}</span>}}</div>
+</div></includeonly><noinclude>{{documentation}}</noinclude>

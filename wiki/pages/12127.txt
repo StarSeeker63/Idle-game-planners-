@@ -1,0 +1,6 @@
+<includeonly><templatestyles src="Template:CostDetails/styles.css"/><details
+name="costs"
+class="costs cost-details"
+style="position:relative;overflow:visible"><summary
+class="iom-button red">Show Costs</summary><div
+style="position:absolute;inset-block-start:0;inset-inline-start:100%;z-index:101">{{{1}}}</div></details></includeonly><noinclude>{{Documentation}}</noinclude>

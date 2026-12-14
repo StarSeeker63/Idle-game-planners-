@@ -1,0 +1,1 @@
+<includeonly>[[File:{{{image|}}}]]<br><big>'''{{{skill|}}}'''</big>''{{#if:{{{obeliskLevel|}}}|<br>Obelisk Level: {{{obeliskLevel}}}|}}<br>{{{bonus|}}}<br>'''Cost:  {{{cost|}}} Skill Points [[File:Skill_Point.png|16x16px]]'''''</includeonly><noinclude>{{Documentation}}</noinclude>

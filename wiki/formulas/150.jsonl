@@ -1,0 +1,4 @@
+{"heading":"Obelisk Base Armor Calculation","line":338,"kind":"math_tag","expression":"\\text{Base Armor}=\\operatorname{round}\\left(10\\times2.8^{(\\text{Level}-1)}\\right)","end_line":338}
+{"heading":"Obelisk Base Armor Calculation","line":341,"kind":"math_tag","expression":"\\text{Base Armor}=\\operatorname{round}\\left(10\\times2.8^{60}\\times9.5^{(\\text{Level}-60)}\\right)","end_line":341}
+{"heading":"Obelisk Health Calculation","line":352,"kind":"math_tag","expression":"\\text{Base Health}=\\operatorname{round}\\left(100k\\times2.8^{(\\text{Level}-1)}\\right)","end_line":352}
+{"heading":"Obelisk Health Calculation","line":355,"kind":"math_tag","expression":"\\text{Base Health}=\\operatorname{round}\\left(100k\\times2.8^{60}\\times30^{(\\text{Level}-60)}\\right)","end_line":355}

@@ -1,0 +1,9 @@
+{{Disambiguation}}
+'''Double''' may refer to:
+*[[Stats#tabber-Double_Craft_Chance|Double Craft Chance]]
+*[[Stats#tabber-Chance_For_2x_Chests|Chance For 2x Chests]]
+*[[Stats#tabber-Double_Contract_Point_Chance|Double Contract Point Chance]]
+*[[Stats#tabber-Star_Double_Spawn_Chance|Star Double Spawn Chance]]
+*[[Stats#tabber-Double_Fish_Tick_Chance|Double Fish Tick Chance]]
+*[[Items#Golden_Items|Double item effects from Golden versions]]
+*[[Bombs#Golden_Bombs|Double bomb effects from Golden versions]]

@@ -1,0 +1,11 @@
+{| class="wikitable text-align-center align-left-2 sticky-header"
+! colspan="2" | Card !! Gold [[File:Gold Coin.png|16px]] !! PP [[File:Prestige Point.png|16px]] !! Gems [[File:Gem.png|16px]]
+|-
+| [[File:Soft Essence.png|32x32px]] || Soft Essence || {{ShortNum|25|m}} || {{ShortNum|100|m}} || {{ShortNum|1.5|m}}
+|-
+| [[File:Dense Essence.png|32x32px]] || Dense Essence || {{ShortNum|25|m}} || {{ShortNum|100|m}} || {{ShortNum|1.5|m}}
+|-
+| [[File:Jagged Essence.png|32x32px]] || Jagged Essence || {{ShortNum|25|m}} || {{ShortNum|100|m}} || {{ShortNum|1.5|m}}
+|-
+| [[File:Necrotic Essence.png|32x32px]] || Necrotic Essence || {{ShortNum|25|m}} || {{ShortNum|100|m}} || {{ShortNum|1.5|m}}
+|}

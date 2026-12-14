@@ -1,0 +1,7 @@
+.cost-details > summary { position:relative; margin:0 auto; padding: 0 8px; cursor: pointer; }
+.cost-details[open] { z-index: 15; position: absolute; z-index: 10;  overflow: auto; padding: 8px; border: 2px solid #6a5154; background: #10131a; color: #f3f3f0; }
+.cost-details > table { margin: 0; background: #181c26; color: inherit; }
+.cost-details th, .cost-details td { padding: 5px 8px; border-color: #51464b; }
+.cost-details th { background: #30232e; color: #f3f3f0; }
+.cost-details td.highlight-on-hover { background-color: var(--lighttable-background-hover); color: var(--color-base); }
+.cost-details .lighttable-button-row > td { color: #f3f3f0; }

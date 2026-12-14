@@ -1,0 +1,656 @@
+<div class="menu corrupter" style="display:grid;grid-template-columns:64px minmax(0,1fr)">{{#img:|src={{filepath:Snowflake (Corrupted).png}}|style=grid-column:1;align-self:center;padding:8px;width:100%;box-sizing:border-box}}<span style="grid-column: 2 / -1; background-color: var(--iom-text-background); border-radius:4px; color:#fff; padding:4px; margin:4px 4px 4px 0"><strong>Post Wave 100 Content</strong><br/>This article is dedicated to the base event. For content post-wave 100, see the [[Events/Corrupted Mode|dedicated article]]</span></div> {{#titleicon_file:Snowflake.png}}
+[[File:Event Button Christmas.png|frameless|left]] The Event system features many mechanics reimagined from the base game, including mining holiday themed ores, catching Star like snowflakes, a skill tree, Pets in the form of Buddies, and a prestige mechanic. The event is accessible to players of all Obelisk levels and worlds, with additional rewards unlocked for each new World reached.
+{{clear|left}}
+
+
+{{See also|Guides/Events_Guide}} 
+== In-game info ==
+{{MenuInfo|Menu Name=Christmas Event
+|event-bg=Event Background Christmas.png
+|background=#2c4a7a
+|section-background=#1b2d4f
+|image=Snowflake.png
+|image1=Christmas Coin.png
+|header1=What is an Event?
+|description1=Events appear every other month and have a specific theme depending on the time of year! For example December is Christmas themed, and February is Valentines Day themed.
+|header2=The Event Plays Itself!
+|image2=Christmas Upgrade 1.png
+|link2=Events#Fight
+|description2=The event plays itself automatically! Watch your Miner fight through Waves of Enemies to reach further and further Waves!
+|header3=Collect Event Ores!
+|image3=Bauble.png
+|description3=Click the Event Ore spawns around the Miners path to obtain new ores you can use for powerful Upgrades! (You can also hold to tap!)
+|header4=Refine Event Bars!
+|link4=Events#Refinery
+|image4=Bauble Bar.png
+|description4=Use the Refinery submenu to turn your Event Ores into Event Bars! These bars can be used on powerful Upgrades.
+|header5=Train Your Miner!
+|link5=Events#Training
+|description5=Use the Training submenu to spend Coins to make your Miner stronger! Coins are earned by defeating Monsters and some of these Upgrades can even increase Coin Income!
+|image5=Event Training Icon.png
+|header6=Catch Snowflakes!
+|description6=While your Miner is defeating Enemies, Snowflakes may fall from the sky - Click them to Collect them and spend Snowflakes on more upgrades in the Snowflakes menu!
+|link6=Events#Snowflakes
+|image6=Snowflake.png
+|header7=Claim Rewards!
+|link7=Events#Rewards
+|image7=Gift.png
+|description7=For progressing through the Event, you unlock various tiers of Rewards. Click the Rewards submenu to see them all, and once you've progressed far enough - claim your Rewards! 3 of the rewards are locked behind World 2, World 3 and World 4 respectively.
+}}
+
+=={{#img:|src={{filepath:Bauble.png}}|class=iom-button red}} Fight==
+
+The Miner follows a generated path upwards and auto-fights enemies and bosses on it. Beating enemies drop Coins to be spent on Training upgrades, and beating bosses for the first time drops Boons. Reaching certain waves gives special Rewards that helps in the base game.
+
+<gallery mode="packed" heights="64px"   caption="Winter Event Enemies">
+Nutcracker.png|Nutcracker
+Mimic.png|Mimic
+Tree.png|Tree
+Snowman.png|Snowman
+Elf.png|Elf
+Pudding.png|Pudding
+File:snow King.png|Snow King (Boss)</gallery>
+
+<!--- Placeholder - wip
+{{:Event/Stats}}
+-->
+Similar to the base game mechanics, Event ores spawn in the event arena and can be tapped to be mined. Mined event ores can be refined in the '''Refinery''' sub-menu, making bars over time similar to the [[Drones#Generator|Coal Generator]].
+
+The number of ores visible at a time, and their spawn rate, can be increased via various upgrades within the event menu. After the limit is reached, new ores will spawn that overwrites the oldest one, in order to roll the auto-mine probability on them.
+
+Event Ores are unlocked in a fixed order by reaching certain waves. Baubles are unlocked at wave 0, Cookies at wave 6, Gingerbread at wave 11, and Sleigh Bells at wave 16.
+
+A single [[Gifts|Gift]] can also spawn in place of an Event Ore. Only one gift can exist at a time, and claiming the Gift starts a 2 hour timer to spawn the next one. This timer continues to run offline.
+
+The two '''Event Buddy''' pets (Coal Sprite and Jingle Bug) are unlocked via the Snowflakes tab. They follow besides the Miner as they fight through the event arena. Much like base game pets, event pets are pettable. It has yet to be confirmed if petting event pets can drop the [[File:Misc Pet Pet.png]] Pet Pet card (it is unlikely due to the rest of the Events menu being equally detached from the cards system).
+
+=={{#img:|src={{filepath:Gem Bar.png}}|class=iom-button red|id=Refinery}} Refinery==
+
+=== Gems ===
+
+{| class="wikitable mwcode"
+! Ore !! Bar !! HP
+|-
+| 15x [[File:Gem.png]] || [[File:Gem Bar.png]] || {{NA}}
+|}
+* The gem cost for all gem upgrades up to wave 100 is 1333 Gem Bars, requiring  19,995 gems and ~20h of crafting at base speed. If this section is set to AUTO, the game <b>will not turn off</b> refining after reaching max. 
+* Total rewards through wave 100 will provide 1350 gems, supplemented by potential Gift drops
+
+'''Gem Bar Upgrades'''
+{{NoTabber
+|tab1=Unlock a Boon
+|image1=Gem.png
+|content1={{#invoke:Costs|linear|base=10|scaling=5|cap=5|image=Gem Bar.png|name=Gem Bars}}
+|tab2=+5 Attack Damage
+|content2={{#invoke:Costs|exponential|base=2|scaling=1.4|cap=10|image=Gem Bar.png|name=Gem Bars}}
+|image2=Christmas Upgrade 0.png
+|tab3=+15 Max Health
+|image3=Christmas Upgrade 4.png
+|content3={{#invoke:Costs|exponential|base=3|scaling=1.4|cap=10|image=Gem Bar.png|name=Gem Bars}}
+|tab4=+20% Coin Income
+|image4=Christmas Coin.png
+|content4={{#invoke:Costs|exponential|base=3|scaling=1.4|cap=5|image=Gem Bar.png|name=Gem Bars}}
+|tab5=+0.3% Lifesteal Chance
+|image5=Christmas Upgrade 15.png
+|content5={{#invoke:Costs|exponential|base=5|scaling=1.4|cap=15|image=Gem Bar.png|name=Gem Bars}}
+|tab6=+3% Resource Spawn Rate
+|image6=Bauble.png
+|content6={{#invoke:Costs|exponential|base=7|scaling=1.4|cap=10|image=Gem Bar.png|name=Gem Bars}}
+|tab7=Unlocks Auto Gem Bar Refining
+|image7=Gem Bar.png
+|content7={{#invoke:Costs|linear|base=10|scaling=0|cap=1|image=Gem Bar.png|name=Gem Bars}}
+}}
+
+
+=== Baubles ===
+{| class="wikitable mwcode"
+! Ore !! Bar !! HP ||
+|-
+| 10x [[File:Bauble.png]] [[File:Golden Bauble.png]] || [[File:Bauble Bar.png]] || 10 || 10
+|}
+
+Total Bauble Bars up to wave 100: 140 (+1 Resource Tap Damage) + 558 (+1% Resource Auto Mine Chance) + 1159 (+1 Attack Damage) + 773 (+4 Max Health) + 10 (Auto Bauble Bar Refining) = 2640 Bauble Bars
+
+'''Bauble Bar Upgrades'''
+{{NoTabber
+|tab1=+1 Resource Tap Damage
+|image1=Christmas Upgrade 3.png
+|content1={{#invoke:Costs|exponential|base=2|scaling=1.4|cap=10|image=Bauble Bar.png|name=Bauble Bars}}
+|tab2=+1% Resource Auto Mine Chance
+|image2=Christmas Upgrade 8.png
+|content2={{#invoke:Costs|exponential|base=4|scaling=1.4|cap=12|image=Bauble Bar.png|name=Bauble Bars}}
+|tab3=+1 Attack Damage
+|image3=Christmas Upgrade 0.png
+|content3={{#invoke:Costs|exponential|base=3|scaling=1.4|cap=15|image=Bauble Bar.png|name=Bauble Bars}}
+|tab4=+4 Max Health
+|image4=Christmas Upgrade 4.png
+|content4={{#invoke:Costs|exponential|base=2|scaling=1.4|cap=15|image=Bauble Bar.png|name=Bauble Bars}}
+|tab5=Unlocks Auto Bauble Bar Refining
+|image5=Bauble Bar.png
+|content5={{#invoke:Costs|linear|base=10|scaling=0|cap=1|image=Bauble Bar.png|name=Bauble Bars}}
+}}
+
+
+===Milk & Cookies===
+[[File:Milk and Cookies.png]] [[File:Golden Milk and Cookies.png]] [[File:Cookie Bar.png]] HP: 40. Craft cost: 8 [[File:Milk and Cookies.png]]. Available from wave 6. 
+
+Total Cookie Bars up to wave 100: 140 (+2 Attack Damage) + 210 (+10% Refining Speed) + 1159 (+1% Crit Chance) + 55 (+7% Coin Income) + 10 (Auto Cookie Bar Refining) = 1574 Cookie Bars
+
+'''Cookie Bar Upgrades'''
+{{NoTabber
+|tab1=+2 Attack Damage
+|image1=Christmas Upgrade 0.png
+|content1={{#invoke:Costs|exponential|base=2|scaling=1.4|cap=10|image=Cookie Bar.png|name=Cookie Bars}}
+|tab2=+10% Refining Speed
+|image2=Christmas Upgrade 10.png
+|content2={{#invoke:Costs|exponential|base=3|scaling=1.4|cap=10|image=Cookie Bar.png|name=Cookie Bars}}
+|tab3=+1% Crit Chance
+|image3=Christmas Upgrade 2.png
+|content3={{#invoke:Costs|exponential|base=3|scaling=1.4|cap=15|image=Cookie Bar.png|name=Cookie Bars}}
+|tab4=+7% Coin Income
+|image4=Christmas Coin.png
+|content4={{#invoke:Costs|exponential|base=5|scaling=1.4|cap=5|image=Cookie Bar.png|name=Cookie Bars}}
+|tab5=Unlocks Auto Cookie Bar Refining
+|image5=Cookie Bar.png
+|content5={{#invoke:Costs|linear|base=10|scaling=0|cap=1|image=Cookie Bar.png|name=Cookie Bars}}
+}}
+
+
+===Gingerbread===
+[[File:Gingerbread.png]] [[File:Golden Gingerbread.png]] [[File:Gingerbread Bar.png]] HP: 70. Craft cost: 7 [[File:Gingerbread.png]]. Available from wave 11.
+
+Total Gingerbread Bars up to wave 100: 49 (+1 Max Resources on Field) + 210 (+0.5% Golden Resource Chance)  + 1546(+0.05x Crit Damage)  + 77 (-0.4s Resource Spawn Time) + 10 (Auto Gingerbread Bar Refining) = 1892 Gingerbread Bars. 
+
+'''Gingerbread Bar Upgrades'''
+{{NoTabber
+|tab1=+1 Max Resources on Field
+|image1=Christmas Upgrade 9.png
+|content1={{#invoke:Costs|exponential|base=3|scaling=1.4|cap=6|image=Gingerbread Bar.png|name=Gingerbread Bars}}
+|image2=Golden Ore Chance.png
+|tab2=+0.5% Golden Resource Chance
+|content2={{#invoke:Costs|exponential|base=3|scaling=1.4|cap=10|image=Gingerbread Bar.png|name=Gingerbread Bars}}
+|tab3=+0.05x Crit Damage
+|image3=Christmas Upgrade 3.png
+|content3={{#invoke:Costs|exponential|base=4|scaling=1.4|cap=15|image=Gingerbread Bar.png|name=Gingerbread Bars}}
+|tab4=-0.4s Resource Spawn Time
+|image4=Christmas Upgrade 9.png
+|content4={{#invoke:Costs|exponential|base=7|scaling=1.4|cap=5|image=Gingerbread Bar.png|name=Gingerbread Bars}}
+|tab5=Unlocks Auto Gingerbread Bar Refining
+|image5=Gingerbread Bar.png
+|content5={{#invoke:Costs|linear|base=10|scaling=0|cap=1|image=Gingerbread Bar.png|name=Gingerbread Bars}}
+}}
+
+
+===Sleigh Bells===
+[[File:Sleigh Bells.png]] [[File:Golden Sleigh Bells.png]] [[File:Sleigh Bell Bar.png]] HP: 110. Craft cost: 5 [[File:Sleigh Bells.png]]. Available from wave 16.
+
+Total Sleigh Bell Bars up to wave 100: 210 (+10% Coin Income) + 280 (+1 Armor)  + 88 (+0.4/s Health Regen)  + 205 (-0.02s Attack Time) + 10 (Auto Sleigh Bell Bar Refining) = 793 Sleigh Bell Bars. 
+
+'''Sleigh Bell Bar Upgrades'''
+{{NoTabber
+|tab1=+10% Coin Income
+|image1=Christmas Coin.png
+|content1={{#invoke:Costs|exponential|base=3|scaling=1.4|cap=10|image=Sleigh Bell Bar.png|name=Sleigh Bell Bars}}
+|tab2=+1 Armor
+|image2=Christmas Upgrade 11.png
+|content2={{#invoke:Costs|exponential|base=4|scaling=1.4|cap=10|image=Sleigh Bell Bar.png|name=Sleigh Bell Bars}}
+|tab3=+0.4/s Health Regen
+|image3=Christmas Upgrade 4.png
+|content3={{#invoke:Costs|exponential|base=8|scaling=1.4|cap=5|image=Sleigh Bell Bar.png|name=Sleigh Bell Bars}}
+|tab4=-0.02s Attack Time
+|image4=Padlock.png
+|content4={{#invoke:Costs|exponential|base=6|scaling=1.4|cap=8|image=Sleigh Bell Bar.png|name=Sleigh Bell Bars}}
+|tab5=Unlocks Auto Sleigh Bells Bar Refining
+|image5=Sleigh Bell Bar.png
+|content5={{#invoke:Costs|linear|base=10|scaling=0|cap=1|image=Sleigh Bell Bar.png|name=Sleigh Bell Bars}}
+}}
+
+=={{#img:|src={{filepath:Training.png}}|class=iom-button red|id="Training"}} Training==
+=== Training Tree ===
+Tiers are unlocked at certain waves. 
+* Tier 4: Wave 6
+* Tier 5: Wave 9
+* Tier 6: Wave 13
+* Tier 7: Wave 15
+* Tier 8: Wave 18
+* Tier 9: Wave 22
+
+In the 6th row there is a forced choice. One option locks out the other.
+* Juggernaut (+80 HP) vs. Golden Touch (1.20x coin income).
+* Berserker (-0.25s Attack Time) vs. Executioner (+0.5x Crit Damage)
+{{See also|Guides/Events_Guide}}
+
+<div style="display:grid; position:relative; grid-template-columns:repeat(4,minmax(0,1fr)); justify-items:center; width:400px; max-width:100%; text-align:center; margin: 0 auto; gap:16px"><!-- 
+row 1 -->{{EventSkill|name=Vitality|image=Vitality.png|row=1|col=2 / 4|description=Grants +4 Maximum Health per level|cap=30|cost=40|scaling=1.15}}<!-- 
+row 2 -->{{EventSkill|name=Strength|image=Strength.png|row=2|col=1 / 3|description=Grants +1 Attack Damage per level|cap=20|cost=80|scaling=1.15}}
+{{EventSkill|name=Swiftness|image=Swiftness.png|row=2|col=3 / 5|description=Grants +0.02 Attack Speed per level|cap=20|cost=110|scaling=1.2}}
+{{EventSkill|name=Toughness|image=Christmas Upgrade 11.png|row=3|col=1|description=+1 Armor per level|cap=15|cost=300|scaling=1.2}}<!--
+row 3-->{{EventSkill|name=Prospector|image=Christmas Coin.png|row=3|col=2|description=+3% Coin Income per level|cap=25|cost=220|scaling=1.2}}
+{{EventSkill|name=Keen Eye|image=Christmas Upgrade 2.png|row=3|col=3|description=+1% Accuracy Chance per level|cap=15|cost=240|scaling=1.2}}
+{{EventSkill|name=Precision|image=Christmas Upgrade 2.png|row=3|col=4|description=+1% Crit Chance per level|cap=25|cost=200|scaling=1.2}}<!--
+row 4-->{{EventSkill|name=Elf Employees|image=Christmas Upgrade 9.png|row=4|col=1|description=+0.5% Resource Auto Mine Chance per level|cap=15|cost=700|scaling=1.2}}
+{{EventSkill|name=Shiny Decorations|image=Golden Ore Chance.png|row=4|col=2|description=+0.5% Golden Resource Chance per level|cap=10|cost=500|scaling=1.25}}
+{{EventSkill|name=Armor Shred|image=Christmas Upgrade 11.png|row=4|col=3|description=-1 Enemy Armor per level|cap=10|cost=650}}
+{{EventSkill|name=Ferocity|image=Christmas Upgrade 3.png|row=4|col=4|description=+0.05x Crit Damage per level|cap=25|cost=800|scaling=1.2}}<!--
+row 5 -->{{EventSkill|name=Footwork|image=Christmas Upgrade 8.png|row=5|col=1|description=+1% Dodge Chance per level|cap=20|cost=1100|scaling=1.2}}
+{{EventSkill|name=Miner's Grit|image=Christmas Upgrade 3.png|row=5|col=2|description=+1 Resource Tap Damage per level|cap=15|cost=1000}}
+{{EventSkill|name=Bloodlust|image=Christmas Upgrade 7.png|row=5|col=3|description=+0.3% Lifesteal Chance per level|cap=15|cost=900}}
+{{EventSkill|name=Weary Enemies|image=Christmas Upgrade 8.png|row=5|col=4|description=-1 Enemy Attack Damage|cap=15|cost=1100}}<!--
+row 6-->{{EventSkillChoice
+    |skill1={{EventSkill|name=Juggernaut|image=Christmas Upgrade 4.png|row=6|col=1|description=+80 Max Health|unlock=Requires Footwork Lv. 10 or Miner's Grit Lv. 10|cost=8000|cap=1}}
+    |skill2={{EventSkill|name=Golden Touch
+        |image=Christmas Coin.png
+        |description=1.20x Coin Income
+        |unlock=Requires Footwork Lv. 10 or Miner's Grit Lv. 10
+        |cost=10000|row=6|col=2|cap=1}}
+|row=6|col=1 / 3}}
+{{EventSkillChoice
+    |skill1={{EventSkill|name=Berserker
+        |image=Christmas Upgrade 1.png
+        |description=-0.25s Attack Time
+        |unlock=Requires Bloodlust Lv. 10 or Weary Enemies Lv. 10
+        |cost=5000|row=6|col=1|cap=1}}
+    |skill2={{EventSkill|name=Executioner|image=Christmas Upgrade 3.png|row=6|col=2|description=+0.5x Crit Damage|unlock=Requires Bloodlust Lv. 10 or Weary Enemies Lv. 10|cost=7000|cap=1}}
+|row=6|col=3 / 5}}<!--
+row 7-->{{EventSkill|name=Gingerbread Armor|image=Christmas Upgrade 11.png|row=7|col=1|description=+3 Max Health, +1 Armor|cost=4000|cap=15|scaling=1.2}}
+{{EventSkill|name=Dowsing Bells|image=Christmas Coin.png|row=7|col=2|description=+5% Coin Income, -0.2s Resource Spawn|cost=6000|cap=10}}
+{{EventSkill|name=Recovery|image=Christmas Upgrade 15.png|row=7|col=3|description=+0.2/s Health Regen|cap=20|cost=1800|scaling=1.2}}
+{{EventSkill|name=Ice Plating|image=Christmas Upgrade 11.png|row=7|col=4|description=-0.05x Enemy Crit Damage|cap=10|cost=3000}}
+{{EventSkill|name=Quick Step|image=Christmas Upgrade 8.png|row=8|col=1|description=+0.5% Dodge, +0.5% Accuracy|unlock=Requires Gingerbread Armor Lv. 5 or Dowsing Bells Lv. 5|cap=20|cost=11000|scaling=1.2}}<!--
+row 8 -->{{EventSkill|name=Family Business|image=Christmas Upgrade 10.png|row=8|col=2|description=+0.5% Resource Auto Mine, +2% Refine Speed|unlock=Requires Gingerbread Armor Lv. 5 or Dowsing Bells Lv. 5|cap=20|cost=9000|scaling=1.2}}
+{{EventSkill|name=Lighter Blade|image=Christmas Upgrade 1.png|row=8|col=3|description=-0.03s Attack Time, +1 Attack Damage|unlock=Requires Recovery Lv. 5 or Ice Plating Lv. 5|cap=15|cost=17000|scaling=1.2}}
+{{EventSkill|name=Enemy of Christmas|image=Christmas Upgrade 0.png|row=8|col=4|description=+2 Attack Damage, +1% Crit Chance|unlock=Requires Recovery Lv. 5 or Ice Plating Lv. 5|cap=20|cost=15000|scaling=1.2}}<!--
+row 9 -->{{EventSkill|name=Bigger Body|image=Christmas Upgrade 4.png|row=9|col=1|description=+8 Max Health|unlock=Requires Quick Step Lv. 5|cap=20|cost=35000|scaling=1.2}}
+{{EventSkill|name=Bauble Knuckles|image=Christmas Upgrade 3.png|row=9|col=2|description=+1 Resource Tap Damage -0.1s Resource Spawn|unlock=Requires Family Business Lv. 5|cap=20|cost=40000|scaling=1.2}}
+{{EventSkill|name=Power Sap|image=Christmas Upgrade 11.png|row=9|col=3|description=-1 Enemy Attack Damage, -0.02x Enemy Crit Dmg|unlock=Requires Lighter Blade Lv. 5|cap=20|cost=44000|scaling=1.2}}
+{{EventSkill|name=Gingerbread Leech|image=Christmas Upgrade 7.png|row=9|col=4|description=+0.5% Lifesteal Amount, +0.02s Enemy Atk Time|unlock=Requires Enemy of Christmas Lv. 5|cap=20|cost=48000|scaling=1.2}}
+</div>
+
+=== Boons ===
+Boons are rolled randomly, although it is currently unknown what the percentage chance of rolling each rarity is.
+Boons are obtained in three ways:
+# The first time bosses (which spawn every 5 floors) are defeated
+# Purchasing the boon Gem Bar upgrade.
+
+A maximum of 72 Boons are obtainable, as seen on this table. 
+
+{| class="wikitable" style="text-align:center;"
+|-
+! colspan="2" | Boon
+! Effect per Level
+! Max Level
+|-
+| style="width:40px;" | [[File:Christmas Upgrade 3.png|32px|link=]]
+| style="text-align:left; min-width:140px;" | '''Miner's Grit'''<br><small style="color:#888888;">Common</small>
+| style="text-align:left;" | +3 Resource Tap Damage
+| 8
+|-
+| [[File:Christmas Upgrade 4.png|32px|link=]]
+| style="text-align:left;" | '''Ember Heart'''<br><small style="color:#888888;">Common</small>
+| style="text-align:left;" | +15 Max Health
+| 8
+|-
+| [[File:Christmas Upgrade 10.png|32px|link=]]
+| style="text-align:left;" | '''Bellows Charm'''<br><small style="color:#888888;">Common</small>
+| style="text-align:left;" | +15% Refine Speed
+| 5
+|-
+| [[File:Christmas Coin.png|32px|link=]]
+| style="text-align:left;" | '''Lucky Coin'''<br><small style="color:#888888;">Common</small>
+| style="text-align:left;" | +15% Coin Income
+| 5
+|-
+| [[File:Christmas Upgrade 0.png|32px|link=]]
+| style="text-align:left;" | '''Whetstone Blessing'''<br><small style="color:#888888;">Common</small>
+| style="text-align:left;" | +4 Attack Damage
+| 5
+|-
+| [[File:Christmas Upgrade 11.png|32px|link=]]
+| style="text-align:left;" | '''Iron Hide'''<br><small style="color:#888888;">Common</small>
+| style="text-align:left;" | +2 Armor
+| 5
+|-
+| [[File:Christmas Upgrade 2.png|32px|link=]]
+| style="text-align:left;" | '''Hawk Eye'''<br><small style="color:#278B45;">Rare</small>
+| style="text-align:left;" | +3% Crit Chance
+| 5
+|-
+| [[File:Christmas Upgrade 8.png|32px|link=]]
+| style="text-align:left;" | '''Frost Ward'''<br><small style="color:#278B45;">Rare</small>
+| style="text-align:left;" | +4% Dodge
+| 3
+|-
+| [[File:Christmas Upgrade 1.png|32px|link=]]
+| style="text-align:left;" | '''Quickstep Wraps'''<br><small style="color:#278B45;">Rare</small>
+| style="text-align:left;" | -0.1s Attack Time
+| 3
+|-
+| [[File:Christmas Upgrade 9.png|32px|link=]]
+| style="text-align:left;" | '''Helpful Wildlife'''<br><small style="color:#278B45;">Rare</small>
+| style="text-align:left;" | +3% Resource Auto Mine
+| 3
+|-
+| [[File:Christmas Upgrade 13.png|32px|link=]]
+| style="text-align:left;" | '''Deep Veins'''<br><small style="color:#278B45;">Rare</small>
+| style="text-align:left;" | +2 Max Resources on Field
+| 3
+|-
+| [[File:Christmas Upgrade 3.png|32px|link=]]
+| style="text-align:left;" | '''Executioner's Edge'''<br><small style="color:#A855E7;">Epic</small>
+| style="text-align:left;" | +0.5x Crit Damage
+| 3
+|-
+| [[File:Christmas Upgrade 15.png|32px|link=]]
+| style="text-align:left;" | '''Evergreen Dew'''<br><small style="color:#A855E7;">Epic</small>
+| style="text-align:left;" | +1/s Health Regen
+| 3
+|-
+| [[File:Christmas Upgrade 14.png|32px|link=]]
+| style="text-align:left;" | '''Giant's Might'''<br><small style="color:#A855E7;">Epic</small>
+| style="text-align:left;" | +5 Attack Damage<br>+25 Max Health
+| 3
+|-
+| [[File:Christmas Upgrade 11.png|32px|link=]]
+| style="text-align:left;" | '''Frostbite Rune'''<br><small style="color:#A855E7;">Epic</small>
+| style="text-align:left;" | -2 Enemy Armor<br>-1 Enemy Attack Damage
+| 3
+|-
+| [[File:Christmas Upgrade 3.png|32px|link=]]
+| style="text-align:left;" | '''Titan's Grip'''<br><small style="color:#A855E7;">Epic</small>
+| style="text-align:left;" | +8 Resource Tap Damage<br>+2% Resource Auto Mine
+| 2
+|-
+| [[File:Christmas Upgrade 4.png|32px|link=]]
+| style="text-align:left;" | '''Dragon Heart'''<br><small style="color:#C99412;">Legendary</small>
+| style="text-align:left;" | +60 Max Health<br>+1/s Health Regen
+| 2
+|-
+| [[File:Christmas Upgrade 13.png|32px|link=]]
+| style="text-align:left;" | '''Snow King's Crown'''<br><small style="color:#C99412;">Legendary</small>
+| style="text-align:left;" | +15 Attack Damage<br>+4 Armor<br>+5% Crit Chance
+| 1
+|-
+| [[File:Christmas Upgrade 1.png|32px|link=]]
+| style="text-align:left;" | '''Storm Blade'''<br><small style="color:#C99412;">Legendary</small>
+| style="text-align:left;" | -0.3s Attack Time
+| 1
+|-
+| [[File:Christmas Coin.png|32px|link=]]
+| style="text-align:left;" | '''King's Ransom'''<br><small style="color:#C99412;">Legendary</small>
+| style="text-align:left;" | 1.20x Coin Income<br>+25% Refine Speed
+| 1
+|}
+
+=={{#img:|src={{filepath:Snowflake.png}}|class=iom-button red|id="Snowflakes"}} Snowflakes==
+{{Edit button}}[[File:Snowflake.png]] [[File:Golden Snowflake.png]] [[File:Rainbow Snowflake.png]]
+
+Snowflakes fall from the top. At the start you have to tap to catch. Some upgrades will help you auto-catch, but cost becomes steep after 24%. 100% catch rate is a long-term endeavor. This part will benefit from active play. 
+
+The pets are useful, and it's good to unlock the first one as soon as reasonable. You can likely skip the second pet until after reaching wave 100 (see below). Likewise, the Blizzard is best kept for afterwards. 
+
+=== Generation ===
+The Snowfall rate is capped to one every 6-10s, plus Blizzard (average extra 4.5%, there is an additional cap of 10 in screen so it's 9 extra every 200), so it's 450 Snowflakes/hour, 470/hour with Blizzard. 
+
+Golden snowflakes are taken from the general pool and and Rainbow from the Golden pool, so, e.g. with +16% of golden snowflakes and +3% of rainbow snowflakes, the game will show a 84% of common Snowflake, a 15.52% of Golden and a 0.48% of Rainbow (3% of 16%). Auto-catch is rolled the same for all of them. 
+
+Rainbow multiplies Golden. Both start at x5. So Golden x8 and Rainbow x5 will give a x40 on a Rainbow. The game will show this worth on the passive upgrades.
+
+{{See also|Guides/Events_Guide}} 
+
+=== Passive Upgrades ===
+{{NoTabber
+|tab1=+4% Snowflake Auto Catch
+|image1=Snowflake.png
+|content1={{#invoke:Costs|exponential|base=10|scaling=1.4|cap=25|image=Snowflake.png|name=Snowflakes}}
+|tab2=+5% Snowfall Rate
+|image2=Snowflake.png
+|content2={{#invoke:Costs|exponential|base=10|scaling=1.25|cap=20|image=Snowflake.png|name=Snowflakes}}
+|tab3=+2% Golden Snowflake Chance
+|image3=Golden Snowflake.png
+|content3={{#invoke:Costs|exponential|base=100|scaling=1.4|cap=15|image=Snowflake.png|name=Snowflakes}}
+|tab4=+1x Golden Snowflake Multiplier
+|image4=Golden Snowflake.png
+|content4={{#invoke:Costs|exponential|base=250|scaling=1.4|cap=10|image=Snowflake.png|name=Snowflakes}}
+|tab5=+1% Rainbow Snowflake Chance
+|image5=Rainbow Snowflake.png
+|content5={{#invoke:Costs|exponential|base=500|scaling=1.4|cap=10|image=Snowflake.png|name=Snowflakes}}
+|tab6=+1x Rainbow Snowflake Multiplier
+|image6=Rainbow Snowflake.png
+|content6={{#invoke:Costs|exponential|base=1000|scaling=1.4|cap=15|image=Snowflake.png|name=Snowflakes}}
+}}
+
+=== Active Upgrades ===
+{{NoTabber
+|tab1=Every 10 Snowflakes: Snowball Deals 2x Damage
+|image1=Snowflake.png
+|content1={{#invoke:Costs|linear|base=100|scaling=0|cap=1|image=Snowflake.png|name=Snowflakes}}
+|tab2=0.5% Chance per Catch, 10 Snowflakes Fall
+|image2=Snowflake.png
+|content2={{#invoke:Costs|linear|base=2500|scaling=0|cap=1|image=Snowflake.png|name=Snowflakes}}
+}}
+
+=== Upgrades ===
+
+{{NoTabber
+|tab1=+2 Attack Damage
+|image1=Christmas Upgrade 0.png
+|content1={{#invoke:Costs|exponential|base=600|scaling=1.4|cap=20|image=Snowflake.png|name=Snowflakes}}
+|tab2=+1 Resource Tap Damage
+|image2=Christmas Upgrade 3.png
+|content2={{#invoke:Costs|exponential|base=100|scaling=1.4|cap=10|image=Snowflake.png|name=Snowflakes}}
+|tab3=+6 Max Health
+|image3=Christmas Upgrade 4.png
+|content3={{#invoke:Costs|exponential|base=150|scaling=1.4|cap=25|image=Snowflake.png|name=Snowflakes}}
+|tab4=+0.02x Crit Damage
+|image4=Christmas Upgrade 3.png
+|content4={{#invoke:Costs|exponential|base=800|scaling=1.4|cap=20|image=Snowflake.png|name=Snowflakes}}
+}}
+
+=== Event Buddies ===
+<tabber>
+Jingle Bug=
+{| class="wikitable" style="text-align:center;"
+! colspan="4" | Jingle Bug [[File:Jingle Bug.png|24px]]
+|-
+! Leveling
+| colspan="3" | Levels up on monster kills
+|-
+! Bonus
+| colspan="3" | Gives a +5% Coin Income Bonus per level
+|-
+! Level !! Chance !! Level !! Chance
+|-
+| 1 || 500 [[File:Snowflake.png|16px|link=]] || 11 || 1/4,242
+|-
+| 2 || 1/400 || 12 || 1/5,514
+|-
+| 3 || 1/520 || 13 || 1/7,169
+|-
+| 4 || 1/676 || 14 || 1/9,319
+|-
+| 5 || 1/879 || 15 || 1/12,115
+|-
+| 6 || 1/1,142 || 16 || 1/15,750
+|-
+| 7 || 1/1,485 || 17 || 1/20,474
+|-
+| 8 || 1/1,931 || 18 || 1/26,617
+|-
+| 9 || 1/2,510 || 19 || 1/34,602
+|-
+| 10 || 1/3,263 || 20 || 1/44,982
+|}
+|-|
+Coal Sprite=
+{| class="wikitable" style="text-align:center;"
+! colspan="4" | Coal Sprite [[File:Coal Sprite.png|24px]]
+|-
+! Leveling
+| colspan="3" | Levels up on Ore Nodes Mines
+|-
+! Bonus
+| colspan="3" | Gives +0.5% Golden Resource Ch. per level
+|-
+! Level !! Chance !! Level !! Chance
+|-
+| 1 || 3,000 [[File:Snowflake.png|16px|link=]] || 11 || 1/1,060
+|-
+| 2 || 1/100 || 12 || 1/1,379
+|-
+| 3 || 1/130 || 13 || 1/1,792
+|-
+| 4 || 1/169 || 14 || 1/2,330
+|-
+| 5 || 1/220 || 15 || 1/3,029
+|-
+| 6 || 1/286 || 16 || 1/3,937
+|-
+| 7 || 1/371 || 17 || 1/5,119
+|-
+| 8 || 1/483 || 18 || 1/6,654
+|-
+| 9 || 1/627 || 19 || 1/8,650
+|-
+| 10 || 1/816 || 20 || 1/11,246
+|}
+</tabber>
+
+=={{#img:|src={{filepath:Gift.png}}|class=iom-button red|id="Rewards"}} Rewards==
+Unlocking additional Worlds during the Event allows rewards for previously defeated waves to be claimed.
+
+<div style="display:flex; width:100%; gap: 8px; flex-wrap: wrap">
+{{EventReward
+|wave=5
+|image1=Gem.png|reward1=100 Gems|image2=Skill Bit.png|reward2=15 Skill Bits|image3=Relic Chest.png|reward3=25 Relic Chests
+|image4=Charge Magnet.png|reward4=30 Charge Magnets|image5=Gold Flake Steak.png|reward5=1 Gold Flake Steak|image6=Cosmic Candy.png|reward6=1 Cosmic Candy}}
+{{EventReward
+|wave=10
+|image1=Gift.png|reward1=5 Gifts|image2=Blue Cow.png|reward2=10 Blue Cows|image3=Item Chest.png|reward3=50 Item Chests
+|image4=Fuel.png|reward4=10 Fuel|image5=Sushi.png|reward5=10 Sushi|image6=Frogspawn.png|reward6=1 Frogspawn}}
+
+{{EventReward
+|wave=15
+|image1=Gem.png|reward1=150 Gems|image2=Lootbug Sticker.png|reward2=1 Lootbug Sticker|image3=Relic Chest.png|reward3=50 Relic Chests
+|image4=Chaos Totem.png|reward4=30 Chaos Totems|image5=Yummy Pizza.png|reward5=5 Yummy Pizzas|image6=Lootbug Lantern.png|reward6=1 Lootbug Lantern}}
+
+{{EventReward
+|wave=20
+|image1=Blue Cow.png|reward1=20 Blue Cows|image2=Skill Bit.png|reward2=25 Skill Bits|image3=Item Chest.png|reward3=75 Item Chests
+|image4=Charge Magnet.png|reward4=60 Charge Magnets|image5=Rainbow Lollipop.png|reward5=20 Rainbow Lollipops|image6=Gold Flake Steak.png|reward6=2 Gold Flake Steak}}
+
+{{EventReward
+|wave=25
+|image1=Gift.png|reward1=10 Gifts|image2=Freebie Sticker.png|reward2=1 Freebie Sticker|image3=Mythic Chest.png|reward3=1 Mythic Chest
+|image4=Fuel.png|reward4=20 Fuel|image5=Lootbug Lantern.png|reward5=1 Lootbug Lantern|image6=Cosmic Candy.png|reward6=2 Cosmic Candy}}
+
+{{EventReward
+|wave=30
+|image1=Gem.png|reward1=200 Gems|image2=Skill Bit.png|reward2=40 Skill Bits|image3=Item Chest.png|reward3=125 Item Chests
+|image4=Charge Magnet.png|reward4=100 Charge Magnets|image5=Sushi.png|reward5=30 Sushi|image6=Lootbug Lantern.png|reward6=2 Lootbug Lanterns}}
+
+{{EventReward
+|wave=35
+|image1=Blue Cow.png|reward1=40 Blue Cows|image2=Gem Sticker.png|reward2=2 Gem Stickers|image3=Relic Chest.png|reward3=75 Relic Chests
+|image4=Fuel.png|reward4=40 Fuel|image5=Yummy Pizza.png|reward5=10 Yummy Pizzas|image6=Frogspawn.png|reward6=2 Frogspawn}}
+
+{{EventReward
+|wave=40
+|image1=Gift.png|reward1=15 Gifts|image2=Skill Bit.png|reward2=60 Skill Bits|image3=Item Chest.png|reward3=150 Item Chests
+|image4=Hamburger.png|reward4=2 Hamburgers|image5=Buttery Lobster.png|reward5=1 Buttery Lobster|image6=Cosmic Candy.png|reward6=3 Cosmic Candy}}
+
+{{EventReward
+|wave=45
+|image1=Gem.png|reward1=250 Gems|image2=Lootbug Sticker.png|reward2=1 Lootbug Sticker|image3=Relic Chest.png|reward3=100 Relic Chests
+|image4=Charge Magnet.png|reward4=125 Charge Magnets|image5=Rainbow Lollipop.png|reward5=40 Rainbow Lollipops|image6=Gold Flake Steak.png|reward6=3 Gold Flake Steak}}
+
+{{EventReward
+|wave=50
+|image1=Gift.png|reward1=25 Gifts|image2=Christmas Event Skin Icon.png|reward2=Seasonal Miner Skin|image3=Lootbug_Icon_Christmas.png|reward3=1 Seasonal Lootbug Skin
+|image4=Mythic Chest.png|reward4=2 Mythic Chests|image5=Sushi.png|reward5=100 Sushi|image6=Frogspawn.png|reward6=3 Frogspawn}}
+
+{{EventReward
+|wave=60
+|image1=Blue Cow.png|reward1=60 Blue Cows|image2=Skill Bit.png|reward2=80 Skill Bits|image3=Item Chest.png|reward3=175 Item Chests
+|image4=Fuel.png|reward4=60 Fuel|image5=Gold Flake Steak.png|reward5=3 Gold Flake Steak|image6=Lootbug Lantern.png|reward6=3 Lootbug Lanterns}}
+
+{{EventReward
+|wave=70
+|image1=Gem.png|reward1=300 Gems|image2=Lootbug Sticker.png|reward2=1 Lootbug Sticker|image3=Relic Chest.png|reward3=125 Relic Chests
+|image4=Starfruit.png|reward4=3 Starfruit|image5=Buttery Lobster.png|reward5=2 Buttery Lobsters|image6=Frogspawn Sticker.png|reward6=2 Frogspawn Stickers}}
+
+{{EventReward
+|wave=80
+|image1=Gift.png|reward1=30 Gifts|image2=Skill Bit.png|reward2=100 Skill Bits|image3=Item Chest.png|reward3=200 Item Chests
+|image4=Charge Magnet.png|reward4=150 Charge Magnets|image5=Frogspawn.png|reward5=2 Frogspawn|image6=Cosmic Candy.png|reward6=4 Cosmic Candy}}
+
+{{EventReward
+|wave=90
+|image1=Gem.png|reward1=350 Gems|image2=Freebie Sticker.png|reward2=2 Freebie Stickers|image3=Relic Chest.png|reward3=150 Relic Chests
+|image4=Fuel.png|reward4=80 Fuel|image5=Yummy Pizza.png|reward5=15 Yummy Pizzas|image6=Gold Flake Steak.png|reward6=5 Gold Flake Steak}}
+
+{{EventReward
+|wave=100
+|image1=Gift.png|reward1=50 Gifts|image2=Divine Chest.png|reward2=1 Divine Chest|image3=Bag Skin Icon.png|reward3=Seasonal Bag Skins
+|image4=Skill Bit.png|reward4=125 Skill Bits|image5=Forbidden Sushi.png|reward5=1 Forbidden Sushi|image6=Candy Sticker.png|reward6=3 Candy Stickers}}
+</div>
+
+In total, the rewards pre-corrupted mode are as follows: 
+
+World 1: 
+* 135 Gifts
+* 1350 Gems 
+* 320 Skill Bits
+* 525 Relic Chests
+* 775 Item Chests
+* 130 Blue Cows 
+* 3 Lootbug Stickers
+* 3 Freebie Stickers
+* 2 Gem Stickers
+* 1 Mythic Chest
+* 1 Divine Chest
+* Seasonal Skins
+
+World 2: 
+All of the above, plus: 
+* 210 Fuel 
+* 465 Charge Magnets 
+* 30 Chaos Totems
+* 125 Skill Bits 
+* 3 Starfruit 
+* 2 Hamburgers
+* 2 Mythic Chests
+
+World 3: 
+All of the above, plus: 
+* 140 Sushi
+* 60 Rainbow Lollipops
+* 30 Yummy Pizzas
+* 4 Gold Flake Steak
+* 3 Buttery Lobsters 
+* 2 Frogspawn 
+* 1 Lootbug Lantern
+* 1 Forbidden Sushi 
+
+World 4:
+All of the above, plus: 
+* 10 Cosmic Candy 
+* 10 Gold Flake Steak
+* 6 Lootbug Lanterns 
+* 6 Frogspawn 
+* 2 Frogspawn Stickers
+* 3 Candy Stickers
+
+<span class="iom-button red" id="Corruption">{{Edit button}}</span>
+
+=={{#img:|src={{filepath:Gift.png}}|class=iom-button red|id="CorruptedRewards"}} Corrupted Mode ==
+
+After the first 100 waves, Corrupted Mode is unlocked. Entering Corrupted Mode is not automatic, and must be manually activated. This resets most of the Event, with the Snowflake Auto Catch upgrade and any Gem Bar Upgrades and owned bars being kept.
+
+For additional details, see [[Events/Corrupted Mode]]
+
+== Trivia ==
+* [[Update:V2.2.61]] introduced a completely new event system. For information about its predecessor, visit [[Events (Legacy)]].
+* If your game is not updated, the old event system is activated instead (changing to the new one after updating). 
+
+== Navigation ==
+{{Menu}}

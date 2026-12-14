@@ -1,0 +1,11 @@
+{"heading":"Infernal Cards Multiplier","line":101,"kind":"math_tag","expression":"\\text{Total Multiplier} = 1 + [(\\text{PolyBonus} - 1) \\times \\text{InfernalBonus}]","end_line":101,"slice":[1,96]}
+{"heading":"Infernal Cards Multiplier","line":105,"kind":"math_tag","expression":"\\text{Total Multiplier} = \\text{PolyBonus} \\times \\text{InfernalBonus}","end_line":105,"slice":[1,84]}
+{"heading":"Infernal Cards Multiplier","line":108,"kind":"math_tag","expression":"\\text{Total Bonus} = [1 + (\\text{Inf Card Type Amount} \\times \\text{Inf Card Type Bonus})","end_line":108,"slice":[1,103]}
+{"heading":"Infernal Cards Multiplier","line":108,"kind":"math_tag","expression":"+","end_line":108,"slice":[103,117]}
+{"heading":"Infernal Cards Multiplier","line":108,"kind":"math_tag","expression":"(\\text{All Inf Cards Amount}  \\times \\text{All Inf Bonus})]\\times \\text{Other Sources}","end_line":108,"slice":[117,216]}
+{"heading":"Infernal Cards Multiplier","line":110,"kind":"math_tag","expression":"\\text{Total Bonus} = [1 + (\\text{86} \\times \\text{0.12}) + (\\text{356}  \\times \\text{0.02})]\\times \\text{1.6878} = \\text{31.12x}","end_line":110}
+{"heading":"Card Odds","line":288,"kind":"math_tag","expression":"1500 \\times 1.1^n","end_line":288,"slice":[26,56]}
+{"heading":"Card Odds","line":288,"kind":"math_tag","expression":"15000 \\times 1.1^n","end_line":288,"slice":[132,163]}
+{"heading":"Card Odds","line":290,"kind":"math_tag","expression":"150000 \\times 1.1^n","end_line":290,"slice":[26,58]}
+{"heading":"Card Odds","line":290,"kind":"math_tag","expression":"1500000 \\times 1.1^n","end_line":290,"slice":[158,191]}
+{"heading":"Pet card odds","line":340,"kind":"math_tag","expression":"1/(12-\\text{pet's new Level})","end_line":340,"slice":[60,102]}

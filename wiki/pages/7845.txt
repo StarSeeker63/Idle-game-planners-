@@ -1,0 +1,5 @@
+{|class="wikitable navigation mw-collapsible autocollapse centered text-align-center" style="width:100%; table-layout: auto;"
+|+ [[Template:CostsNav|Costs navigation]]
+! General
+| colspan="4" |<span style="white-space: nowrap;">{{*}} [[Arcanist/Costs|Arcanist]]</span> <span style="white-space: nowrap;">{{*}} [[Archaeology/Costs|Archaeology]]</span> <span style="white-space: nowrap;">{{*}} [[Prestige/Costs|Artifacts]]</span> <span style="white-space: nowrap;">{{*}} [[Drones/Costs|Drones]]</span> <span style="white-space: nowrap;">{{*}} [[Events/Costs|Events]]</span> <span style="white-space: nowrap;">{{*}} [[Workshop/Costs|Workshop]]</span> 
+|}

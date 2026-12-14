@@ -1,0 +1,96 @@
+local p = {}
+local FakeMenuButton = require("Module:FakeMenuButton")
+
+local function renderBacking(args)
+    local cardBackingWindowSize
+    local leftPercentage
+    local topPercentage = '39%'
+    local sizeMultiplier = tonumber(args.sizeMultiplier) or 1
+    local cardType = args.cardType or "Standard"
+    
+    if args.cardType == 'Standard' or args.cardType == 'Infernal' then
+        cardBackingWindowSize = 22
+        leftPercentage = '51%'
+    elseif args.cardType == 'Gilded' or args.cardType == 'Polychrome' then
+        cardBackingWindowSize = 24
+        leftPercentage = '55%'
+    elseif args.cardType == 'Pre-Poly' then
+        cardBackingWindowSize = 28
+        leftPercentage = '50%'
+    elseif args.cardType == 'Pre-Infernal' then
+        cardBackingWindowSize = 30
+        leftPercentage = '50%'
+    end
+    
+    local calculatedSize = math.floor(cardBackingWindowSize * sizeMultiplier)
+
+    local span = mw.html.create("span")
+        :css("position", "absolute")
+        :css("display", "inline-block")
+        :wikitext(string.format(
+            '[[File:Card Backing %s.png|%spx|class=card-backing]]',
+            cardType, calculatedSize
+        ))
+
+    return tostring(span)
+end
+
+local function renderFront(args)
+    local cardImageWidth = 16
+    local cardImageHeight = 16
+    local sizeMultiplier = tonumber(args.sizeMultiplier) or 1
+    
+    local calculatedImageWidth = math.floor((cardImageWidth - 1) * sizeMultiplier)
+    local calculatedImageHeight = math.floor((cardImageHeight - 1) * sizeMultiplier)
+    
+    return string.format(
+        '[[File:%s|%sx%spx|class=card-front]]',
+        args.cardImage, calculatedImageWidth, calculatedImageHeight
+    )
+end
+
+function p.main(frame)
+    local args = frame:getParent() and frame:getParent().args or {}
+    local card = args.card or ""
+    local size = args.size or "1.5"
+    local placeholderWidth = 30 * size
+    local placeholderHeight = 28 * size
+    
+    local cardTypes = {
+        "Standard",
+        "Gilded",
+        "Pre-Poly",
+        "Polychrome",
+        "Pre-Infernal",
+        "Infernal"
+    }
+    
+    local html = mw.html.create("div")
+        :addClass("card-animation")
+
+	html:tag("div")
+	    :addClass("card-placeholder")
+	    :css{
+	        width  = placeholderWidth .. "px",
+	        height = placeholderHeight .. "px",
+	        display = "inline-block"
+    	}
+
+    local backingContainer = html:tag("div"):addClass("card-backings")
+    for _, ctype in ipairs(cardTypes) do
+        backingContainer:wikitext(renderBacking{
+            cardType = ctype,
+            sizeMultiplier = size
+        })
+    end
+
+    html:wikitext(renderFront{
+        cardImage      = card .. ".png",
+        sizeMultiplier = size
+    })
+
+  
+    return tostring(html)
+end
+
+return p

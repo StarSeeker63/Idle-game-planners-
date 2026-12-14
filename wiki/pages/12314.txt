@@ -1,0 +1,33 @@
+{{#vardefine:rwdbefore|<span class="reward" style="display:block; width:80px; height:64px; min-width:0; padding:2px; border:1px solid #111; color:#cfcfcf; font-size:12px; line-height:1.1; text-align:center; box-sizing:border-box">}}
+{{#vardefine:rwdstyle|display:block; max-width:32px; max-height:32px; margin:0 auto 2px;}}
+{{#vardefine:world|<span class="world" style="padding:1px 2px; border:1px solid #111; color:#b0b0b0; font-size:12px; font-weight:bold; line-height:1.2; text-align:center">}}
+<includeonly><templatestyles src="Template:EventReward/styles.css"/>
+
+{{#tag:details|
+<summary style="display:grid; grid-template-columns:repeat(3,80px); gap:2px; padding:3px; border:1px solid #111; border-radius:3px; color:#cfcfcf; text-align:center; cursor:pointer">
+<span class="wave" style="position:absolute; top:-30px; left:10px; padding:2px 12px; border:2px solid #111; border-bottom:none; border-radius:6px 6px 0 0; color:#b0b0b0; font-weight:bold">{{#img:|src={{filepath:Info Icon.png}}|width=18px|link=|style=vertical-align:middle; margin-right:6px;}}Wave {{{wave}}}</span>
+<span class="world" style="grid-column:1 / -1; padding:1px 2px; border:1px solid #111; color:#b0b0b0; font-size:12px; font-weight:bold; text-align:center">World 1</span>
+{{#var:rwdbefore}}{{#img:|src={{filepath:{{{image1}}}}}|Width=32px|link=|style={{#var:rwdstyle}}}}{{{reward1}}}</span>
+{{#var:rwdbefore}}{{#img:|src={{filepath:{{{image2}}}}}|width=32px|link=|style={{#var:rwdstyle}}}}{{{reward2}}}</span>
+{{#var:rwdbefore}}{{#img:|src={{filepath:{{{image3}}}}}|width=32px|link=|style={{#var:rwdstyle}}}}{{{reward3}}}</span>
+{{#var:world}}World 2</span>
+{{#var:world}}World 3</span>
+{{#var:world}}World 4</span>
+{{#var:rwdbefore}}{{#img:|src={{filepath:{{{image4}}}}}|width=32px|link=|style={{#var:rwdstyle}}}}{{{reward4}}}</span>
+{{#var:rwdbefore}}{{#img:|src={{filepath:{{{image5}}}}}|width=32px|link=|style={{#var:rwdstyle}}}}{{{reward5}}}</span>
+{{#var:rwdbefore}}{{#img:|src={{filepath:{{{image6}}}}}|width=32px|link=|style={{#var:rwdstyle}}}}{{{reward6}}}</span>
+</summary>
+<ul style="margin:0; padding:5px 5px 5px 17px; border:1px solid #111; border-top:none; border-radius:0 0 3px 3px; color:#cfcfcf">
+<li>World 1
+<ul style="margin-top:2px">
+<li>{{#img:|src={{filepath:{{{image1}}}}}|width=16px|link=|style=margin-right:2px; vertical-align:middle;}} {{{reward1}}}</li>
+<li>{{#img:|src={{filepath:{{{image2}}}}}|width=16px|link=|style=margin-right:2px; vertical-align:middle;}} {{{reward2}}}</li>
+<li>{{#img:|src={{filepath:{{{image3}}}}}|width=16px|link=|style=margin-right:2px; vertical-align:middle;}} {{{reward3}}}</li>
+</ul>
+</li>
+<li style="margin:2px 0">World 2: {{#img:|src={{filepath:{{{image4}}}}}|width=16px|link=|style=vertical-align:middle}} {{{reward4}}}</li>
+<li style="margin:2px 0">World 3: {{#img:|src={{filepath:{{{image5}}}}}|width=16px|link=|style=vertical-align:middle}} {{{reward5}}}</li>
+<li style="margin:2px 0">World 4: {{#img:|src={{filepath:{{{image6}}}}}|width=16px|link=|style=vertical-align:middle}} {{{reward6}}}</li>
+</ul>
+|class=event-reward mw-made-collapsible {{{class|}}}|style=position:relative; width:max-content; max-width:100%; margin:35px 0 15px}}
+</includeonly><noinclude>{{Documentation}}</noinclude>

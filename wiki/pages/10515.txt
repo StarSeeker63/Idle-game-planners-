@@ -1,0 +1,55 @@
+{{Version|2.2.23|0.85|
+* List of possible rewards that can be logged}}
+{{PageImageHelper|[[File:Logs_Icon.png|frameless]]}}
+<div style="display:flex">{{FakeMenuButton|image=[[File:Logs_Icon.png|70px]]|size=90px|buttonSize=114px}}
+<div style="margin:0 5px">
+The Logs menu is used to keep a history of game milestones, gem purchases, gift loots, and more. It also comes with a debug tab that can be shown to developers incase of errors.
+</div>
+</div>
+
+{{clear|left}}
+==Logs Tab==
+The default tab opened upon entering the menu. It comes with 5 sub-tabs: All, Milestones, General, Gem Spend, and Gift Loot. Each sub-tab tracks it's own unique events.
+===All===
+Includes everything from the other sub-tabs.
+===Milestones===
+* Skill-Tree purchases
+* Pet purchases (Pets, Pet Skin, and Pet Quest)
+* Claimed codes
+* Completed challenges (Black Hole and Challenge)
+* Statues built
+* Obelisk Level reached
+* Arcanist unlocks (Altars, etc)
+* Vein purchases (new veins and vein spawn rate upgrades)
+===General===
+* Claimed Freebie Pack amount
+* Relic Chests opened
+* Drone Grade level ups
+* Arch idols crafted
+* Star Level Ups bought
+* Pet level ups and roll chance
+* The Star being followed and its floor rotation
+* Fuel created
+* Arcanist spell casting level ups and roll chance
+* Arcanist Wizard trades
+* Arcanist Spell level ups bought
+* Settings toggled in the Options Menu
+* Gifts received
+* Upgrades bought (coal upgrade, drone suit upgrade, Arcanist essence upgrade, etc)
+* Cards found
+* Cards gilded
+* Polychrome and Infernal Card Shards (highlighted in purple and green respectively)
+* Offline time claimed
+===Gem Spend===
+* Lootbug purchases
+* Fuel purchases
+===Gift Loot===
+Shows gift loot obtained along with any stackable multipliers applied. See [[Gifts]] for all possible gift rewards and multipliers.
+==Debug Tab==
+Contains developer info.
+
+==Trivia==
+* The Logs menu previously required the now defunct code <code>SHOWLOG</CODE> to appear, and only the debug menu was viewable.
+
+==Navigation==
+{{Menu}}

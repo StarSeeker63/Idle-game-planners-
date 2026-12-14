@@ -1,0 +1,18 @@
+<includeonly><span
+class="calculator-field-button {{{class|}}} {{#ifeq:{{{type|plain}}}|plain||cdx-button cdx-button--action-{{{type}}} cdx-button--weight-{{{weight|normal}}} cdx-button--size-{{{size|medium}}}}}" 
+{{#if:{{{id|}}}|id="{{{id}}}"}}
+{{#if:{{{title|}}}|title="{{{title}}}"}}
+{{#if:{{{style|}}}|style="{{{style}}}"}}
+{{#if:{{{alt|}}}|data-calculator-alt="{{{alt}}}"}}
+{{#if:{{{disabled|}}}|data-calculator-disabled="{{#ifeq:{{{disabled|}}}|1|true|{{{disabled|}}}}}"}}
+{{#if:{{{for|}}}|data-calculator-for="{{{for}}}"}}
+{{#if:{{{formula|}}}|data-calculator-formula="{{{formula}}}"}}
+{{#if:{{{role|}}}|role="{{{role}}}"}}
+{{#if:{{{aria-live|}}}|data-calculator-aria-live="{{{aria-live}}}"}}
+{{#if:{{{delay|}}}|data-calculator-delay="{{{delay}}}"}}
+{{#if:{{{max iterations|}}}|data-calculator-max-iterations="{{{max iterations}}}"}}
+{{#if:{{{toggle|}}}|data-calculator-toggle="{{{toggle}}}"}}
+{{#if:{{{until|}}}|data-calculator-until="{{{until}}}"}}
+{{#if:{{{class-live|}}}|data-calculator-class="{{{class-live}}}"}}
+>{{{contents|{{{1|Click me}}}}}}</span>[[Category:Pages using gadget Calculator]]</includeonly><noinclude>
+{{documentation}}</noinclude>
