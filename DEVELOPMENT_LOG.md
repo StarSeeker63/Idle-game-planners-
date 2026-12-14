@@ -112,3 +112,8 @@ Start from `index.html`, `PROJECT_BASELINE.md`, and this log. Do not restart the
 - Reconstructed game-index.json on main baseline 1c15dc2 from handoff scope. Local-only 0ca70ee was unavailable. Compare it if recovered. Updated AGENTS, README, SOURCE_GUIDE, WIKI_INTEGRATION, FORMULA_VALIDATION and ROADMAP. Added .gitattributes, wiki/, tools/import-wiki.mjs, tools/wiki.mjs and game-index.test.mjs. No runtime changes.
 - Node 24.24 node --test (npm unavailable) passed 11 baseline and 14 final tests. All 479 body digests match. SQLite integrity ok. One-hit Craft, Workshop, Archaeology and Floors queries averaged 0.28–0.49 ms each over 100 warm calls, three files, 4295–36317 input bytes and 296–1048 output characters. Environment specific.
 - Recheck licensing and attribution on refresh. Private W aliases and previous index IDs unresolved. Inspect Fishing parser issue before relying on affected data. No gameplay validation.
+
+## 2026-12-14 Phase 1 database
+Integrated wiki 9f35ba8 on main baseline 1c15dc2. Added DATABASE.md, coverage.json, workbooks.json, save-schema.json, tools/catalog.mjs, tools/workbooks.py, tools/save_schema.py and catalog.test.mjs. Updated game-index.json, .gitattributes, AGENTS, README, SOURCE_GUIDE, ROADMAP and FORMULA_VALIDATION. Public data excludes private values, workbook expressions and artwork binaries. No runtime changes.
+
+Node 24.22 node --test passed 14 baseline and 18 final tests. Independent import matched all 2069 generated wiki files byte for byte. Six workbook hashes and formula counts match private evidence. See DATABASE.md for limitations. Preserve unresolved labels and parser warnings on refresh. No gameplay validation or Phase 2 work.

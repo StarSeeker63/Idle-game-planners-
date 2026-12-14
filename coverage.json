@@ -1,0 +1,3984 @@
+[
+  {
+    "name": "2x ore income",
+    "pages": [
+      "10376"
+    ],
+    "fields": [],
+    "costRows": 0,
+    "formulaRows": 0,
+    "id": "topic:2x%20ore%20income",
+    "status": {
+      "source": "partial",
+      "extraction": "partial",
+      "normalization": "unknown",
+      "formula": "unknown",
+      "cost": "unknown",
+      "dependency": "unknown",
+      "save": "unknown",
+      "simulation": "unknown",
+      "optimization": "unknown",
+      "website": "unknown",
+      "validation": "unknown"
+    }
+  },
+  {
+    "name": "5x fragment",
+    "pages": [
+      "11190"
+    ],
+    "fields": [],
+    "costRows": 0,
+    "formulaRows": 0,
+    "id": "topic:5x%20fragment",
+    "status": {
+      "source": "partial",
+      "extraction": "partial",
+      "normalization": "unknown",
+      "formula": "unknown",
+      "cost": "unknown",
+      "dependency": "unknown",
+      "save": "unknown",
+      "simulation": "unknown",
+      "optimization": "unknown",
+      "website": "unknown",
+      "validation": "unknown"
+    }
+  },
+  {
+    "name": "Alex",
+    "pages": [
+      "8675"
+    ],
+    "fields": [],
+    "costRows": 0,
+    "formulaRows": 0,
+    "id": "topic:Alex",
+    "status": {
+      "source": "partial",
+      "extraction": "partial",
+      "normalization": "unknown",
+      "formula": "unknown",
+      "cost": "unknown",
+      "dependency": "unknown",
+      "save": "unknown",
+      "simulation": "unknown",
+      "optimization": "unknown",
+      "website": "unknown",
+      "validation": "unknown"
+    }
+  },
+  {
+    "name": "Arcanist",
+    "pages": [
+      "8096",
+      "8716",
+      "8850",
+      "8851",
+      "8861"
+    ],
+    "fields": [],
+    "costRows": 98,
+    "formulaRows": 0,
+    "statPages": [
+      "8502",
+      "8506"
+    ],
+    "sheets": [
+      "C01/Arcanist"
+    ],
+    "id": "topic:Arcanist",
+    "status": {
+      "source": "partial",
+      "extraction": "partial",
+      "normalization": "unknown",
+      "formula": "unknown",
+      "cost": "partial",
+      "dependency": "unknown",
+      "save": "unknown",
+      "simulation": "unknown",
+      "optimization": "unknown",
+      "website": "unknown",
+      "validation": "unknown"
+    }
+  },
+  {
+    "name": "Arch cards",
+    "pages": [
+      "10814"
+    ],
+    "fields": [],
+    "costRows": 0,
+    "formulaRows": 0,
+    "id": "topic:Arch%20cards",
+    "status": {
+      "source": "partial",
+      "extraction": "partial",
+      "normalization": "unknown",
+      "formula": "unknown",
+      "cost": "unknown",
+      "dependency": "unknown",
+      "save": "unknown",
+      "simulation": "unknown",
+      "optimization": "unknown",
+      "website": "unknown",
+      "validation": "unknown"
+    }
+  },
+  {
+    "name": "Archaeology",
+    "pages": [
+      "392",
+      "7165",
+      "9072"
+    ],
+    "fields": [
+      "idols_array"
+    ],
+    "costRows": 131,
+    "formulaRows": 3,
+    "sheets": [
+      "C01/Arch",
+      "C01/arch data",
+      "C02/arch",
+      "C02/arch data"
+    ],
+    "id": "topic:Archaeology",
+    "status": {
+      "source": "partial",
+      "extraction": "partial",
+      "normalization": "partial",
+      "formula": "partial",
+      "cost": "partial",
+      "dependency": "unknown",
+      "save": "partial",
+      "simulation": "unknown",
+      "optimization": "unknown",
+      "website": "partial",
+      "validation": "unknown"
+    }
+  },
+  {
+    "name": "Armor penetration",
+    "pages": [
+      "11203"
+    ],
+    "fields": [],
+    "costRows": 0,
+    "formulaRows": 0,
+    "id": "topic:Armor%20penetration",
+    "status": {
+      "source": "partial",
+      "extraction": "partial",
+      "normalization": "unknown",
+      "formula": "unknown",
+      "cost": "unknown",
+      "dependency": "unknown",
+      "save": "unknown",
+      "simulation": "unknown",
+      "optimization": "unknown",
+      "website": "unknown",
+      "validation": "unknown"
+    }
+  },
+  {
+    "name": "Attack speed",
+    "pages": [
+      "11634"
+    ],
+    "fields": [],
+    "costRows": 0,
+    "formulaRows": 0,
+    "id": "topic:Attack%20speed",
+    "status": {
+      "source": "partial",
+      "extraction": "partial",
+      "normalization": "unknown",
+      "formula": "unknown",
+      "cost": "unknown",
+      "dependency": "unknown",
+      "save": "unknown",
+      "simulation": "unknown",
+      "optimization": "unknown",
+      "website": "unknown",
+      "validation": "unknown"
+    }
+  },
+  {
+    "name": "Autoclicker",
+    "pages": [
+      "7363"
+    ],
+    "fields": [],
+    "costRows": 0,
+    "formulaRows": 0,
+    "id": "topic:Autoclicker",
+    "status": {
+      "source": "partial",
+      "extraction": "partial",
+      "normalization": "unknown",
+      "formula": "unknown",
+      "cost": "unknown",
+      "dependency": "unknown",
+      "save": "unknown",
+      "simulation": "unknown",
+      "optimization": "unknown",
+      "website": "unknown",
+      "validation": "unknown"
+    }
+  },
+  {
+    "name": "Banked",
+    "pages": [
+      "5000"
+    ],
+    "fields": [],
+    "costRows": 0,
+    "formulaRows": 0,
+    "id": "topic:Banked",
+    "status": {
+      "source": "partial",
+      "extraction": "partial",
+      "normalization": "unknown",
+      "formula": "unknown",
+      "cost": "unknown",
+      "dependency": "unknown",
+      "save": "unknown",
+      "simulation": "unknown",
+      "optimization": "unknown",
+      "website": "unknown",
+      "validation": "unknown"
+    }
+  },
+  {
+    "name": "Bar card",
+    "pages": [
+      "10985"
+    ],
+    "fields": [],
+    "costRows": 0,
+    "formulaRows": 0,
+    "id": "topic:Bar%20card",
+    "status": {
+      "source": "partial",
+      "extraction": "partial",
+      "normalization": "unknown",
+      "formula": "unknown",
+      "cost": "unknown",
+      "dependency": "unknown",
+      "save": "unknown",
+      "simulation": "unknown",
+      "optimization": "unknown",
+      "website": "unknown",
+      "validation": "unknown"
+    }
+  },
+  {
+    "name": "Bar multi",
+    "pages": [
+      "10804"
+    ],
+    "fields": [],
+    "costRows": 0,
+    "formulaRows": 0,
+    "id": "topic:Bar%20multi",
+    "status": {
+      "source": "partial",
+      "extraction": "partial",
+      "normalization": "unknown",
+      "formula": "unknown",
+      "cost": "unknown",
+      "dependency": "unknown",
+      "save": "unknown",
+      "simulation": "unknown",
+      "optimization": "unknown",
+      "website": "unknown",
+      "validation": "unknown"
+    }
+  },
+  {
+    "name": "Blue",
+    "pages": [
+      "10984"
+    ],
+    "fields": [],
+    "costRows": 0,
+    "formulaRows": 0,
+    "id": "topic:Blue",
+    "status": {
+      "source": "partial",
+      "extraction": "partial",
+      "normalization": "unknown",
+      "formula": "unknown",
+      "cost": "unknown",
+      "dependency": "unknown",
+      "save": "unknown",
+      "simulation": "unknown",
+      "optimization": "unknown",
+      "website": "unknown",
+      "validation": "unknown"
+    }
+  },
+  {
+    "name": "Bomb speed",
+    "pages": [
+      "12872"
+    ],
+    "fields": [],
+    "costRows": 0,
+    "formulaRows": 0,
+    "id": "topic:Bomb%20speed",
+    "status": {
+      "source": "partial",
+      "extraction": "partial",
+      "normalization": "unknown",
+      "formula": "unknown",
+      "cost": "unknown",
+      "dependency": "unknown",
+      "save": "unknown",
+      "simulation": "unknown",
+      "optimization": "unknown",
+      "website": "unknown",
+      "validation": "unknown"
+    }
+  },
+  {
+    "name": "Bomb super crit",
+    "pages": [
+      "10956"
+    ],
+    "fields": [],
+    "costRows": 0,
+    "formulaRows": 0,
+    "id": "topic:Bomb%20super%20crit",
+    "status": {
+      "source": "partial",
+      "extraction": "partial",
+      "normalization": "unknown",
+      "formula": "unknown",
+      "cost": "unknown",
+      "dependency": "unknown",
+      "save": "unknown",
+      "simulation": "unknown",
+      "optimization": "unknown",
+      "website": "unknown",
+      "validation": "unknown"
+    }
+  },
+  {
+    "name": "Bomber",
+    "pages": [
+      "11234"
+    ],
+    "fields": [],
+    "costRows": 0,
+    "formulaRows": 0,
+    "id": "topic:Bomber",
+    "status": {
+      "source": "partial",
+      "extraction": "partial",
+      "normalization": "unknown",
+      "formula": "unknown",
+      "cost": "unknown",
+      "dependency": "unknown",
+      "save": "unknown",
+      "simulation": "unknown",
+      "optimization": "unknown",
+      "website": "unknown",
+      "validation": "unknown"
+    }
+  },
+  {
+    "name": "Bombs",
+    "pages": [
+      "2228"
+    ],
+    "fields": [
+      "bomb_additional_multiplier",
+      "bomb_battery_cap_increases",
+      "bomb_cap_multiplier",
+      "bomb_capacity",
+      "bomb_cherry3x_chance",
+      "bomb_crit_chance",
+      "bomb_crit_damage",
+      "bomb_damage",
+      "bomb_free_chance",
+      "bomb_of_plenty_make_gold_chance",
+      "bomb_of_plenty_multi",
+      "bomb_omega_crit_chance",
+      "bomb_omega_crit_damage",
+      "bomb_recharge_speed",
+      "bomb_super_crit_chance",
+      "bomb_super_crit_damage",
+      "bomb_trans_apply_bop_chance",
+      "bomb_transmuter_multi",
+      "bomb_ultra_crit_chance",
+      "bomb_ultra_crit_damage",
+      "bomb_workshop_cap_increase"
+    ],
+    "costRows": 0,
+    "formulaRows": 0,
+    "statPages": [
+      "6686",
+      "8504"
+    ],
+    "sheets": [
+      "C01/Bombs"
+    ],
+    "id": "topic:Bombs",
+    "status": {
+      "source": "partial",
+      "extraction": "partial",
+      "normalization": "partial",
+      "formula": "unknown",
+      "cost": "unknown",
+      "dependency": "unknown",
+      "save": "partial",
+      "simulation": "unknown",
+      "optimization": "unknown",
+      "website": "partial",
+      "validation": "unknown"
+    }
+  },
+  {
+    "name": "Bots",
+    "pages": [
+      "11233"
+    ],
+    "fields": [],
+    "costRows": 0,
+    "formulaRows": 0,
+    "id": "topic:Bots",
+    "status": {
+      "source": "partial",
+      "extraction": "partial",
+      "normalization": "unknown",
+      "formula": "unknown",
+      "cost": "unknown",
+      "dependency": "unknown",
+      "save": "unknown",
+      "simulation": "unknown",
+      "optimization": "unknown",
+      "website": "unknown",
+      "validation": "unknown"
+    }
+  },
+  {
+    "name": "Buffs",
+    "pages": [
+      "4173"
+    ],
+    "fields": [
+      "candy_eaten",
+      "elixir_crit_chance",
+      "elixir_crit_multi",
+      "item_duration_multi",
+      "item_uptime_array",
+      "lootbug_and_elixir_uptime_array",
+      "pizzas_eaten",
+      "steak_eaten"
+    ],
+    "costRows": 0,
+    "formulaRows": 0,
+    "id": "topic:Buffs",
+    "status": {
+      "source": "partial",
+      "extraction": "partial",
+      "normalization": "partial",
+      "formula": "unknown",
+      "cost": "unknown",
+      "dependency": "unknown",
+      "save": "partial",
+      "simulation": "unknown",
+      "optimization": "unknown",
+      "website": "unknown",
+      "validation": "unknown"
+    }
+  },
+  {
+    "name": "Calculators",
+    "pages": [
+      "7021"
+    ],
+    "fields": [],
+    "costRows": 0,
+    "formulaRows": 0,
+    "id": "topic:Calculators",
+    "status": {
+      "source": "partial",
+      "extraction": "partial",
+      "normalization": "unknown",
+      "formula": "unknown",
+      "cost": "unknown",
+      "dependency": "unknown",
+      "save": "unknown",
+      "simulation": "unknown",
+      "optimization": "unknown",
+      "website": "unknown",
+      "validation": "not-applicable"
+    }
+  },
+  {
+    "name": "Cap",
+    "pages": [
+      "5706"
+    ],
+    "fields": [],
+    "costRows": 0,
+    "formulaRows": 0,
+    "id": "topic:Cap",
+    "status": {
+      "source": "partial",
+      "extraction": "partial",
+      "normalization": "unknown",
+      "formula": "unknown",
+      "cost": "unknown",
+      "dependency": "unknown",
+      "save": "unknown",
+      "simulation": "unknown",
+      "optimization": "unknown",
+      "website": "unknown",
+      "validation": "unknown"
+    }
+  },
+  {
+    "name": "Cards",
+    "pages": [
+      "11279",
+      "11280",
+      "11281",
+      "11282",
+      "11283",
+      "11284",
+      "11285",
+      "11286",
+      "11287",
+      "11288",
+      "11289",
+      "11290",
+      "11291",
+      "11292",
+      "11293",
+      "11294",
+      "11295",
+      "11296",
+      "11297",
+      "11298",
+      "149",
+      "4839",
+      "4840",
+      "4841",
+      "4842",
+      "4843",
+      "4844",
+      "4845",
+      "4846",
+      "4847",
+      "4848",
+      "4849",
+      "4850",
+      "8259",
+      "8260",
+      "8262",
+      "8263"
+    ],
+    "fields": [
+      "infernal_card_multi",
+      "statue_0_set1",
+      "statue_0_set2",
+      "statue_0_set3",
+      "statue_1_set1",
+      "statue_1_set2",
+      "statue_1_set3",
+      "statue_2_set1",
+      "statue_2_set2",
+      "statue_2_set3",
+      "statue_3_set1",
+      "statue_3_set2",
+      "statue_3_set3",
+      "statue_4_set1",
+      "statue_4_set2",
+      "statue_4_set3",
+      "statue_5_set1",
+      "statue_5_set2",
+      "statue_5_set3",
+      "statue_6_set1",
+      "statue_6_set2",
+      "statue_6_set3",
+      "statue_7_set1",
+      "statue_7_set2",
+      "statue_7_set3",
+      "statue_8_set1",
+      "statue_8_set2",
+      "statue_8_set3"
+    ],
+    "costRows": 0,
+    "formulaRows": 11,
+    "statPages": [
+      "8704"
+    ],
+    "sheets": [
+      "C01/Cards",
+      "C02/cards"
+    ],
+    "id": "topic:Cards",
+    "status": {
+      "source": "partial",
+      "extraction": "partial",
+      "normalization": "partial",
+      "formula": "partial",
+      "cost": "partial",
+      "dependency": "unknown",
+      "save": "partial",
+      "simulation": "unknown",
+      "optimization": "unknown",
+      "website": "unknown",
+      "validation": "unknown"
+    }
+  },
+  {
+    "name": "Celio",
+    "pages": [
+      "8304"
+    ],
+    "fields": [],
+    "costRows": 0,
+    "formulaRows": 0,
+    "id": "topic:Celio",
+    "status": {
+      "source": "partial",
+      "extraction": "partial",
+      "normalization": "unknown",
+      "formula": "unknown",
+      "cost": "unknown",
+      "dependency": "unknown",
+      "save": "unknown",
+      "simulation": "unknown",
+      "optimization": "unknown",
+      "website": "unknown",
+      "validation": "unknown"
+    }
+  },
+  {
+    "name": "Challenges",
+    "pages": [
+      "158"
+    ],
+    "fields": [
+      "challenge_upgrades_array"
+    ],
+    "costRows": 0,
+    "formulaRows": 0,
+    "sheets": [
+      "C01/Challenge",
+      "C02/challenge"
+    ],
+    "id": "topic:Challenges",
+    "status": {
+      "source": "partial",
+      "extraction": "partial",
+      "normalization": "partial",
+      "formula": "unknown",
+      "cost": "unknown",
+      "dependency": "unknown",
+      "save": "partial",
+      "simulation": "unknown",
+      "optimization": "unknown",
+      "website": "unknown",
+      "validation": "unknown"
+    }
+  },
+  {
+    "name": "Chests",
+    "pages": [
+      "148"
+    ],
+    "fields": [],
+    "costRows": 0,
+    "formulaRows": 0,
+    "statPages": [
+      "6694"
+    ],
+    "id": "topic:Chests",
+    "status": {
+      "source": "partial",
+      "extraction": "partial",
+      "normalization": "unknown",
+      "formula": "unknown",
+      "cost": "unknown",
+      "dependency": "unknown",
+      "save": "unknown",
+      "simulation": "unknown",
+      "optimization": "unknown",
+      "website": "unknown",
+      "validation": "unknown"
+    }
+  },
+  {
+    "name": "Cloud",
+    "pages": [
+      "7710"
+    ],
+    "fields": [],
+    "costRows": 0,
+    "formulaRows": 0,
+    "id": "topic:Cloud",
+    "status": {
+      "source": "partial",
+      "extraction": "partial",
+      "normalization": "unknown",
+      "formula": "unknown",
+      "cost": "unknown",
+      "dependency": "unknown",
+      "save": "unknown",
+      "simulation": "unknown",
+      "optimization": "unknown",
+      "website": "unknown",
+      "validation": "unknown"
+    }
+  },
+  {
+    "name": "Coal",
+    "pages": [],
+    "fields": [],
+    "costRows": 0,
+    "formulaRows": 0,
+    "relatedFields": [
+      "coal_capacity_multi",
+      "coal_drone_exp_multi",
+      "coal_fuel_duration_multi",
+      "coal_fuel_save_chance",
+      "coal_generation_seconds"
+    ],
+    "id": "topic:Coal",
+    "status": {
+      "source": "partial",
+      "extraction": "partial",
+      "normalization": "unknown",
+      "formula": "unknown",
+      "cost": "unknown",
+      "dependency": "unknown",
+      "save": "partial",
+      "simulation": "unknown",
+      "optimization": "unknown",
+      "website": "unknown",
+      "validation": "unknown"
+    }
+  },
+  {
+    "name": "Codes",
+    "pages": [
+      "12906",
+      "159"
+    ],
+    "fields": [],
+    "costRows": 0,
+    "formulaRows": 0,
+    "id": "topic:Codes",
+    "status": {
+      "source": "partial",
+      "extraction": "partial",
+      "normalization": "unknown",
+      "formula": "unknown",
+      "cost": "unknown",
+      "dependency": "unknown",
+      "save": "unknown",
+      "simulation": "unknown",
+      "optimization": "unknown",
+      "website": "unknown",
+      "validation": "unknown"
+    }
+  },
+  {
+    "name": "Completion",
+    "pages": [],
+    "fields": [],
+    "costRows": 0,
+    "formulaRows": 0,
+    "statPages": [
+      "7285"
+    ],
+    "id": "topic:Completion",
+    "status": {
+      "source": "partial",
+      "extraction": "partial",
+      "normalization": "unknown",
+      "formula": "unknown",
+      "cost": "unknown",
+      "dependency": "unknown",
+      "save": "unknown",
+      "simulation": "unknown",
+      "optimization": "unknown",
+      "website": "unknown",
+      "validation": "unknown"
+    }
+  },
+  {
+    "name": "Computer",
+    "pages": [
+      "10585"
+    ],
+    "fields": [],
+    "costRows": 0,
+    "formulaRows": 0,
+    "id": "topic:Computer",
+    "status": {
+      "source": "partial",
+      "extraction": "partial",
+      "normalization": "unknown",
+      "formula": "unknown",
+      "cost": "unknown",
+      "dependency": "unknown",
+      "save": "unknown",
+      "simulation": "unknown",
+      "optimization": "unknown",
+      "website": "unknown",
+      "validation": "unknown"
+    }
+  },
+  {
+    "name": "Construct",
+    "pages": [
+      "319"
+    ],
+    "fields": [],
+    "costRows": 0,
+    "formulaRows": 0,
+    "sheets": [
+      "C01/Construct",
+      "C02/construct"
+    ],
+    "id": "topic:Construct",
+    "status": {
+      "source": "partial",
+      "extraction": "partial",
+      "normalization": "unknown",
+      "formula": "unknown",
+      "cost": "unknown",
+      "dependency": "unknown",
+      "save": "unknown",
+      "simulation": "unknown",
+      "optimization": "unknown",
+      "website": "unknown",
+      "validation": "unknown"
+    }
+  },
+  {
+    "name": "Contracts",
+    "pages": [
+      "155"
+    ],
+    "fields": [
+      "contract_10x_points_chance",
+      "contract_5x_points_chance",
+      "contract_cap_increase",
+      "contract_cost_reduction",
+      "contract_double_points_chance",
+      "contract_points_rewarded",
+      "contract_triple_points_chance",
+      "contract_upgrade_cost_reduction",
+      "contracts_array"
+    ],
+    "costRows": 34,
+    "formulaRows": 0,
+    "statPages": [
+      "6695"
+    ],
+    "sheets": [
+      "C01/Contracts",
+      "C02/contracts"
+    ],
+    "id": "topic:Contracts",
+    "status": {
+      "source": "partial",
+      "extraction": "partial",
+      "normalization": "partial",
+      "formula": "partial",
+      "cost": "partial",
+      "dependency": "unknown",
+      "save": "partial",
+      "simulation": "partial",
+      "optimization": "partial",
+      "website": "partial",
+      "validation": "unknown"
+    }
+  },
+  {
+    "name": "Craft",
+    "pages": [
+      "385"
+    ],
+    "fields": [
+      "bar_craft_cost_multi",
+      "bar_output_multi",
+      "bar_upgrade_cost_reduction",
+      "craft_100x_chance",
+      "craft_10x_chance",
+      "craft_20x_chance",
+      "craft_5x_chance",
+      "double_craft_chance",
+      "free_craft_chance",
+      "triple_craft_chance"
+    ],
+    "costRows": 0,
+    "formulaRows": 8,
+    "statPages": [
+      "6689"
+    ],
+    "id": "topic:Craft",
+    "status": {
+      "source": "partial",
+      "extraction": "partial",
+      "normalization": "partial",
+      "formula": "partial",
+      "cost": "partial",
+      "dependency": "partial",
+      "save": "partial",
+      "simulation": "partial",
+      "optimization": "partial",
+      "website": "partial",
+      "validation": "unknown"
+    }
+  },
+  {
+    "name": "Critical",
+    "pages": [
+      "10906"
+    ],
+    "fields": [],
+    "costRows": 0,
+    "formulaRows": 0,
+    "id": "topic:Critical",
+    "status": {
+      "source": "partial",
+      "extraction": "partial",
+      "normalization": "unknown",
+      "formula": "unknown",
+      "cost": "unknown",
+      "dependency": "unknown",
+      "save": "unknown",
+      "simulation": "unknown",
+      "optimization": "unknown",
+      "website": "unknown",
+      "validation": "unknown"
+    }
+  },
+  {
+    "name": "Ctrl",
+    "pages": [
+      "7773"
+    ],
+    "fields": [],
+    "costRows": 0,
+    "formulaRows": 0,
+    "id": "topic:Ctrl",
+    "status": {
+      "source": "partial",
+      "extraction": "partial",
+      "normalization": "unknown",
+      "formula": "unknown",
+      "cost": "unknown",
+      "dependency": "unknown",
+      "save": "unknown",
+      "simulation": "unknown",
+      "optimization": "unknown",
+      "website": "unknown",
+      "validation": "unknown"
+    }
+  },
+  {
+    "name": "Debuffs",
+    "pages": [
+      "10289"
+    ],
+    "fields": [],
+    "costRows": 0,
+    "formulaRows": 0,
+    "id": "topic:Debuffs",
+    "status": {
+      "source": "partial",
+      "extraction": "partial",
+      "normalization": "unknown",
+      "formula": "unknown",
+      "cost": "unknown",
+      "dependency": "unknown",
+      "save": "unknown",
+      "simulation": "unknown",
+      "optimization": "unknown",
+      "website": "unknown",
+      "validation": "unknown"
+    }
+  },
+  {
+    "name": "Divine",
+    "pages": [
+      "5008"
+    ],
+    "fields": [],
+    "costRows": 0,
+    "formulaRows": 0,
+    "id": "topic:Divine",
+    "status": {
+      "source": "partial",
+      "extraction": "partial",
+      "normalization": "unknown",
+      "formula": "unknown",
+      "cost": "unknown",
+      "dependency": "unknown",
+      "save": "unknown",
+      "simulation": "unknown",
+      "optimization": "unknown",
+      "website": "unknown",
+      "validation": "unknown"
+    }
+  },
+  {
+    "name": "Double",
+    "pages": [
+      "11011"
+    ],
+    "fields": [],
+    "costRows": 0,
+    "formulaRows": 0,
+    "id": "topic:Double",
+    "status": {
+      "source": "partial",
+      "extraction": "partial",
+      "normalization": "unknown",
+      "formula": "unknown",
+      "cost": "unknown",
+      "dependency": "unknown",
+      "save": "unknown",
+      "simulation": "unknown",
+      "optimization": "unknown",
+      "website": "unknown",
+      "validation": "unknown"
+    }
+  },
+  {
+    "name": "Drone calculator",
+    "pages": [
+      "10542"
+    ],
+    "fields": [],
+    "costRows": 0,
+    "formulaRows": 0,
+    "id": "topic:Drone%20calculator",
+    "status": {
+      "source": "partial",
+      "extraction": "partial",
+      "normalization": "unknown",
+      "formula": "unknown",
+      "cost": "unknown",
+      "dependency": "unknown",
+      "save": "unknown",
+      "simulation": "unknown",
+      "optimization": "unknown",
+      "website": "unknown",
+      "validation": "unknown"
+    }
+  },
+  {
+    "name": "Drones",
+    "pages": [
+      "160",
+      "7850"
+    ],
+    "fields": [
+      "angler_fuel_grade",
+      "bear_fuel_grade",
+      "chain_fuel_grade",
+      "coal_capacity_multi",
+      "coal_drone_exp_multi",
+      "coal_fuel_duration_multi",
+      "coal_fuel_save_chance",
+      "coal_generation_seconds",
+      "drone_attack_speed_percent",
+      "drone_count",
+      "drone_damage_percent",
+      "drone_movespeed_percent",
+      "drone_radius_percent",
+      "drone_rapid_fire_chance",
+      "drone_suit_cap",
+      "drone_triple_damage_chance",
+      "drones_suit_level_array",
+      "drones_suit_owned_array",
+      "elixir_fuel_grade",
+      "frogger_fuel_grade",
+      "is_drone_angler_equipped",
+      "is_drone_angler_equipped_and_fueled",
+      "is_drone_basic_equipped",
+      "is_drone_bear_equipped",
+      "is_drone_bear_equipped_and_fueled",
+      "is_drone_chain_equipped",
+      "is_drone_chain_equipped_and_fueled",
+      "is_drone_elixir_equipped",
+      "is_drone_elixir_equipped_and_fueled",
+      "is_drone_frogger_equipped",
+      "is_drone_frogger_equipped_and_fueled",
+      "is_drone_midas_equipped",
+      "is_drone_midas_equipped_and_fueled",
+      "is_drone_minotaur_equipped",
+      "is_drone_minotaur_equipped_and_fueled",
+      "is_drone_prism_equipped",
+      "is_drone_prism_equipped_and_fueled",
+      "is_drone_starburst_equipped",
+      "is_drone_starburst_equipped_and_fueled",
+      "is_drone_veinseeker_equipped",
+      "is_drone_veinseeker_equipped_and_fueled",
+      "is_drone_void_equipped",
+      "is_drone_void_equipped_and_fueled",
+      "midas_fuel_grade",
+      "minotaur_fuel_grade",
+      "prism_fuel_grade",
+      "starburst_fuel_grade",
+      "veinseeker_fuel_grade",
+      "void_fuel_grade"
+    ],
+    "costRows": 46,
+    "formulaRows": 8,
+    "statPages": [
+      "6687"
+    ],
+    "sheets": [
+      "C01/Drone",
+      "C02/drone"
+    ],
+    "id": "topic:Drones",
+    "status": {
+      "source": "partial",
+      "extraction": "partial",
+      "normalization": "partial",
+      "formula": "partial",
+      "cost": "partial",
+      "dependency": "unknown",
+      "save": "partial",
+      "simulation": "unknown",
+      "optimization": "unknown",
+      "website": "partial",
+      "validation": "unknown"
+    }
+  },
+  {
+    "name": "Duration",
+    "pages": [
+      "7408"
+    ],
+    "fields": [],
+    "costRows": 0,
+    "formulaRows": 0,
+    "id": "topic:Duration",
+    "status": {
+      "source": "partial",
+      "extraction": "partial",
+      "normalization": "unknown",
+      "formula": "unknown",
+      "cost": "unknown",
+      "dependency": "unknown",
+      "save": "unknown",
+      "simulation": "unknown",
+      "optimization": "unknown",
+      "website": "unknown",
+      "validation": "unknown"
+    }
+  },
+  {
+    "name": "Elixir",
+    "pages": [
+      "4120"
+    ],
+    "fields": [],
+    "costRows": 0,
+    "formulaRows": 0,
+    "id": "topic:Elixir",
+    "status": {
+      "source": "partial",
+      "extraction": "partial",
+      "normalization": "unknown",
+      "formula": "unknown",
+      "cost": "unknown",
+      "dependency": "unknown",
+      "save": "unknown",
+      "simulation": "unknown",
+      "optimization": "unknown",
+      "website": "unknown",
+      "validation": "unknown"
+    }
+  },
+  {
+    "name": "Enhancement",
+    "pages": [
+      "10967"
+    ],
+    "fields": [],
+    "costRows": 0,
+    "formulaRows": 0,
+    "id": "topic:Enhancement",
+    "status": {
+      "source": "partial",
+      "extraction": "partial",
+      "normalization": "unknown",
+      "formula": "unknown",
+      "cost": "unknown",
+      "dependency": "unknown",
+      "save": "unknown",
+      "simulation": "unknown",
+      "optimization": "unknown",
+      "website": "unknown",
+      "validation": "unknown"
+    }
+  },
+  {
+    "name": "Events",
+    "pages": [
+      "12281",
+      "12988"
+    ],
+    "fields": [],
+    "costRows": 0,
+    "formulaRows": 0,
+    "id": "topic:Events",
+    "status": {
+      "source": "partial",
+      "extraction": "partial",
+      "normalization": "unknown",
+      "formula": "unknown",
+      "cost": "unknown",
+      "dependency": "unknown",
+      "save": "unknown",
+      "simulation": "unknown",
+      "optimization": "unknown",
+      "website": "unknown",
+      "validation": "unknown"
+    }
+  },
+  {
+    "name": "Events (Legacy)",
+    "pages": [
+      "156",
+      "8414"
+    ],
+    "fields": [],
+    "costRows": 39,
+    "formulaRows": 2,
+    "id": "topic:Events%20(Legacy)",
+    "status": {
+      "source": "partial",
+      "extraction": "partial",
+      "normalization": "unknown",
+      "formula": "partial",
+      "cost": "partial",
+      "dependency": "unknown",
+      "save": "unknown",
+      "simulation": "unknown",
+      "optimization": "unknown",
+      "website": "unknown",
+      "validation": "unknown"
+    }
+  },
+  {
+    "name": "External Resources",
+    "pages": [
+      "183"
+    ],
+    "fields": [],
+    "costRows": 0,
+    "formulaRows": 0,
+    "id": "topic:External%20Resources",
+    "status": {
+      "source": "partial",
+      "extraction": "partial",
+      "normalization": "unknown",
+      "formula": "unknown",
+      "cost": "unknown",
+      "dependency": "unknown",
+      "save": "unknown",
+      "simulation": "unknown",
+      "optimization": "unknown",
+      "website": "unknown",
+      "validation": "not-applicable"
+    }
+  },
+  {
+    "name": "Fairy",
+    "pages": [
+      "7904"
+    ],
+    "fields": [],
+    "costRows": 0,
+    "formulaRows": 0,
+    "id": "topic:Fairy",
+    "status": {
+      "source": "partial",
+      "extraction": "partial",
+      "normalization": "unknown",
+      "formula": "unknown",
+      "cost": "unknown",
+      "dependency": "unknown",
+      "save": "unknown",
+      "simulation": "unknown",
+      "optimization": "unknown",
+      "website": "unknown",
+      "validation": "unknown"
+    }
+  },
+  {
+    "name": "Fanq",
+    "pages": [
+      "8545"
+    ],
+    "fields": [],
+    "costRows": 0,
+    "formulaRows": 0,
+    "id": "topic:Fanq",
+    "status": {
+      "source": "partial",
+      "extraction": "partial",
+      "normalization": "unknown",
+      "formula": "unknown",
+      "cost": "unknown",
+      "dependency": "unknown",
+      "save": "unknown",
+      "simulation": "unknown",
+      "optimization": "unknown",
+      "website": "unknown",
+      "validation": "unknown"
+    }
+  },
+  {
+    "name": "Fish bundle",
+    "pages": [
+      "10657"
+    ],
+    "fields": [],
+    "costRows": 0,
+    "formulaRows": 0,
+    "id": "topic:Fish%20bundle",
+    "status": {
+      "source": "partial",
+      "extraction": "partial",
+      "normalization": "unknown",
+      "formula": "unknown",
+      "cost": "unknown",
+      "dependency": "unknown",
+      "save": "unknown",
+      "simulation": "unknown",
+      "optimization": "unknown",
+      "website": "unknown",
+      "validation": "unknown"
+    }
+  },
+  {
+    "name": "Fishing",
+    "pages": [
+      "10775",
+      "10776",
+      "10777",
+      "11485",
+      "386"
+    ],
+    "fields": [
+      "fishing_5x_tick_chance",
+      "fishing_double_tick_chance",
+      "fishing_drone_capacity",
+      "fishing_drone_multiplier",
+      "fishing_drone_power",
+      "fishing_enhance_array",
+      "fishing_income_multi",
+      "fishing_legendary_card_levels_array",
+      "fishing_legendary_tribute_levels_array",
+      "fishing_notice_requirement",
+      "fishing_notices_array",
+      "fishing_regular_card_array",
+      "fishing_rod_power",
+      "fishing_shiny_chance",
+      "fishing_shiny_multi",
+      "fishing_super_shiny_chance",
+      "fishing_super_shiny_multi",
+      "fishing_tick_reduction_seconds",
+      "fishing_tick_speed",
+      "fishing_tier2_dock_multi",
+      "fishing_tiny_notice_chance",
+      "fishing_token_multi",
+      "fishing_triple_tick_chance",
+      "fishing_upgrades_array"
+    ],
+    "costRows": 56,
+    "formulaRows": 9,
+    "statPages": [
+      "6698"
+    ],
+    "sheets": [
+      "C01/Fish",
+      "C01/Fishcalc",
+      "C01/fish data",
+      "C02/fish",
+      "C02/fish data"
+    ],
+    "id": "topic:Fishing",
+    "status": {
+      "source": "partial",
+      "extraction": "partial",
+      "normalization": "partial",
+      "formula": "partial",
+      "cost": "partial",
+      "dependency": "unknown",
+      "save": "partial",
+      "simulation": "unknown",
+      "optimization": "unknown",
+      "website": "partial",
+      "validation": "unknown"
+    }
+  },
+  {
+    "name": "Fishing rod",
+    "pages": [
+      "10954"
+    ],
+    "fields": [],
+    "costRows": 0,
+    "formulaRows": 0,
+    "id": "topic:Fishing%20rod",
+    "status": {
+      "source": "partial",
+      "extraction": "partial",
+      "normalization": "unknown",
+      "formula": "unknown",
+      "cost": "unknown",
+      "dependency": "unknown",
+      "save": "unknown",
+      "simulation": "unknown",
+      "optimization": "unknown",
+      "website": "unknown",
+      "validation": "unknown"
+    }
+  },
+  {
+    "name": "Floor debuff",
+    "pages": [
+      "11076"
+    ],
+    "fields": [],
+    "costRows": 0,
+    "formulaRows": 0,
+    "id": "topic:Floor%20debuff",
+    "status": {
+      "source": "partial",
+      "extraction": "partial",
+      "normalization": "unknown",
+      "formula": "unknown",
+      "cost": "unknown",
+      "dependency": "unknown",
+      "save": "unknown",
+      "simulation": "unknown",
+      "optimization": "unknown",
+      "website": "unknown",
+      "validation": "unknown"
+    }
+  },
+  {
+    "name": "Floor multiplier",
+    "pages": [
+      "11217"
+    ],
+    "fields": [],
+    "costRows": 0,
+    "formulaRows": 0,
+    "id": "topic:Floor%20multiplier",
+    "status": {
+      "source": "partial",
+      "extraction": "partial",
+      "normalization": "unknown",
+      "formula": "unknown",
+      "cost": "unknown",
+      "dependency": "unknown",
+      "save": "unknown",
+      "simulation": "unknown",
+      "optimization": "unknown",
+      "website": "unknown",
+      "validation": "unknown"
+    }
+  },
+  {
+    "name": "Floors",
+    "pages": [
+      "6333"
+    ],
+    "fields": [
+      "all_floor_multipliers",
+      "current_floor",
+      "floor_clear_requirement_multi",
+      "galactic_floor_chance",
+      "galactic_floor_multi",
+      "golden_floor_chance",
+      "golden_ore_chance",
+      "golden_ore_multi",
+      "multi_rock_chance",
+      "ore_income_multi",
+      "ore_sell_price_multi",
+      "ores_per_screen",
+      "prismatic_floor_chance",
+      "prismatic_floor_multi",
+      "rainbow_floor_chance",
+      "rainbow_floor_multi",
+      "rainbow_ore_chance",
+      "rainbow_ore_multi"
+    ],
+    "costRows": 0,
+    "formulaRows": 4,
+    "sheets": [
+      "C05/Floors",
+      "C06/floors"
+    ],
+    "id": "topic:Floors",
+    "status": {
+      "source": "partial",
+      "extraction": "partial",
+      "normalization": "partial",
+      "formula": "partial",
+      "cost": "unknown",
+      "dependency": "partial",
+      "save": "partial",
+      "simulation": "partial",
+      "optimization": "partial",
+      "website": "partial",
+      "validation": "unknown"
+    }
+  },
+  {
+    "name": "Founder",
+    "pages": [
+      "4102"
+    ],
+    "fields": [],
+    "costRows": 0,
+    "formulaRows": 5,
+    "id": "topic:Founder",
+    "status": {
+      "source": "partial",
+      "extraction": "partial",
+      "normalization": "unknown",
+      "formula": "partial",
+      "cost": "unknown",
+      "dependency": "unknown",
+      "save": "unknown",
+      "simulation": "unknown",
+      "optimization": "unknown",
+      "website": "unknown",
+      "validation": "unknown"
+    }
+  },
+  {
+    "name": "Friendship",
+    "pages": [
+      "10739"
+    ],
+    "fields": [],
+    "costRows": 0,
+    "formulaRows": 0,
+    "id": "topic:Friendship",
+    "status": {
+      "source": "partial",
+      "extraction": "partial",
+      "normalization": "unknown",
+      "formula": "unknown",
+      "cost": "unknown",
+      "dependency": "unknown",
+      "save": "unknown",
+      "simulation": "unknown",
+      "optimization": "unknown",
+      "website": "unknown",
+      "validation": "unknown"
+    }
+  },
+  {
+    "name": "FrozenAra",
+    "pages": [
+      "8674"
+    ],
+    "fields": [],
+    "costRows": 0,
+    "formulaRows": 0,
+    "id": "topic:FrozenAra",
+    "status": {
+      "source": "partial",
+      "extraction": "partial",
+      "normalization": "unknown",
+      "formula": "unknown",
+      "cost": "unknown",
+      "dependency": "unknown",
+      "save": "unknown",
+      "simulation": "unknown",
+      "optimization": "unknown",
+      "website": "unknown",
+      "validation": "unknown"
+    }
+  },
+  {
+    "name": "Fuel",
+    "pages": [],
+    "fields": [],
+    "costRows": 0,
+    "formulaRows": 0,
+    "relatedFields": [
+      "angler_fuel_grade",
+      "bear_fuel_grade",
+      "chain_fuel_grade",
+      "coal_fuel_duration_multi",
+      "coal_fuel_save_chance",
+      "elixir_fuel_grade",
+      "frogger_fuel_grade",
+      "midas_fuel_grade",
+      "minotaur_fuel_grade",
+      "prism_fuel_grade",
+      "starburst_fuel_grade",
+      "veinseeker_fuel_grade",
+      "void_fuel_grade"
+    ],
+    "id": "topic:Fuel",
+    "status": {
+      "source": "partial",
+      "extraction": "partial",
+      "normalization": "unknown",
+      "formula": "unknown",
+      "cost": "unknown",
+      "dependency": "unknown",
+      "save": "partial",
+      "simulation": "unknown",
+      "optimization": "unknown",
+      "website": "unknown",
+      "validation": "unknown"
+    }
+  },
+  {
+    "name": "Galaxy",
+    "pages": [
+      "9603"
+    ],
+    "fields": [],
+    "costRows": 0,
+    "formulaRows": 0,
+    "id": "topic:Galaxy",
+    "status": {
+      "source": "partial",
+      "extraction": "partial",
+      "normalization": "unknown",
+      "formula": "unknown",
+      "cost": "unknown",
+      "dependency": "unknown",
+      "save": "unknown",
+      "simulation": "unknown",
+      "optimization": "unknown",
+      "website": "unknown",
+      "validation": "unknown"
+    }
+  },
+  {
+    "name": "Gasoline",
+    "pages": [
+      "10799"
+    ],
+    "fields": [],
+    "costRows": 0,
+    "formulaRows": 0,
+    "id": "topic:Gasoline",
+    "status": {
+      "source": "partial",
+      "extraction": "partial",
+      "normalization": "unknown",
+      "formula": "unknown",
+      "cost": "unknown",
+      "dependency": "unknown",
+      "save": "unknown",
+      "simulation": "unknown",
+      "optimization": "unknown",
+      "website": "unknown",
+      "validation": "unknown"
+    }
+  },
+  {
+    "name": "Gem",
+    "pages": [
+      "4105"
+    ],
+    "fields": [
+      "chest_double_chance",
+      "chest_items_bonus",
+      "chest_meter_multi",
+      "freebie_5x_chance",
+      "freebie_bank_cap",
+      "freebie_cooldown_seconds",
+      "freebie_gems_bonus",
+      "freebie_refresh_chance",
+      "gem_upgrade_cap_increase",
+      "gem_upgrades_array",
+      "lootbug_bank_cap",
+      "lootbug_gem_cost_reduction",
+      "lootbug_golden_chance",
+      "lootbug_loot_multi",
+      "lootbug_spawn_rate",
+      "lootbug_triple_chance"
+    ],
+    "costRows": 0,
+    "formulaRows": 0,
+    "id": "topic:Gem",
+    "status": {
+      "source": "partial",
+      "extraction": "partial",
+      "normalization": "partial",
+      "formula": "unknown",
+      "cost": "unknown",
+      "dependency": "unknown",
+      "save": "partial",
+      "simulation": "unknown",
+      "optimization": "unknown",
+      "website": "partial",
+      "validation": "unknown"
+    }
+  },
+  {
+    "name": "Generators",
+    "pages": [],
+    "fields": [],
+    "costRows": 0,
+    "formulaRows": 0,
+    "branchSource": "simulator-p5/generator-model.js",
+    "id": "topic:Generators",
+    "status": {
+      "source": "partial",
+      "extraction": "unknown",
+      "normalization": "unknown",
+      "formula": "unknown",
+      "cost": "unknown",
+      "dependency": "unknown",
+      "save": "unknown",
+      "simulation": "unknown",
+      "optimization": "unknown",
+      "website": "unknown",
+      "validation": "unknown"
+    }
+  },
+  {
+    "name": "Giant",
+    "pages": [
+      "10772"
+    ],
+    "fields": [],
+    "costRows": 0,
+    "formulaRows": 0,
+    "id": "topic:Giant",
+    "status": {
+      "source": "partial",
+      "extraction": "partial",
+      "normalization": "unknown",
+      "formula": "unknown",
+      "cost": "unknown",
+      "dependency": "unknown",
+      "save": "unknown",
+      "simulation": "unknown",
+      "optimization": "unknown",
+      "website": "unknown",
+      "validation": "unknown"
+    }
+  },
+  {
+    "name": "Gifts",
+    "pages": [
+      "2001"
+    ],
+    "fields": [],
+    "costRows": 0,
+    "formulaRows": 0,
+    "id": "topic:Gifts",
+    "status": {
+      "source": "partial",
+      "extraction": "partial",
+      "normalization": "unknown",
+      "formula": "unknown",
+      "cost": "unknown",
+      "dependency": "unknown",
+      "save": "unknown",
+      "simulation": "unknown",
+      "optimization": "unknown",
+      "website": "unknown",
+      "validation": "unknown"
+    }
+  },
+  {
+    "name": "Gilded",
+    "pages": [
+      "6423"
+    ],
+    "fields": [],
+    "costRows": 0,
+    "formulaRows": 0,
+    "id": "topic:Gilded",
+    "status": {
+      "source": "partial",
+      "extraction": "partial",
+      "normalization": "unknown",
+      "formula": "unknown",
+      "cost": "unknown",
+      "dependency": "unknown",
+      "save": "unknown",
+      "simulation": "unknown",
+      "optimization": "unknown",
+      "website": "unknown",
+      "validation": "unknown"
+    }
+  },
+  {
+    "name": "Gleaming",
+    "pages": [
+      "6979"
+    ],
+    "fields": [],
+    "costRows": 0,
+    "formulaRows": 0,
+    "id": "topic:Gleaming",
+    "status": {
+      "source": "partial",
+      "extraction": "partial",
+      "normalization": "unknown",
+      "formula": "unknown",
+      "cost": "unknown",
+      "dependency": "unknown",
+      "save": "unknown",
+      "simulation": "unknown",
+      "optimization": "unknown",
+      "website": "unknown",
+      "validation": "unknown"
+    }
+  },
+  {
+    "name": "Golden",
+    "pages": [
+      "4957"
+    ],
+    "fields": [],
+    "costRows": 0,
+    "formulaRows": 0,
+    "id": "topic:Golden",
+    "status": {
+      "source": "partial",
+      "extraction": "partial",
+      "normalization": "unknown",
+      "formula": "unknown",
+      "cost": "unknown",
+      "dependency": "unknown",
+      "save": "unknown",
+      "simulation": "unknown",
+      "optimization": "unknown",
+      "website": "unknown",
+      "validation": "unknown"
+    }
+  },
+  {
+    "name": "Guides",
+    "pages": [
+      "10467",
+      "11082",
+      "11084",
+      "12241",
+      "12242",
+      "12287",
+      "3947",
+      "3948",
+      "3949",
+      "3950",
+      "3951",
+      "3952",
+      "4823",
+      "4824",
+      "6752",
+      "6778",
+      "6874",
+      "6888",
+      "6907",
+      "6909",
+      "6924",
+      "6926",
+      "6928",
+      "6932",
+      "6935",
+      "7092",
+      "7109",
+      "7576",
+      "7579",
+      "7581",
+      "7583",
+      "7647",
+      "8037",
+      "8921",
+      "9167",
+      "9277",
+      "9278",
+      "9279",
+      "9286",
+      "9458"
+    ],
+    "fields": [],
+    "costRows": 0,
+    "formulaRows": 11,
+    "id": "topic:Guides",
+    "status": {
+      "source": "partial",
+      "extraction": "partial",
+      "normalization": "unknown",
+      "formula": "partial",
+      "cost": "unknown",
+      "dependency": "unknown",
+      "save": "unknown",
+      "simulation": "unknown",
+      "optimization": "unknown",
+      "website": "unknown",
+      "validation": "not-applicable"
+    }
+  },
+  {
+    "name": "Health",
+    "pages": [
+      "11635"
+    ],
+    "fields": [],
+    "costRows": 0,
+    "formulaRows": 0,
+    "id": "topic:Health",
+    "status": {
+      "source": "partial",
+      "extraction": "partial",
+      "normalization": "unknown",
+      "formula": "unknown",
+      "cost": "unknown",
+      "dependency": "unknown",
+      "save": "unknown",
+      "simulation": "unknown",
+      "optimization": "unknown",
+      "website": "unknown",
+      "validation": "unknown"
+    }
+  },
+  {
+    "name": "Items",
+    "pages": [
+      "4123"
+    ],
+    "fields": [],
+    "costRows": 0,
+    "formulaRows": 0,
+    "sheets": [
+      "C01/Items"
+    ],
+    "id": "topic:Items",
+    "status": {
+      "source": "partial",
+      "extraction": "partial",
+      "normalization": "unknown",
+      "formula": "unknown",
+      "cost": "unknown",
+      "dependency": "unknown",
+      "save": "unknown",
+      "simulation": "unknown",
+      "optimization": "unknown",
+      "website": "unknown",
+      "validation": "unknown"
+    }
+  },
+  {
+    "name": "Julk",
+    "pages": [
+      "6140"
+    ],
+    "fields": [],
+    "costRows": 0,
+    "formulaRows": 0,
+    "id": "topic:Julk",
+    "status": {
+      "source": "partial",
+      "extraction": "partial",
+      "normalization": "unknown",
+      "formula": "unknown",
+      "cost": "unknown",
+      "dependency": "unknown",
+      "save": "unknown",
+      "simulation": "unknown",
+      "optimization": "unknown",
+      "website": "unknown",
+      "validation": "unknown"
+    }
+  },
+  {
+    "name": "Jurassic",
+    "pages": [
+      "6760"
+    ],
+    "fields": [],
+    "costRows": 0,
+    "formulaRows": 0,
+    "id": "topic:Jurassic",
+    "status": {
+      "source": "partial",
+      "extraction": "partial",
+      "normalization": "unknown",
+      "formula": "unknown",
+      "cost": "unknown",
+      "dependency": "unknown",
+      "save": "unknown",
+      "simulation": "unknown",
+      "optimization": "unknown",
+      "website": "unknown",
+      "validation": "unknown"
+    }
+  },
+  {
+    "name": "Logs",
+    "pages": [
+      "10515"
+    ],
+    "fields": [],
+    "costRows": 0,
+    "formulaRows": 0,
+    "id": "topic:Logs",
+    "status": {
+      "source": "partial",
+      "extraction": "partial",
+      "normalization": "unknown",
+      "formula": "unknown",
+      "cost": "unknown",
+      "dependency": "unknown",
+      "save": "unknown",
+      "simulation": "unknown",
+      "optimization": "unknown",
+      "website": "unknown",
+      "validation": "unknown"
+    }
+  },
+  {
+    "name": "Loot",
+    "pages": [
+      "5809"
+    ],
+    "fields": [],
+    "costRows": 0,
+    "formulaRows": 0,
+    "id": "topic:Loot",
+    "status": {
+      "source": "partial",
+      "extraction": "partial",
+      "normalization": "unknown",
+      "formula": "unknown",
+      "cost": "unknown",
+      "dependency": "unknown",
+      "save": "unknown",
+      "simulation": "unknown",
+      "optimization": "unknown",
+      "website": "unknown",
+      "validation": "unknown"
+    }
+  },
+  {
+    "name": "Lootbug multi",
+    "pages": [
+      "10793"
+    ],
+    "fields": [],
+    "costRows": 0,
+    "formulaRows": 0,
+    "id": "topic:Lootbug%20multi",
+    "status": {
+      "source": "partial",
+      "extraction": "partial",
+      "normalization": "unknown",
+      "formula": "unknown",
+      "cost": "unknown",
+      "dependency": "unknown",
+      "save": "unknown",
+      "simulation": "unknown",
+      "optimization": "unknown",
+      "website": "unknown",
+      "validation": "unknown"
+    }
+  },
+  {
+    "name": "Lootbugs",
+    "pages": [
+      "181"
+    ],
+    "fields": [],
+    "costRows": 0,
+    "formulaRows": 4,
+    "statPages": [
+      "6692"
+    ],
+    "relatedFields": [
+      "lootbug_and_elixir_uptime_array",
+      "lootbug_bank_cap",
+      "lootbug_gem_cost_reduction",
+      "lootbug_golden_chance",
+      "lootbug_loot_multi",
+      "lootbug_spawn_rate",
+      "lootbug_triple_chance"
+    ],
+    "id": "topic:Lootbugs",
+    "status": {
+      "source": "partial",
+      "extraction": "partial",
+      "normalization": "unknown",
+      "formula": "partial",
+      "cost": "unknown",
+      "dependency": "unknown",
+      "save": "partial",
+      "simulation": "unknown",
+      "optimization": "unknown",
+      "website": "unknown",
+      "validation": "unknown"
+    }
+  },
+  {
+    "name": "Lootfrogs",
+    "pages": [
+      "4918"
+    ],
+    "fields": [
+      "golden_lootfrogs_caught",
+      "lootfrog_10x_spawn_chance",
+      "lootfrog_big_chance",
+      "lootfrog_big_multi",
+      "lootfrog_capacity",
+      "lootfrog_golden_chance",
+      "lootfrog_golden_multi",
+      "lootfrog_massive_chance",
+      "lootfrog_massive_multi",
+      "lootfrog_triple_spawn_chance",
+      "lootfrogs_caught"
+    ],
+    "costRows": 0,
+    "formulaRows": 0,
+    "statPages": [
+      "6693"
+    ],
+    "id": "topic:Lootfrogs",
+    "status": {
+      "source": "partial",
+      "extraction": "partial",
+      "normalization": "partial",
+      "formula": "unknown",
+      "cost": "unknown",
+      "dependency": "unknown",
+      "save": "partial",
+      "simulation": "unknown",
+      "optimization": "unknown",
+      "website": "unknown",
+      "validation": "unknown"
+    }
+  },
+  {
+    "name": "Lute",
+    "pages": [
+      "7081"
+    ],
+    "fields": [],
+    "costRows": 0,
+    "formulaRows": 0,
+    "id": "topic:Lute",
+    "status": {
+      "source": "partial",
+      "extraction": "partial",
+      "normalization": "unknown",
+      "formula": "unknown",
+      "cost": "unknown",
+      "dependency": "unknown",
+      "save": "unknown",
+      "simulation": "unknown",
+      "optimization": "unknown",
+      "website": "unknown",
+      "validation": "unknown"
+    }
+  },
+  {
+    "name": "Magma",
+    "pages": [
+      "8415"
+    ],
+    "fields": [],
+    "costRows": 0,
+    "formulaRows": 0,
+    "id": "topic:Magma",
+    "status": {
+      "source": "partial",
+      "extraction": "partial",
+      "normalization": "unknown",
+      "formula": "unknown",
+      "cost": "unknown",
+      "dependency": "unknown",
+      "save": "unknown",
+      "simulation": "unknown",
+      "optimization": "unknown",
+      "website": "unknown",
+      "validation": "unknown"
+    }
+  },
+  {
+    "name": "Mega",
+    "pages": [
+      "11107"
+    ],
+    "fields": [],
+    "costRows": 0,
+    "formulaRows": 0,
+    "id": "topic:Mega",
+    "status": {
+      "source": "partial",
+      "extraction": "partial",
+      "normalization": "unknown",
+      "formula": "unknown",
+      "cost": "unknown",
+      "dependency": "unknown",
+      "save": "unknown",
+      "simulation": "unknown",
+      "optimization": "unknown",
+      "website": "unknown",
+      "validation": "unknown"
+    }
+  },
+  {
+    "name": "Midas upgrade",
+    "pages": [
+      "12010"
+    ],
+    "fields": [],
+    "costRows": 0,
+    "formulaRows": 0,
+    "id": "topic:Midas%20upgrade",
+    "status": {
+      "source": "partial",
+      "extraction": "partial",
+      "normalization": "unknown",
+      "formula": "unknown",
+      "cost": "unknown",
+      "dependency": "unknown",
+      "save": "unknown",
+      "simulation": "unknown",
+      "optimization": "unknown",
+      "website": "unknown",
+      "validation": "unknown"
+    }
+  },
+  {
+    "name": "Mining",
+    "pages": [],
+    "fields": [],
+    "costRows": 0,
+    "formulaRows": 0,
+    "relatedFields": [
+      "golden_ore_chance",
+      "golden_ore_multi",
+      "ore_income_multi",
+      "ore_sell_price_multi",
+      "rainbow_ore_chance",
+      "rainbow_ore_multi"
+    ],
+    "id": "topic:Mining",
+    "status": {
+      "source": "partial",
+      "extraction": "partial",
+      "normalization": "unknown",
+      "formula": "partial",
+      "cost": "unknown",
+      "dependency": "unknown",
+      "save": "partial",
+      "simulation": "partial",
+      "optimization": "unknown",
+      "website": "partial",
+      "validation": "unknown"
+    }
+  },
+  {
+    "name": "Misc",
+    "pages": [],
+    "fields": [],
+    "costRows": 0,
+    "formulaRows": 0,
+    "statPages": [
+      "6699",
+      "9794"
+    ],
+    "id": "topic:Misc",
+    "status": {
+      "source": "partial",
+      "extraction": "partial",
+      "normalization": "unknown",
+      "formula": "unknown",
+      "cost": "unknown",
+      "dependency": "unknown",
+      "save": "unknown",
+      "simulation": "unknown",
+      "optimization": "unknown",
+      "website": "unknown",
+      "validation": "unknown"
+    }
+  },
+  {
+    "name": "Obelisk",
+    "pages": [
+      "150"
+    ],
+    "fields": [
+      "artifact_cap_increase",
+      "artifact_tier4_cap_increase",
+      "obelisk_armor_reduction",
+      "obelisk_cooldown_multi",
+      "obelisk_level",
+      "obelisk_timer_add"
+    ],
+    "costRows": 2,
+    "formulaRows": 4,
+    "statPages": [
+      "6690"
+    ],
+    "sheets": [
+      "C01/Obelisks",
+      "C02/obelisks"
+    ],
+    "id": "topic:Obelisk",
+    "status": {
+      "source": "partial",
+      "extraction": "partial",
+      "normalization": "partial",
+      "formula": "partial",
+      "cost": "partial",
+      "dependency": "unknown",
+      "save": "partial",
+      "simulation": "partial",
+      "optimization": "partial",
+      "website": "partial",
+      "validation": "unknown"
+    }
+  },
+  {
+    "name": "Offline",
+    "pages": [
+      "7182"
+    ],
+    "fields": [],
+    "costRows": 0,
+    "formulaRows": 3,
+    "id": "topic:Offline",
+    "status": {
+      "source": "partial",
+      "extraction": "partial",
+      "normalization": "unknown",
+      "formula": "partial",
+      "cost": "unknown",
+      "dependency": "unknown",
+      "save": "unknown",
+      "simulation": "partial",
+      "optimization": "unknown",
+      "website": "unknown",
+      "validation": "unknown"
+    }
+  },
+  {
+    "name": "Omega",
+    "pages": [
+      "9139"
+    ],
+    "fields": [],
+    "costRows": 0,
+    "formulaRows": 0,
+    "id": "topic:Omega",
+    "status": {
+      "source": "partial",
+      "extraction": "partial",
+      "normalization": "unknown",
+      "formula": "unknown",
+      "cost": "unknown",
+      "dependency": "unknown",
+      "save": "unknown",
+      "simulation": "unknown",
+      "optimization": "unknown",
+      "website": "unknown",
+      "validation": "unknown"
+    }
+  },
+  {
+    "name": "Omega crit chance",
+    "pages": [
+      "10321"
+    ],
+    "fields": [],
+    "costRows": 0,
+    "formulaRows": 0,
+    "id": "topic:Omega%20crit%20chance",
+    "status": {
+      "source": "partial",
+      "extraction": "partial",
+      "normalization": "unknown",
+      "formula": "unknown",
+      "cost": "unknown",
+      "dependency": "unknown",
+      "save": "unknown",
+      "simulation": "unknown",
+      "optimization": "unknown",
+      "website": "unknown",
+      "validation": "unknown"
+    }
+  },
+  {
+    "name": "Options",
+    "pages": [
+      "7915",
+      "7988"
+    ],
+    "fields": [],
+    "costRows": 0,
+    "formulaRows": 0,
+    "id": "topic:Options",
+    "status": {
+      "source": "partial",
+      "extraction": "partial",
+      "normalization": "unknown",
+      "formula": "unknown",
+      "cost": "unknown",
+      "dependency": "unknown",
+      "save": "unknown",
+      "simulation": "unknown",
+      "optimization": "unknown",
+      "website": "unknown",
+      "validation": "unknown"
+    }
+  },
+  {
+    "name": "Ore farming",
+    "pages": [
+      "11500"
+    ],
+    "fields": [],
+    "costRows": 0,
+    "formulaRows": 0,
+    "id": "topic:Ore%20farming",
+    "status": {
+      "source": "partial",
+      "extraction": "partial",
+      "normalization": "unknown",
+      "formula": "unknown",
+      "cost": "unknown",
+      "dependency": "unknown",
+      "save": "unknown",
+      "simulation": "unknown",
+      "optimization": "unknown",
+      "website": "unknown",
+      "validation": "unknown"
+    }
+  },
+  {
+    "name": "Ores",
+    "pages": [
+      "4989"
+    ],
+    "fields": [],
+    "costRows": 0,
+    "formulaRows": 0,
+    "statPages": [
+      "12206",
+      "6688"
+    ],
+    "sheets": [
+      "C01/Orecalc",
+      "C05/Ore Stats"
+    ],
+    "id": "topic:Ores",
+    "status": {
+      "source": "partial",
+      "extraction": "partial",
+      "normalization": "partial",
+      "formula": "partial",
+      "cost": "unknown",
+      "dependency": "partial",
+      "save": "unknown",
+      "simulation": "partial",
+      "optimization": "unknown",
+      "website": "unknown",
+      "validation": "unknown"
+    }
+  },
+  {
+    "name": "Pet level up chance",
+    "pages": [
+      "9724"
+    ],
+    "fields": [],
+    "costRows": 0,
+    "formulaRows": 0,
+    "id": "topic:Pet%20level%20up%20chance",
+    "status": {
+      "source": "partial",
+      "extraction": "partial",
+      "normalization": "unknown",
+      "formula": "unknown",
+      "cost": "unknown",
+      "dependency": "unknown",
+      "save": "unknown",
+      "simulation": "unknown",
+      "optimization": "unknown",
+      "website": "unknown",
+      "validation": "unknown"
+    }
+  },
+  {
+    "name": "Pets",
+    "pages": [
+      "177"
+    ],
+    "fields": [
+      "pet_array",
+      "pet_levelup_chance_multi",
+      "pet_quest_array",
+      "pet_skin_set_a_array",
+      "pet_skin_set_b_array"
+    ],
+    "costRows": 0,
+    "formulaRows": 1,
+    "sheets": [
+      "C01/Pets",
+      "C02/pets"
+    ],
+    "id": "topic:Pets",
+    "status": {
+      "source": "partial",
+      "extraction": "partial",
+      "normalization": "partial",
+      "formula": "partial",
+      "cost": "unknown",
+      "dependency": "unknown",
+      "save": "partial",
+      "simulation": "unknown",
+      "optimization": "unknown",
+      "website": "partial",
+      "validation": "unknown"
+    }
+  },
+  {
+    "name": "Pickaxe",
+    "pages": [],
+    "fields": [
+      "pickaxe_attack_speed_per_second",
+      "pickaxe_crit_chance",
+      "pickaxe_crit_damage",
+      "pickaxe_damage",
+      "pickaxe_omega_crit_chance",
+      "pickaxe_omega_crit_damage",
+      "pickaxe_radius_percent",
+      "pickaxe_super_crit_chance",
+      "pickaxe_super_crit_damage",
+      "pickaxe_ultra_crit_chance",
+      "pickaxe_ultra_crit_damage"
+    ],
+    "costRows": 0,
+    "formulaRows": 0,
+    "statPages": [
+      "6685"
+    ],
+    "id": "topic:Pickaxe",
+    "status": {
+      "source": "partial",
+      "extraction": "partial",
+      "normalization": "partial",
+      "formula": "unknown",
+      "cost": "unknown",
+      "dependency": "unknown",
+      "save": "partial",
+      "simulation": "unknown",
+      "optimization": "unknown",
+      "website": "partial",
+      "validation": "unknown"
+    }
+  },
+  {
+    "name": "Pins",
+    "pages": [
+      "179"
+    ],
+    "fields": [],
+    "costRows": 0,
+    "formulaRows": 0,
+    "id": "topic:Pins",
+    "status": {
+      "source": "partial",
+      "extraction": "partial",
+      "normalization": "unknown",
+      "formula": "unknown",
+      "cost": "unknown",
+      "dependency": "unknown",
+      "save": "unknown",
+      "simulation": "unknown",
+      "optimization": "unknown",
+      "website": "unknown",
+      "validation": "unknown"
+    }
+  },
+  {
+    "name": "Points",
+    "pages": [
+      "11226"
+    ],
+    "fields": [],
+    "costRows": 0,
+    "formulaRows": 0,
+    "id": "topic:Points",
+    "status": {
+      "source": "partial",
+      "extraction": "partial",
+      "normalization": "unknown",
+      "formula": "unknown",
+      "cost": "unknown",
+      "dependency": "unknown",
+      "save": "unknown",
+      "simulation": "unknown",
+      "optimization": "unknown",
+      "website": "unknown",
+      "validation": "unknown"
+    }
+  },
+  {
+    "name": "Prestige",
+    "pages": [
+      "151",
+      "7846"
+    ],
+    "fields": [
+      "prestige_point_multi"
+    ],
+    "costRows": 25,
+    "formulaRows": 5,
+    "statPages": [
+      "6691"
+    ],
+    "sheets": [
+      "C01/Prestige",
+      "C02/prestige"
+    ],
+    "id": "topic:Prestige",
+    "status": {
+      "source": "partial",
+      "extraction": "partial",
+      "normalization": "partial",
+      "formula": "partial",
+      "cost": "partial",
+      "dependency": "unknown",
+      "save": "partial",
+      "simulation": "unknown",
+      "optimization": "unknown",
+      "website": "partial",
+      "validation": "unknown"
+    }
+  },
+  {
+    "name": "Production",
+    "pages": [],
+    "fields": [],
+    "costRows": 0,
+    "formulaRows": 0,
+    "id": "topic:Production",
+    "status": {
+      "source": "partial",
+      "extraction": "unknown",
+      "normalization": "unknown",
+      "formula": "partial",
+      "cost": "unknown",
+      "dependency": "unknown",
+      "save": "unknown",
+      "simulation": "partial",
+      "optimization": "partial",
+      "website": "unknown",
+      "validation": "unknown"
+    }
+  },
+  {
+    "name": "Progression",
+    "pages": [],
+    "fields": [
+      "black_hole_level",
+      "experience_multi",
+      "game_speed_multi",
+      "world_4_quest_progress",
+      "worlds_unlocked",
+      "xp_level_cap"
+    ],
+    "costRows": 0,
+    "formulaRows": 0,
+    "id": "topic:Progression",
+    "status": {
+      "source": "partial",
+      "extraction": "partial",
+      "normalization": "partial",
+      "formula": "unknown",
+      "cost": "unknown",
+      "dependency": "unknown",
+      "save": "partial",
+      "simulation": "unknown",
+      "optimization": "unknown",
+      "website": "unknown",
+      "validation": "unknown"
+    }
+  },
+  {
+    "name": "Quest",
+    "pages": [
+      "5019"
+    ],
+    "fields": [],
+    "costRows": 0,
+    "formulaRows": 0,
+    "id": "topic:Quest",
+    "status": {
+      "source": "partial",
+      "extraction": "partial",
+      "normalization": "unknown",
+      "formula": "unknown",
+      "cost": "unknown",
+      "dependency": "unknown",
+      "save": "unknown",
+      "simulation": "unknown",
+      "optimization": "unknown",
+      "website": "unknown",
+      "validation": "unknown"
+    }
+  },
+  {
+    "name": "Radius",
+    "pages": [
+      "11191"
+    ],
+    "fields": [],
+    "costRows": 0,
+    "formulaRows": 0,
+    "id": "topic:Radius",
+    "status": {
+      "source": "partial",
+      "extraction": "partial",
+      "normalization": "unknown",
+      "formula": "unknown",
+      "cost": "unknown",
+      "dependency": "unknown",
+      "save": "unknown",
+      "simulation": "unknown",
+      "optimization": "unknown",
+      "website": "unknown",
+      "validation": "unknown"
+    }
+  },
+  {
+    "name": "Rainbow",
+    "pages": [
+      "5015"
+    ],
+    "fields": [],
+    "costRows": 0,
+    "formulaRows": 0,
+    "id": "topic:Rainbow",
+    "status": {
+      "source": "partial",
+      "extraction": "partial",
+      "normalization": "unknown",
+      "formula": "unknown",
+      "cost": "unknown",
+      "dependency": "unknown",
+      "save": "unknown",
+      "simulation": "unknown",
+      "optimization": "unknown",
+      "website": "unknown",
+      "validation": "unknown"
+    }
+  },
+  {
+    "name": "Rainbow vein",
+    "pages": [
+      "4962"
+    ],
+    "fields": [],
+    "costRows": 0,
+    "formulaRows": 0,
+    "id": "topic:Rainbow%20vein",
+    "status": {
+      "source": "partial",
+      "extraction": "partial",
+      "normalization": "unknown",
+      "formula": "unknown",
+      "cost": "unknown",
+      "dependency": "unknown",
+      "save": "unknown",
+      "simulation": "unknown",
+      "optimization": "unknown",
+      "website": "unknown",
+      "validation": "unknown"
+    }
+  },
+  {
+    "name": "Relics",
+    "pages": [],
+    "fields": [
+      "relics_array"
+    ],
+    "costRows": 0,
+    "formulaRows": 0,
+    "sheets": [
+      "C01/Relics",
+      "C02/relics"
+    ],
+    "id": "topic:Relics",
+    "status": {
+      "source": "partial",
+      "extraction": "partial",
+      "normalization": "partial",
+      "formula": "unknown",
+      "cost": "unknown",
+      "dependency": "unknown",
+      "save": "partial",
+      "simulation": "unknown",
+      "optimization": "unknown",
+      "website": "partial",
+      "validation": "unknown"
+    }
+  },
+  {
+    "name": "Reroll",
+    "pages": [
+      "5633"
+    ],
+    "fields": [],
+    "costRows": 0,
+    "formulaRows": 0,
+    "id": "topic:Reroll",
+    "status": {
+      "source": "partial",
+      "extraction": "partial",
+      "normalization": "unknown",
+      "formula": "unknown",
+      "cost": "unknown",
+      "dependency": "unknown",
+      "save": "unknown",
+      "simulation": "unknown",
+      "optimization": "unknown",
+      "website": "unknown",
+      "validation": "unknown"
+    }
+  },
+  {
+    "name": "Research",
+    "pages": [],
+    "fields": [],
+    "costRows": 0,
+    "formulaRows": 0,
+    "id": "topic:Research",
+    "status": {
+      "source": "unknown",
+      "extraction": "unknown",
+      "normalization": "unknown",
+      "formula": "unknown",
+      "cost": "unknown",
+      "dependency": "unknown",
+      "save": "unknown",
+      "simulation": "unknown",
+      "optimization": "unknown",
+      "website": "unknown",
+      "validation": "unknown"
+    }
+  },
+  {
+    "name": "Rewards",
+    "pages": [
+      "11675"
+    ],
+    "fields": [],
+    "costRows": 0,
+    "formulaRows": 0,
+    "id": "topic:Rewards",
+    "status": {
+      "source": "partial",
+      "extraction": "partial",
+      "normalization": "unknown",
+      "formula": "unknown",
+      "cost": "unknown",
+      "dependency": "unknown",
+      "save": "unknown",
+      "simulation": "unknown",
+      "optimization": "unknown",
+      "website": "unknown",
+      "validation": "unknown"
+    }
+  },
+  {
+    "name": "Routing",
+    "pages": [],
+    "fields": [],
+    "costRows": 0,
+    "formulaRows": 0,
+    "id": "topic:Routing",
+    "status": {
+      "source": "partial",
+      "extraction": "unknown",
+      "normalization": "unknown",
+      "formula": "partial",
+      "cost": "unknown",
+      "dependency": "unknown",
+      "save": "unknown",
+      "simulation": "partial",
+      "optimization": "partial",
+      "website": "unknown",
+      "validation": "unknown"
+    }
+  },
+  {
+    "name": "Sell",
+    "pages": [
+      "3927"
+    ],
+    "fields": [],
+    "costRows": 0,
+    "formulaRows": 0,
+    "id": "topic:Sell",
+    "status": {
+      "source": "partial",
+      "extraction": "partial",
+      "normalization": "unknown",
+      "formula": "unknown",
+      "cost": "unknown",
+      "dependency": "unknown",
+      "save": "unknown",
+      "simulation": "unknown",
+      "optimization": "unknown",
+      "website": "unknown",
+      "validation": "unknown"
+    }
+  },
+  {
+    "name": "Shiny chance",
+    "pages": [
+      "10965"
+    ],
+    "fields": [],
+    "costRows": 0,
+    "formulaRows": 0,
+    "id": "topic:Shiny%20chance",
+    "status": {
+      "source": "partial",
+      "extraction": "partial",
+      "normalization": "unknown",
+      "formula": "unknown",
+      "cost": "unknown",
+      "dependency": "unknown",
+      "save": "unknown",
+      "simulation": "unknown",
+      "optimization": "unknown",
+      "website": "unknown",
+      "validation": "unknown"
+    }
+  },
+  {
+    "name": "Skill-Tree",
+    "pages": [
+      "157",
+      "9931"
+    ],
+    "fields": [
+      "skill_tree_nodes_array"
+    ],
+    "costRows": 0,
+    "formulaRows": 0,
+    "sheets": [
+      "C01/Skills",
+      "C02/skills",
+      "C03/Skills"
+    ],
+    "id": "topic:Skill-Tree",
+    "status": {
+      "source": "partial",
+      "extraction": "partial",
+      "normalization": "partial",
+      "formula": "unknown",
+      "cost": "partial",
+      "dependency": "partial",
+      "save": "partial",
+      "simulation": "unknown",
+      "optimization": "unknown",
+      "website": "partial",
+      "validation": "unknown"
+    }
+  },
+  {
+    "name": "Skins",
+    "pages": [
+      "618"
+    ],
+    "fields": [],
+    "costRows": 0,
+    "formulaRows": 0,
+    "sheets": [
+      "C01/Skins"
+    ],
+    "id": "topic:Skins",
+    "status": {
+      "source": "partial",
+      "extraction": "partial",
+      "normalization": "unknown",
+      "formula": "unknown",
+      "cost": "unknown",
+      "dependency": "unknown",
+      "save": "unknown",
+      "simulation": "unknown",
+      "optimization": "unknown",
+      "website": "unknown",
+      "validation": "unknown"
+    }
+  },
+  {
+    "name": "Speed debuff",
+    "pages": [
+      "10655"
+    ],
+    "fields": [],
+    "costRows": 0,
+    "formulaRows": 0,
+    "id": "topic:Speed%20debuff",
+    "status": {
+      "source": "partial",
+      "extraction": "partial",
+      "normalization": "unknown",
+      "formula": "unknown",
+      "cost": "unknown",
+      "dependency": "unknown",
+      "save": "unknown",
+      "simulation": "unknown",
+      "optimization": "unknown",
+      "website": "unknown",
+      "validation": "unknown"
+    }
+  },
+  {
+    "name": "Star Multiplier",
+    "pages": [
+      "10986"
+    ],
+    "fields": [],
+    "costRows": 0,
+    "formulaRows": 0,
+    "id": "topic:Star%20Multiplier",
+    "status": {
+      "source": "partial",
+      "extraction": "partial",
+      "normalization": "unknown",
+      "formula": "unknown",
+      "cost": "unknown",
+      "dependency": "unknown",
+      "save": "unknown",
+      "simulation": "unknown",
+      "optimization": "unknown",
+      "website": "unknown",
+      "validation": "unknown"
+    }
+  },
+  {
+    "name": "Star radiant",
+    "pages": [
+      "10802"
+    ],
+    "fields": [],
+    "costRows": 0,
+    "formulaRows": 0,
+    "id": "topic:Star%20radiant",
+    "status": {
+      "source": "partial",
+      "extraction": "partial",
+      "normalization": "unknown",
+      "formula": "unknown",
+      "cost": "unknown",
+      "dependency": "unknown",
+      "save": "unknown",
+      "simulation": "unknown",
+      "optimization": "unknown",
+      "website": "unknown",
+      "validation": "unknown"
+    }
+  },
+  {
+    "name": "Star spawn",
+    "pages": [
+      "10812"
+    ],
+    "fields": [],
+    "costRows": 0,
+    "formulaRows": 0,
+    "id": "topic:Star%20spawn",
+    "status": {
+      "source": "partial",
+      "extraction": "partial",
+      "normalization": "unknown",
+      "formula": "unknown",
+      "cost": "unknown",
+      "dependency": "unknown",
+      "save": "unknown",
+      "simulation": "unknown",
+      "optimization": "unknown",
+      "website": "unknown",
+      "validation": "unknown"
+    }
+  },
+  {
+    "name": "Stargazing",
+    "pages": [
+      "178"
+    ],
+    "fields": [
+      "all_star_multi",
+      "novagiant_combo_multi",
+      "star_auto_catch_chance",
+      "star_double_spawn_chance",
+      "star_radiant_chance",
+      "star_radiant_multi",
+      "star_spawn_rate",
+      "star_supergiant_chance",
+      "star_supergiant_multi",
+      "star_supernova_chance",
+      "star_supernova_multi",
+      "star_triple_spawn_chance",
+      "stars_regular_upgrades_array",
+      "stars_star_level_array",
+      "stars_super_star_upgrades_array",
+      "stonks_chance",
+      "stonks_multi",
+      "super_star_10x_chance",
+      "super_star_radiant_chance",
+      "super_star_radiant_multi",
+      "super_star_spawn_multi",
+      "super_star_supergiant_chance",
+      "super_star_supergiant_multi",
+      "super_star_supernova_chance",
+      "super_star_supernova_multi",
+      "super_star_triple_chance",
+      "super_stonks_chance",
+      "super_stonks_multi",
+      "ultra_stonks_chance",
+      "ultra_stonks_multi"
+    ],
+    "costRows": 61,
+    "formulaRows": 6,
+    "statPages": [
+      "6697"
+    ],
+    "sheets": [
+      "C01/Stars",
+      "C01/Starcalc",
+      "C02/stars"
+    ],
+    "id": "topic:Stargazing",
+    "status": {
+      "source": "partial",
+      "extraction": "partial",
+      "normalization": "partial",
+      "formula": "partial",
+      "cost": "partial",
+      "dependency": "unknown",
+      "save": "partial",
+      "simulation": "unknown",
+      "optimization": "unknown",
+      "website": "partial",
+      "validation": "unknown"
+    }
+  },
+  {
+    "name": "Stats",
+    "pages": [
+      "12206",
+      "2154",
+      "6685",
+      "6686",
+      "6687",
+      "6688",
+      "6689",
+      "6690",
+      "6691",
+      "6692",
+      "6693",
+      "6694",
+      "6695",
+      "6696",
+      "6697",
+      "6698",
+      "6699",
+      "7285",
+      "8502",
+      "8504",
+      "8505",
+      "8506",
+      "8704",
+      "9794"
+    ],
+    "fields": [],
+    "costRows": 0,
+    "formulaRows": 583,
+    "sheets": [
+      "C01/Stats",
+      "C02/stats",
+      "C06/stats"
+    ],
+    "id": "topic:Stats",
+    "status": {
+      "source": "partial",
+      "extraction": "partial",
+      "normalization": "unknown",
+      "formula": "partial",
+      "cost": "unknown",
+      "dependency": "unknown",
+      "save": "unknown",
+      "simulation": "unknown",
+      "optimization": "unknown",
+      "website": "unknown",
+      "validation": "unknown"
+    }
+  },
+  {
+    "name": "Statues",
+    "pages": [],
+    "fields": [],
+    "costRows": 0,
+    "formulaRows": 0,
+    "relatedFields": [
+      "statue_0_set1",
+      "statue_0_set2",
+      "statue_0_set3",
+      "statue_1_set1",
+      "statue_1_set2",
+      "statue_1_set3",
+      "statue_2_set1",
+      "statue_2_set2",
+      "statue_2_set3",
+      "statue_3_set1",
+      "statue_3_set2",
+      "statue_3_set3",
+      "statue_4_set1",
+      "statue_4_set2",
+      "statue_4_set3",
+      "statue_5_set1",
+      "statue_5_set2",
+      "statue_5_set3",
+      "statue_6_set1",
+      "statue_6_set2",
+      "statue_6_set3",
+      "statue_7_set1",
+      "statue_7_set2",
+      "statue_7_set3",
+      "statue_8_set1",
+      "statue_8_set2",
+      "statue_8_set3"
+    ],
+    "id": "topic:Statues",
+    "status": {
+      "source": "partial",
+      "extraction": "partial",
+      "normalization": "unknown",
+      "formula": "unknown",
+      "cost": "unknown",
+      "dependency": "unknown",
+      "save": "partial",
+      "simulation": "unknown",
+      "optimization": "unknown",
+      "website": "unknown",
+      "validation": "unknown"
+    }
+  },
+  {
+    "name": "Stickers",
+    "pages": [
+      "8174"
+    ],
+    "fields": [
+      "stickers_array"
+    ],
+    "costRows": 0,
+    "formulaRows": 0,
+    "statPages": [
+      "8505"
+    ],
+    "id": "topic:Stickers",
+    "status": {
+      "source": "partial",
+      "extraction": "partial",
+      "normalization": "partial",
+      "formula": "unknown",
+      "cost": "unknown",
+      "dependency": "unknown",
+      "save": "partial",
+      "simulation": "unknown",
+      "optimization": "unknown",
+      "website": "unknown",
+      "validation": "unknown"
+    }
+  },
+  {
+    "name": "Store",
+    "pages": [
+      "154"
+    ],
+    "fields": [],
+    "costRows": 0,
+    "formulaRows": 18,
+    "sheets": [
+      "C01/Store",
+      "C02/store"
+    ],
+    "id": "topic:Store",
+    "status": {
+      "source": "partial",
+      "extraction": "partial",
+      "normalization": "unknown",
+      "formula": "partial",
+      "cost": "unknown",
+      "dependency": "unknown",
+      "save": "unknown",
+      "simulation": "unknown",
+      "optimization": "unknown",
+      "website": "unknown",
+      "validation": "unknown"
+    }
+  },
+  {
+    "name": "Super",
+    "pages": [
+      "10995"
+    ],
+    "fields": [],
+    "costRows": 0,
+    "formulaRows": 0,
+    "id": "topic:Super",
+    "status": {
+      "source": "partial",
+      "extraction": "partial",
+      "normalization": "unknown",
+      "formula": "unknown",
+      "cost": "unknown",
+      "dependency": "unknown",
+      "save": "unknown",
+      "simulation": "unknown",
+      "optimization": "unknown",
+      "website": "unknown",
+      "validation": "unknown"
+    }
+  },
+  {
+    "name": "Super crit chance",
+    "pages": [
+      "10964"
+    ],
+    "fields": [],
+    "costRows": 0,
+    "formulaRows": 0,
+    "id": "topic:Super%20crit%20chance",
+    "status": {
+      "source": "partial",
+      "extraction": "partial",
+      "normalization": "unknown",
+      "formula": "unknown",
+      "cost": "unknown",
+      "dependency": "unknown",
+      "save": "unknown",
+      "simulation": "unknown",
+      "optimization": "unknown",
+      "website": "unknown",
+      "validation": "unknown"
+    }
+  },
+  {
+    "name": "Super critical",
+    "pages": [
+      "10957"
+    ],
+    "fields": [],
+    "costRows": 0,
+    "formulaRows": 0,
+    "id": "topic:Super%20critical",
+    "status": {
+      "source": "partial",
+      "extraction": "partial",
+      "normalization": "unknown",
+      "formula": "unknown",
+      "cost": "unknown",
+      "dependency": "unknown",
+      "save": "unknown",
+      "simulation": "unknown",
+      "optimization": "unknown",
+      "website": "unknown",
+      "validation": "unknown"
+    }
+  },
+  {
+    "name": "Super shiny",
+    "pages": [
+      "10245"
+    ],
+    "fields": [],
+    "costRows": 0,
+    "formulaRows": 0,
+    "id": "topic:Super%20shiny",
+    "status": {
+      "source": "partial",
+      "extraction": "partial",
+      "normalization": "unknown",
+      "formula": "unknown",
+      "cost": "unknown",
+      "dependency": "unknown",
+      "save": "unknown",
+      "simulation": "unknown",
+      "optimization": "unknown",
+      "website": "unknown",
+      "validation": "unknown"
+    }
+  },
+  {
+    "name": "Super shiny chance",
+    "pages": [
+      "10860"
+    ],
+    "fields": [],
+    "costRows": 0,
+    "formulaRows": 0,
+    "id": "topic:Super%20shiny%20chance",
+    "status": {
+      "source": "partial",
+      "extraction": "partial",
+      "normalization": "unknown",
+      "formula": "unknown",
+      "cost": "unknown",
+      "dependency": "unknown",
+      "save": "unknown",
+      "simulation": "unknown",
+      "optimization": "unknown",
+      "website": "unknown",
+      "validation": "unknown"
+    }
+  },
+  {
+    "name": "Supergiant",
+    "pages": [
+      "7085"
+    ],
+    "fields": [],
+    "costRows": 0,
+    "formulaRows": 0,
+    "id": "topic:Supergiant",
+    "status": {
+      "source": "partial",
+      "extraction": "partial",
+      "normalization": "unknown",
+      "formula": "unknown",
+      "cost": "unknown",
+      "dependency": "unknown",
+      "save": "unknown",
+      "simulation": "unknown",
+      "optimization": "unknown",
+      "website": "unknown",
+      "validation": "unknown"
+    }
+  },
+  {
+    "name": "Supergiant chance",
+    "pages": [
+      "11075"
+    ],
+    "fields": [],
+    "costRows": 0,
+    "formulaRows": 0,
+    "id": "topic:Supergiant%20chance",
+    "status": {
+      "source": "partial",
+      "extraction": "partial",
+      "normalization": "unknown",
+      "formula": "unknown",
+      "cost": "unknown",
+      "dependency": "unknown",
+      "save": "unknown",
+      "simulation": "unknown",
+      "optimization": "unknown",
+      "website": "unknown",
+      "validation": "unknown"
+    }
+  },
+  {
+    "name": "Tiny",
+    "pages": [
+      "11158"
+    ],
+    "fields": [],
+    "costRows": 0,
+    "formulaRows": 0,
+    "id": "topic:Tiny",
+    "status": {
+      "source": "partial",
+      "extraction": "partial",
+      "normalization": "unknown",
+      "formula": "unknown",
+      "cost": "unknown",
+      "dependency": "unknown",
+      "save": "unknown",
+      "simulation": "unknown",
+      "optimization": "unknown",
+      "website": "unknown",
+      "validation": "unknown"
+    }
+  },
+  {
+    "name": "Trout",
+    "pages": [
+      "8583"
+    ],
+    "fields": [],
+    "costRows": 0,
+    "formulaRows": 0,
+    "id": "topic:Trout",
+    "status": {
+      "source": "partial",
+      "extraction": "partial",
+      "normalization": "unknown",
+      "formula": "unknown",
+      "cost": "unknown",
+      "dependency": "unknown",
+      "save": "unknown",
+      "simulation": "unknown",
+      "optimization": "unknown",
+      "website": "unknown",
+      "validation": "unknown"
+    }
+  },
+  {
+    "name": "Ultra",
+    "pages": [
+      "10322"
+    ],
+    "fields": [],
+    "costRows": 0,
+    "formulaRows": 0,
+    "id": "topic:Ultra",
+    "status": {
+      "source": "partial",
+      "extraction": "partial",
+      "normalization": "unknown",
+      "formula": "unknown",
+      "cost": "unknown",
+      "dependency": "unknown",
+      "save": "unknown",
+      "simulation": "unknown",
+      "optimization": "unknown",
+      "website": "unknown",
+      "validation": "unknown"
+    }
+  },
+  {
+    "name": "Ultra crit",
+    "pages": [
+      "7086"
+    ],
+    "fields": [],
+    "costRows": 0,
+    "formulaRows": 0,
+    "id": "topic:Ultra%20crit",
+    "status": {
+      "source": "partial",
+      "extraction": "partial",
+      "normalization": "unknown",
+      "formula": "unknown",
+      "cost": "unknown",
+      "dependency": "unknown",
+      "save": "unknown",
+      "simulation": "unknown",
+      "optimization": "unknown",
+      "website": "unknown",
+      "validation": "unknown"
+    }
+  },
+  {
+    "name": "Ultra crit chance",
+    "pages": [
+      "10340"
+    ],
+    "fields": [],
+    "costRows": 0,
+    "formulaRows": 0,
+    "id": "topic:Ultra%20crit%20chance",
+    "status": {
+      "source": "partial",
+      "extraction": "partial",
+      "normalization": "unknown",
+      "formula": "unknown",
+      "cost": "unknown",
+      "dependency": "unknown",
+      "save": "unknown",
+      "simulation": "unknown",
+      "optimization": "unknown",
+      "website": "unknown",
+      "validation": "unknown"
+    }
+  },
+  {
+    "name": "Upgrade cap increase",
+    "pages": [
+      "11347"
+    ],
+    "fields": [],
+    "costRows": 0,
+    "formulaRows": 0,
+    "id": "topic:Upgrade%20cap%20increase",
+    "status": {
+      "source": "partial",
+      "extraction": "partial",
+      "normalization": "unknown",
+      "formula": "unknown",
+      "cost": "unknown",
+      "dependency": "unknown",
+      "save": "unknown",
+      "simulation": "unknown",
+      "optimization": "unknown",
+      "website": "unknown",
+      "validation": "unknown"
+    }
+  },
+  {
+    "name": "Upgrades",
+    "pages": [
+      "147"
+    ],
+    "fields": [
+      "regular_upgrades_array"
+    ],
+    "costRows": 0,
+    "formulaRows": 3,
+    "sheets": [
+      "C01/Upgrades",
+      "C02/upgrades"
+    ],
+    "id": "topic:Upgrades",
+    "status": {
+      "source": "partial",
+      "extraction": "partial",
+      "normalization": "partial",
+      "formula": "partial",
+      "cost": "partial",
+      "dependency": "unknown",
+      "save": "partial",
+      "simulation": "unknown",
+      "optimization": "partial",
+      "website": "partial",
+      "validation": "unknown"
+    }
+  },
+  {
+    "name": "Vein cards",
+    "pages": [
+      "10949"
+    ],
+    "fields": [],
+    "costRows": 0,
+    "formulaRows": 0,
+    "id": "topic:Vein%20cards",
+    "status": {
+      "source": "partial",
+      "extraction": "partial",
+      "normalization": "unknown",
+      "formula": "unknown",
+      "cost": "unknown",
+      "dependency": "unknown",
+      "save": "unknown",
+      "simulation": "unknown",
+      "optimization": "unknown",
+      "website": "unknown",
+      "validation": "unknown"
+    }
+  },
+  {
+    "name": "Vein gain",
+    "pages": [
+      "11188"
+    ],
+    "fields": [],
+    "costRows": 0,
+    "formulaRows": 0,
+    "id": "topic:Vein%20gain",
+    "status": {
+      "source": "partial",
+      "extraction": "partial",
+      "normalization": "unknown",
+      "formula": "unknown",
+      "cost": "unknown",
+      "dependency": "unknown",
+      "save": "unknown",
+      "simulation": "unknown",
+      "optimization": "unknown",
+      "website": "unknown",
+      "validation": "unknown"
+    }
+  },
+  {
+    "name": "Vein multiplier",
+    "pages": [
+      "11109"
+    ],
+    "fields": [],
+    "costRows": 0,
+    "formulaRows": 0,
+    "id": "topic:Vein%20multiplier",
+    "status": {
+      "source": "partial",
+      "extraction": "partial",
+      "normalization": "unknown",
+      "formula": "unknown",
+      "cost": "unknown",
+      "dependency": "unknown",
+      "save": "unknown",
+      "simulation": "unknown",
+      "optimization": "unknown",
+      "website": "unknown",
+      "validation": "unknown"
+    }
+  },
+  {
+    "name": "Vein spawn",
+    "pages": [
+      "10584"
+    ],
+    "fields": [],
+    "costRows": 0,
+    "formulaRows": 0,
+    "id": "topic:Vein%20spawn",
+    "status": {
+      "source": "partial",
+      "extraction": "partial",
+      "normalization": "unknown",
+      "formula": "unknown",
+      "cost": "unknown",
+      "dependency": "unknown",
+      "save": "unknown",
+      "simulation": "unknown",
+      "optimization": "unknown",
+      "website": "unknown",
+      "validation": "unknown"
+    }
+  },
+  {
+    "name": "Veins",
+    "pages": [
+      "153"
+    ],
+    "fields": [
+      "gleaming_vein_chance",
+      "gleaming_vein_multi",
+      "golden_vein_chance",
+      "golden_vein_multi",
+      "rainbow_vein_chance",
+      "rainbow_vein_multi",
+      "vein_2x_spawn_array",
+      "vein_income_multi",
+      "vein_researched_array",
+      "vein_spawn_rate_multi"
+    ],
+    "costRows": 0,
+    "formulaRows": 4,
+    "statPages": [
+      "6696"
+    ],
+    "sheets": [
+      "C01/Veincalc"
+    ],
+    "id": "topic:Veins",
+    "status": {
+      "source": "partial",
+      "extraction": "partial",
+      "normalization": "partial",
+      "formula": "partial",
+      "cost": "unknown",
+      "dependency": "unknown",
+      "save": "partial",
+      "simulation": "unknown",
+      "optimization": "unknown",
+      "website": "unknown",
+      "validation": "unknown"
+    }
+  },
+  {
+    "name": "Void",
+    "pages": [
+      "4117"
+    ],
+    "fields": [
+      "all_void_portal_multi",
+      "galactic_void_portal_chance",
+      "galactic_void_portal_multi",
+      "golden_void_portal_chance",
+      "golden_void_portal_multi",
+      "rainbow_void_portal_chance",
+      "rainbow_void_portal_multi",
+      "void_portal_base_multi",
+      "void_portal_chance",
+      "void_portal_multi"
+    ],
+    "costRows": 0,
+    "formulaRows": 0,
+    "id": "topic:Void",
+    "status": {
+      "source": "partial",
+      "extraction": "partial",
+      "normalization": "partial",
+      "formula": "unknown",
+      "cost": "unknown",
+      "dependency": "unknown",
+      "save": "partial",
+      "simulation": "unknown",
+      "optimization": "unknown",
+      "website": "unknown",
+      "validation": "unknown"
+    }
+  },
+  {
+    "name": "Void card",
+    "pages": [
+      "10951"
+    ],
+    "fields": [],
+    "costRows": 0,
+    "formulaRows": 0,
+    "id": "topic:Void%20card",
+    "status": {
+      "source": "partial",
+      "extraction": "partial",
+      "normalization": "unknown",
+      "formula": "unknown",
+      "cost": "unknown",
+      "dependency": "unknown",
+      "save": "unknown",
+      "simulation": "unknown",
+      "optimization": "unknown",
+      "website": "unknown",
+      "validation": "unknown"
+    }
+  },
+  {
+    "name": "Void portal multi",
+    "pages": [
+      "10766"
+    ],
+    "fields": [],
+    "costRows": 0,
+    "formulaRows": 0,
+    "id": "topic:Void%20portal%20multi",
+    "status": {
+      "source": "partial",
+      "extraction": "partial",
+      "normalization": "unknown",
+      "formula": "unknown",
+      "cost": "unknown",
+      "dependency": "unknown",
+      "save": "unknown",
+      "simulation": "unknown",
+      "optimization": "unknown",
+      "website": "unknown",
+      "validation": "unknown"
+    }
+  },
+  {
+    "name": "Vydn",
+    "pages": [
+      "6754"
+    ],
+    "fields": [],
+    "costRows": 0,
+    "formulaRows": 0,
+    "id": "topic:Vydn",
+    "status": {
+      "source": "partial",
+      "extraction": "partial",
+      "normalization": "unknown",
+      "formula": "unknown",
+      "cost": "unknown",
+      "dependency": "unknown",
+      "save": "unknown",
+      "simulation": "unknown",
+      "optimization": "unknown",
+      "website": "unknown",
+      "validation": "unknown"
+    }
+  },
+  {
+    "name": "Welcome to the official Idle Obelisk Miner wiki!",
+    "pages": [
+      "2"
+    ],
+    "fields": [],
+    "costRows": 0,
+    "formulaRows": 0,
+    "id": "topic:Welcome%20to%20the%20official%20Idle%20Obelisk%20Miner%20wiki!",
+    "status": {
+      "source": "partial",
+      "extraction": "partial",
+      "normalization": "unknown",
+      "formula": "unknown",
+      "cost": "unknown",
+      "dependency": "unknown",
+      "save": "unknown",
+      "simulation": "unknown",
+      "optimization": "unknown",
+      "website": "unknown",
+      "validation": "not-applicable"
+    }
+  },
+  {
+    "name": "Workshop",
+    "pages": [
+      "176",
+      "7963"
+    ],
+    "fields": [
+      "workshop_array"
+    ],
+    "costRows": 37,
+    "formulaRows": 0,
+    "sheets": [
+      "C01/Workshop",
+      "C02/workshop"
+    ],
+    "id": "topic:Workshop",
+    "status": {
+      "source": "partial",
+      "extraction": "partial",
+      "normalization": "partial",
+      "formula": "partial",
+      "cost": "partial",
+      "dependency": "unknown",
+      "save": "partial",
+      "simulation": "partial",
+      "optimization": "partial",
+      "website": "partial",
+      "validation": "unknown"
+    }
+  },
+  {
+    "name": "World 3 gilded statue cost",
+    "pages": [
+      "10489"
+    ],
+    "fields": [],
+    "costRows": 0,
+    "formulaRows": 0,
+    "id": "topic:World%203%20gilded%20statue%20cost",
+    "status": {
+      "source": "partial",
+      "extraction": "partial",
+      "normalization": "unknown",
+      "formula": "unknown",
+      "cost": "unknown",
+      "dependency": "unknown",
+      "save": "unknown",
+      "simulation": "unknown",
+      "optimization": "unknown",
+      "website": "unknown",
+      "validation": "unknown"
+    }
+  }
+]

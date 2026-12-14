@@ -1,7 +1,7 @@
 # Evidence and local source setup
 
 ## Operational lookup
-Start with game-index.json. GitHub holds the operational community evidence. Drive holds private originals, backups and history. No archive or SQLite is needed for lookup. The snapshot matches wikiSnapshot by XML digest. Keep wiki_xml_20261213 until a W-series registry match can be proven. Calculator IDs remain separate.
+Start with game-index.json. GitHub holds the operational community evidence. Drive holds private originals, backups and history. No archive or SQLite is needed for lookup. The snapshot matches wikiSnapshot by XML digest. Keep wiki_xml_20261213. The Core register identifies W01 and W02 as image listing requests. See DATABASE.md for confirmed backup locations and schema projections. Calculator IDs remain separate.
 
 Run `node tools/wiki.mjs "Workshop/Costs" costs "Bomb of Plenty!" 1` or `node tools/wiki.mjs Craft formulas p_2 1`. The first argument is an exact case-insensitive label. Optional arguments select kind, case-insensitive substring of serialized row, and result limit (default 5). Omit kind for page summaries. On GitHub use wiki/lookup/w.json → Workshop/Costs → wiki/pages/7963.json → wiki/costs/7963.jsonl. Confirm the title for ambiguous labels. Follow redirect and link targets separately. Missing kinds mean no indexed matches. Search raw text for prose, code or missing dependencies. Never execute it.
 
@@ -9,7 +9,7 @@ Use source ID, page ID, revision, kind and one-based row to cite a record. Check
 
 Page JSON and per-kind JSONL allow direct GitHub reads and preserve raw values by line reference. The 3.05 MB tree avoids duplicating the 4.14 MB SQLite search copy. SQLite remains useful for private full-text research. Original XML, SQLite, redundant CSV, build and search scripts stay in the archive.
 
-The repo is public. Raw evidence is intentionally outside Git. Obtain Idle_Obelisk_Codex_Sources.zip from the user/ChatGPT handoff. Extract into the repository root; it creates .local-sources/. This folder is ignored. Windows: extract all, select the existing repository folder (not a new nested folder). Local Codex desktop/CLI can read this checkout. Cloud Codex does not automatically receive local ignored files; use an authorized private environment or work with the repo-only evidence and request specific missing source files. Do not upload the source bundle to a public repo or issue.
+The repo is public. Raw evidence is intentionally outside Git. Use the existing Drive backups first. The following describes the older optional Idle_Obelisk_Codex_Sources.zip handoff. Extract into the repository root; it creates .local-sources/. This folder is ignored. Windows: extract all, select the existing repository folder (not a new nested folder). Local Codex desktop/CLI can read this checkout. Cloud Codex does not automatically receive local ignored files; use an authorized private environment or work with the repo-only evidence and request specific missing source files. Do not upload the source bundle to a public repo or issue.
 
 ## Source entry points
 - .local-sources/README_LOCAL.md and source_bundle_manifest.json: local contents and SHA-256 digests, omissions and filename mapping.

@@ -1,6 +1,6 @@
 # Engineering roadmap — current handoff, 2026-12-13
 
-The operational wiki index is in game-index.json. Next reconcile private source aliases and inspect Fishing revision 34993 line 357 before using Aquarium tables. Five bar upgrades still need separate validation.
+Phase 1 (2026-12-14) supersedes earlier startup tasks. Start with game-index.json and DATABASE.md. Keep the malformed Fishing Aquarium table flagged. Use coverage.json to identify unmodeled prerequisites. Defer game accuracy checks, including five bar upgrades, to an authorized broad review.
 
 ## Current baseline
 Pre-handoff commit: 71ce56b7acfc09123e63a1b73c1c9ac10744d0d3. Existing browser planner works as a partial candidate model, not a complete game simulator. Main and fictional demo share ES modules; no build tool. Existing optimizer handles daily schedule and start phase, accumulation, affordability, spending, beam/greedy search, floor routing, two crafting reinvestments and a fixed-unlock milestone comparison. Wiki-backed craft EV is connected. New wiki cost/floor/offline primitives are reference functions, not fully wired in. The armor threshold is not a victory prediction. Browser deployment and real-game calibration remain unverified.

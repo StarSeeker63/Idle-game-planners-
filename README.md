@@ -1,6 +1,6 @@
 # Idle Obelisk Miner Progression Optimizer
 
-Use [game-index.json](game-index.json) for targeted evidence and implementation lookups. The [wiki data](wiki/NOTICE.md) is CC BY-NC-SA 4.0. See [SOURCE_GUIDE.md](SOURCE_GUIDE.md) for offline queries.
+See [DATABASE.md](DATABASE.md) for coverage, queries and private source boundaries. Use [game-index.json](game-index.json) for targeted evidence and implementation lookups. The [wiki data](wiki/NOTICE.md) is CC BY-NC-SA 4.0. See [SOURCE_GUIDE.md](SOURCE_GUIDE.md) for offline queries.
 
 A browser-first, locally running progression planner that aims to minimize real elapsed time to a selected game goal. Existing functionality is a partial, candidate-model optimizer; a complete validated simulator is the next engineering milestone.
 
