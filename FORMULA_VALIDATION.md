@@ -114,3 +114,8 @@ GetWorkshopCap rev18530 sets +22. Comparison with Workshop rev34956 gives four u
 Workshop candidate ratios from C01 Workshop F50/F60/F66/F85/F94 and Statmath M2/M24/M30, C04 Sheet1 H21:H24. Each factor is 1 + level times the per-level gain, divided by that same factor at import. World 1 pickaxe retains the existing 3% factor. W3 pickaxe 8%, W4 combined 10%, W2 and W3 bomb damage 35% and 15%, W4 recharge 0.25%. The model keeps the supplied aggregate unrounded between purchases. C04 H87 instead rounds its final total. No game validation.
 Floor progress uses the existing Floors rev35180 candidate requirement convention. floor_clear_requirement_multi is treated as the effective multiplier when present. Joint clears replace standalone clears and use game-hour units. User-confirmed gates and mode eligibility only.
 Production uses the minimum modeled continuous rate over the requested real-time interval, sampled at every simulator event boundary. Expected rates do not guarantee realized drops. Excludes lump rewards and manual crafting. Synthetic checks only.
+
+
+## 2026-12-14 GitHub evidence workflow
+
+The 34 derived candidates in workbook-evidence.json reuse existing tracked citations. No new workbook cells, gameplay validation or conflict resolution. See missing-data.json for limitations. Reserve accuracy comparisons for an authorized broad review after substantial system completion.

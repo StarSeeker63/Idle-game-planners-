@@ -20,8 +20,6 @@ contract-system.js consumes explicitly supplied known offer costs (already disco
 ## Prototype and audit
 Local Node 22 (no dependencies):
 - node tools/plan-account.mjs --demo
-- node tools/audit-account.mjs path/to/private-export.json
-- node tools/plan-account.mjs path/to/private-export.json path/to/local-config.json
 
 Configuration JSON uses accountOptions (highestFloor, balances), scenario, goal, search; see prototype-fixture.js for an explicitly fictional example. runAccountPlan returns coverage, readiness/missing information, search comparison and step-level ledger changes, floor, damage, elapsed time, HP and reason. It never returns raw account export in the report, but private plan/config and derived details still belong outside Git. Browser integration not done. calibrateObservation accepts known before/after balances, signed adjustments (spending minus unrelated inflows), duration, game speed, mode, explicit offline eligible game hours and per-resource penalty factors, constant conditions and condition identifier. Returns normalized pre-penalty game-hour and observed real-hour rates, optional prediction residuals. No extrapolation across changing conditions; actual observations not yet provided. 
 

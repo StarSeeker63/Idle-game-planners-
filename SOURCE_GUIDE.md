@@ -1,25 +1,13 @@
-# Evidence and local source setup
+# Repository evidence
 
-## Operational lookup
-Start with game-index.json. GitHub holds the operational community evidence. Drive holds private originals, backups and history. No archive or SQLite is needed for lookup. The snapshot matches wikiSnapshot by XML digest. Keep wiki_xml_20261213. The Core register identifies W01 and W02 as image listing requests. See DATABASE.md for confirmed backup locations and schema projections. Calculator IDs remain separate.
+Use only the tracked snapshot indexed by game-index.json. See DATABASE.md for maintenance and missing-data.json for limitations.
 
 Run `node tools/wiki.mjs "Workshop/Costs" costs "Bomb of Plenty!" 1` or `node tools/wiki.mjs Craft formulas p_2 1`. The first argument is an exact case-insensitive label. Optional arguments select kind, case-insensitive substring of serialized row, and result limit (default 5). Omit kind for page summaries. On GitHub use wiki/lookup/w.json → Workshop/Costs → wiki/pages/7963.json → wiki/costs/7963.jsonl. Confirm the title for ambiguous labels. Follow redirect and link targets separately. Missing kinds mean no indexed matches. Search raw text for prose, code or missing dependencies. Never execute it.
 
-Use source ID, page ID, revision, kind and one-based row to cite a record. Check wiki/source.json for extraction issues and FORMULA_VALIDATION.md for conflicting evidence. No extraction establishes game behavior. For this pinned rebuild run `node tools/import-wiki.mjs PATH_TO_EXTRACTED_idle_obelisk_wiki_index` from a clean checkout, run `node --test` and inspect changes. Reconcile removed files and review rights, parser changes, warnings and hashes before accepting another snapshot.
-
-Page JSON and per-kind JSONL allow direct GitHub reads and preserve raw values by line reference. The 3.05 MB tree avoids duplicating the 4.14 MB SQLite search copy. SQLite remains useful for private full-text research. Original XML, SQLite, redundant CSV, build and search scripts stay in the archive.
-
-The repo is public. Raw evidence is intentionally outside Git. Use the existing Drive backups first. The following describes the older optional Idle_Obelisk_Codex_Sources.zip handoff. Extract into the repository root; it creates .local-sources/. This folder is ignored. Windows: extract all, select the existing repository folder (not a new nested folder). Local Codex desktop/CLI can read this checkout. Cloud Codex does not automatically receive local ignored files; use an authorized private environment or work with the repo-only evidence and request specific missing source files. Do not upload the source bundle to a public repo or issue.
-
-## Source entry points
-- .local-sources/README_LOCAL.md and source_bundle_manifest.json: local contents and SHA-256 digests, omissions and filename mapping.
-- .local-sources/wiki.xml: 2026-12-13 XML snapshot, SHA-256 31bd45d95fe2246f53aaeb7793b3e882d9e46d764aa8dacd3118dc562f03c696. 479 pages (354 main, 95 template, 25 module, 5 calculator), 105 redirects. Full latest revision bodies; not a full wiki dump of all namespaces. 
-- .local-sources/wiki-index.json: raw page metadata, links, headings, math, and 529 CostTable occurrences (not unique upgrades). No formula execution. Use page and revision IDs to locate the authoritative source; index is not a verified normalized model. Rebuild with python3 tools/index_wiki.py .local-sources/wiki.xml .local-sources/wiki-index.json.
-- .local-sources/Idle_Obelisk_Source_Pack/MASTER_REFERENCE.md: consolidated research, decision history and source register. Read this before scanning workbook formulas.
-- Same directory: workbook_index.md, formula_register.md, conflicts_and_validation.md, source_register.json, extracted/C01–C06 (cell/formula JSONL, metadata), source_originals/ (original workbooks and private fixtures), research_portable/ (reports and links), extracted/assets/ and asset_catalog.html (artwork). The bundle omits four large videos; original archive retained separately. A colon-containing filename was renamed for Windows portability; manifest records it.
+Use source ID, page ID, revision, kind and one-based row to cite a record. Check wiki/source.json for extraction issues and FORMULA_VALIDATION.md for conflicting evidence. No extraction establishes game behavior.
 
 ## Workbook mapping
-C01 Obelisk Total Resources Calculator v7.3; C02 v4.5.1; C03 IOM Skill Point Calculator; C04 Public Pickaxe Damage Calculator; C05 IOM - Bar Calc; C06 IOM Star Gain Checklist V2.0.4. 85 sheets, 154,425 formula-bearing cells per recovered source audit; extracted Google wrapper formulas and cached values are not independently evaluated. Check raw cells and formulas, not just a cached display. C05 Floors and Ore Stats are especially relevant to P1; C01 Contracts and n to prices; wiki Stats/Crafting, Stats/Ore, Stats/Pickaxe, Floors, Craft, Workshop/Costs, Module:CostTable and ExportStats guide first. Use WIKI_INTEGRATION.md for pinned revision links.
+C01 Obelisk Total Resources Calculator v7.3; C02 v4.5.1; C03 IOM Skill Point Calculator; C04 Public Pickaxe Damage Calculator; C05 IOM - Bar Calc; C06 IOM Star Gain Checklist V2.0.4. 85 sheets, 154,425 formula-bearing cells per recovered source audit; extracted Google wrapper formulas and cached values are not independently evaluated. See workbook-evidence.json for derived records. Workbook metadata alone supplies no cell values.
 
-## Known account and conflict guardrails
-D01 v2.2.62 Obelisk 33/floor 9/damage 310732572063269 differs from earlier floor 60 snapshot. Do not merge. Export contains 280 stats, 26 arrays, 730 array slots; raw values must survive parsing. Wallets, highest reached floor and some card multipliers are absent; ask only when necessary. See FORMULA_VALIDATION.md for contradictory gem damage scaling, crit and rainbow-floor bonuses, rounding, contract generation vs CP price discounts. Wiki is community documentation; current-version game behavior still requires observations. APK extraction is deferred; exhaust existing sources first.
+## Conflicts
+Keep account snapshots separate. Preserve unknown balances and unmapped slots. Consult FORMULA_VALIDATION.md for conflicting alternatives.

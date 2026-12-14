@@ -2,7 +2,7 @@
 
 Phase 2 began with the [experimental Workshop replay](WORKSHOP.md). Run `node tools/plan-workshop.mjs` to compare automated and greedy routes on synthetic inputs. The browser planner is unchanged.
 
-See [DATABASE.md](DATABASE.md) for coverage, queries and private source boundaries. Use [game-index.json](game-index.json) for targeted evidence and implementation lookups. The [wiki data](wiki/NOTICE.md) is CC BY-NC-SA 4.0. See [SOURCE_GUIDE.md](SOURCE_GUIDE.md) for offline queries.
+See [DATABASE.md](DATABASE.md) for coverage, queries and [derived workbook records](workbook-evidence.json) and [missing data](missing-data.json). Use [game-index.json](game-index.json) for targeted evidence and implementation lookups. The [wiki data](wiki/NOTICE.md) is CC BY-NC-SA 4.0. See [SOURCE_GUIDE.md](SOURCE_GUIDE.md) for offline queries.
 
 A browser-first, locally running progression planner that aims to minimize real elapsed time to a selected game goal. Existing functionality is a partial, candidate-model optimizer; a complete validated simulator is the next engineering milestone.
 
@@ -35,7 +35,7 @@ Open http://localhost:8000/demo.html for the fictional account or http://localho
 - support-system.js / joint-production.js / event-search.js: P3 bomb/fuel/coal budgets, whole-production profiles, source-backed cost quotes and bounded replayable macro search; see [SIMULATOR_P3.md](SIMULATOR_P3.md). Experimental, not game-validated.
 
 ## Experimental account planner (P4)
-See [SIMULATOR_P4.md](SIMULATOR_P4.md) and [TASKS.md](TASKS.md). The local CLI supports a synthetic automatic plan demonstration: `node tools/plan-account.mjs --demo`. For private saves, `node tools/audit-account.mjs path/to/export.json` reports coverage; `node tools/plan-account.mjs path/to/export.json path/to/config.json` runs a supported account scenario. Keep private configuration and reports local. The browser planner is unchanged, and the simulator is not game-validated.
+See [SIMULATOR_P4.md](SIMULATOR_P4.md) and [TASKS.md](TASKS.md). The local CLI supports a synthetic automatic plan demonstration: `node tools/plan-account.mjs --demo`. The browser planner is unchanged, and the simulator is not game-validated.
 
 ## Experimental browser planner (P5)
 On simulator-p5, run npm run serve, then open http://127.0.0.1:8000/experimental.html. Local save/config only, worker-based automatic planning, relevant balances and explicit production profiles. Fictional demo and actual Chromium smoke pass; not deployed to main or game-validated. See SIMULATOR_P5.md and TASKS.md for scope and remaining work.

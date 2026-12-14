@@ -264,3 +264,8 @@ Workshop bill caching and full-route acquisition in workshop-production.js, even
 Resumed Phase 2. workshop-production.js and event-simulator.js compose candidate factors across Workshop, Gem and Contract purchases. account-import.js and experimental.html/js expose selected investments. tools/phase2.mjs, phase2.json and workshop-effects.test.mjs cover dependencies and effects. Node 106 passed and local browser smoke passed including timed damage planning. No gameplay audit.
 Floor integration. event-simulator.js, account-import.js, account-prototype.js, autonomous-planner.js, experimental.html and experimental.js share same-world progression. floor-progression.test.mjs and tools/browser-smoke.mjs cover explicit joint rates, missing values, gate blocks, unattended unlock and active switch, and a two-floor timeline. Node 106 and browser smoke passed.
 Sustained production goals in event-simulator.js, autonomous-planner.js, account-prototype.js and experimental.html/js. production-goal.test.mjs covers switching, stockpiles, horizons, mode changes and offline caps. tools/browser-smoke.mjs exercises the hold and metrics. Updated tools/phase2.mjs and phase2.json. Local Chrome and 107 Node tests passed.
+
+
+## 2026-12-14 GitHub evidence workflow
+
+Updated AGENTS.md, CODEX_START.md, README.md, SOURCE_GUIDE.md, DATABASE.md, ROADMAP.md, TASKS.md and SIMULATOR_P4/P5 instructions. Added tools/evidence.mjs, workbook-evidence.json, missing-data.json, game-index.json links and evidence.test.mjs. FORMULA_VALIDATION.md records scope. Baseline 107 tests passed. After generation, node --test passed 108/108. No gameplay comparisons. Next address generator acquisition using tracked evidence.
