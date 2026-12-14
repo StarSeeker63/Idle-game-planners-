@@ -6,6 +6,11 @@ const eps=(a,b)=>8*Number.EPSILON*Math.max(Math.abs(a),Math.abs(b));
 const enough=(a,b)=>valid(a)&&a+eps(a,b)>=b;
 function goalFns(sim,goal){
  if(!goal||!valid(goal.target))throw Error('Explicit goal required');
+ if(goal.kind==='production'){
+  if(!valid(goal.hours)||!goal.hours||!goal.target||typeof goal.resource!=='string')throw Error('Invalid production goal');
+  return {target:goal.target,value:s=>!Object.hasOwn(s.balances,goal.resource)?null:
+   s.productionWindow?.resource===goal.resource&&s.productionWindow.hours>=goal.hours?s.productionWindow.minimumRate:0};
+ }
  if(goal.kind==='resource'&&typeof goal.resource==='string')return {value:s=>sim.wallet(s)[goal.resource],target:goal.target};
  if(goal.kind==='skill'){
   const configured=sim.actionInfo(sim.initial).skillGoal
@@ -180,6 +185,8 @@ export function discoverActions(sim,s,goal,{remainingHours=720,reserves={},allow
  if(remainingHours>0){
   let p;try{p=sim.production(s)}catch(e){blocked.push(String(e.message??e))}
   if(p){
+   if(goal.kind==='production'&&goal.hours<=remainingHours&&p.rates[goal.resource]>=goal.target)
+    add('sustain:'+goal.resource,[{type:'sustainProduction',resource:goal.resource,target:goal.target,hours:goal.hours}],'Maintain '+goal.resource+' at '+goal.target+' or more per real hour for '+goal.hours+' real hours');
    const boundary=Math.min(remainingHours,p.untilBoundary,p.untilCap>0?p.untilCap:Infinity,p.untilSupport??Infinity,p.untilPush??Infinity,p.untilPassive??Infinity,p.untilLootbug??Infinity,
     info.combat&&!info.combat.expectedDefeated&&info.combat.readyAt>s.elapsedHours?info.combat.readyAt-s.elapsedHours:Infinity);
    if(boundary>0 && !(goal.kind==='workshop' && [...targets].some(([k,values])=>[...values].some(v=>{const dt=productionTargetWait(p,k,wallet[k],v);return dt>0&&dt<=boundary}))))add('wait:boundary',[{type:'eventWait',maxHours:boundary}],boundary===p.untilPush?'Finish clears to unlock floor '+(s.floor+1):'Advance to next schedule, support, cap or cooldown event');
@@ -219,6 +226,7 @@ export function planAutomatically({sim,goal,depth=16,beamWidth=40,maxTransitions
   try{rates=sim.production(s).rates}catch(error){
    if(!error.message.startsWith("No joint profile"))throw error;
   }
+  if(goal.kind==='production')return [remaining(s),-Math.min(goal.target,rates[goal.resource]??0),s.elapsedHours];
   for(const [k,v] of Object.entries(needs??{})){
    const recipe=info.recipes.find(r=>r.bar===k);
    if(!valid(s.balances[k])){short++;continue}

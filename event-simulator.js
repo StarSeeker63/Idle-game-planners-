@@ -188,7 +188,7 @@ export function createSliceSimulator(input){
  }
  const blocks=[];let boundary=0;for(const mode of modes){const end=boundary+schedule[mode];if(end>boundary)blocks.push({mode,start:boundary,end});boundary=end}
  const stateSet=new WeakSet();
- const state=x=>{for(const k of resourceIds)num(x.balances[k],'result '+k);num(x.elapsedHours,'elapsed time');num(x.pickaxeDamage,'damage');num(x.offlineUsed,'offline used');const s=freeze(x);stateSet.add(s);return s};
+ const state=(x,window)=>{if(window)x.productionWindow=window;else if(x.productionWindow){x={...x};delete x.productionWindow}for(const k of resourceIds)num(x.balances[k],'result '+k);num(x.elapsedHours,'elapsed time');num(x.pickaxeDamage,'damage');num(x.offlineUsed,'offline used');const s=freeze(x);stateSet.add(s);return s};
  const check=s=>{if(!stateSet.has(s))throw Error('State belongs to a different simulation');return s};
  function phaseAt(s){const phase=s.phase;const b=blocks.find(b=>phase>=b.start&&phase<b.end);return {...b,phase,remaining:b.end-phase}}
  const firstMode=phaseAt({phase:schedule.startHour}).mode;
@@ -292,6 +292,20 @@ export function createSliceSimulator(input){
   const nextLootbugs=lootbugs?lootbugs.advance(s.lootbugs,{floor:s.floor,mode:p.mode,speed,eligible:p.untilCap>0,supportPlan:p.supportPlan},dt):null;
   const nextSupport=support?support.advance(s.support,p.mode,s.floor,dt*speed,{deploy:income,eligible:p.untilCap>0}):null;
   return {state:state({...s,elapsedHours:elapsed,phase,balances,offlineUsed,...(support?{support:nextSupport}:{}),...(floorProgress?{floorProgress:progress}:{}),...(passive?{passive:nextPassive}:{}),...(lootbugs?{lootbugs:nextLootbugs}:{})}),event};
+ }
+ function sustainProduction(s,{resource,target,hours}){
+  if(!resourceIds.includes(resource)||!(num(hours,'hours')>0)||!(num(target,'rate')>0))throw Error('Invalid production goal');
+  const end=s.elapsedHours+hours;
+  if(!Number.isFinite(end)||end<=s.elapsedHours)throw Error('Time precision exhausted');
+  let minimumRate=Infinity;
+  for(let i=0;s.elapsedHours<end;i++){
+   if(i>=10000)throw Error('Event budget exceeded');
+   const rate=production(s).rates[resource];
+   if(!(rate>=target))throw Error('Production requires a sustained rate');
+   minimumRate=Math.min(minimumRate,rate);
+   s=step(s,end-s.elapsedHours).state;
+  }
+  return state({...s},{resource,hours,minimumRate});
  }
  function advance(s,hours,{income=true}={}){
   check(s);num(hours,'duration');const end=s.elapsedHours+hours;num(end,'end time');let cur=s;
@@ -420,7 +434,7 @@ export function createSliceSimulator(input){
   const next=activeAction(s,q.seconds,false);return state({...next,support:support.buyCoal(next.support,id)});
  }
  function replay(events,s=initial){
-  check(s);const trace=[];for(const e of events){if(e.type==='buySkillPack')s=buyPack(s);else if(e.type==='buySkill')s=buySkill(s,e);else if(e.type==='combineSkillBits')s=convertBits(s,e.count);else if(e.type==='wait')s=advance(s,e.hours);else if(e.type==='eventWait')s=step(s,e.maxHours,{target:e.target}).state;else if(e.type==='fight')s=fight(s);else if(e.type==='claimFreebies')s=claimFreebies(s);else if(e.type==='claimLootbugs')s=claimLootbugs(s);else if(e.type==='buyDroneSuit')s=buyDroneSuit(s,e.id);else if(e.type==='unlockDroneSuit')s=unlockDroneSuit(s,e.id);else if(e.type==='buyCoalUpgrade')s=buyCoalUpgrade(s,e.id);else if(e.type==='buyBaseDrone')s=buyBaseDrone(s,e.id);else if(e.type==='buyGem')s=buyGem(s,e.id);else if(e.type==='buyWorkshopProduction')s=buyWorkshopProduction(s,e.id);else if(['sellOre','buyDronePoints'].includes(e.type))s=conversionAction(s,e);else if(e.type==='buyRegular')s=buyRegular(s,e.id);else if(['completeContract','buyContractUpgrade'].includes(e.type))s=contractAction(s,e.type,e.id);else if(e.type==='switch')s=switchFloor(s,e.floor);else if(e.type==='craft')s=craft(s,e.recipe,e.paidCrafts);else if(e.type==='purchase')s=purchase(s);else if(['equip','refuel','makeFuel'].includes(e.type))s=supportAction(s,e.type,e);else throw Error('Unknown event '+e.type);trace.push(s)}return {state:s,trace};
+  check(s);const trace=[];for(const e of events){if(e.type==='sustainProduction')s=sustainProduction(s,e);else if(e.type==='buySkillPack')s=buyPack(s);else if(e.type==='buySkill')s=buySkill(s,e);else if(e.type==='combineSkillBits')s=convertBits(s,e.count);else if(e.type==='wait')s=advance(s,e.hours);else if(e.type==='eventWait')s=step(s,e.maxHours,{target:e.target}).state;else if(e.type==='fight')s=fight(s);else if(e.type==='claimFreebies')s=claimFreebies(s);else if(e.type==='claimLootbugs')s=claimLootbugs(s);else if(e.type==='buyDroneSuit')s=buyDroneSuit(s,e.id);else if(e.type==='unlockDroneSuit')s=unlockDroneSuit(s,e.id);else if(e.type==='buyCoalUpgrade')s=buyCoalUpgrade(s,e.id);else if(e.type==='buyBaseDrone')s=buyBaseDrone(s,e.id);else if(e.type==='buyGem')s=buyGem(s,e.id);else if(e.type==='buyWorkshopProduction')s=buyWorkshopProduction(s,e.id);else if(['sellOre','buyDronePoints'].includes(e.type))s=conversionAction(s,e);else if(e.type==='buyRegular')s=buyRegular(s,e.id);else if(['completeContract','buyContractUpgrade'].includes(e.type))s=contractAction(s,e.type,e.id);else if(e.type==='switch')s=switchFloor(s,e.floor);else if(e.type==='craft')s=craft(s,e.recipe,e.paidCrafts);else if(e.type==='purchase')s=purchase(s);else if(['equip','refuel','makeFuel'].includes(e.type))s=supportAction(s,e.type,e);else throw Error('Unknown event '+e.type);trace.push(s)}return {state:s,trace};
  }
  function actionInfo(s){check(s);return {chronoInvestment:liveChrono&&skill.id==='skill:15'&&s.skillLevels['skill:15']===0,packQuote:packQuote(s),skillQuote:nextSkill(s),skillGoal:skill?{id:skill.id,target:skill.target}:null,bitSeconds,floor:s.floor,accessibleFloors:accessible(s),floorProgress:floorProgress?{...s.floorProgress,confirmedGateThrough:floorProgress.confirmedGateThrough}:null,recipes:recipes.filter(r=>Object.hasOwn(yields,r.id)).map(r=>({...r,...recipeYield(s,r)})),mode:phaseAt(s).mode,untilBoundary:phaseAt(s).remaining,craftSeconds,switchSeconds,buySeconds,workshopQuote:quote(s),workshopTarget:workshopProduction?.targetId,workshopProductionQuotes:workshopProduction?workshopProduction.quotes(s.workshopProduction):[],support:!!support,supportActions:support?{...support.actionInfo,refuelInfo:Object.fromEntries(Object.keys(s.support.drones).map(id=>[id,support.refuelInfo(s.support,id)]))}:null,suitQuotes:support?support.suitQuotes(s.support):[],suitUnlockQuotes:support?support.unlockQuotes(s.support):[],coalQuotes:support?support.coalQuotes(s.support):[],baseDroneQuotes:support?support.baseQuotes(s.support):[],contractOffer:contract?contract.offer(s.contracts):null,contractQuotes:contract?contract.quotes(s.contracts):[],regularQuotes:regular?regular.quotes(s.regular,contract?.worldBarMultiplier(s.contracts)):[],regularBlockers:regular?regular.blockers(s.regular):[],gemQuotes:gems?gems.quotes(s.gemUpgrades):[],conversion:conversions?conversions.options(s.conversions,s.balances,gems?gems.ratio(s.gemUpgrades,'oreSell'):1):null,passive:passive?{banked:s.passive.banked,claimSeconds:passive.claimSeconds}:null,lootbugs:lootbugs?{banked:s.lootbugs.banked,claimSeconds:lootbugs.claimSeconds}:null,combat:combat?{...s.combat,fightHours:combat.fightSeconds/combat.fightSecondsPerRealSecond/3600}:null}}
  function remainingWorkshopBill(s,target){

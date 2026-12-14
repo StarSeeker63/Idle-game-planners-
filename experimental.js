@@ -103,7 +103,7 @@ function updateGoal(){
  $('generalTarget').hidden=skill
  $('skillSetup').hidden=!skill
  $(skill?'skillMount':'previewMount').append($('skillPanel'))
- updateSkillTiming();$('resourceField').hidden=$('goalKind').value!=='resource';$('combatFields').hidden=$('goalKind').value!=='obelisk'}
+ updateSkillTiming();$('durationField').hidden=$('goalKind').value!=='production';$('resourceField').hidden=!['resource','production'].includes($('goalKind').value);$('combatFields').hidden=$('goalKind').value!=='obelisk'}
 function updateSchedule(){const a=Number($('active').value),u=Number($('unattended').value);$('offlineText').textContent=$('active').value!==''&&$('unattended').value!==''&&a+u<=24?'Offline hours/day: '+fmt(24-a-u):'Specify a valid schedule totaling at most 24 online hours.'}
 for(const r of economyCatalog.resources){const o=el('option',r.id);o.value=r.id;$('goalResource').append(o)}
 $('goalKind').onchange=()=>{updateGoal();if($('goalKind').value==='obelisk')set('target','');resetSimple();advancedConfig=null;invalidate()};
@@ -131,6 +131,7 @@ function clearModes(f,g){
 function goal(){
  const kind=$('goalKind').value
  if(kind==='workshopUpgrade')return {kind,id:$('workshopItem').value,target:num('target',{integer:true,min:1})}
+ if(kind==='production')return {kind,resource:$('goalResource').value,target:num('target'),hours:num('holdHours')};
  if(kind==='skill')return {kind,id:$('skillGoal').value,target:num('skillRank',{min:1,max:3,integer:true})};return {kind,target:num('target',{integer:['workshop','contracts','obelisk','floor'].includes(kind),min:kind==='obelisk'?1:0}),...(kind==='resource'?{resource:$('goalResource').value}:{})}}
 function makeNumber(label,id,value){
  const field=el('label',label);field.className='field';const i=el('input');i.id=id;i.type='number';i.min='0';i.step='any';if(value!==null&&value!==undefined)i.value=String(value);field.append(i);return field;
@@ -155,7 +156,7 @@ function prepareInputs(prefill=null){
  }
  for(const floor of fs){const f=economyCatalog.floors.find(x=>x.id===floor);for(const k of Object.keys(f.shares))keys.add(k)}
  if(g.kind==='workshop'||g.kind==='damage'||$('workshopUnlocked').value==='yes')for(const n of ['Topaz','Obsidian','Demonite']){keys.add(n+'.ore');keys.add(n+'.bar')}
- if(g.kind==='resource'){keys.add(g.resource);if(g.resource.endsWith('.bar'))keys.add(g.resource.replace(/\.bar$/,'.ore'));}
+ if(['resource','production'].includes(g.kind)){keys.add(g.resource);if(g.resource.endsWith('.bar'))keys.add(g.resource.replace(/\.bar$/,'.ore'));}
  if(g.kind==='skill'){
   keys.add('Skill points')
   if($('combineBits').checked)keys.add('Skill bits')
@@ -167,7 +168,7 @@ function prepareInputs(prefill=null){
  for(const r of economyCatalog.recipes.filter(r=>keys.has(r.bar)&&keys.has(r.ore)))$('walletInputs').append(makeNumber(r.bar+' card multiplier','card:'+r.bar,prefill?.scenario?.barCards?.[r.bar]));
  $('rateInputs').replaceChildren();
  for(const f of fs){
-  if(f===fs[0]&&g.kind==='resource'&&!g.resource.endsWith('.ore')&&!g.resource.endsWith('.bar')){
+  if(f===fs[0]&&['resource','production'].includes(g.kind)&&!g.resource.endsWith('.ore')&&!g.resource.endsWith('.bar')){
    for(const mode of ['active','unattended','offline'])$('rateInputs').append(makeNumber(g.resource+' per real hour · '+mode,'currency:'+mode))
   }
   const d=el('div');d.className='rateRow';d.append(el('h3','Floor '+f));
@@ -289,7 +290,7 @@ $('obsApply').onclick=()=>{
 };
 function renderResult(r){
  $('result').hidden=false;const best=r.best,search=r.search;
- metrics($('resultMetrics'),[['Status',r.status],['Best real hours',fmt(best?.elapsedHours)],['Greedy real hours',fmt(search?.greedy?.elapsedHours)],['Beam real hours',fmt(search?.beam?.elapsedHours)],...(best?.finalFloorProgress?[['Highest unlocked floor',best.finalFloorProgress.highestFloor]]:[]),...(best?.finalUpgradeLevel!=null?[['Final Workshop level',fmt(best.finalUpgradeLevel)]]:[]),...(best?.finalSkillLevel!=null?[['Final skill level',fmt(best.finalSkillLevel)]]:[]),['Final damage',fmt(best?.finalDamage)],...(best?.finalCombat?[['Expected remaining HP',fmt(best.finalCombat.remainingHealth)]]:[])]);
+ metrics($('resultMetrics'),[['Status',r.status],['Best real hours',fmt(best?.elapsedHours)],['Greedy real hours',fmt(search?.greedy?.elapsedHours)],['Beam real hours',fmt(search?.beam?.elapsedHours)],...(best?.productionWindow?[['Minimum per real hour',fmt(best.productionWindow.minimumRate)],['Real hours sustained',fmt(best.productionWindow.hours)]]:[]),...(best?.finalFloorProgress?[['Highest unlocked floor',best.finalFloorProgress.highestFloor]]:[]),...(best?.finalUpgradeLevel!=null?[['Final Workshop level',fmt(best.finalUpgradeLevel)]]:[]),...(best?.finalSkillLevel!=null?[['Final skill level',fmt(best.finalSkillLevel)]]:[]),['Final damage',fmt(best?.finalDamage)],...(best?.finalCombat?[['Expected remaining HP',fmt(best.finalCombat.remainingHealth)]]:[])]);
  $('resultEvidence').textContent=best?'Candidate model: '+(r.evidence?.limitations??[]).join('; '):[...(r.readiness?.missing??[]),...(r.readiness?.warnings??[])].join('; ')||'No supported goal-reaching path found within this search.';
  const tbody=$('steps').querySelector('tbody');tbody.replaceChildren();for(const s of best?.steps??[]){const tr=el('tr');
   for(const v of [s.command.type+(s.command.id?' '+s.command.id:s.command.recipe?' '+s.command.recipe:'')+' — '+(s.reason??''),fmt(s.durationHours)+' h',String(s.floorBefore)+' → '+String(s.floorAfter)+(s.unlockedFloor?' · unlocked '+s.unlockedFloor:''),Object.entries(s.changes).map(([k,v])=>(v>0?'+':'')+fmt(v)+' '+k).join('; ')||'—',fmt(s.pickaxeDamageBefore)+' → '+fmt(s.pickaxeDamageAfter)])tr.append(el('td',v));tbody.append(tr)}

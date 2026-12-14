@@ -11,7 +11,7 @@
     "save": 21,
     "simulation": 24,
     "optimization": 18,
-    "website": 20,
+    "website": 21,
     "validation": 0,
     "functional": 24
   },
@@ -2774,13 +2774,18 @@
         "save": "unknown",
         "simulation": "partial",
         "optimization": "partial",
-        "website": "unknown",
+        "website": "partial",
         "validation": "unknown",
         "functional": "partial"
       },
       "files": [
         "production-model.js",
-        "production-model.test.mjs"
+        "production-model.test.mjs",
+        "experimental.js",
+        "event-simulator.js",
+        "autonomous-planner.js",
+        "production-goal.test.mjs",
+        "tools/browser-smoke.mjs"
       ],
       "mapped": []
     },

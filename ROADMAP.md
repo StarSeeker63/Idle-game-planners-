@@ -59,3 +59,4 @@ Workshop coverage expanded through World 4. Blocked records and supporting evide
 Full Workshop bill acquisition and per-level alternatives implemented. Next connect additional reviewed production effects and progression gates.
 Five later-world Workshop definitions now support calculator-ratios. Next expose and integrate the supported floor progression model while keeping world gates explicit.
 Floor unlock goals now available in simple and joint scenarios. Next support production targets over explicit sustained intervals.
+Sustained production targets now include the hold interval in elapsed time. Extend acquisition paths for generator upgrades and distinguish missing production coverage from a known zero rate.

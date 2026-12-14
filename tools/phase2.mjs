@@ -39,6 +39,8 @@ const topics=read('coverage.json').map(({name,id,status,fields,relatedFields=[]}
   for(const k of ['simulation','normalization','dependency','functional'])axes[k]='partial'
   if(row[3])axes.optimization='partial'
  }
+ if(name==='Production')axes.website='partial'
+ if(name==='Production')files.push('experimental.js','event-simulator.js','autonomous-planner.js','production-goal.test.mjs','tools/browser-smoke.mjs')
  if(name==='Workshop'){
   files.push('workshop-catalog.js','workshop-production.js','workshop-catalog.test.mjs','workshop-effects.test.mjs')
   axes.cost='partial'
