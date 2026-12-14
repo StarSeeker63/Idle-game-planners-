@@ -16,6 +16,13 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Check generated catalogs and inventory
+        run: |
+          node tools/workshop-catalog.mjs
+          node tools/skill-slots.mjs
+          node tools/skill-catalog.mjs
+          node tools/phase2.mjs
+          git diff --exit-code -- workshop-catalog.js skill-slots.js skill-catalog.js phase2.json
       - run: npm test
       - name: Test safe cost normalization
         run: python3 tools/test_normalize_costs.py

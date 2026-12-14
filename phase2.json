@@ -34,6 +34,211 @@
     "recognized": 148,
     "skillCandidates": 66
   },
+  "workshop": [
+    {
+      "id": "workshop.w1.unlockPlenty",
+      "slot": 0,
+      "requires": [],
+      "obelisk": 1,
+      "resources": [
+        "Copper.bar",
+        "Mithril.bar",
+        "Adamant.bar"
+      ],
+      "source": "Workshop rev34956 L14; costs:7963:1 rev34964; Export rev35366 L726",
+      "effects": "purchase only"
+    },
+    {
+      "id": "workshop.w1.basicChain",
+      "slot": 1,
+      "requires": [],
+      "obelisk": 1,
+      "resources": [
+        "Mithril.bar",
+        "Adamant.bar",
+        "Runite.bar"
+      ],
+      "source": "Workshop rev34956 L17; costs:7963:2 rev34964; Export rev35366 L727",
+      "effects": "purchase only"
+    },
+    {
+      "id": "workshop.w1.unlockExperience",
+      "slot": 2,
+      "requires": [
+        "workshop.w1.unlockPlenty"
+      ],
+      "obelisk": 2,
+      "resources": [
+        "Adamant.bar",
+        "Runite.bar",
+        "Citrine.bar"
+      ],
+      "source": "Workshop rev34956 L19; costs:7963:3 rev34964; Export rev35366 L728",
+      "effects": "purchase only"
+    },
+    {
+      "id": "workshop.w1.chainAmount",
+      "slot": 3,
+      "requires": [],
+      "obelisk": 2,
+      "resources": [
+        "Adamant.bar",
+        "Runite.bar",
+        "Citrine.bar"
+      ],
+      "source": "Workshop rev34956 L22; costs:7963:4 rev34964; Export rev35366 L729",
+      "effects": "purchase only"
+    },
+    {
+      "id": "workshop.w1.unlockInfinity",
+      "slot": 4,
+      "requires": [
+        "workshop.w1.unlockExperience"
+      ],
+      "obelisk": 3,
+      "resources": [
+        "Runite.bar",
+        "Citrine.bar",
+        "Amethyst.bar"
+      ],
+      "source": "Workshop rev34956 L24; costs:7963:5 rev34964; Export rev35366 L730",
+      "effects": "purchase only"
+    },
+    {
+      "id": "workshop.w1.plenty",
+      "slot": 5,
+      "requires": [],
+      "obelisk": 3,
+      "resources": [
+        "Citrine.bar",
+        "Amethyst.bar",
+        "Topaz.bar"
+      ],
+      "source": "Workshop rev34956 L27; costs:7963:6 rev34964; Export rev35366 L731",
+      "effects": "profile-dependent"
+    },
+    {
+      "id": "workshop.w1.unlockCherry",
+      "slot": 6,
+      "requires": [
+        "workshop.w1.unlockInfinity"
+      ],
+      "obelisk": 5,
+      "resources": [
+        "Amethyst.bar",
+        "Topaz.bar",
+        "Obsidian.bar"
+      ],
+      "source": "Workshop rev34956 L29; costs:7963:7 rev34964; Export rev35366 L732",
+      "effects": "purchase only"
+    },
+    {
+      "id": "workshop.w1.pickaxe",
+      "slot": 7,
+      "requires": [],
+      "obelisk": 6,
+      "resources": [
+        "Topaz.bar",
+        "Obsidian.bar",
+        "Demonite.bar"
+      ],
+      "source": "Workshop rev34956 L32; costs:7963:8 rev34964; Export rev35366 L733",
+      "effects": "candidate multiplier"
+    },
+    {
+      "id": "workshop.w1.unlockD20",
+      "slot": 8,
+      "requires": [
+        "workshop.w1.unlockCherry"
+      ],
+      "obelisk": 7,
+      "resources": [
+        "Vr-Tin.bar",
+        "Vr-Amethyst.bar",
+        "Vr-Demonite.bar"
+      ],
+      "source": "Workshop rev34956 L34; costs:7963:9 rev34964; Export rev35366 L734",
+      "effects": "purchase only"
+    },
+    {
+      "id": "workshop.w1.experience",
+      "slot": 9,
+      "requires": [],
+      "obelisk": 8,
+      "resources": [
+        "Tin.bar",
+        "Vr-Demonite.bar",
+        "Vr-Error.bar"
+      ],
+      "source": "Workshop rev34956 L37; costs:7963:10 rev34964; Export rev35366 L735",
+      "effects": "purchase only"
+    },
+    {
+      "id": "workshop.w1.megaDamage",
+      "slot": 10,
+      "requires": [],
+      "obelisk": 9,
+      "resources": [
+        "Runite.bar",
+        "Topaz.bar",
+        "Demonite.bar"
+      ],
+      "source": "Workshop rev34956 L40; costs:7963:11 rev34964; Export rev35366 L736",
+      "effects": "purchase only"
+    },
+    {
+      "id": "workshop.w1.d20Charges",
+      "slot": 11,
+      "requires": [],
+      "obelisk": 10,
+      "resources": [
+        "Mithril.bar",
+        "Adamant.bar",
+        "Earth-C-137.bar"
+      ],
+      "source": "Workshop rev34956 L43; costs:7963:12 rev34964; Export rev35366 L737",
+      "effects": "purchase only"
+    },
+    {
+      "id": "workshop.w1.tripleCharges",
+      "slot": 12,
+      "requires": [],
+      "obelisk": 12,
+      "resources": [
+        "Copper.bar",
+        "Meteorite.bar",
+        "Singularity.bar"
+      ],
+      "source": "Workshop rev34956 L46; costs:7963:13 rev34964; Export rev35366 L738",
+      "effects": "purchase only"
+    },
+    {
+      "id": "workshop.w1.infinityScaling",
+      "slot": 13,
+      "requires": [],
+      "obelisk": 14,
+      "resources": [
+        "Amethyst.bar",
+        "Vr-Tin.bar",
+        "Lunarium.bar"
+      ],
+      "source": "Workshop rev34956 L49; costs:7963:14 rev34964; Export rev35366 L739",
+      "effects": "purchase only"
+    },
+    {
+      "id": "workshop.w1.transmuter",
+      "slot": 14,
+      "requires": [],
+      "obelisk": 18,
+      "resources": [
+        "Beepboopium.bar",
+        "Radion-73.bar",
+        "Cranium.bar"
+      ],
+      "source": "Workshop rev34956 L52; costs:7963:15 rev34964; Export rev35366 L740",
+      "effects": "profile-dependent"
+    }
+  ],
   "topics": [
     {
       "id": "topic:2x%20ore%20income",
@@ -3205,7 +3410,10 @@
       },
       "files": [
         "event-simulator.js",
-        "workshop-routing.test.mjs"
+        "workshop-routing.test.mjs",
+        "workshop-catalog.js",
+        "workshop-production.js",
+        "workshop-catalog.test.mjs"
       ],
       "mapped": [
         "workshop_array"

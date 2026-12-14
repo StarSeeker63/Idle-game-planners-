@@ -1,4 +1,4 @@
-import workshop from './workshop-catalog.js'
+import workshop from '../workshop-catalog.js'
 import {readFileSync,writeFileSync,existsSync} from 'node:fs'
 import {importAccount} from '../account-import.js'
 import {skills} from './catalog.mjs'
