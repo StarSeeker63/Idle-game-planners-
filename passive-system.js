@@ -16,12 +16,12 @@ export function createPassiveEngine(input){
  if(offlineChests&&!['game-hour','real-hour'].includes(clock))throw Error('Explicit offline chest clock required');
  const owned=new WeakSet(),state=x=>{const s=Object.freeze(x);owned.add(s);return s};
  const check=s=>{if(!owned.has(s))throw Error('Foreign passive state')};
- const initial=state({banked:bank,progressGameSeconds:progress,capacity:cap});
+ const initial=state({banked:bank,progressGameSeconds:progress,capacity:cap,chronokeeper:chrono});
  function plan(s,mode,speed,eligible){
   check(s);n(speed,'game speed');if(!speed)throw Error('Positive speed required');
   if(!['active','unattended','offline'].includes(mode))throw Error('Invalid mode');
   const enabled=eligible&&c.bankingEnabled[mode]&&s.banked<s.capacity,until=enabled?(cooldown-s.progressGameSeconds)/(3600*speed):Infinity;
-  const factor=eligible&&mode==='offline'&&offlineChests?(chrono?2:1)*(clock==='game-hour'?speed:1):0;
+  const factor=eligible&&mode==='offline'&&offlineChests?(s.chronokeeper?2:1)*(clock==='game-hour'?speed:1):0;
   return {until,enabled,rates:{'Item chests':.3*factor,'Relic chests':.1*factor}};
  }
  function advance(s,mode,speed,eligible,hours){
@@ -33,5 +33,11 @@ export function createPassiveEngine(input){
  }
  function claim(s){check(s);if(!s.banked)throw Error('No banked freebie');return {state:state({...s,banked:0}),reward:Object.fromEntries(Object.entries(reward).map(([k,v])=>[k,v*s.banked]))}}
  function increaseCap(s){check(s);return state({...s,capacity:s.capacity+1})}
- return Object.freeze({initial,plan,advance,claim,increaseCap,claimSeconds:n(c.claimSeconds,'freebie claim seconds'),status:'source-documented base rewards; candidate clock and expected RNG'});
+ // Rev34987 line 126 and Offline rev31039. Existing balances are untouched.
+ function unlockChronokeeper(s){
+  check(s)
+  if(s.chronokeeper)throw Error('Chronokeeper already applied')
+  return state({...increaseCap(s),chronokeeper:true})
+ }
+ return Object.freeze({initial,plan,advance,claim,increaseCap,unlockChronokeeper,claimSeconds:n(c.claimSeconds,'freebie claim seconds'),status:'source-documented base rewards; candidate clock and expected RNG'});
 }

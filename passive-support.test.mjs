@@ -43,3 +43,15 @@ assert.equal(Object.hasOwn(paid.balances,'Gems'),false)
 assert.throws(()=>shop.replay([{type:'buySkillPack'}],paid),/unavailable/)
 assert.throws(()=>shop.replay([{type:'buySkillPack'}]),/Unaffordable/)
 assert.throws(()=>createSliceSimulator({...packConfig,skillPointPack:{available:true,seconds:0}}),/purchase limit/)
+const bomb=capacity=>({unlocked:true,capacity,charges:capacity,freeChance:0,rechargeEnabled:all(true),autoPerGameHour:all(0)})
+const chronoSupport={...packConfig,balances:{...packConfig.balances,'Skill points':5},
+ support:{...packConfig.support,bombs:{basic:bomb(10),founder:bomb(5)}},
+ jointProfiles:{16:packConfig.jointProfiles[16].flatMap(row=>[10,20].map(basic=>({...row,fireRates:{basic:0,founder:0},
+  conditions:{bombCapacities:{basic,founder:5}},prePenaltyRates:{...row.prePenaltyRates,'Topaz.ore':basic}})))},
+ skillRoute:{id:'skill:15',target:1,obelisk:4,levels:{'skill:13':1,'skill:15':0},purchaseSeconds:0,fixedEffects:true,chronokeeperEffects:true,chargePolicy:'preserve-existing'}}
+const dynamic=createSliceSimulator(chronoSupport)
+const upgraded=dynamic.replay([{type:'buySkill',id:'skill:15',level:1}]).state
+assert.deepEqual(upgraded.support.charges,dynamic.initial.support.charges)
+assert.equal(dynamic.production(dynamic.initial).rates['Topaz.ore'],10)
+assert.equal(dynamic.production(upgraded).rates['Topaz.ore'],20)
+assert.throws(()=>createSliceSimulator({...chronoSupport,skillRoute:{...chronoSupport.skillRoute,chargePolicy:null}}),/charge policy/)

@@ -71,3 +71,38 @@ chronoExport.stats.skill_tree_nodes_array[15]=0
 assert.equal(prepareAccountSimulation(importAccount(chronoExport,f.accountOptions),chronoInput).passive.chronokeeper,false)
 chronoExport.stats.skill_tree_nodes_array[15]=null
 assert.equal(prepareAccountSimulation(importAccount(chronoExport,f.accountOptions),chronoInput).passive.chronokeeper,undefined)
+// The purchase changes subsequent offline production only.
+const chronoRoute={id:'skill:15',target:1,levels:{'skill:13':1,'skill:15':0},fixedEffects:true,chronokeeperEffects:true,obelisk:4,purchaseSeconds:0}
+const chronoScenario={...bitScenario,skillRoute:chronoRoute,balances:{...bitScenario.balances,'Skill points':5},
+ schedule:{active:1,unattended:0},currencyRates:{active:bitScenario.currencyRates.active,offline:bitScenario.currencyRates.active}}
+const chronoSim=createSliceSimulator(chronoScenario)
+const unlock={type:'buySkill',id:'skill:15',level:1}
+const after=chronoSim.replay([unlock]).state
+assert.equal(after.passive.capacity,chronoSim.initial.passive.capacity+1)
+assert.equal(chronoSim.initial.passive.chronokeeper,false)
+assert.equal(after.passive.chronokeeper,true)
+const without=chronoSim.advance(chronoSim.initial,2)
+const boosted=chronoSim.advance(after,2)
+for(const k of ['Item chests','Relic chests']){
+ assert.ok(without.balances[k]>0)
+ near(boosted.balances[k],2*without.balances[k])
+}
+assert.throws(()=>chronoSim.replay([unlock],after),/order/)
+assert.throws(()=>createSliceSimulator({...chronoScenario,passive:{...passive,chronokeeper:true}}),/Chronokeeper/)
+const chestGoal={kind:'resource',resource:'Item chests',target:1}
+const chestSearch={goal:chestGoal,depth:15,beamWidth:40,horizonHours:8}
+// Isolate the offline opportunity. Active claims would meet this target first.
+const chestScenario={...chronoScenario,passive:{...chronoScenario.passive,bankingEnabled:{active:false,unattended:false,offline:false}}}
+const chestSim=createSliceSimulator(chestScenario)
+const investment=planAutomatically({...chestSearch,sim:chestSim})
+const noInvestment=planAutomatically({...chestSearch,sim:createSliceSimulator({...chestScenario,skillRoute:undefined})})
+assert.ok(investment.best&&noInvestment.best)
+assert.ok(investment.best.commands.some(c=>c.type==='buySkill'))
+assert.ok(investment.best.elapsedHours<noInvestment.best.elapsedHours)
+near(chestSim.replay(investment.best.commands).state.elapsedHours,investment.best.elapsedHours)
+const reserved=planAutomatically({...chestSearch,sim:chestSim,reserves:{'Skill points':5}})
+assert.ok(reserved.best)
+assert.ok(!reserved.best.commands.some(c=>c.type==='buySkill'))
+const activeFirst=planAutomatically({...chestSearch,sim:chronoSim})
+assert.ok(activeFirst.best)
+assert.ok(!activeFirst.best.commands.some(c=>c.type==='buySkill'))

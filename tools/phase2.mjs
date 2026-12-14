@@ -7,6 +7,7 @@ const account=importAccount({stats:Object.fromEntries(Object.keys(fields).map(k=
 const recognized=new Set(account.coverage.filter(x=>x.status!=='unresolved').map(x=>x.key))
 // Topic, implementation, regression, evidence of search integration.
 const evidence=[
+ ['Chests','passive-system','passive-prestige',true],
  ['Store','economy-ledger','passive-support',true],
  ['Workshop','event-simulator','workshop-routing',true],
  ['Mining|Ores','mining-model','mining-model',true],
@@ -35,6 +36,11 @@ const topics=read('coverage.json').map(({name,id,status,fields,relatedFields=[]}
   files.push(row[1]+'.js',row[2]+'.test.mjs')
   for(const k of ['simulation','normalization','dependency','functional'])axes[k]='partial'
   if(row[3])axes.optimization='partial'
+ }
+ if(name==='Chests'){
+  files.push('experimental.js','account-import.js','autonomous-planner.js')
+  axes.formula=axes.website='partial'
+  relatedFields=[...relatedFields,'skill_tree_nodes_array']
  }
  if(name==='Store'){
   files.push('skill-panel.js','skill-route.test.mjs','passive-prestige.test.mjs')

@@ -39,11 +39,12 @@ export function discoverActions(sim,s,goal,{remainingHours=720,reserves={},allow
  const demand=(id,costs,withReserve=true)=>demands.push({id,costs:Object.fromEntries(Object.entries(costs).map(([k,v])=>[k,v+(withReserve?(reserves[k]??0):0)]))});
  if(goal.kind==='resource')demand('goal',{[goal.resource]:goal.target},false);
  let pointTarget=goal.kind==='resource'&&goal.resource==='Skill points'?goal.target:null
- if(goal.kind==='skill'&&info.skillQuote){
+ const chestInvestment=goal.kind==='resource'&&['Item chests','Relic chests'].includes(goal.resource)&&info.chronoInvestment
+ if((goal.kind==='skill'||chestInvestment)&&info.skillQuote){
   const q=info.skillQuote,cost={'Skill points':q.cost}
   pointTarget=q.remainingCost+(reserves['Skill points']??0)
   demand('skill',cost)
-  if(affordable(cost)&&fit(q.seconds))add('skill:'+q.id,[{type:'buySkill',id:q.id,level:q.level}],'Purchase '+q.name+' level '+q.level+' (effects held fixed)')
+  if(affordable(cost)&&fit(q.seconds))add('skill:'+q.id,[{type:'buySkill',id:q.id,level:q.level}],'Purchase '+q.name+' level '+q.level)
  }
  if(pointTarget!==null&&info.packQuote&&wallet['Skill points']<pointTarget){
   const q=info.packQuote,cost={Gems:q.cost}

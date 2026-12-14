@@ -53,3 +53,4 @@ Run node tools/skill-slots.mjs then node tools/phase2.mjs after catalog or impor
 Regenerate with node tools/skill-catalog.mjs. Purchase preview supports point and bit balances. Next integrate timed acquisition and resolve conflicting sources before applying effects.
 Timed skill acquisition now supported in advanced configurations. Ten topics show partial five-axis overlap. Next resolve skill effects and expand reusable acquisition support.
 Store pack and skill goal integration brings partial five-axis overlap to 11 topics. Next track supported effects after purchases and improve resource acquisition routing.
+Optional Chronokeeper investment supports chest goals. 12 partial five-axis topics. Next prioritize reusable effect dependencies and additional supported investments.

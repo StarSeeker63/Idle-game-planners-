@@ -4,18 +4,19 @@
   "tally": {
     "source": 141,
     "extraction": 138,
-    "normalization": 35,
-    "formula": 24,
+    "normalization": 36,
+    "formula": 25,
     "cost": 15,
-    "dependency": 23,
-    "save": 20,
-    "simulation": 23,
-    "optimization": 17,
-    "website": 19,
+    "dependency": 24,
+    "save": 21,
+    "simulation": 24,
+    "optimization": 18,
+    "website": 20,
     "validation": 0,
-    "functional": 23
+    "functional": 24
   },
   "integrated": [
+    "Chests",
     "Contracts",
     "Craft",
     "Drones",
@@ -537,19 +538,27 @@
       "axes": {
         "source": "partial",
         "extraction": "partial",
-        "normalization": "unknown",
-        "formula": "unknown",
+        "normalization": "partial",
+        "formula": "partial",
         "cost": "unknown",
-        "dependency": "unknown",
-        "save": "unknown",
-        "simulation": "unknown",
-        "optimization": "unknown",
-        "website": "unknown",
+        "dependency": "partial",
+        "save": "partial",
+        "simulation": "partial",
+        "optimization": "partial",
+        "website": "partial",
         "validation": "unknown",
-        "functional": "unknown"
+        "functional": "partial"
       },
-      "files": [],
-      "mapped": []
+      "files": [
+        "passive-system.js",
+        "passive-prestige.test.mjs",
+        "experimental.js",
+        "account-import.js",
+        "autonomous-planner.js"
+      ],
+      "mapped": [
+        "skill_tree_nodes_array"
+      ]
     },
     {
       "id": "topic:Cloud",
@@ -3295,6 +3304,13 @@
       "next": "Extend Bombs replay and account scenarios"
     },
     {
+      "id": "integrate:topic:Chests",
+      "depends": [],
+      "status": "partial",
+      "blocker": null,
+      "next": "Extend Chests replay and account scenarios"
+    },
+    {
       "id": "integrate:topic:Coal",
       "depends": [],
       "status": "partial",
@@ -3538,13 +3554,6 @@
       "status": "missing",
       "blocker": null,
       "next": "Classify Challenges and identify supported rules and prerequisites"
-    },
-    {
-      "id": "review:topic:Chests",
-      "depends": [],
-      "status": "missing",
-      "blocker": null,
-      "next": "Classify Chests and identify supported rules and prerequisites"
     },
     {
       "id": "review:topic:Cloud",
@@ -4414,15 +4423,6 @@
       ],
       "status": "blocked",
       "blocker": "review:topic:Challenges",
-      "next": "Connect reviewed definitions to event simulation"
-    },
-    {
-      "id": "integrate:topic:Chests",
-      "depends": [
-        "review:topic:Chests"
-      ],
-      "status": "blocked",
-      "blocker": "review:topic:Chests",
       "next": "Connect reviewed definitions to event simulation"
     },
     {
