@@ -7,6 +7,11 @@ const enough=(a,b)=>valid(a)&&a+eps(a,b)>=b;
 function goalFns(sim,goal){
  if(!goal||!valid(goal.target))throw Error('Explicit goal required');
  if(goal.kind==='resource'&&typeof goal.resource==='string')return {value:s=>sim.wallet(s)[goal.resource],target:goal.target};
+ if(goal.kind==='skill'){
+  const configured=sim.actionInfo(sim.initial).skillGoal
+  if(!configured||configured.id!==goal.id||configured.target!==goal.target)throw Error('Skill goal must match scenario')
+  return {value:s=>s.skillLevels[goal.id],target:goal.target}
+ }
  if(goal.kind==='damage')return {value:s=>s.pickaxeDamage,target:goal.target};
  if(goal.kind==='contracts')return {value:s=>s.contracts?.completed,target:goal.target};
  if(goal.kind==='floor'&&Number.isInteger(goal.target)&&goal.target>=1&&goal.target<=132)return {value:s=>s.floorProgress?.highestFloor,target:goal.target};
@@ -33,6 +38,21 @@ export function discoverActions(sim,s,goal,{remainingHours=720,reserves={},allow
  const demands=[];
  const demand=(id,costs,withReserve=true)=>demands.push({id,costs:Object.fromEntries(Object.entries(costs).map(([k,v])=>[k,v+(withReserve?(reserves[k]??0):0)]))});
  if(goal.kind==='resource')demand('goal',{[goal.resource]:goal.target},false);
+ let pointTarget=goal.kind==='resource'&&goal.resource==='Skill points'?goal.target:null
+ if(goal.kind==='skill'&&info.skillQuote){
+  const q=info.skillQuote,cost={'Skill points':q.cost}
+  pointTarget=q.remainingCost+(reserves['Skill points']??0)
+  demand('skill',cost)
+  if(affordable(cost)&&fit(q.seconds))add('skill:'+q.id,[{type:'buySkill',id:q.id,level:q.level}],'Purchase '+q.name+' level '+q.level+' (effects held fixed)')
+ }
+ if(pointTarget!==null&&info.bitSeconds!==undefined){
+  const count=Math.ceil(pointTarget-wallet['Skill points'])
+  if(count>0&&Number.isSafeInteger(count*10)){
+   const cost={'Skill bits':count*10}
+   demand('skill-points',cost)
+   if(fit(info.bitSeconds)&&affordable(cost))add('combine:bits',[{type:'combineSkillBits',count}],'Combine ten skill bits per point')
+  }
+ }
  if(info.workshopQuote){
   if(fit(info.buySeconds)&&affordable(info.workshopQuote))add('purchase:workshop',[{type:'purchase'}],'Increase pickaxe damage using current quote');
   demand('workshop',info.workshopQuote);
@@ -170,6 +190,7 @@ export function planAutomatically({sim,goal,depth=16,beamWidth=40,maxTransitions
  // Secondary score accounts for progress toward the next Workshop quote,
  // not just immediate damage. It is a ranking heuristic, NOT a lower bound.
  function rank(s){
+  if(goal.kind==='skill')return [remaining(s),-s.skillIndex,-sim.wallet(s)['Skill points'],-(sim.wallet(s)['Skill bits']??0),s.elapsedHours]
   if(goal.kind==='contracts'&&s.contracts){const o=sim.actionInfo(s).contractOffer;let short=0;if(o)for(const [k,v] of Object.entries(o.costs))short+=valid(s.balances[k])?Math.max(0,v-s.balances[k])/Math.max(1,v):1;return [remaining(s),short,s.elapsedHours];}
   if(goal.kind==='droneGrade'&&s.support?.drones[goal.drone])return [remaining(s),-(s.support.drones[goal.drone].gradeXP??0),s.elapsedHours];
   if(goal.kind==='floor'&&s.floorProgress)return [remaining(s),-s.floorProgress.clears,s.elapsedHours];

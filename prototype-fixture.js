@@ -5,3 +5,15 @@ export function prototypeFixture(){
  const stats={pickaxe_damage:100,current_floor:16,worlds_unlocked:1,obelisk_level:10,game_speed_multi:1,workshop_array:Array(8).fill(0),bomb_workshop_cap_increase:0,bar_craft_cost_multi:1,bar_output_multi:1,free_craft_chance:0,double_craft_chance:0,triple_craft_chance:0,craft_5x_chance:0,craft_10x_chance:0,craft_20x_chance:0,craft_100x_chance:0};
  return {exportData:{version:'synthetic',stats},accountOptions:{highestFloor:18,balances:wallet},scenario:{allowCandidate:true,resourceScope:scope,schedule:{active:24,unattended:0},founder:false,transmuterEnabled:false,mineWhileCrafting:false,secondsPerPaidCraft:0,floorSwitchSeconds:0,purchaseSeconds:0,workshopUnlocked:true,priceVariant:'wiki-floor',craftRounding:'floor',accessibleFloors:[15,16,17,18],barCards:Object.fromEntries(names.map(n=>[n+'.bar',1])),equalExpectedOreYield:true,profiles:Object.fromEntries([15,16,17,18].map(f=>[f,[p]]))},goal:{kind:'workshop',target:1},search:{depth:16,beamWidth:100,horizonHours:12,maxTransitions:25000}};
 }
+
+export function skillFixture(){
+ const f=prototypeFixture()
+ f.exportData.stats.skill_tree_nodes_array=Array(69).fill(0)
+ f.scenario.resourceScope=[...f.scenario.resourceScope,'Skill points','Skill bits']
+ Object.assign(f.accountOptions.balances,{'Skill points':2,'Skill bits':10})
+ f.scenario.currencyRates={active:{'Skill points':0,'Skill bits':0}}
+ f.scenario.skillBitBatchSeconds=3
+ f.goal={kind:'skill',id:'skill:3',target:1}
+ f.scenario.skillRoute={id:f.goal.id,target:f.goal.target,obelisk:4,fixedEffects:true,purchaseSeconds:2}
+ return f
+}

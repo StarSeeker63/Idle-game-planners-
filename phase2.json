@@ -10,7 +10,7 @@
     "dependency": 22,
     "save": 19,
     "simulation": 22,
-    "optimization": 15,
+    "optimization": 16,
     "website": 18,
     "validation": 0,
     "functional": 22
@@ -23,6 +23,7 @@
     "Gem",
     "Mining",
     "Obelisk",
+    "Skill-Tree",
     "Upgrades",
     "Workshop"
   ],
@@ -2448,7 +2449,7 @@
         "dependency": "partial",
         "save": "partial",
         "simulation": "partial",
-        "optimization": "unknown",
+        "optimization": "partial",
         "website": "partial",
         "validation": "unknown",
         "functional": "partial"

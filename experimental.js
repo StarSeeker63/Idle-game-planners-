@@ -149,7 +149,7 @@ $('obsApply').onclick=()=>{
 };
 function renderResult(r){
  $('result').hidden=false;const best=r.best,search=r.search;
- metrics($('resultMetrics'),[['Status',r.status],['Best real hours',fmt(best?.elapsedHours)],['Greedy real hours',fmt(search?.greedy?.elapsedHours)],['Beam real hours',fmt(search?.beam?.elapsedHours)],['Final damage',fmt(best?.finalDamage)],...(best?.finalCombat?[['Expected remaining HP',fmt(best.finalCombat.remainingHealth)]]:[])]);
+ metrics($('resultMetrics'),[['Status',r.status],['Best real hours',fmt(best?.elapsedHours)],['Greedy real hours',fmt(search?.greedy?.elapsedHours)],['Beam real hours',fmt(search?.beam?.elapsedHours)],...(best?.finalSkillLevel!=null?[['Final skill level',fmt(best.finalSkillLevel)]]:[]),['Final damage',fmt(best?.finalDamage)],...(best?.finalCombat?[['Expected remaining HP',fmt(best.finalCombat.remainingHealth)]]:[])]);
  $('resultEvidence').textContent=best?'Candidate model: '+(r.evidence?.limitations??[]).join('; '):[...(r.readiness?.missing??[]),...(r.readiness?.warnings??[])].join('; ')||'No supported goal-reaching path found within this search.';
  const tbody=$('steps').querySelector('tbody');tbody.replaceChildren();for(const s of best?.steps??[]){const tr=el('tr');
   for(const v of [s.command.type+(s.command.id?' '+s.command.id:s.command.recipe?' '+s.command.recipe:'')+' — '+(s.reason??''),fmt(s.durationHours)+' h',String(s.floorBefore)+' → '+String(s.floorAfter),Object.entries(s.changes).map(([k,v])=>(v>0?'+':'')+fmt(v)+' '+k).join('; ')||'—',fmt(s.pickaxeDamageBefore)+' → '+fmt(s.pickaxeDamageAfter)])tr.append(el('td',v));tbody.append(tr)}

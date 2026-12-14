@@ -37,7 +37,7 @@ const topics=read('coverage.json').map(({name,id,status,fields,relatedFields=[]}
  }
  if(name==='Skill-Tree'){
   files.push('skill-slots.js','phase2.test.mjs','skill-route.js','skill-route.test.mjs','skill-catalog.js')
-  axes.simulation='partial'
+  axes.optimization=axes.simulation='partial'
   axes.save=axes.functional=axes.website='partial'
  }
  const mapped=[...new Set([...fields,...relatedFields])].filter(k=>recognized.has(k))

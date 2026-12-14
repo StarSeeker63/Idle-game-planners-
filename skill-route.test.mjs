@@ -34,3 +34,16 @@ test('catalog retains conflicts and per-rank prices with explicit parent policy'
  assert.deepEqual(planSkill(start).steps.map(x=>x.cost),[40,50,63])
  assert.equal(planSkill({...start,id:'skill:43'}).status,'blocked')
 })
+import {skillFixture} from './prototype-fixture.js'
+import {runAccountPlan} from './account-prototype.js'
+test('account skill timing uses imported levels and ignores configuration overrides',()=>{
+ const f=skillFixture()
+ f.scenario.skillRoute.levels={'skill:3':1}
+ const r=runAccountPlan(f)
+ assert.equal(r.status,'goal-reached',JSON.stringify(r.readiness))
+ assert.equal(r.best.finalSkillLevel,1)
+ assert.equal(r.best.steps.filter(x=>x.command.type==='buySkill').length,3)
+ assert.ok(Math.abs(r.best.elapsedHours-9/3600)<1e-10)
+ delete f.exportData.stats.skill_tree_nodes_array
+ assert.equal(runAccountPlan(f).status,'blocked-by-information')
+})

@@ -147,5 +147,6 @@ export function prepareAccountSimulation(account,scenario){
  const craftStats=Object.fromEntries(craftFields.map(k=>[k,read(s,k)]));
  if(scenario.gameSpeed!==undefined&&scenario.gameSpeed!==p.gameSpeed&&scenario.gameSpeedStatus!=='explicit-floor-normalized')throw Error('Override game speed requires explicit normalization');
  if(p.gameSpeed===null&&scenario.gameSpeed===undefined)throw Error('Missing game speed');
+ if(resolved.skillRoute)resolved.skillRoute.levels=a.skillLevels;
  return {...resolved,resourceScope:ids,accessibleFloors,floor,balances,craftStats,workshopLevel:level,workshopCap:20+bonus,pickaxeDamage:p.damage,gameSpeed:scenario.gameSpeed??p.gameSpeed,rawExport:a.raw,importedWallet:a.wallet};
 }

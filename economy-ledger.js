@@ -41,3 +41,11 @@ export function walletView(s){
   out[id]=s.support[key];
  }}return Object.freeze(out);
 }
+
+// Skill Tree rev34987, line 3. Conversion is a whole batch, even when
+// expected-value production has left a fractional remainder.
+export function combineSkillBits(wallet,count){
+ if(!Number.isSafeInteger(count)||count<=0||!Number.isSafeInteger(count*10))throw Error('Invalid skill point count')
+ if(!Number.isSafeInteger(wallet['Skill points'])||!Number.isSafeInteger(wallet['Skill points']+count))throw Error('Invalid skill point balance')
+ return ledgerCredit(ledgerDebit(wallet,{'Skill bits':count*10}),{'Skill points':count})
+}

@@ -26,3 +26,33 @@ const off=createSliceSimulator({...base,schedule:{active:0,unattended:0},initial
 const o=off.advance(off.initial,24);near(o.balances['Item chests'],3.6);near(o.balances['Relic chests'],1.2);assert.equal(o.passive.banked,0);assert.throws(()=>off.claimFreebies(o));
 assert.throws(()=>createSliceSimulator({...base,currencyRates:{active:{...curr,Gems:5}}}));
 console.log('P5 freebie banking, passive chest and prestige references passed');
+
+// Synthetic deterministic freebie awards exercise the shared resource goal.
+const bitScenario={...base,skillBitBatchSeconds:3,resourceScope:[...base.resourceScope,'Skill points'],
+ balances:{...base.balances,'Skill bits':9,'Skill points':0},
+ currencyRates:{active:{...curr,'Skill points':0}},passive:{...passive,skillBitChance:1}}
+const bitSim=createSliceSimulator(bitScenario)
+const bitGoal={kind:'resource',resource:'Skill points',target:1}
+const bitPlan=planAutomatically({sim:bitSim,goal:bitGoal,depth:8,beamWidth:20,horizonHours:2,reserves:{'Skill bits':1}})
+assert.equal(bitPlan.status,'goal-reached')
+const bitReplay=bitSim.replay(bitPlan.best.commands)
+assert.equal(bitReplay.state.balances['Skill points'],1)
+assert.equal(bitReplay.state.balances['Skill bits'],1)
+assert.equal(bitReplay.state.elapsedHours,bitPlan.best.elapsedHours)
+assert.ok(bitPlan.best.commands.some(e=>e.type==='claimFreebies'))
+assert.throws(()=>bitSim.replay([{type:'combineSkillBits',count:1}]),/Unaffordable/)
+assert.throws(()=>bitSim.replay([{type:'combineSkillBits',count:-1}]))
+assert.throws(()=>sim.replay([{type:'combineSkillBits',count:1}]),/disabled/)
+assert.throws(()=>createSliceSimulator({...bitScenario,skillBitBatchSeconds:null}))
+const skillGoal={kind:'skill',id:'skill:3',target:1}
+const skillRoute={...skillGoal,fixedEffects:true,purchaseSeconds:2,obelisk:4,levels:{'skill:0':0,'skill:1':0,'skill:3':0}}
+const timed=createSliceSimulator({...bitScenario,skillRoute,balances:{...bitScenario.balances,'Skill points':2}})
+const route=planAutomatically({sim:timed,goal:skillGoal,depth:10,beamWidth:20,horizonHours:2})
+assert.equal(route.status,'goal-reached')
+const finish=timed.replay(route.best.commands).state
+assert.equal(finish.skillLevels['skill:3'],1)
+assert.equal(finish.balances['Skill points'],0)
+assert.equal(finish.elapsedHours,route.best.elapsedHours)
+assert.equal(route.best.commands.filter(x=>x.type==='buySkill').length,3)
+assert.throws(()=>timed.replay([{type:'buySkill',id:'skill:3',level:1}]),/order/)
+assert.throws(()=>createSliceSimulator({...bitScenario,skillRoute:{...skillRoute,fixedEffects:false}}))

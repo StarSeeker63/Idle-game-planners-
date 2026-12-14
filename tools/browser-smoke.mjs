@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {chromium} from 'playwright-core';
-import {prototypeFixture} from '../prototype-fixture.js';
+import {prototypeFixture,skillFixture} from '../prototype-fixture.js';
 const browser=await chromium.launch({executablePath:process.env.CHROME_BIN||'/usr/bin/google-chrome',headless:true,args:['--no-sandbox']});
 try{
  const page=await browser.newPage({viewport:{width:1280,height:900}}),errors=[];
@@ -46,13 +46,21 @@ try{
  assert.equal(await page.locator('#result').isHidden(),true);assert.equal(await page.locator('#obsData').inputValue(),'');
  await page.getByRole('button',{name:'Calculate plan'}).click();
  assert.match(await page.locator('#status').innerText(),/Load an account first/);
- await page.locator('#exportFile').setInputFiles({name:'synthetic.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify({version:'synthetic',stats:{skill_tree_nodes_array:Array(69).fill(0)}}))})
+ await page.locator('#exportFile').setInputFiles({name:'synthetic.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(skillFixture().exportData))})
  await page.getByText(/Loaded synthetic/).waitFor()
  await page.selectOption('#skillGoal','skill:3')
  await page.fill('#skillGate','4')
  await page.fill('#skillPoints','3')
  await page.click('#skillPlan')
  assert.match(await page.innerText('#skillResult'),/Swing Harder.*0 left/)
+ const {exportData,...skillConfig}=skillFixture()
+ if(!await page.locator('#advanced').evaluate(x=>x.open))await page.click('#advanced summary')
+ await page.fill('#config',JSON.stringify(skillConfig))
+ await page.click('#useConfig')
+ await page.getByRole('button',{name:'Calculate plan'}).click()
+ await page.getByText('Plan found and replayed.',{exact:false}).waitFor({timeout:30000})
+ assert.match(await page.innerText('#resultMetrics'),/Final skill level\s+1/)
+ assert.match(await page.innerText('#steps tbody'),/combineSkillBits/)
  await page.click('#clear')
  assert.equal(await page.innerText('#skillResult'),'')
  assert.equal(await page.inputValue('#skillPoints'),'')

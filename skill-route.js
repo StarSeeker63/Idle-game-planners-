@@ -2,7 +2,7 @@
 // Parent links are interpreted as prerequisites. Require capped multi-level
 // parents to be already owned because the minimum required rank is uncertain.
 import catalog from './skill-catalog.js'
-import {ledgerDebit,ledgerCredit} from './economy-ledger.js'
+import {ledgerDebit,combineSkillBits} from './economy-ledger.js'
 const nodes=new Map(catalog.map(x=>[x.id,x]))
 const points='Skill points',bits='Skill bits'
 const valid=n=>Number.isSafeInteger(n)&&n>=0
@@ -40,7 +40,7 @@ export function planSkill({id,target,levels,obelisk,wallet={},useBits=false}){
  const combine=useBits&&deficit?Math.min(deficit,Math.floor(wallet[bits]/10)):0
  if(combine<deficit)return {...quote,status:'shortfall',missing:deficit-combine,combine}
  let next={...wallet}
- if(combine)next=ledgerCredit(ledgerDebit(next,{[bits]:combine*10}),{[points]:combine})
+ if(combine)next=combineSkillBits(next,combine)
  const result={...levels}
  for(const step of steps){
   next=ledgerDebit(next,{[points]:step.cost})
