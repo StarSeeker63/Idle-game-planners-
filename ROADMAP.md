@@ -50,3 +50,4 @@ P5 continuation: opt-in expected fuel-saving debit and source-supported additive
 Consolidated P5 and workshop-loop. Next inventory and import coverage.
 ## Phase 2 inventory
 Run node tools/skill-slots.mjs then node tools/phase2.mjs after catalog or importer changes. phase2.json lists topic evidence, 12 review axes and dependent work. Nine of 142 non-reference topics show partial evidence across import, simulation, search, UI and functional tests. This measures implementation breadth only. Review aliases and unmapped topics before estimating completion. Next connect reviewed prerequisites and costs to skill planning. Keep ambiguous slots 6, 18, 68 unresolved.
+Regenerate with node tools/skill-catalog.mjs. Purchase preview supports point and bit balances. Next integrate timed acquisition and resolve conflicting sources before applying effects.

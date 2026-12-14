@@ -9,7 +9,7 @@
     "cost": 14,
     "dependency": 22,
     "save": 19,
-    "simulation": 21,
+    "simulation": 22,
     "optimization": 15,
     "website": 18,
     "validation": 0,
@@ -2447,7 +2447,7 @@
         "cost": "partial",
         "dependency": "partial",
         "save": "partial",
-        "simulation": "unknown",
+        "simulation": "partial",
         "optimization": "unknown",
         "website": "partial",
         "validation": "unknown",
@@ -2455,7 +2455,10 @@
       },
       "files": [
         "skill-slots.js",
-        "phase2.test.mjs"
+        "phase2.test.mjs",
+        "skill-route.js",
+        "skill-route.test.mjs",
+        "skill-catalog.js"
       ],
       "mapped": [
         "skill_tree_nodes_array"
@@ -3254,11 +3257,11 @@
       "next": "Extend Obelisk replay and account scenarios"
     },
     {
-      "id": "review:topic:Skill-Tree",
+      "id": "integrate:topic:Skill-Tree",
       "depends": [],
-      "status": "missing",
+      "status": "partial",
       "blocker": null,
-      "next": "Classify Skill-Tree and identify supported rules and prerequisites"
+      "next": "Extend Skill-Tree replay and account scenarios"
     },
     {
       "id": "integrate:topic:Generators",
@@ -4204,15 +4207,6 @@
       "status": "missing",
       "blocker": null,
       "next": "Classify World 3 gilded statue cost and identify supported rules and prerequisites"
-    },
-    {
-      "id": "integrate:topic:Skill-Tree",
-      "depends": [
-        "review:topic:Skill-Tree"
-      ],
-      "status": "blocked",
-      "blocker": "review:topic:Skill-Tree",
-      "next": "Connect reviewed definitions to event simulation"
     },
     {
       "id": "integrate:topic:2x%20ore%20income",

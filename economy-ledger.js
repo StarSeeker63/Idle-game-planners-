@@ -3,7 +3,7 @@ import {oreCatalog,floorCatalog} from './floor-economy.js';
 import {veinCatalog} from './vein-production.js';
 import {starResourceIds} from './star-production.js';
 const deepFreeze=x=>{if(x&&typeof x==='object'&&!Object.isFrozen(x)){Object.values(x).forEach(deepFreeze);Object.freeze(x)}return x};
-export const currencyIds=Object.freeze(['Gems','Contract points','Drone points','Prestige points','Coal','Fuel','Gold','Item chests','Relic chests','Skill bits']);
+export const currencyIds=Object.freeze(['Gems','Contract points','Drone points','Prestige points','Coal','Fuel','Gold','Item chests','Relic chests','Skill bits','Skill points']);
 export const supportCurrencyIds=Object.freeze(['Gems','Coal','Fuel']);
 export const economyCatalog=deepFreeze({
  resources:[...oreCatalog.flatMap(o=>['ore','bar'].map(kind=>({id:o.name+'.'+kind,oreId:o.id,kind,unit:'items',source:'C05 Ore Stats; Ores rev32641'}))),...currencyIds.map(id=>({id,kind:'currency',unit:'items'})),...veinCatalog.map(z=>({id:z.id,kind:'currency',unit:'items',source:z.source})),...starResourceIds.map(id=>({id,kind:'currency',unit:'items',source:'Stargazing rev35115'}))],

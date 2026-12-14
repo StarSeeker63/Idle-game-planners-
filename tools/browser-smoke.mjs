@@ -46,6 +46,16 @@ try{
  assert.equal(await page.locator('#result').isHidden(),true);assert.equal(await page.locator('#obsData').inputValue(),'');
  await page.getByRole('button',{name:'Calculate plan'}).click();
  assert.match(await page.locator('#status').innerText(),/Load an account first/);
+ await page.locator('#exportFile').setInputFiles({name:'synthetic.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify({version:'synthetic',stats:{skill_tree_nodes_array:Array(69).fill(0)}}))})
+ await page.getByText(/Loaded synthetic/).waitFor()
+ await page.selectOption('#skillGoal','skill:3')
+ await page.fill('#skillGate','4')
+ await page.fill('#skillPoints','3')
+ await page.click('#skillPlan')
+ assert.match(await page.innerText('#skillResult'),/Swing Harder.*0 left/)
+ await page.click('#clear')
+ assert.equal(await page.innerText('#skillResult'),'')
+ assert.equal(await page.inputValue('#skillPoints'),'')
  assert.equal(errors.length,0,errors.join('\n'));
  console.log('Experimental browser: demo, local worker, calibrated config replay, mobile viewport, clearing account and missing-input status passed');
 }finally{await browser.close()}

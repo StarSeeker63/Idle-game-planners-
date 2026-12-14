@@ -106,3 +106,4 @@ D01 read from the original export in the Library; lossless full export round-tri
 ## 2026-12-14 source inventory
 Workbook SHA-256 and per-book formula counts agree with the private Core register and extracts. See DATABASE.md for skill label conflicts and the Aquarium parser warning. No new accuracy evidence or change to prior verification status.
 Skill slots from Export guide page 9167 lines 607-677 matched by index and exact name to page 9931. Candidate display only. Bounds from node caps. No effects applied or gameplay verification.
+Skill Tree rev34987 line 3 and node table vs rev34952 data. tools/skill-catalog.mjs preserves seven gate/price conflicts and two unmatched names. Block ambiguous purchases. Parent links are provisional prerequisites. Later ranks use article prices only. No bonus applied.
