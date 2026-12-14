@@ -120,3 +120,6 @@ Node 24.22 node --test passed 14 baseline and 18 final tests. Independent import
 
 ## 2026-12-14 Phase 2 start
 Adapted simulator-p2 f71bfce event-simulator, simulation-catalog, stat-graph, mining-model, combat-model, tests and SIMULATOR_P1/P2 notes. Added tools/workshop.mjs, workshop-source.js, workshop-example.js, tools/replay-workshop.mjs, workshop-integration.test.mjs and WORKSHOP.md. Updated .gitattributes, README, ROADMAP, game-index, tools/catalog.mjs and coverage.json. Node 24.22 passed 18 baseline and 22 final tests. Synthetic replay completed. No browser changes or accuracy validation. Next connect bounded search to replay.
+
+## 2026-12-14 Phase 2 automated Workshop routes
+Adapted simulator-p4 125b91c action discovery in autonomous-planner.js. Added simulator action metadata and event waits in event-simulator.js, tools/plan-workshop.mjs and autonomous-planner.test.mjs. Updated README, ROADMAP, WORKSHOP, game-index, tools/catalog and coverage. Only retained states enter the visited set. Synthetic CLI replay reached the first purchase in 2.02 hours with beam search and 2.56 with greedy. Node 24.22 passed 22 baseline and 29 final tests. Gameplay accuracy remains deferred. Next expose the comparison to the browser with explicit scenario inputs and missing-data messages.

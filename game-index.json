@@ -84,6 +84,10 @@
     ],
     "stat-graph.js": [
       "compileStatGraph"
+    ],
+    "autonomous-planner.js": [
+      "discoverActions",
+      "planAutomatically"
     ]
   },
   "catalog": {
@@ -129,6 +133,7 @@
     "record": "costs:7963:8",
     "generate": "node tools/workshop.mjs",
     "demo": "node tools/replay-workshop.mjs",
-    "status": "Experimental synthetic replay, conflicting price variants. See WORKSHOP.md."
+    "status": "Bounded candidate search and replay. Price variants conflict. See WORKSHOP.md.",
+    "search": "node tools/plan-workshop.mjs"
   }
 }

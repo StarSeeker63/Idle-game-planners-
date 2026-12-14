@@ -1,6 +1,6 @@
 # Engineering roadmap — current handoff, 2026-12-13
 
-Phase 2 began with the [experimental Workshop replay](WORKSHOP.md). Run `node tools/replay-workshop.mjs` for the synthetic example. The browser planner is unchanged.
+Phase 2 began with the [experimental Workshop replay](WORKSHOP.md). Run `node tools/plan-workshop.mjs` to compare automated and greedy routes on synthetic inputs. The browser planner is unchanged.
 
 Phase 1 (2026-12-14) supersedes earlier startup tasks. Start with game-index.json and DATABASE.md. Keep the malformed Fishing Aquarium table flagged. Use coverage.json to identify unmodeled prerequisites. Defer game accuracy checks, including five bar upgrades, to an authorized broad review.
 

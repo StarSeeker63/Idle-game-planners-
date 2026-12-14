@@ -127,10 +127,20 @@ export function createSliceSimulator(input){
   const next=activeAction(state({...s,balances:debit(s.balances,prices)}),buySeconds,false),l=s.workshopLevel+1;
   return state({...next,workshopLevel:l,pickaxeDamage:derive({workshopDamageLevel:l,otherDamage}).pickaxeDamage});
  }
- function replay(events,s=initial){
-  check(s);const trace=[];for(const e of events){if(e.type==='wait')s=advance(s,e.hours);else if(e.type==='switch')s=switchFloor(s,e.floor);else if(e.type==='craft')s=craft(s,e.recipe,e.paidCrafts);else if(e.type==='purchase')s=purchase(s);else throw Error('Unknown event '+e.type);trace.push(s)}return {state:s,trace};
+ const recipes=freeze(sliceCatalog.recipes.map(({id,ore,bar})=>{
+  const {cost,barsPerPaidCraft}=yields[id];
+  return {id,ore,bar,cost,barsPerPaidCraft};
+ }));
+ const accessibleFloors=Object.freeze([...c.accessibleFloors].sort((a,b)=>a-b));
+ function actionInfo(s){
+  const {mode,untilBoundary}=production(s);
+  return {mode,untilBoundary,continuousActive:schedule.active===24,accessibleFloors,recipes,craftSeconds,switchSeconds,buySeconds,workshopQuote:quote(s)};
  }
- return Object.freeze({initial,production,step,advance,switchFloor,craft,quote,purchase,replay,
+ function walletAt(s){check(s);return s.balances}
+ function replay(events,s=initial){
+  check(s);const trace=[];for(const e of events){if(e.type==='wait')s=advance(s,e.hours);else if(e.type==='eventWait')s=step(s,e.maxHours,{target:e.target}).state;else if(e.type==='switch')s=switchFloor(s,e.floor);else if(e.type==='craft')s=craft(s,e.recipe,e.paidCrafts);else if(e.type==='purchase')s=purchase(s);else throw Error('Unknown event '+e.type);trace.push(s)}return {state:s,trace};
+ }
+ return Object.freeze({initial,actionInfo,wallet:walletAt,production,step,advance,switchFloor,craft,quote,purchase,replay,
   evidence:freeze({status:'expected-value-candidate',priceVariant:c.priceVariant,craftRounding:c.craftRounding,rawExport:c.rawExport??null,
   limitations:['fixed speed and other stats','calculated active serial scenario or explicit fallback; no verified targeting physics','equal yield per ore node only in fallback','craft count is expected paid crafts; RNG not simulated','action timing and income assumptions supplied by scenario']})});
 }

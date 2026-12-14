@@ -3946,6 +3946,7 @@
     "replay": {
       "record": "costs:7963:8",
       "module": "event-simulator.js",
+      "planner": "autonomous-planner.js",
       "scope": "World 1 pickaxe only"
     },
     "id": "topic:Workshop",
