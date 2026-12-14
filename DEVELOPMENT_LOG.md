@@ -117,3 +117,6 @@ Start from `index.html`, `PROJECT_BASELINE.md`, and this log. Do not restart the
 Integrated wiki 9f35ba8 on main baseline 1c15dc2. Added DATABASE.md, coverage.json, workbooks.json, save-schema.json, tools/catalog.mjs, tools/workbooks.py, tools/save_schema.py and catalog.test.mjs. Updated game-index.json, .gitattributes, AGENTS, README, SOURCE_GUIDE, ROADMAP and FORMULA_VALIDATION. Public data excludes private values, workbook expressions and artwork binaries. No runtime changes.
 
 Node 24.22 node --test passed 14 baseline and 18 final tests. Independent import matched all 2069 generated wiki files byte for byte. Six workbook hashes and formula counts match private evidence. See DATABASE.md for limitations. Preserve unresolved labels and parser warnings on refresh. No gameplay validation or Phase 2 work.
+
+## 2026-12-14 Phase 2 start
+Adapted simulator-p2 f71bfce event-simulator, simulation-catalog, stat-graph, mining-model, combat-model, tests and SIMULATOR_P1/P2 notes. Added tools/workshop.mjs, workshop-source.js, workshop-example.js, tools/replay-workshop.mjs, workshop-integration.test.mjs and WORKSHOP.md. Updated .gitattributes, README, ROADMAP, game-index, tools/catalog.mjs and coverage.json. Node 24.22 passed 18 baseline and 22 final tests. Synthetic replay completed. No browser changes or accuracy validation. Next connect bounded search to replay.

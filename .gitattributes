@@ -1,2 +1,3 @@
 wiki/** -text
 coverage.json text eol=lf
+workshop-source.js text eol=lf

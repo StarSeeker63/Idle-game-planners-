@@ -64,6 +64,26 @@
     ],
     "obelisk-objective.js": [
       "obeliskObjective"
+    ],
+    "simulation-catalog.js": [
+      "sliceCatalog",
+      "validateCatalog",
+      "workshopPrices"
+    ],
+    "event-simulator.js": [
+      "createSliceSimulator"
+    ],
+    "mining-model.js": [
+      "rockCatalog",
+      "calculateMining",
+      "estimateFloorPush"
+    ],
+    "combat-model.js": [
+      "obeliskBase",
+      "expectedObeliskAttempt"
+    ],
+    "stat-graph.js": [
+      "compileStatGraph"
     ]
   },
   "catalog": {
@@ -104,5 +124,11 @@
       ],
       "scope": "Separate GitHub implementation. Excluded from main coverage."
     }
-  ]
+  ],
+  "workshop": {
+    "record": "costs:7963:8",
+    "generate": "node tools/workshop.mjs",
+    "demo": "node tools/replay-workshop.mjs",
+    "status": "Experimental synthetic replay, conflicting price variants. See WORKSHOP.md."
+  }
 }
