@@ -147,6 +147,14 @@ export function prepareAccountSimulation(account,scenario){
  if(scenario.regular){for(const id of ['regular.damage.1','regular.damage.2']){const level=a.upgrades[id]?.level;if(level!==null&&level!==undefined&&scenario.regular.levels?.[id]!==level)throw Error('Regular level conflicts with export '+id);}
   // Effective cap bonus and XP remain explicit until verified from export fields.
  }
+ if(resolved.workshopProduction?.effectVariant==='calculator-ratios'){
+  const cfg=resolved.workshopProduction
+  copyKnown(cfg,'worldsUnlocked',p.worlds,'World count')
+  if(resolved.support){
+   copyKnown(cfg,'startingBombDamage',read(s,'bomb_damage'),'Workshop starting bomb damage')
+   if(Object.hasOwn(cfg.upgrades??{},'recharge'))copyKnown(resolved.support,'rechargeMultiplier',read(s,'bomb_recharge_speed'),'Starting bomb recharge')
+  }
+ }
  if(resolved.workshopProduction?.effectVariant==='purchase-only'){
   const config=resolved.workshopProduction
   copyKnown(config,'worldsUnlocked',p.worlds,'World count')

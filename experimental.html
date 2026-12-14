@@ -24,6 +24,12 @@
 <div class="flex"><label class="field">Seconds per paid craft<input id="craftSeconds" type="number" min="0" step="any"></label><label class="field">Floor switch seconds<input id="switchSeconds" type="number" min="0" step="any"></label><label class="field">Purchase seconds<input id="buySeconds" type="number" min="0" step="any"></label></div>
 <label class="check"><input id="candidate" type="checkbox"> Use explicitly supplied candidate profiles and timing assumptions. Simple setup assumes equal expected yield per node, no Transmuter or additional support clocks, no mining while crafting, and the exported game speed for these floors. Do not use it if those assumptions are inappropriate.</label>
 <p class="muted">For each selected floor, provide total expected ore per simulated game hour, before offline penalties. The simple setup does not infer combined bomb/drone targeting. A provisional profile is valid only in the supplied damage interval; a measured profile applies at its recorded damage.</p>
+<details id="damageInvestments" hidden>
+<summary>Compare later-world Workshop investments</summary>
+<p class="muted">Choose purchases to compare with saving your bars. These use candidate calculator ratios and approximate large-number prices from the wiki. The simple setup applies pickaxe damage only. Bomb output requires advanced support profiles.</p>
+<div id="investmentChoices"></div>
+<label class="field">Confirmed Obelisk unlocks through<input type="number" min="0" id="investmentGate"></label>
+</details>
 <div id="workshopSetup" hidden>
 <div class="flex"><label class="field">Workshop upgrade<select id="workshopItem"></select></label>
 <label class="field">Confirmed Obelisk unlocks through<input type="number" min="0" id="workshopThrough"></label></div>

@@ -281,7 +281,11 @@
         "Glacialite.bar"
       ],
       "source": "Workshop rev34956 L60; cap rev18530; costs:7963:16 rev34964; Export rev35366 L741",
-      "effects": "purchase only"
+      "modifiers": {
+        "bombDamage": 0.35,
+        "cell": "F50"
+      },
+      "effects": "calculator-ratios"
     },
     {
       "id": "workshop.w2.megaMark",
@@ -326,7 +330,11 @@
         "Impactium.bar"
       ],
       "source": "Workshop rev34956 L73; cap rev18530; costs:7963:19 rev34964; Export rev35366 L747",
-      "effects": "purchase only"
+      "modifiers": {
+        "bombDamage": 0.15,
+        "cell": "F60"
+      },
+      "effects": "calculator-ratios"
     },
     {
       "id": "workshop.w3.morph",
@@ -356,7 +364,11 @@
         "Guardium.bar"
       ],
       "source": "Workshop rev34956 L79; cap rev18530; costs:7963:21 rev34964; Export rev35366 L745",
-      "effects": "purchase only"
+      "modifiers": {
+        "pickaxeDamage": 0.08,
+        "cell": "F66"
+      },
+      "effects": "calculator-ratios"
     },
     {
       "id": "workshop.w3.gold",
@@ -446,7 +458,12 @@
         "Pishalvite.bar"
       ],
       "source": "Workshop rev34956 L102; cap rev18530; costs:7963:27 rev34964; Export rev35366 L752",
-      "effects": "purchase only"
+      "modifiers": {
+        "pickaxeDamage": 0.1,
+        "bombDamage": 0.1,
+        "cell": "F85"
+      },
+      "effects": "calculator-ratios"
     },
     {
       "id": "workshop.w4.starfruit",
@@ -491,7 +508,11 @@
         "Djinnium.bar"
       ],
       "source": "Workshop rev34956 L111; cap rev18530; costs:7963:30 rev34964; Export rev35366 L755",
-      "effects": "purchase only"
+      "modifiers": {
+        "recharge": 0.0025,
+        "cell": "F94"
+      },
+      "effects": "calculator-ratios"
     },
     {
       "id": "workshop.w4.lootfrog",
@@ -3773,7 +3794,8 @@
         "workshop-routing.test.mjs",
         "workshop-catalog.js",
         "workshop-production.js",
-        "workshop-catalog.test.mjs"
+        "workshop-catalog.test.mjs",
+        "workshop-effects.test.mjs"
       ],
       "mapped": [
         "workshop_array"

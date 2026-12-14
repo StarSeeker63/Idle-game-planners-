@@ -19,6 +19,29 @@ function invalidate(){if(worker){worker.terminate();worker=null;request++}$('run
 function resetSimple(){simpleScope=[];simpleFloors=[];$('simpleInputs').hidden=true;$('walletInputs').replaceChildren();$('rateInputs').replaceChildren()}
 function clearObservation(){set('obsFloor','');set('obsMode','active');set('obsTolerance','');set('obsData','');$('obsFile').value='';$('obsResult').hidden=true;$('obsResult').textContent='';$('obsStatus').textContent='';}
 const combatNumberIds=['combatHP','combatArmor','combatReady','combatDuration','combatAttack','combatCooldown','combatClock','combatCooldownClock',...Array.from({length:4},(_,i)=>['combatChance'+i,'combatMulti'+i]).flat()];
+const investments=['w3Pickaxe','pickaxeBomb']
+function resetInvestments(){
+ const box=$('investmentChoices')
+ box.replaceChildren()
+ $('investmentGate').value=''
+ $('damageInvestments').open=false
+ for(const id of investments){
+  const item=workshopItems[id],level=account?.upgrades[item.semanticId]?.level
+  const input=el('input')
+  input.type='checkbox'
+  input.id='invest-'+id
+  const worlds=account?.progression.worlds
+  const reason=worlds==null?'unknown world access':worlds<item.world?'world locked':level==null?'missing save level':'level '+level
+  input.disabled=level==null||worlds==null||worlds<item.world
+  const label=el('label')
+  label.append(input,' W'+item.world+' · '+item.name+' · '+reason+' · Obelisk '+item.obelisk)
+  box.append(label,el('br'))
+ }
+}
+function chosenInvestments(){
+ if($('damageInvestments').hidden)return []
+ return investments.filter(id=>$('invest-'+id)?.checked)
+}
 function resetCombat(stats={}){
  for(const id of combatNumberIds)set(id,'');
  for(const [i,tier] of ['','super_','ultra_','omega_'].entries()){
@@ -30,7 +53,7 @@ function resetCombat(stats={}){
 }
 function renderAccount(data){
  clearObservation();invalidate();resetSimple();advancedConfig=null;set('config','');$('configStatus').textContent='';
- account=importAccount(data);resetSkills();set('workshopThrough','');$('fixedWorkshop').checked=false;set('workshopItem','unlockPlenty');$('workshopPath').textContent='';$('workshopBill').textContent='';raw=account.raw;resetCombat(raw.stats);
+ account=importAccount(data);resetSkills();resetInvestments();set('workshopThrough','');$('fixedWorkshop').checked=false;set('workshopItem','unlockPlenty');$('workshopPath').textContent='';$('workshopBill').textContent='';raw=account.raw;resetCombat(raw.stats);
  $('accountStatus').textContent='Loaded '+(account.version??'unknown version')+' · '+account.versionStatus;
  $('coverage').hidden=false;const s=account.summary;
  metrics($('coverageMetrics'),[['Stat fields',s.fields],['Interpreted fields',s.interpretedFields],['Array slots',s.arraySlots],['Mapped array slots',s.mappedArraySlots]]);
@@ -69,6 +92,7 @@ function describeWorkshop(){
 $('workshopItem').onchange=describeWorkshop
 $('target').addEventListener('input',()=>{if($('goalKind').value==='workshopUpgrade')describeWorkshop()})
 function updateGoal(){
+ $('damageInvestments').hidden=!['damage','obelisk','resource'].includes($('goalKind').value)
  $('workshopSetup').hidden=$('goalKind').value!=='workshopUpgrade'
  if(!$('workshopSetup').hidden)describeWorkshop()
  const skill=$('goalKind').value==='skill'
@@ -99,6 +123,11 @@ function prepareInputs(prefill=null){
  const fs=floorList(),g=goal();
  if(g.kind==='contracts')throw Error('This goal requires advanced config');
  const keys=new Set();
+ for(const id of chosenInvestments()){
+  const item=workshopItems[id]
+  if(num('investmentGate',{integer:true})<item.obelisk)throw Error('Confirm the Obelisk requirement for '+item.name)
+  for(const bar of Object.keys(item.prices)){keys.add(bar);keys.add(bar.replace('.bar','.ore'))}
+ }
  if(g.kind==='workshopUpgrade'){
   selectedBill()
   for(const {item,level} of selectedPath()){
@@ -141,6 +170,13 @@ function simpleConfig(replacement=null){
  if(bool('transmuter'))throw Error('Transmuter needs advanced configuration');
  const profiles={},balances={},barCards={};
  const extra={}
+ const invest=chosenInvestments()
+ if(invest.length){
+  if(!bool('workshopUnlocked')||$('priceVariant').value!=='wiki-floor')throw Error('Confirm Workshop access and select wiki-floor pricing')
+  extra.workshopProduction={allowCandidate:true,effectVariant:'calculator-ratios',allowApproximatePrices:true,
+   priceVariant:'wiki-floor',buySeconds:num('buySeconds'),confirmedObeliskUnlockThrough:num('investmentGate',{integer:true}),
+   upgrades:Object.fromEntries(invest.map(id=>[id,null]))}
+ }
  if(g.kind==='workshopUpgrade'){
   if(!$('fixedWorkshop').checked||!bool('workshopUnlocked')||$('priceVariant').value!=='wiki-floor')throw Error('Confirm Workshop unlock, wiki-floor pricing and fixed effects')
   selectedBill()
@@ -188,7 +224,7 @@ function applyDemo(){
  prepareInputs(f);updateSchedule();stateText('Fictional example ready. All production rates and action timing are synthetic.');
 }
 $('demo').onclick=()=>{try{applyDemo()}catch(e){stateText(e.message)}};
-$('clear').onclick=()=>{clearObservation();invalidate();raw=null;account=null;resetSkills();set('workshopThrough','');$('fixedWorkshop').checked=false;set('workshopItem','unlockPlenty');$('workshopPath').textContent='';$('workshopBill').textContent='';advancedConfig=null;resetSimple();resetCombat();set('goalKind','workshop');updateGoal();$('coverage').hidden=true;$('accountStatus').textContent='No account loaded.';set('config','');$('configStatus').textContent='';$('exportFile').value='';$('configFile').value='';for(const id of ['highest','floor','floors','target','active','unattended','startHour','founder','transmuter','offlineUsed','workshopUnlocked','priceVariant','craftRounding','craftSeconds','switchSeconds','buySeconds'])set(id,'');$('candidate').checked=false;updateSchedule();stateText('Account cleared.')};
+$('clear').onclick=()=>{clearObservation();invalidate();raw=null;account=null;resetSkills();resetInvestments();set('workshopThrough','');$('fixedWorkshop').checked=false;set('workshopItem','unlockPlenty');$('workshopPath').textContent='';$('workshopBill').textContent='';advancedConfig=null;resetSimple();resetCombat();set('goalKind','workshop');updateGoal();$('coverage').hidden=true;$('accountStatus').textContent='No account loaded.';set('config','');$('configStatus').textContent='';$('exportFile').value='';$('configFile').value='';for(const id of ['highest','floor','floors','target','active','unattended','startHour','founder','transmuter','offlineUsed','workshopUnlocked','priceVariant','craftRounding','craftSeconds','switchSeconds','buySeconds'])set(id,'');$('candidate').checked=false;updateSchedule();stateText('Account cleared.')};
 $('exportFile').onchange=async()=>{try{const file=$('exportFile').files[0];if(file){if(file.size>10_000_000)throw Error('Export exceeds 10 MB');renderAccount(JSON.parse(await file.text()))}}catch(e){stateText('Import failed: '+e.message)}};
 $('configFile').onchange=async()=>{try{const file=$('configFile').files[0];if(file){if(file.size>10_000_000)throw Error('Config exceeds 10 MB');invalidate();advancedConfig=null;set('config',await file.text());$('configStatus').textContent='Review and use configuration.'}}catch(e){stateText(e.message)}};
 $('useConfig').onclick=()=>{try{const c=JSON.parse($('config').value);if(!c.accountOptions||!c.scenario||!c.goal)throw Error('Config must contain accountOptions, scenario and goal');invalidate();advancedConfig=c;$('configStatus').textContent='Advanced config selected; it overrides simple setup. Search budget below still applies.';stateText('Advanced configuration ready.')}catch(e){stateText(e.message)}};
@@ -249,7 +285,7 @@ updateGoal();updateSchedule();
 $('scenarioPanel').addEventListener('input',e=>{
  const id=e.target.id;if(!id||e.target.type==='file')return;
  const wasAdvanced=advancedConfig!==null;advancedConfig=null;invalidate();
- if(['highest','floor','floors','goalResource','goalKind','workshopUnlocked','combineBits','skillPacks','workshopItem'].includes(id))resetSimple();
+ if(id.startsWith('invest-')||['highest','floor','floors','goalResource','goalKind','workshopUnlocked','combineBits','skillPacks','workshopItem'].includes(id))resetSimple();
  if(wasAdvanced){$('configStatus').textContent='Configuration changed. Review and select Use advanced configuration again, or use simple setup.';}
  stateText('Inputs changed. Calculate a new plan.');
 });

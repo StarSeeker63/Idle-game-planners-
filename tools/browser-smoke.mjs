@@ -46,7 +46,10 @@ try{
  assert.equal(await page.locator('#result').isHidden(),true);assert.equal(await page.locator('#obsData').inputValue(),'');
  await page.getByRole('button',{name:'Calculate plan'}).click();
  assert.match(await page.locator('#status').innerText(),/Load an account first/);
- await page.locator('#exportFile').setInputFiles({name:'synthetic.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(skillFixture().exportData))})
+ const laterAccount=skillFixture().exportData
+ laterAccount.stats.worlds_unlocked=4
+ laterAccount.stats.workshop_array=Array(31).fill(0)
+ await page.locator('#exportFile').setInputFiles({name:'synthetic.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(laterAccount))})
  await page.getByText(/Loaded synthetic/).waitFor()
  await page.selectOption('#skillGoal','skill:3')
  await page.fill('#skillGate','4')
@@ -86,6 +89,23 @@ try{
  await page.click('#run')
  await page.getByText('Plan found and replayed.',{exact:false}).waitFor({timeout:15000})
  assert.match(await page.innerText('#steps tbody'),/unlockPlenty[\s\S]*unlockExperience/)
+ await page.selectOption('#goalKind','damage')
+ await page.fill('#target','107')
+ await page.click('#damageInvestments summary')
+ await page.check('#invest-w3Pickaxe')
+ await page.fill('#investmentGate','42')
+ await page.click('#build')
+ for(const input of await page.locator('#walletInputs input').all()){
+  const id=await input.getAttribute('id')
+  await input.fill(id.startsWith('card:')?'1':/Arcusite|Phalanxite|Guardium/.test(id)?'10000000000000':'0')
+ }
+ await page.selectOption('[id="status:16"]','synthetic')
+ await page.fill('[id="rate:16:active"]','0')
+ await page.click('#run')
+ await page.getByText('Plan found and replayed.',{exact:false}).waitFor({timeout:15000})
+ assert.match(await page.innerText('#steps tbody'),/w3Pickaxe/)
+ await page.uncheck('#invest-w3Pickaxe')
+ assert.equal(await page.isHidden('#result'),true)
  const {exportData,...skillConfig}=skillFixture()
  if(!await page.locator('#advanced').evaluate(x=>x.open))await page.click('#advanced summary')
  await page.fill('#config',JSON.stringify(skillConfig))

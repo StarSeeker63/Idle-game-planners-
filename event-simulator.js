@@ -74,7 +74,7 @@ export function createSliceSimulator(input){
  const conversions=c.conversions===undefined?null:createConversionEngine(c.conversions);
  if(gems&&!resourceIds.includes('Gems')&&c.support===undefined)throw Error('Gem upgrade wallet must be tracked');
  if(conversions&&(!resourceIds.includes('Gold')||c.conversions.dronePoints&&!resourceIds.includes('Drone points')))throw Error('Conversion currencies must be tracked');
- const damageAt=(level,cs,rs,gs)=>derive({workshopDamageLevel:level,otherDamage}).pickaxeDamage*(contract?contract.damageFactor(cs)/contract.damageFactor(contract.initial):1)*(regular?regular.pool(rs)/regular.pool(regular.initial):1)*(gems?gems.ratio(gs,'pickaxe'):1);
+ const damageAt=(level,cs,rs,gs,ws)=>workshopRatio(ws,'pickaxeDamage')*derive({workshopDamageLevel:level,otherDamage}).pickaxeDamage*(contract?contract.damageFactor(cs)/contract.damageFactor(contract.initial):1)*(regular?regular.pool(rs)/regular.pool(regular.initial):1)*(gems?gems.ratio(gs,'pickaxe'):1);
  if(c.currencyRates!==undefined&&(!c.currencyRates||typeof c.currencyRates!=='object'))throw Error('Invalid currency rates');
  // Other raw account fields remain untouched, never interpreted as zero.
  const yields=Object.fromEntries(recipes.filter(r=>!generalized||typeof c.barCards?.[r.bar]==='number').map(r=>[r.id,craftYield(c.craftStats,r.baseCost,num(c.barCards?.[r.bar],'card '+r.bar),{allowCandidate:true,rounding:c.craftRounding})]));
@@ -106,9 +106,15 @@ export function createSliceSimulator(input){
  }
  const workshopProduction=c.workshopProduction===undefined?null:createWorkshopProductionEngine(c.workshopProduction);
  if(contract?.rechargeEnabled&&!support)throw Error('Contract recharge requires support clock');
- if(workshopProduction?.fixed){
+ const workshopRatio=(ws,stat)=>workshopProduction?workshopProduction.ratio(ws,stat):1
+ const rechargeAt=(cs,ws)=>(contract?.rechargeEnabled?contract.rechargeRatio(cs):1)*workshopRatio(ws,'recharge')
+ const workshopRecharge=workshopProduction?.affects('recharge')
+ const workshopBomb=!!support&&workshopProduction?.affects('bombDamage')
+ if(workshopProduction?.dynamic&&!support&&(workshopRecharge||Object.keys(workshopProduction.initial.levels).some(id=>['w2Bomb','w3Bomb'].includes(id))))
+  throw Error('Workshop bomb upgrades require support and joint profiles')
+ if(workshopProduction?.fixed||workshopProduction?.dynamic){
   if(!unlock)throw Error('Workshop not unlocked')
-  if(support)throw Error('Use profile-dependent Workshop effects with support')
+  if(support&&workshopProduction.fixed)throw Error('Use profile-dependent Workshop effects with support')
   for(const [id,level] of Object.entries(workshopProduction.initial.levels)){
    const d=workshopProductionCatalog[id]
    if(level<d.maxCap)for(const k of Object.keys(d.prices))if(!resourceIds.includes(k))throw Error('Missing Workshop wallet '+k)
@@ -116,7 +122,9 @@ export function createSliceSimulator(input){
  }else if(workshopProduction){if(!support)throw Error('Workshop production requires joint support profiles');for(const id of Object.keys(workshopProduction.initial.levels)){const d=workshopProductionCatalog[id];if(!Object.hasOwn(c.support.bombs,id)||id==='transmuter'&&!transmuter)throw Error('Workshop production requires tracked bomb '+id);for(const k of Object.keys(d.prices))if(!resourceIds.includes(k))throw Error('Missing Workshop production wallet '+k);}}
  const bombGem=gems&&Object.hasOwn(gems.initial.levels,'bombDamageCapacity');
  const sellGem=gems&&Object.hasOwn(gems.initial.levels,'oreSell');
- const startingBombDamage=bombGem?num(c.gemUpgrades.upgrades.bombDamageCapacity.startingBombDamage,'starting bomb damage'):null;
+ const gemBase=bombGem?num(c.gemUpgrades.upgrades.bombDamageCapacity.startingBombDamage,'starting bomb damage'):null
+ const startingBombDamage=workshopBomb?num(c.workshopProduction.startingBombDamage??gemBase,'starting bomb damage'):gemBase
+ if(workshopBomb&&(!startingBombDamage||gemBase!==null&&gemBase!==startingBombDamage))throw Error('Missing or conflicting starting bomb damage')
  if(bombGem&&(!support||!Object.keys(c.support.bombs).some(id=>id!=='founder')||!startingBombDamage))throw Error('Bomb Gem upgrade requires tracked non-Founder bombs and positive damage');
  if(gems&&Object.hasOwn(gems.initial.levels,'freebieCap')&&!passive)throw Error('Gem bank capacity upgrade requires passive engine');
  if(sellGem){if(!c.conversions?.sell)throw Error('Gem sell price upgrade requires selling');if(!support)for(const m of modes.filter(m=>schedule[m]>0))if(c.currencyRates?.[m]?.Gold!==0)throw Error('Gold income with dynamic sell multiplier requires explicit zero external rate');}
@@ -141,7 +149,7 @@ export function createSliceSimulator(input){
  if(!Array.isArray(requestedConditions))throw Error('Invalid required profile conditions');
  const liveChrono=c.skillRoute?.chronokeeperEffects===true
  const chronoBombs=liveChrono&&support&&Object.keys(c.support.bombs).some(id=>id!=='founder')
- const requiredConditions=[...new Set([...requestedConditions,...(chronoBombs?['bombCapacities']:[]),...(bombGem?['bombDamage','bombCapacities']:[]),...(sellGem&&support?['oreSellMultiplier']:[]),...(contract?.rechargeEnabled?['bombRechargeMultiplier']:[]),...(workshopProduction&&!workshopProduction.fixed?['workshopProductionLevels']:[]),...(c.support?.gradeProgression||c.support?.suitUnlocks||jointVeins?['droneGrades']:[]),...(c.support?.coalInvestment?['droneFuelDurationMultiplier',...(c.support.gradeProgression?['droneXPMultiplier']:[])]:[])])];
+ const requiredConditions=[...new Set([...requestedConditions,...(chronoBombs?['bombCapacities']:[]),...(bombGem?['bombDamage','bombCapacities']:[]),...(workshopBomb?['bombDamage']:[]),...(sellGem&&support?['oreSellMultiplier']:[]),...(contract?.rechargeEnabled||workshopRecharge?['bombRechargeMultiplier']:[]),...(workshopProduction&&!workshopProduction.fixed&&!workshopProduction.dynamic?['workshopProductionLevels']:[]),...(c.support?.gradeProgression||c.support?.suitUnlocks||jointVeins?['droneGrades']:[]),...(c.support?.coalInvestment?['droneFuelDurationMultiplier',...(c.support.gradeProgression?['droneXPMultiplier']:[])]:[])])];
  if(!fixedConditions||typeof fixedConditions!=='object'||Array.isArray(fixedConditions)||!Array.isArray(requiredConditions)||requiredConditions.some(k=>typeof k!=='string'||!k)||new Set(requiredConditions).size!==requiredConditions.length)throw Error('Invalid profile condition configuration');
  const gameVersion=typeof c.rawExport?.version==='string'?c.rawExport.version:c.gameVersion;
  if(c.gameVersion!==undefined&&c.gameVersion!==gameVersion)throw Error('Scenario game version conflicts with imported export');
@@ -225,7 +233,7 @@ export function createSliceSimulator(input){
   check(s);const phase=phaseAt(s),rates=zero(),calc=calcFor(s.floor,phase.mode);
   const remainingCap=phase.mode==='offline'?Math.max(0,offlineCap-s.offlineUsed)/speed:Infinity;
   const supportPlan=support?support.plan(s.support,phase.mode,s.floor,{deploy:income,eligible:remainingCap>0}):null;
-  const context={...fixedConditions,floor:s.floor,mode:phase.mode,gameSpeed:speed,gameVersion,...(supportPlan?{droneGrades:supportPlan.droneGrades,baseDroneLevels:supportPlan.baseLevels??{},suitLevels:supportPlan.suitLevels??{},equipment:supportPlan.equipped,powered:supportPlan.powered,fireRates:supportPlan.fireRates,bombCapacities:supportPlan.bombCapacities,bombRechargeMultiplier:supportPlan.rechargeMultiplier,droneFuelDurationMultiplier:supportPlan.fuelDurationMultiplier,droneXPMultiplier:supportPlan.droneXPMultiplier}:{}),...(workshopProduction?{workshopProductionLevels:s.workshopProduction.levels}:{}),...(bombGem?{bombDamage:startingBombDamage*gems.ratio(s.gemUpgrades,'bombDamageCapacity')}:{}),...(c.conversions?.sell?{oreSellMultiplier:c.conversions.sell.multiplier*(gems?gems.ratio(s.gemUpgrades,'oreSell'):1)}:{})};
+  const context={...fixedConditions,floor:s.floor,mode:phase.mode,gameSpeed:speed,gameVersion,...(supportPlan?{droneGrades:supportPlan.droneGrades,baseDroneLevels:supportPlan.baseLevels??{},suitLevels:supportPlan.suitLevels??{},equipment:supportPlan.equipped,powered:supportPlan.powered,fireRates:supportPlan.fireRates,bombCapacities:supportPlan.bombCapacities,bombRechargeMultiplier:supportPlan.rechargeMultiplier,droneFuelDurationMultiplier:supportPlan.fuelDurationMultiplier,droneXPMultiplier:supportPlan.droneXPMultiplier}:{}),...(workshopProduction?{workshopProductionLevels:s.workshopProduction.levels}:{}),...(bombGem||workshopBomb?{bombDamage:startingBombDamage*(bombGem?gems.ratio(s.gemUpgrades,'bombDamageCapacity'):1)*workshopRatio(s.workshopProduction,'bombDamage')}:{}),...(c.conversions?.sell?{oreSellMultiplier:c.conversions.sell.multiplier*(gems?gems.ratio(s.gemUpgrades,'oreSell'):1)}:{})};
   const eligibleRows=income&&remainingCap>0&&!support&&!calc?(c.profiles?.[s.floor]??[]).filter(r=>(r.mode===undefined||r.mode===phase.mode)&&profileApplies(r,s.pickaxeDamage)&&profileConditionsMatch(r,context,requiredConditions)):[];
   const row=eligibleRows.at(-1);
   if(eligibleRows.length>1&&eligibleRows.at(-2).minDamage===row.minDamage)throw Error('Ambiguous production profile for current conditions');
@@ -312,7 +320,7 @@ export function createSliceSimulator(input){
  function purchase(s){
   check(s);const prices=quote(s);if(!prices)throw Error('Workshop locked or capped');
   const next=activeAction(state({...s,balances:debit(s.balances,prices)}),buySeconds,false),l=s.workshopLevel+1;
-  return state({...next,workshopLevel:l,pickaxeDamage:damageAt(l,next.contracts,next.regular,next.gemUpgrades)});
+  return state({...next,workshopLevel:l,pickaxeDamage:damageAt(l,next.contracts,next.regular,next.gemUpgrades,next.workshopProduction)});
  }
  function supportAction(s,type,args){check(s);if(!support)throw Error('Support disabled');if(phaseAt(s).mode!=='active')throw Error('Support action requires active play');
   const next=type==='equip'?support.equip(s.support,args.ids):type==='refuel'?support.refuel(s.support,args.id,args.count):type==='makeFuel'?support.makeFuel(s.support,args.count):null;
@@ -329,13 +337,13 @@ export function createSliceSimulator(input){
   // Apply payment before action time, credit the reward at completion. With
   // income paused the transition is atomic and does not duplicate production.
   const next=activeAction(s,tr.seconds,false);
-  const candidate=state({...next,balances:tr.wallet,contracts:tr.state,...(contract.rechargeEnabled?{support:support.setRechargeFactor(next.support,contract.rechargeRatio(tr.state))}:{}),pickaxeDamage:damageAt(next.workshopLevel,tr.state,next.regular,next.gemUpgrades)});
+  const candidate=state({...next,balances:tr.wallet,contracts:tr.state,...(contract.rechargeEnabled?{support:support.setRechargeFactor(next.support,rechargeAt(tr.state,next.workshopProduction))}:{}),pickaxeDamage:damageAt(next.workshopLevel,tr.state,next.regular,next.gemUpgrades,next.workshopProduction)});
   // Reject transitions into unknown overcap crafting behavior immediately.
   if(Object.keys(yields).length)contract.craftStats(tr.state,c.craftStats);
   return candidate;
  }
  function buyRegular(s,id){check(s);if(!regular)throw Error('Regular upgrades disabled');const tr=regular.buy(s.regular,s.balances,id,contract?.worldBarMultiplier(s.contracts));
-  const next=activeAction(s,tr.seconds,false);return state({...next,balances:tr.wallet,regular:tr.state,pickaxeDamage:damageAt(next.workshopLevel,next.contracts,tr.state,next.gemUpgrades)});
+  const next=activeAction(s,tr.seconds,false);return state({...next,balances:tr.wallet,regular:tr.state,pickaxeDamage:damageAt(next.workshopLevel,next.contracts,tr.state,next.gemUpgrades,next.workshopProduction)});
  }
  function claimFreebies(s){check(s);if(!passive)throw Error('Freebies disabled');if(phaseAt(s).mode!=='active')throw Error('Claim requires active play');
   // Claim the bank at action start, then advance the cooldown through the
@@ -362,7 +370,7 @@ export function createSliceSimulator(input){
  function buyGem(s,id){check(s);if(!gems)throw Error('Gem upgrades disabled');const tr=gems.buy(s.gemUpgrades,walletView(s),id);
   const next=activeAction(s,tr.seconds,false);
   let nextSupport=next.support;if(support){nextSupport=support.spendGems(nextSupport,s.support.gems-tr.wallet.Gems);if(id==='bombDamageCapacity')nextSupport=support.increaseBombCapacity(nextSupport,10);}
-  return state({...next,balances:support?next.balances:tr.wallet,...(support?{support:nextSupport}:{}),gemUpgrades:tr.state,pickaxeDamage:damageAt(next.workshopLevel,next.contracts,next.regular,tr.state),...(id==='freebieCap'?{passive:passive.increaseCap(next.passive)}:{})});
+  return state({...next,balances:support?next.balances:tr.wallet,...(support?{support:nextSupport}:{}),gemUpgrades:tr.state,pickaxeDamage:damageAt(next.workshopLevel,next.contracts,next.regular,tr.state,next.workshopProduction),...(id==='freebieCap'?{passive:passive.increaseCap(next.passive)}:{})});
  }
  const pack=c.skillPointPack
  if(pack!==undefined&&(!pack||pack.available!==true||!Number.isFinite(pack.seconds)||pack.seconds<0||
@@ -398,7 +406,10 @@ export function createSliceSimulator(input){
   const next=activeAction(state({...s,balances:ledgerDebit(s.balances,q.costs)}),q.seconds,false);return state({...next,support:support.buyBase(next.support,id)});
  }
  function buyWorkshopProduction(s,id){check(s);if(!workshopProduction)throw Error('Workshop production disabled');const tr=workshopProduction.buy(s.workshopProduction,s.balances,id);
-  const next=activeAction(state({...s,balances:tr.wallet}),tr.seconds,false);return state({...next,workshopProduction:tr.state});
+  const next=activeAction(state({...s,balances:tr.wallet}),tr.seconds,false)
+  return state({...next,workshopProduction:tr.state,
+   ...(workshopRecharge?{support:support.setRechargeFactor(next.support,rechargeAt(next.contracts,tr.state))}:{}),
+   ...(workshopProduction.affects('pickaxeDamage')?{pickaxeDamage:damageAt(next.workshopLevel,next.contracts,next.regular,next.gemUpgrades,tr.state)}:{})})
  }
  function unlockDroneSuit(s,id){check(s);if(!support)throw Error('Support disabled');const q=support.unlockQuotes(s.support).find(x=>x.id===id);if(!q)throw Error('Suit unlock locked or already owned');
   const next=activeAction(state({...s,balances:ledgerDebit(s.balances,q.costs)}),q.seconds,false);return state({...next,support:support.unlockSuit(next.support,id)});
@@ -418,5 +429,5 @@ export function createSliceSimulator(input){
  }
  return Object.freeze({initial,production,remainingWorkshopBill,step,advance,switchFloor,craft,quote,purchase,replay,supportAction,fight,contractAction,buyRegular,claimFreebies,claimLootbugs,buyDroneSuit,unlockDroneSuit,buyCoalUpgrade,buyBaseDrone,buyGem,buyWorkshopProduction,conversionAction,quoteDronePoints:(s,count)=>{check(s);if(!conversions)throw Error('Conversions disabled');return conversions.pointQuote(s.conversions,count)},actionInfo,wallet:s=>{check(s);return walletView(s)},
   evidence:freeze({status:'expected-value-candidate',support:support?.evidence??null,priceVariant:c.priceVariant,craftRounding:c.craftRounding,rawExport:c.rawExport??null,importedWallet:c.importedWallet??null,
-  limitations:['fixed speed and other stats','calculated active serial scenario or explicit fallback; no verified targeting physics','equal yield per ore node only in fallback','craft count is expected paid crafts; RNG not simulated','action timing and income assumptions supplied by scenario',...(floorProgress?['floor progression uses expected online clears and explicitly confirmed same-world gates; not guaranteed unlock']:[]),...(passive?['freebie banking clock and extra reward procs explicitly selected; offline chest quantities are expectations']:[]),...(veins?[jointVeins?'joint vein income uses explicit matched effective Veinseeker stats, uniform earlier ore portal routing, conditional portal multipliers, full clears and bounded active manual morph; explicit morph ordering, no combined Void/morph, Elixir or saturation model':'natural vein income only; explicit full-clear rates, yield and fixed effective stats; no portal, Veinseeker, Elixir or saturation model']:[]),...(stars?['expected star production uses fixed wish or explicit external online rates, offline camp/follow/wish, supplied fixed effective stats and no temporary effects or spawn saturation; off-target follow/wish income excluded']:[]),...(lootbugs?['expected lootbug bank uses explicit clock/cap and fixed golden mix, active claim only, free and golden tangible rewards; paid offers, temporary buffs, Cherry/Arch/Fishing rewards and dynamic Bear effects excluded']:[])]})});
+  limitations:[...(workshopProduction?.dynamic?['Workshop calculator ratios relative to starting stats, no final rounding. Bomb effects require support profiles.']:[]),'fixed speed and other stats','calculated active serial scenario or explicit fallback; no verified targeting physics','equal yield per ore node only in fallback','craft count is expected paid crafts; RNG not simulated','action timing and income assumptions supplied by scenario',...(floorProgress?['floor progression uses expected online clears and explicitly confirmed same-world gates; not guaranteed unlock']:[]),...(passive?['freebie banking clock and extra reward procs explicitly selected; offline chest quantities are expectations']:[]),...(veins?[jointVeins?'joint vein income uses explicit matched effective Veinseeker stats, uniform earlier ore portal routing, conditional portal multipliers, full clears and bounded active manual morph; explicit morph ordering, no combined Void/morph, Elixir or saturation model':'natural vein income only; explicit full-clear rates, yield and fixed effective stats; no portal, Veinseeker, Elixir or saturation model']:[]),...(stars?['expected star production uses fixed wish or explicit external online rates, offline camp/follow/wish, supplied fixed effective stats and no temporary effects or spawn saturation; off-target follow/wish income excluded']:[]),...(lootbugs?['expected lootbug bank uses explicit clock/cap and fixed golden mix, active claim only, free and golden tangible rewards; paid offers, temporary buffs, Cherry/Arch/Fishing rewards and dynamic Bear effects excluded']:[])]})});
 }
