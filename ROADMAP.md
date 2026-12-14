@@ -48,3 +48,5 @@ P5 continuation: bounded joint vein production with earlier-ore portal routing, 
 
 P5 continuation: opt-in expected fuel-saving debit and source-supported additive Coal upgrade, with known save percentage adapter. Isolated 71 Node tests, six Python, CLI and benchmarks passed. Remaining: risk-aware/actual outcome validation, combined mining/support targeting, temporary effects, dynamic production stat graphs, later passive systems, interface and prestige.
 Consolidated P5 and workshop-loop. Next inventory and import coverage.
+## Phase 2 inventory
+Run node tools/skill-slots.mjs then node tools/phase2.mjs after catalog or importer changes. phase2.json lists topic evidence, 12 review axes and dependent work. Nine of 142 non-reference topics show partial evidence across import, simulation, search, UI and functional tests. This measures implementation breadth only. Review aliases and unmapped topics before estimating completion. Next connect reviewed prerequisites and costs to skill planning. Keep ambiguous slots 6, 18, 68 unresolved.

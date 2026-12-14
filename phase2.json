@@ -1,0 +1,5298 @@
+{
+  "method": "Partial means evidence of some implementation or source coverage. Unknown means unreviewed. Website includes displays. Save counts recognized names, not usable values. No full credit without end-to-end review. Excludes four reference topics. Topics may overlap.",
+  "scoped": 142,
+  "tally": {
+    "source": 141,
+    "extraction": 138,
+    "normalization": 34,
+    "formula": 24,
+    "cost": 14,
+    "dependency": 22,
+    "save": 19,
+    "simulation": 21,
+    "optimization": 15,
+    "website": 18,
+    "validation": 0,
+    "functional": 22
+  },
+  "integrated": [
+    "Contracts",
+    "Craft",
+    "Drones",
+    "Floors",
+    "Gem",
+    "Mining",
+    "Obelisk",
+    "Upgrades",
+    "Workshop"
+  ],
+  "save": {
+    "schema": 280,
+    "recognized": 148,
+    "skillCandidates": 66
+  },
+  "topics": [
+    {
+      "id": "topic:2x%20ore%20income",
+      "name": "2x ore income",
+      "axes": {
+        "source": "partial",
+        "extraction": "partial",
+        "normalization": "unknown",
+        "formula": "unknown",
+        "cost": "unknown",
+        "dependency": "unknown",
+        "save": "unknown",
+        "simulation": "unknown",
+        "optimization": "unknown",
+        "website": "unknown",
+        "validation": "unknown",
+        "functional": "unknown"
+      },
+      "files": [],
+      "mapped": []
+    },
+    {
+      "id": "topic:5x%20fragment",
+      "name": "5x fragment",
+      "axes": {
+        "source": "partial",
+        "extraction": "partial",
+        "normalization": "unknown",
+        "formula": "unknown",
+        "cost": "unknown",
+        "dependency": "unknown",
+        "save": "unknown",
+        "simulation": "unknown",
+        "optimization": "unknown",
+        "website": "unknown",
+        "validation": "unknown",
+        "functional": "unknown"
+      },
+      "files": [],
+      "mapped": []
+    },
+    {
+      "id": "topic:Alex",
+      "name": "Alex",
+      "axes": {
+        "source": "partial",
+        "extraction": "partial",
+        "normalization": "unknown",
+        "formula": "unknown",
+        "cost": "unknown",
+        "dependency": "unknown",
+        "save": "unknown",
+        "simulation": "unknown",
+        "optimization": "unknown",
+        "website": "unknown",
+        "validation": "unknown",
+        "functional": "unknown"
+      },
+      "files": [],
+      "mapped": []
+    },
+    {
+      "id": "topic:Arcanist",
+      "name": "Arcanist",
+      "axes": {
+        "source": "partial",
+        "extraction": "partial",
+        "normalization": "unknown",
+        "formula": "unknown",
+        "cost": "partial",
+        "dependency": "unknown",
+        "save": "unknown",
+        "simulation": "unknown",
+        "optimization": "unknown",
+        "website": "unknown",
+        "validation": "unknown",
+        "functional": "unknown"
+      },
+      "files": [],
+      "mapped": []
+    },
+    {
+      "id": "topic:Arch%20cards",
+      "name": "Arch cards",
+      "axes": {
+        "source": "partial",
+        "extraction": "partial",
+        "normalization": "unknown",
+        "formula": "unknown",
+        "cost": "unknown",
+        "dependency": "unknown",
+        "save": "unknown",
+        "simulation": "unknown",
+        "optimization": "unknown",
+        "website": "unknown",
+        "validation": "unknown",
+        "functional": "unknown"
+      },
+      "files": [],
+      "mapped": []
+    },
+    {
+      "id": "topic:Archaeology",
+      "name": "Archaeology",
+      "axes": {
+        "source": "partial",
+        "extraction": "partial",
+        "normalization": "partial",
+        "formula": "partial",
+        "cost": "partial",
+        "dependency": "unknown",
+        "save": "unknown",
+        "simulation": "unknown",
+        "optimization": "unknown",
+        "website": "partial",
+        "validation": "unknown",
+        "functional": "unknown"
+      },
+      "files": [],
+      "mapped": []
+    },
+    {
+      "id": "topic:Armor%20penetration",
+      "name": "Armor penetration",
+      "axes": {
+        "source": "partial",
+        "extraction": "partial",
+        "normalization": "unknown",
+        "formula": "unknown",
+        "cost": "unknown",
+        "dependency": "unknown",
+        "save": "unknown",
+        "simulation": "unknown",
+        "optimization": "unknown",
+        "website": "unknown",
+        "validation": "unknown",
+        "functional": "unknown"
+      },
+      "files": [],
+      "mapped": []
+    },
+    {
+      "id": "topic:Attack%20speed",
+      "name": "Attack speed",
+      "axes": {
+        "source": "partial",
+        "extraction": "partial",
+        "normalization": "unknown",
+        "formula": "unknown",
+        "cost": "unknown",
+        "dependency": "unknown",
+        "save": "unknown",
+        "simulation": "unknown",
+        "optimization": "unknown",
+        "website": "unknown",
+        "validation": "unknown",
+        "functional": "unknown"
+      },
+      "files": [],
+      "mapped": []
+    },
+    {
+      "id": "topic:Autoclicker",
+      "name": "Autoclicker",
+      "axes": {
+        "source": "partial",
+        "extraction": "partial",
+        "normalization": "unknown",
+        "formula": "unknown",
+        "cost": "unknown",
+        "dependency": "unknown",
+        "save": "unknown",
+        "simulation": "unknown",
+        "optimization": "unknown",
+        "website": "unknown",
+        "validation": "unknown",
+        "functional": "unknown"
+      },
+      "files": [],
+      "mapped": []
+    },
+    {
+      "id": "topic:Banked",
+      "name": "Banked",
+      "axes": {
+        "source": "partial",
+        "extraction": "partial",
+        "normalization": "unknown",
+        "formula": "unknown",
+        "cost": "unknown",
+        "dependency": "unknown",
+        "save": "unknown",
+        "simulation": "unknown",
+        "optimization": "unknown",
+        "website": "unknown",
+        "validation": "unknown",
+        "functional": "unknown"
+      },
+      "files": [],
+      "mapped": []
+    },
+    {
+      "id": "topic:Bar%20card",
+      "name": "Bar card",
+      "axes": {
+        "source": "partial",
+        "extraction": "partial",
+        "normalization": "unknown",
+        "formula": "unknown",
+        "cost": "unknown",
+        "dependency": "unknown",
+        "save": "unknown",
+        "simulation": "unknown",
+        "optimization": "unknown",
+        "website": "unknown",
+        "validation": "unknown",
+        "functional": "unknown"
+      },
+      "files": [],
+      "mapped": []
+    },
+    {
+      "id": "topic:Bar%20multi",
+      "name": "Bar multi",
+      "axes": {
+        "source": "partial",
+        "extraction": "partial",
+        "normalization": "unknown",
+        "formula": "unknown",
+        "cost": "unknown",
+        "dependency": "unknown",
+        "save": "unknown",
+        "simulation": "unknown",
+        "optimization": "unknown",
+        "website": "unknown",
+        "validation": "unknown",
+        "functional": "unknown"
+      },
+      "files": [],
+      "mapped": []
+    },
+    {
+      "id": "topic:Blue",
+      "name": "Blue",
+      "axes": {
+        "source": "partial",
+        "extraction": "partial",
+        "normalization": "unknown",
+        "formula": "unknown",
+        "cost": "unknown",
+        "dependency": "unknown",
+        "save": "unknown",
+        "simulation": "unknown",
+        "optimization": "unknown",
+        "website": "unknown",
+        "validation": "unknown",
+        "functional": "unknown"
+      },
+      "files": [],
+      "mapped": []
+    },
+    {
+      "id": "topic:Bomb%20speed",
+      "name": "Bomb speed",
+      "axes": {
+        "source": "partial",
+        "extraction": "partial",
+        "normalization": "unknown",
+        "formula": "unknown",
+        "cost": "unknown",
+        "dependency": "unknown",
+        "save": "unknown",
+        "simulation": "unknown",
+        "optimization": "unknown",
+        "website": "unknown",
+        "validation": "unknown",
+        "functional": "unknown"
+      },
+      "files": [],
+      "mapped": []
+    },
+    {
+      "id": "topic:Bomb%20super%20crit",
+      "name": "Bomb super crit",
+      "axes": {
+        "source": "partial",
+        "extraction": "partial",
+        "normalization": "unknown",
+        "formula": "unknown",
+        "cost": "unknown",
+        "dependency": "unknown",
+        "save": "unknown",
+        "simulation": "unknown",
+        "optimization": "unknown",
+        "website": "unknown",
+        "validation": "unknown",
+        "functional": "unknown"
+      },
+      "files": [],
+      "mapped": []
+    },
+    {
+      "id": "topic:Bomber",
+      "name": "Bomber",
+      "axes": {
+        "source": "partial",
+        "extraction": "partial",
+        "normalization": "unknown",
+        "formula": "unknown",
+        "cost": "unknown",
+        "dependency": "unknown",
+        "save": "unknown",
+        "simulation": "unknown",
+        "optimization": "unknown",
+        "website": "unknown",
+        "validation": "unknown",
+        "functional": "unknown"
+      },
+      "files": [],
+      "mapped": []
+    },
+    {
+      "id": "topic:Bombs",
+      "name": "Bombs",
+      "axes": {
+        "source": "partial",
+        "extraction": "partial",
+        "normalization": "partial",
+        "formula": "unknown",
+        "cost": "unknown",
+        "dependency": "partial",
+        "save": "partial",
+        "simulation": "partial",
+        "optimization": "unknown",
+        "website": "partial",
+        "validation": "unknown",
+        "functional": "partial"
+      },
+      "files": [
+        "joint-production.js",
+        "gem-bomb.test.mjs"
+      ],
+      "mapped": [
+        "bomb_capacity",
+        "bomb_crit_chance",
+        "bomb_crit_damage",
+        "bomb_damage",
+        "bomb_free_chance",
+        "bomb_omega_crit_chance",
+        "bomb_omega_crit_damage",
+        "bomb_recharge_speed",
+        "bomb_super_crit_chance",
+        "bomb_super_crit_damage",
+        "bomb_ultra_crit_chance",
+        "bomb_ultra_crit_damage",
+        "bomb_workshop_cap_increase"
+      ]
+    },
+    {
+      "id": "topic:Bots",
+      "name": "Bots",
+      "axes": {
+        "source": "partial",
+        "extraction": "partial",
+        "normalization": "unknown",
+        "formula": "unknown",
+        "cost": "unknown",
+        "dependency": "unknown",
+        "save": "unknown",
+        "simulation": "unknown",
+        "optimization": "unknown",
+        "website": "unknown",
+        "validation": "unknown",
+        "functional": "unknown"
+      },
+      "files": [],
+      "mapped": []
+    },
+    {
+      "id": "topic:Buffs",
+      "name": "Buffs",
+      "axes": {
+        "source": "partial",
+        "extraction": "partial",
+        "normalization": "partial",
+        "formula": "unknown",
+        "cost": "unknown",
+        "dependency": "unknown",
+        "save": "unknown",
+        "simulation": "unknown",
+        "optimization": "unknown",
+        "website": "unknown",
+        "validation": "unknown",
+        "functional": "unknown"
+      },
+      "files": [],
+      "mapped": []
+    },
+    {
+      "id": "topic:Calculators",
+      "name": "Calculators",
+      "axes": {
+        "source": "partial",
+        "extraction": "partial",
+        "normalization": "not-applicable",
+        "formula": "not-applicable",
+        "cost": "not-applicable",
+        "dependency": "not-applicable",
+        "save": "not-applicable",
+        "simulation": "not-applicable",
+        "optimization": "not-applicable",
+        "website": "not-applicable",
+        "validation": "not-applicable",
+        "functional": "not-applicable"
+      },
+      "files": [],
+      "mapped": []
+    },
+    {
+      "id": "topic:Cap",
+      "name": "Cap",
+      "axes": {
+        "source": "partial",
+        "extraction": "partial",
+        "normalization": "unknown",
+        "formula": "unknown",
+        "cost": "unknown",
+        "dependency": "unknown",
+        "save": "unknown",
+        "simulation": "unknown",
+        "optimization": "unknown",
+        "website": "unknown",
+        "validation": "unknown",
+        "functional": "unknown"
+      },
+      "files": [],
+      "mapped": []
+    },
+    {
+      "id": "topic:Cards",
+      "name": "Cards",
+      "axes": {
+        "source": "partial",
+        "extraction": "partial",
+        "normalization": "partial",
+        "formula": "partial",
+        "cost": "partial",
+        "dependency": "unknown",
+        "save": "unknown",
+        "simulation": "unknown",
+        "optimization": "unknown",
+        "website": "unknown",
+        "validation": "unknown",
+        "functional": "unknown"
+      },
+      "files": [],
+      "mapped": []
+    },
+    {
+      "id": "topic:Celio",
+      "name": "Celio",
+      "axes": {
+        "source": "partial",
+        "extraction": "partial",
+        "normalization": "unknown",
+        "formula": "unknown",
+        "cost": "unknown",
+        "dependency": "unknown",
+        "save": "unknown",
+        "simulation": "unknown",
+        "optimization": "unknown",
+        "website": "unknown",
+        "validation": "unknown",
+        "functional": "unknown"
+      },
+      "files": [],
+      "mapped": []
+    },
+    {
+      "id": "topic:Challenges",
+      "name": "Challenges",
+      "axes": {
+        "source": "partial",
+        "extraction": "partial",
+        "normalization": "partial",
+        "formula": "unknown",
+        "cost": "unknown",
+        "dependency": "unknown",
+        "save": "unknown",
+        "simulation": "unknown",
+        "optimization": "unknown",
+        "website": "unknown",
+        "validation": "unknown",
+        "functional": "unknown"
+      },
+      "files": [],
+      "mapped": []
+    },
+    {
+      "id": "topic:Chests",
+      "name": "Chests",
+      "axes": {
+        "source": "partial",
+        "extraction": "partial",
+        "normalization": "unknown",
+        "formula": "unknown",
+        "cost": "unknown",
+        "dependency": "unknown",
+        "save": "unknown",
+        "simulation": "unknown",
+        "optimization": "unknown",
+        "website": "unknown",
+        "validation": "unknown",
+        "functional": "unknown"
+      },
+      "files": [],
+      "mapped": []
+    },
+    {
+      "id": "topic:Cloud",
+      "name": "Cloud",
+      "axes": {
+        "source": "partial",
+        "extraction": "partial",
+        "normalization": "unknown",
+        "formula": "unknown",
+        "cost": "unknown",
+        "dependency": "unknown",
+        "save": "unknown",
+        "simulation": "unknown",
+        "optimization": "unknown",
+        "website": "unknown",
+        "validation": "unknown",
+        "functional": "unknown"
+      },
+      "files": [],
+      "mapped": []
+    },
+    {
+      "id": "topic:Coal",
+      "name": "Coal",
+      "axes": {
+        "source": "partial",
+        "extraction": "partial",
+        "normalization": "partial",
+        "formula": "unknown",
+        "cost": "unknown",
+        "dependency": "partial",
+        "save": "partial",
+        "simulation": "partial",
+        "optimization": "partial",
+        "website": "unknown",
+        "validation": "unknown",
+        "functional": "partial"
+      },
+      "files": [
+        "coal-investment.js",
+        "suit-coal.test.mjs"
+      ],
+      "mapped": [
+        "coal_capacity_multi",
+        "coal_drone_exp_multi",
+        "coal_fuel_duration_multi",
+        "coal_fuel_save_chance",
+        "coal_generation_seconds"
+      ]
+    },
+    {
+      "id": "topic:Codes",
+      "name": "Codes",
+      "axes": {
+        "source": "partial",
+        "extraction": "partial",
+        "normalization": "unknown",
+        "formula": "unknown",
+        "cost": "unknown",
+        "dependency": "unknown",
+        "save": "unknown",
+        "simulation": "unknown",
+        "optimization": "unknown",
+        "website": "unknown",
+        "validation": "unknown",
+        "functional": "unknown"
+      },
+      "files": [],
+      "mapped": []
+    },
+    {
+      "id": "topic:Completion",
+      "name": "Completion",
+      "axes": {
+        "source": "partial",
+        "extraction": "partial",
+        "normalization": "unknown",
+        "formula": "unknown",
+        "cost": "unknown",
+        "dependency": "unknown",
+        "save": "unknown",
+        "simulation": "unknown",
+        "optimization": "unknown",
+        "website": "unknown",
+        "validation": "unknown",
+        "functional": "unknown"
+      },
+      "files": [],
+      "mapped": []
+    },
+    {
+      "id": "topic:Computer",
+      "name": "Computer",
+      "axes": {
+        "source": "partial",
+        "extraction": "partial",
+        "normalization": "unknown",
+        "formula": "unknown",
+        "cost": "unknown",
+        "dependency": "unknown",
+        "save": "unknown",
+        "simulation": "unknown",
+        "optimization": "unknown",
+        "website": "unknown",
+        "validation": "unknown",
+        "functional": "unknown"
+      },
+      "files": [],
+      "mapped": []
+    },
+    {
+      "id": "topic:Construct",
+      "name": "Construct",
+      "axes": {
+        "source": "partial",
+        "extraction": "partial",
+        "normalization": "unknown",
+        "formula": "unknown",
+        "cost": "unknown",
+        "dependency": "unknown",
+        "save": "unknown",
+        "simulation": "unknown",
+        "optimization": "unknown",
+        "website": "unknown",
+        "validation": "unknown",
+        "functional": "unknown"
+      },
+      "files": [],
+      "mapped": []
+    },
+    {
+      "id": "topic:Contracts",
+      "name": "Contracts",
+      "axes": {
+        "source": "partial",
+        "extraction": "partial",
+        "normalization": "partial",
+        "formula": "partial",
+        "cost": "partial",
+        "dependency": "partial",
+        "save": "partial",
+        "simulation": "partial",
+        "optimization": "partial",
+        "website": "partial",
+        "validation": "unknown",
+        "functional": "partial"
+      },
+      "files": [
+        "contract-system.js",
+        "contract-system.test.mjs"
+      ],
+      "mapped": [
+        "contract_10x_points_chance",
+        "contract_5x_points_chance",
+        "contract_cap_increase",
+        "contract_cost_reduction",
+        "contract_double_points_chance",
+        "contract_points_rewarded",
+        "contract_triple_points_chance",
+        "contract_upgrade_cost_reduction",
+        "contracts_array"
+      ]
+    },
+    {
+      "id": "topic:Craft",
+      "name": "Craft",
+      "axes": {
+        "source": "partial",
+        "extraction": "partial",
+        "normalization": "partial",
+        "formula": "partial",
+        "cost": "partial",
+        "dependency": "partial",
+        "save": "partial",
+        "simulation": "partial",
+        "optimization": "partial",
+        "website": "partial",
+        "validation": "unknown",
+        "functional": "partial"
+      },
+      "files": [
+        "event-simulator.js",
+        "workshop-routing.test.mjs"
+      ],
+      "mapped": [
+        "bar_craft_cost_multi",
+        "bar_output_multi",
+        "bar_upgrade_cost_reduction",
+        "craft_100x_chance",
+        "craft_10x_chance",
+        "craft_20x_chance",
+        "craft_5x_chance",
+        "double_craft_chance",
+        "free_craft_chance",
+        "triple_craft_chance"
+      ]
+    },
+    {
+      "id": "topic:Critical",
+      "name": "Critical",
+      "axes": {
+        "source": "partial",
+        "extraction": "partial",
+        "normalization": "unknown",
+        "formula": "unknown",
+        "cost": "unknown",
+        "dependency": "unknown",
+        "save": "unknown",
+        "simulation": "unknown",
+        "optimization": "unknown",
+        "website": "unknown",
+        "validation": "unknown",
+        "functional": "unknown"
+      },
+      "files": [],
+      "mapped": []
+    },
+    {
+      "id": "topic:Ctrl",
+      "name": "Ctrl",
+      "axes": {
+        "source": "partial",
+        "extraction": "partial",
+        "normalization": "unknown",
+        "formula": "unknown",
+        "cost": "unknown",
+        "dependency": "unknown",
+        "save": "unknown",
+        "simulation": "unknown",
+        "optimization": "unknown",
+        "website": "unknown",
+        "validation": "unknown",
+        "functional": "unknown"
+      },
+      "files": [],
+      "mapped": []
+    },
+    {
+      "id": "topic:Debuffs",
+      "name": "Debuffs",
+      "axes": {
+        "source": "partial",
+        "extraction": "partial",
+        "normalization": "unknown",
+        "formula": "unknown",
+        "cost": "unknown",
+        "dependency": "unknown",
+        "save": "unknown",
+        "simulation": "unknown",
+        "optimization": "unknown",
+        "website": "unknown",
+        "validation": "unknown",
+        "functional": "unknown"
+      },
+      "files": [],
+      "mapped": []
+    },
+    {
+      "id": "topic:Divine",
+      "name": "Divine",
+      "axes": {
+        "source": "partial",
+        "extraction": "partial",
+        "normalization": "unknown",
+        "formula": "unknown",
+        "cost": "unknown",
+        "dependency": "unknown",
+        "save": "unknown",
+        "simulation": "unknown",
+        "optimization": "unknown",
+        "website": "unknown",
+        "validation": "unknown",
+        "functional": "unknown"
+      },
+      "files": [],
+      "mapped": []
+    },
+    {
+      "id": "topic:Double",
+      "name": "Double",
+      "axes": {
+        "source": "partial",
+        "extraction": "partial",
+        "normalization": "unknown",
+        "formula": "unknown",
+        "cost": "unknown",
+        "dependency": "unknown",
+        "save": "unknown",
+        "simulation": "unknown",
+        "optimization": "unknown",
+        "website": "unknown",
+        "validation": "unknown",
+        "functional": "unknown"
+      },
+      "files": [],
+      "mapped": []
+    },
+    {
+      "id": "topic:Drone%20calculator",
+      "name": "Drone calculator",
+      "axes": {
+        "source": "partial",
+        "extraction": "partial",
+        "normalization": "unknown",
+        "formula": "unknown",
+        "cost": "unknown",
+        "dependency": "unknown",
+        "save": "unknown",
+        "simulation": "unknown",
+        "optimization": "unknown",
+        "website": "unknown",
+        "validation": "unknown",
+        "functional": "unknown"
+      },
+      "files": [],
+      "mapped": []
+    },
+    {
+      "id": "topic:Drones",
+      "name": "Drones",
+      "axes": {
+        "source": "partial",
+        "extraction": "partial",
+        "normalization": "partial",
+        "formula": "partial",
+        "cost": "partial",
+        "dependency": "partial",
+        "save": "partial",
+        "simulation": "partial",
+        "optimization": "partial",
+        "website": "partial",
+        "validation": "unknown",
+        "functional": "partial"
+      },
+      "files": [
+        "support-system.js",
+        "drone-purchase.test.mjs"
+      ],
+      "mapped": [
+        "angler_fuel_grade",
+        "bear_fuel_grade",
+        "chain_fuel_grade",
+        "coal_capacity_multi",
+        "coal_drone_exp_multi",
+        "coal_fuel_duration_multi",
+        "coal_fuel_save_chance",
+        "coal_generation_seconds",
+        "drone_attack_speed_percent",
+        "drone_count",
+        "drone_damage_percent",
+        "drone_movespeed_percent",
+        "drone_radius_percent",
+        "drone_rapid_fire_chance",
+        "drone_suit_cap",
+        "drone_triple_damage_chance",
+        "drones_suit_level_array",
+        "drones_suit_owned_array",
+        "elixir_fuel_grade",
+        "frogger_fuel_grade",
+        "is_drone_angler_equipped",
+        "is_drone_angler_equipped_and_fueled",
+        "is_drone_basic_equipped",
+        "is_drone_bear_equipped",
+        "is_drone_bear_equipped_and_fueled",
+        "is_drone_chain_equipped",
+        "is_drone_chain_equipped_and_fueled",
+        "is_drone_elixir_equipped",
+        "is_drone_elixir_equipped_and_fueled",
+        "is_drone_frogger_equipped",
+        "is_drone_frogger_equipped_and_fueled",
+        "is_drone_midas_equipped",
+        "is_drone_midas_equipped_and_fueled",
+        "is_drone_minotaur_equipped",
+        "is_drone_minotaur_equipped_and_fueled",
+        "is_drone_prism_equipped",
+        "is_drone_prism_equipped_and_fueled",
+        "is_drone_starburst_equipped",
+        "is_drone_starburst_equipped_and_fueled",
+        "is_drone_veinseeker_equipped",
+        "is_drone_veinseeker_equipped_and_fueled",
+        "is_drone_void_equipped",
+        "is_drone_void_equipped_and_fueled",
+        "midas_fuel_grade",
+        "minotaur_fuel_grade",
+        "prism_fuel_grade",
+        "starburst_fuel_grade",
+        "veinseeker_fuel_grade",
+        "void_fuel_grade"
+      ]
+    },
+    {
+      "id": "topic:Duration",
+      "name": "Duration",
+      "axes": {
+        "source": "partial",
+        "extraction": "partial",
+        "normalization": "unknown",
+        "formula": "unknown",
+        "cost": "unknown",
+        "dependency": "unknown",
+        "save": "unknown",
+        "simulation": "unknown",
+        "optimization": "unknown",
+        "website": "unknown",
+        "validation": "unknown",
+        "functional": "unknown"
+      },
+      "files": [],
+      "mapped": []
+    },
+    {
+      "id": "topic:Elixir",
+      "name": "Elixir",
+      "axes": {
+        "source": "partial",
+        "extraction": "partial",
+        "normalization": "unknown",
+        "formula": "unknown",
+        "cost": "unknown",
+        "dependency": "unknown",
+        "save": "unknown",
+        "simulation": "unknown",
+        "optimization": "unknown",
+        "website": "unknown",
+        "validation": "unknown",
+        "functional": "unknown"
+      },
+      "files": [],
+      "mapped": []
+    },
+    {
+      "id": "topic:Enhancement",
+      "name": "Enhancement",
+      "axes": {
+        "source": "partial",
+        "extraction": "partial",
+        "normalization": "unknown",
+        "formula": "unknown",
+        "cost": "unknown",
+        "dependency": "unknown",
+        "save": "unknown",
+        "simulation": "unknown",
+        "optimization": "unknown",
+        "website": "unknown",
+        "validation": "unknown",
+        "functional": "unknown"
+      },
+      "files": [],
+      "mapped": []
+    },
+    {
+      "id": "topic:Events",
+      "name": "Events",
+      "axes": {
+        "source": "partial",
+        "extraction": "partial",
+        "normalization": "unknown",
+        "formula": "unknown",
+        "cost": "unknown",
+        "dependency": "unknown",
+        "save": "unknown",
+        "simulation": "unknown",
+        "optimization": "unknown",
+        "website": "unknown",
+        "validation": "unknown",
+        "functional": "unknown"
+      },
+      "files": [],
+      "mapped": []
+    },
+    {
+      "id": "topic:Events%20(Legacy)",
+      "name": "Events (Legacy)",
+      "axes": {
+        "source": "partial",
+        "extraction": "partial",
+        "normalization": "unknown",
+        "formula": "partial",
+        "cost": "partial",
+        "dependency": "unknown",
+        "save": "unknown",
+        "simulation": "unknown",
+        "optimization": "unknown",
+        "website": "unknown",
+        "validation": "unknown",
+        "functional": "unknown"
+      },
+      "files": [],
+      "mapped": []
+    },
+    {
+      "id": "topic:External%20Resources",
+      "name": "External Resources",
+      "axes": {
+        "source": "partial",
+        "extraction": "partial",
+        "normalization": "not-applicable",
+        "formula": "not-applicable",
+        "cost": "not-applicable",
+        "dependency": "not-applicable",
+        "save": "not-applicable",
+        "simulation": "not-applicable",
+        "optimization": "not-applicable",
+        "website": "not-applicable",
+        "validation": "not-applicable",
+        "functional": "not-applicable"
+      },
+      "files": [],
+      "mapped": []
+    },
+    {
+      "id": "topic:Fairy",
+      "name": "Fairy",
+      "axes": {
+        "source": "partial",
+        "extraction": "partial",
+        "normalization": "unknown",
+        "formula": "unknown",
+        "cost": "unknown",
+        "dependency": "unknown",
+        "save": "unknown",
+        "simulation": "unknown",
+        "optimization": "unknown",
+        "website": "unknown",
+        "validation": "unknown",
+        "functional": "unknown"
+      },
+      "files": [],
+      "mapped": []
+    },
+    {
+      "id": "topic:Fanq",
+      "name": "Fanq",
+      "axes": {
+        "source": "partial",
+        "extraction": "partial",
+        "normalization": "unknown",
+        "formula": "unknown",
+        "cost": "unknown",
+        "dependency": "unknown",
+        "save": "unknown",
+        "simulation": "unknown",
+        "optimization": "unknown",
+        "website": "unknown",
+        "validation": "unknown",
+        "functional": "unknown"
+      },
+      "files": [],
+      "mapped": []
+    },
+    {
+      "id": "topic:Fish%20bundle",
+      "name": "Fish bundle",
+      "axes": {
+        "source": "partial",
+        "extraction": "partial",
+        "normalization": "unknown",
+        "formula": "unknown",
+        "cost": "unknown",
+        "dependency": "unknown",
+        "save": "unknown",
+        "simulation": "unknown",
+        "optimization": "unknown",
+        "website": "unknown",
+        "validation": "unknown",
+        "functional": "unknown"
+      },
+      "files": [],
+      "mapped": []
+    },
+    {
+      "id": "topic:Fishing",
+      "name": "Fishing",
+      "axes": {
+        "source": "partial",
+        "extraction": "partial",
+        "normalization": "partial",
+        "formula": "partial",
+        "cost": "partial",
+        "dependency": "unknown",
+        "save": "partial",
+        "simulation": "unknown",
+        "optimization": "unknown",
+        "website": "partial",
+        "validation": "unknown",
+        "functional": "unknown"
+      },
+      "files": [],
+      "mapped": [
+        "fishing_enhance_array",
+        "fishing_legendary_card_levels_array",
+        "fishing_legendary_tribute_levels_array",
+        "fishing_notices_array",
+        "fishing_regular_card_array",
+        "fishing_upgrades_array"
+      ]
+    },
+    {
+      "id": "topic:Fishing%20rod",
+      "name": "Fishing rod",
+      "axes": {
+        "source": "partial",
+        "extraction": "partial",
+        "normalization": "unknown",
+        "formula": "unknown",
+        "cost": "unknown",
+        "dependency": "unknown",
+        "save": "unknown",
+        "simulation": "unknown",
+        "optimization": "unknown",
+        "website": "unknown",
+        "validation": "unknown",
+        "functional": "unknown"
+      },
+      "files": [],
+      "mapped": []
+    },
+    {
+      "id": "topic:Floor%20debuff",
+      "name": "Floor debuff",
+      "axes": {
+        "source": "partial",
+        "extraction": "partial",
+        "normalization": "unknown",
+        "formula": "unknown",
+        "cost": "unknown",
+        "dependency": "unknown",
+        "save": "unknown",
+        "simulation": "unknown",
+        "optimization": "unknown",
+        "website": "unknown",
+        "validation": "unknown",
+        "functional": "unknown"
+      },
+      "files": [],
+      "mapped": []
+    },
+    {
+      "id": "topic:Floor%20multiplier",
+      "name": "Floor multiplier",
+      "axes": {
+        "source": "partial",
+        "extraction": "partial",
+        "normalization": "unknown",
+        "formula": "unknown",
+        "cost": "unknown",
+        "dependency": "unknown",
+        "save": "unknown",
+        "simulation": "unknown",
+        "optimization": "unknown",
+        "website": "unknown",
+        "validation": "unknown",
+        "functional": "unknown"
+      },
+      "files": [],
+      "mapped": []
+    },
+    {
+      "id": "topic:Floors",
+      "name": "Floors",
+      "axes": {
+        "source": "partial",
+        "extraction": "partial",
+        "normalization": "partial",
+        "formula": "partial",
+        "cost": "unknown",
+        "dependency": "partial",
+        "save": "partial",
+        "simulation": "partial",
+        "optimization": "partial",
+        "website": "partial",
+        "validation": "unknown",
+        "functional": "partial"
+      },
+      "files": [
+        "event-simulator.js",
+        "floor-progression.test.mjs"
+      ],
+      "mapped": [
+        "current_floor",
+        "floor_clear_requirement_multi",
+        "galactic_floor_chance",
+        "galactic_floor_multi",
+        "golden_floor_chance",
+        "golden_ore_chance",
+        "golden_ore_multi",
+        "multi_rock_chance",
+        "ore_income_multi",
+        "ore_sell_price_multi",
+        "ores_per_screen",
+        "prismatic_floor_chance",
+        "prismatic_floor_multi",
+        "rainbow_floor_chance",
+        "rainbow_floor_multi",
+        "rainbow_ore_chance",
+        "rainbow_ore_multi"
+      ]
+    },
+    {
+      "id": "topic:Founder",
+      "name": "Founder",
+      "axes": {
+        "source": "partial",
+        "extraction": "partial",
+        "normalization": "unknown",
+        "formula": "partial",
+        "cost": "unknown",
+        "dependency": "unknown",
+        "save": "unknown",
+        "simulation": "unknown",
+        "optimization": "unknown",
+        "website": "unknown",
+        "validation": "unknown",
+        "functional": "unknown"
+      },
+      "files": [],
+      "mapped": []
+    },
+    {
+      "id": "topic:Friendship",
+      "name": "Friendship",
+      "axes": {
+        "source": "partial",
+        "extraction": "partial",
+        "normalization": "unknown",
+        "formula": "unknown",
+        "cost": "unknown",
+        "dependency": "unknown",
+        "save": "unknown",
+        "simulation": "unknown",
+        "optimization": "unknown",
+        "website": "unknown",
+        "validation": "unknown",
+        "functional": "unknown"
+      },
+      "files": [],
+      "mapped": []
+    },
+    {
+      "id": "topic:FrozenAra",
+      "name": "FrozenAra",
+      "axes": {
+        "source": "partial",
+        "extraction": "partial",
+        "normalization": "unknown",
+        "formula": "unknown",
+        "cost": "unknown",
+        "dependency": "unknown",
+        "save": "unknown",
+        "simulation": "unknown",
+        "optimization": "unknown",
+        "website": "unknown",
+        "validation": "unknown",
+        "functional": "unknown"
+      },
+      "files": [],
+      "mapped": []
+    },
+    {
+      "id": "topic:Fuel",
+      "name": "Fuel",
+      "axes": {
+        "source": "partial",
+        "extraction": "partial",
+        "normalization": "partial",
+        "formula": "unknown",
+        "cost": "unknown",
+        "dependency": "partial",
+        "save": "partial",
+        "simulation": "partial",
+        "optimization": "partial",
+        "website": "unknown",
+        "validation": "unknown",
+        "functional": "partial"
+      },
+      "files": [
+        "support-system.js",
+        "fuel-search.test.mjs"
+      ],
+      "mapped": [
+        "angler_fuel_grade",
+        "bear_fuel_grade",
+        "chain_fuel_grade",
+        "coal_fuel_duration_multi",
+        "coal_fuel_save_chance",
+        "elixir_fuel_grade",
+        "frogger_fuel_grade",
+        "midas_fuel_grade",
+        "minotaur_fuel_grade",
+        "prism_fuel_grade",
+        "starburst_fuel_grade",
+        "veinseeker_fuel_grade",
+        "void_fuel_grade"
+      ]
+    },
+    {
+      "id": "topic:Galaxy",
+      "name": "Galaxy",
+      "axes": {
+        "source": "partial",
+        "extraction": "partial",
+        "normalization": "unknown",
+        "formula": "unknown",
+        "cost": "unknown",
+        "dependency": "unknown",
+        "save": "unknown",
+        "simulation": "unknown",
+        "optimization": "unknown",
+        "website": "unknown",
+        "validation": "unknown",
+        "functional": "unknown"
+      },
+      "files": [],
+      "mapped": []
+    },
+    {
+      "id": "topic:Gasoline",
+      "name": "Gasoline",
+      "axes": {
+        "source": "partial",
+        "extraction": "partial",
+        "normalization": "unknown",
+        "formula": "unknown",
+        "cost": "unknown",
+        "dependency": "unknown",
+        "save": "unknown",
+        "simulation": "unknown",
+        "optimization": "unknown",
+        "website": "unknown",
+        "validation": "unknown",
+        "functional": "unknown"
+      },
+      "files": [],
+      "mapped": []
+    },
+    {
+      "id": "topic:Gem",
+      "name": "Gem",
+      "axes": {
+        "source": "partial",
+        "extraction": "partial",
+        "normalization": "partial",
+        "formula": "unknown",
+        "cost": "unknown",
+        "dependency": "partial",
+        "save": "partial",
+        "simulation": "partial",
+        "optimization": "partial",
+        "website": "partial",
+        "validation": "unknown",
+        "functional": "partial"
+      },
+      "files": [
+        "gem-upgrades.js",
+        "gem-bomb.test.mjs"
+      ],
+      "mapped": [
+        "freebie_5x_chance",
+        "freebie_bank_cap",
+        "freebie_cooldown_seconds",
+        "freebie_gems_bonus",
+        "freebie_refresh_chance",
+        "gem_upgrade_cap_increase",
+        "gem_upgrades_array"
+      ]
+    },
+    {
+      "id": "topic:Generators",
+      "name": "Generators",
+      "axes": {
+        "source": "partial",
+        "extraction": "unknown",
+        "normalization": "partial",
+        "formula": "unknown",
+        "cost": "unknown",
+        "dependency": "partial",
+        "save": "unknown",
+        "simulation": "partial",
+        "optimization": "unknown",
+        "website": "unknown",
+        "validation": "unknown",
+        "functional": "partial"
+      },
+      "files": [
+        "generator-model.js",
+        "generator-discrete.test.mjs"
+      ],
+      "mapped": []
+    },
+    {
+      "id": "topic:Giant",
+      "name": "Giant",
+      "axes": {
+        "source": "partial",
+        "extraction": "partial",
+        "normalization": "unknown",
+        "formula": "unknown",
+        "cost": "unknown",
+        "dependency": "unknown",
+        "save": "unknown",
+        "simulation": "unknown",
+        "optimization": "unknown",
+        "website": "unknown",
+        "validation": "unknown",
+        "functional": "unknown"
+      },
+      "files": [],
+      "mapped": []
+    },
+    {
+      "id": "topic:Gifts",
+      "name": "Gifts",
+      "axes": {
+        "source": "partial",
+        "extraction": "partial",
+        "normalization": "unknown",
+        "formula": "unknown",
+        "cost": "unknown",
+        "dependency": "unknown",
+        "save": "unknown",
+        "simulation": "unknown",
+        "optimization": "unknown",
+        "website": "unknown",
+        "validation": "unknown",
+        "functional": "unknown"
+      },
+      "files": [],
+      "mapped": []
+    },
+    {
+      "id": "topic:Gilded",
+      "name": "Gilded",
+      "axes": {
+        "source": "partial",
+        "extraction": "partial",
+        "normalization": "unknown",
+        "formula": "unknown",
+        "cost": "unknown",
+        "dependency": "unknown",
+        "save": "unknown",
+        "simulation": "unknown",
+        "optimization": "unknown",
+        "website": "unknown",
+        "validation": "unknown",
+        "functional": "unknown"
+      },
+      "files": [],
+      "mapped": []
+    },
+    {
+      "id": "topic:Gleaming",
+      "name": "Gleaming",
+      "axes": {
+        "source": "partial",
+        "extraction": "partial",
+        "normalization": "unknown",
+        "formula": "unknown",
+        "cost": "unknown",
+        "dependency": "unknown",
+        "save": "unknown",
+        "simulation": "unknown",
+        "optimization": "unknown",
+        "website": "unknown",
+        "validation": "unknown",
+        "functional": "unknown"
+      },
+      "files": [],
+      "mapped": []
+    },
+    {
+      "id": "topic:Golden",
+      "name": "Golden",
+      "axes": {
+        "source": "partial",
+        "extraction": "partial",
+        "normalization": "unknown",
+        "formula": "unknown",
+        "cost": "unknown",
+        "dependency": "unknown",
+        "save": "unknown",
+        "simulation": "unknown",
+        "optimization": "unknown",
+        "website": "unknown",
+        "validation": "unknown",
+        "functional": "unknown"
+      },
+      "files": [],
+      "mapped": []
+    },
+    {
+      "id": "topic:Guides",
+      "name": "Guides",
+      "axes": {
+        "source": "partial",
+        "extraction": "partial",
+        "normalization": "not-applicable",
+        "formula": "partial",
+        "cost": "not-applicable",
+        "dependency": "not-applicable",
+        "save": "not-applicable",
+        "simulation": "not-applicable",
+        "optimization": "not-applicable",
+        "website": "not-applicable",
+        "validation": "not-applicable",
+        "functional": "not-applicable"
+      },
+      "files": [],
+      "mapped": []
+    },
+    {
+      "id": "topic:Health",
+      "name": "Health",
+      "axes": {
+        "source": "partial",
+        "extraction": "partial",
+        "normalization": "unknown",
+        "formula": "unknown",
+        "cost": "unknown",
+        "dependency": "unknown",
+        "save": "unknown",
+        "simulation": "unknown",
+        "optimization": "unknown",
+        "website": "unknown",
+        "validation": "unknown",
+        "functional": "unknown"
+      },
+      "files": [],
+      "mapped": []
+    },
+    {
+      "id": "topic:Items",
+      "name": "Items",
+      "axes": {
+        "source": "partial",
+        "extraction": "partial",
+        "normalization": "unknown",
+        "formula": "unknown",
+        "cost": "unknown",
+        "dependency": "unknown",
+        "save": "unknown",
+        "simulation": "unknown",
+        "optimization": "unknown",
+        "website": "unknown",
+        "validation": "unknown",
+        "functional": "unknown"
+      },
+      "files": [],
+      "mapped": []
+    },
+    {
+      "id": "topic:Julk",
+      "name": "Julk",
+      "axes": {
+        "source": "partial",
+        "extraction": "partial",
+        "normalization": "unknown",
+        "formula": "unknown",
+        "cost": "unknown",
+        "dependency": "unknown",
+        "save": "unknown",
+        "simulation": "unknown",
+        "optimization": "unknown",
+        "website": "unknown",
+        "validation": "unknown",
+        "functional": "unknown"
+      },
+      "files": [],
+      "mapped": []
+    },
+    {
+      "id": "topic:Jurassic",
+      "name": "Jurassic",
+      "axes": {
+        "source": "partial",
+        "extraction": "partial",
+        "normalization": "unknown",
+        "formula": "unknown",
+        "cost": "unknown",
+        "dependency": "unknown",
+        "save": "unknown",
+        "simulation": "unknown",
+        "optimization": "unknown",
+        "website": "unknown",
+        "validation": "unknown",
+        "functional": "unknown"
+      },
+      "files": [],
+      "mapped": []
+    },
+    {
+      "id": "topic:Logs",
+      "name": "Logs",
+      "axes": {
+        "source": "partial",
+        "extraction": "partial",
+        "normalization": "unknown",
+        "formula": "unknown",
+        "cost": "unknown",
+        "dependency": "unknown",
+        "save": "unknown",
+        "simulation": "unknown",
+        "optimization": "unknown",
+        "website": "unknown",
+        "validation": "unknown",
+        "functional": "unknown"
+      },
+      "files": [],
+      "mapped": []
+    },
+    {
+      "id": "topic:Loot",
+      "name": "Loot",
+      "axes": {
+        "source": "partial",
+        "extraction": "partial",
+        "normalization": "unknown",
+        "formula": "unknown",
+        "cost": "unknown",
+        "dependency": "unknown",
+        "save": "unknown",
+        "simulation": "unknown",
+        "optimization": "unknown",
+        "website": "unknown",
+        "validation": "unknown",
+        "functional": "unknown"
+      },
+      "files": [],
+      "mapped": []
+    },
+    {
+      "id": "topic:Lootbug%20multi",
+      "name": "Lootbug multi",
+      "axes": {
+        "source": "partial",
+        "extraction": "partial",
+        "normalization": "unknown",
+        "formula": "unknown",
+        "cost": "unknown",
+        "dependency": "unknown",
+        "save": "unknown",
+        "simulation": "unknown",
+        "optimization": "unknown",
+        "website": "unknown",
+        "validation": "unknown",
+        "functional": "unknown"
+      },
+      "files": [],
+      "mapped": []
+    },
+    {
+      "id": "topic:Lootbugs",
+      "name": "Lootbugs",
+      "axes": {
+        "source": "partial",
+        "extraction": "partial",
+        "normalization": "partial",
+        "formula": "partial",
+        "cost": "unknown",
+        "dependency": "partial",
+        "save": "unknown",
+        "simulation": "partial",
+        "optimization": "unknown",
+        "website": "unknown",
+        "validation": "unknown",
+        "functional": "partial"
+      },
+      "files": [
+        "lootbug-production.js",
+        "lootbug-production.test.mjs"
+      ],
+      "mapped": []
+    },
+    {
+      "id": "topic:Lootfrogs",
+      "name": "Lootfrogs",
+      "axes": {
+        "source": "partial",
+        "extraction": "partial",
+        "normalization": "partial",
+        "formula": "unknown",
+        "cost": "unknown",
+        "dependency": "unknown",
+        "save": "unknown",
+        "simulation": "unknown",
+        "optimization": "unknown",
+        "website": "unknown",
+        "validation": "unknown",
+        "functional": "unknown"
+      },
+      "files": [],
+      "mapped": []
+    },
+    {
+      "id": "topic:Lute",
+      "name": "Lute",
+      "axes": {
+        "source": "partial",
+        "extraction": "partial",
+        "normalization": "unknown",
+        "formula": "unknown",
+        "cost": "unknown",
+        "dependency": "unknown",
+        "save": "unknown",
+        "simulation": "unknown",
+        "optimization": "unknown",
+        "website": "unknown",
+        "validation": "unknown",
+        "functional": "unknown"
+      },
+      "files": [],
+      "mapped": []
+    },
+    {
+      "id": "topic:Magma",
+      "name": "Magma",
+      "axes": {
+        "source": "partial",
+        "extraction": "partial",
+        "normalization": "unknown",
+        "formula": "unknown",
+        "cost": "unknown",
+        "dependency": "unknown",
+        "save": "unknown",
+        "simulation": "unknown",
+        "optimization": "unknown",
+        "website": "unknown",
+        "validation": "unknown",
+        "functional": "unknown"
+      },
+      "files": [],
+      "mapped": []
+    },
+    {
+      "id": "topic:Mega",
+      "name": "Mega",
+      "axes": {
+        "source": "partial",
+        "extraction": "partial",
+        "normalization": "unknown",
+        "formula": "unknown",
+        "cost": "unknown",
+        "dependency": "unknown",
+        "save": "unknown",
+        "simulation": "unknown",
+        "optimization": "unknown",
+        "website": "unknown",
+        "validation": "unknown",
+        "functional": "unknown"
+      },
+      "files": [],
+      "mapped": []
+    },
+    {
+      "id": "topic:Midas%20upgrade",
+      "name": "Midas upgrade",
+      "axes": {
+        "source": "partial",
+        "extraction": "partial",
+        "normalization": "unknown",
+        "formula": "unknown",
+        "cost": "unknown",
+        "dependency": "unknown",
+        "save": "unknown",
+        "simulation": "unknown",
+        "optimization": "unknown",
+        "website": "unknown",
+        "validation": "unknown",
+        "functional": "unknown"
+      },
+      "files": [],
+      "mapped": []
+    },
+    {
+      "id": "topic:Mining",
+      "name": "Mining",
+      "axes": {
+        "source": "partial",
+        "extraction": "partial",
+        "normalization": "partial",
+        "formula": "partial",
+        "cost": "unknown",
+        "dependency": "partial",
+        "save": "partial",
+        "simulation": "partial",
+        "optimization": "partial",
+        "website": "partial",
+        "validation": "unknown",
+        "functional": "partial"
+      },
+      "files": [
+        "mining-model.js",
+        "mining-model.test.mjs"
+      ],
+      "mapped": [
+        "golden_ore_chance",
+        "golden_ore_multi",
+        "ore_income_multi",
+        "ore_sell_price_multi",
+        "rainbow_ore_chance",
+        "rainbow_ore_multi"
+      ]
+    },
+    {
+      "id": "topic:Misc",
+      "name": "Misc",
+      "axes": {
+        "source": "partial",
+        "extraction": "partial",
+        "normalization": "unknown",
+        "formula": "unknown",
+        "cost": "unknown",
+        "dependency": "unknown",
+        "save": "unknown",
+        "simulation": "unknown",
+        "optimization": "unknown",
+        "website": "unknown",
+        "validation": "unknown",
+        "functional": "unknown"
+      },
+      "files": [],
+      "mapped": []
+    },
+    {
+      "id": "topic:Obelisk",
+      "name": "Obelisk",
+      "axes": {
+        "source": "partial",
+        "extraction": "partial",
+        "normalization": "partial",
+        "formula": "partial",
+        "cost": "partial",
+        "dependency": "partial",
+        "save": "partial",
+        "simulation": "partial",
+        "optimization": "partial",
+        "website": "partial",
+        "validation": "unknown",
+        "functional": "partial"
+      },
+      "files": [
+        "combat-model.js",
+        "objective-integration.test.mjs"
+      ],
+      "mapped": [
+        "obelisk_armor_reduction",
+        "obelisk_cooldown_multi",
+        "obelisk_level",
+        "obelisk_timer_add"
+      ]
+    },
+    {
+      "id": "topic:Offline",
+      "name": "Offline",
+      "axes": {
+        "source": "partial",
+        "extraction": "partial",
+        "normalization": "partial",
+        "formula": "partial",
+        "cost": "unknown",
+        "dependency": "partial",
+        "save": "unknown",
+        "simulation": "partial",
+        "optimization": "partial",
+        "website": "unknown",
+        "validation": "unknown",
+        "functional": "partial"
+      },
+      "files": [
+        "event-simulator.js",
+        "workshop-routing.test.mjs"
+      ],
+      "mapped": []
+    },
+    {
+      "id": "topic:Omega",
+      "name": "Omega",
+      "axes": {
+        "source": "partial",
+        "extraction": "partial",
+        "normalization": "unknown",
+        "formula": "unknown",
+        "cost": "unknown",
+        "dependency": "unknown",
+        "save": "unknown",
+        "simulation": "unknown",
+        "optimization": "unknown",
+        "website": "unknown",
+        "validation": "unknown",
+        "functional": "unknown"
+      },
+      "files": [],
+      "mapped": []
+    },
+    {
+      "id": "topic:Omega%20crit%20chance",
+      "name": "Omega crit chance",
+      "axes": {
+        "source": "partial",
+        "extraction": "partial",
+        "normalization": "unknown",
+        "formula": "unknown",
+        "cost": "unknown",
+        "dependency": "unknown",
+        "save": "unknown",
+        "simulation": "unknown",
+        "optimization": "unknown",
+        "website": "unknown",
+        "validation": "unknown",
+        "functional": "unknown"
+      },
+      "files": [],
+      "mapped": []
+    },
+    {
+      "id": "topic:Options",
+      "name": "Options",
+      "axes": {
+        "source": "partial",
+        "extraction": "partial",
+        "normalization": "unknown",
+        "formula": "unknown",
+        "cost": "unknown",
+        "dependency": "unknown",
+        "save": "unknown",
+        "simulation": "unknown",
+        "optimization": "unknown",
+        "website": "unknown",
+        "validation": "unknown",
+        "functional": "unknown"
+      },
+      "files": [],
+      "mapped": []
+    },
+    {
+      "id": "topic:Ore%20farming",
+      "name": "Ore farming",
+      "axes": {
+        "source": "partial",
+        "extraction": "partial",
+        "normalization": "unknown",
+        "formula": "unknown",
+        "cost": "unknown",
+        "dependency": "unknown",
+        "save": "unknown",
+        "simulation": "unknown",
+        "optimization": "unknown",
+        "website": "unknown",
+        "validation": "unknown",
+        "functional": "unknown"
+      },
+      "files": [],
+      "mapped": []
+    },
+    {
+      "id": "topic:Ores",
+      "name": "Ores",
+      "axes": {
+        "source": "partial",
+        "extraction": "partial",
+        "normalization": "partial",
+        "formula": "partial",
+        "cost": "unknown",
+        "dependency": "partial",
+        "save": "unknown",
+        "simulation": "partial",
+        "optimization": "partial",
+        "website": "unknown",
+        "validation": "unknown",
+        "functional": "partial"
+      },
+      "files": [
+        "mining-model.js",
+        "mining-model.test.mjs"
+      ],
+      "mapped": []
+    },
+    {
+      "id": "topic:Pet%20level%20up%20chance",
+      "name": "Pet level up chance",
+      "axes": {
+        "source": "partial",
+        "extraction": "partial",
+        "normalization": "unknown",
+        "formula": "unknown",
+        "cost": "unknown",
+        "dependency": "unknown",
+        "save": "unknown",
+        "simulation": "unknown",
+        "optimization": "unknown",
+        "website": "unknown",
+        "validation": "unknown",
+        "functional": "unknown"
+      },
+      "files": [],
+      "mapped": []
+    },
+    {
+      "id": "topic:Pets",
+      "name": "Pets",
+      "axes": {
+        "source": "partial",
+        "extraction": "partial",
+        "normalization": "partial",
+        "formula": "partial",
+        "cost": "unknown",
+        "dependency": "unknown",
+        "save": "partial",
+        "simulation": "unknown",
+        "optimization": "unknown",
+        "website": "partial",
+        "validation": "unknown",
+        "functional": "unknown"
+      },
+      "files": [],
+      "mapped": [
+        "pet_array",
+        "pet_quest_array",
+        "pet_skin_set_a_array",
+        "pet_skin_set_b_array"
+      ]
+    },
+    {
+      "id": "topic:Pickaxe",
+      "name": "Pickaxe",
+      "axes": {
+        "source": "partial",
+        "extraction": "partial",
+        "normalization": "partial",
+        "formula": "unknown",
+        "cost": "unknown",
+        "dependency": "unknown",
+        "save": "partial",
+        "simulation": "unknown",
+        "optimization": "unknown",
+        "website": "partial",
+        "validation": "unknown",
+        "functional": "unknown"
+      },
+      "files": [],
+      "mapped": [
+        "pickaxe_attack_speed_per_second",
+        "pickaxe_crit_chance",
+        "pickaxe_crit_damage",
+        "pickaxe_damage",
+        "pickaxe_omega_crit_chance",
+        "pickaxe_omega_crit_damage",
+        "pickaxe_radius_percent",
+        "pickaxe_super_crit_chance",
+        "pickaxe_super_crit_damage",
+        "pickaxe_ultra_crit_chance",
+        "pickaxe_ultra_crit_damage"
+      ]
+    },
+    {
+      "id": "topic:Pins",
+      "name": "Pins",
+      "axes": {
+        "source": "partial",
+        "extraction": "partial",
+        "normalization": "unknown",
+        "formula": "unknown",
+        "cost": "unknown",
+        "dependency": "unknown",
+        "save": "unknown",
+        "simulation": "unknown",
+        "optimization": "unknown",
+        "website": "unknown",
+        "validation": "unknown",
+        "functional": "unknown"
+      },
+      "files": [],
+      "mapped": []
+    },
+    {
+      "id": "topic:Points",
+      "name": "Points",
+      "axes": {
+        "source": "partial",
+        "extraction": "partial",
+        "normalization": "unknown",
+        "formula": "unknown",
+        "cost": "unknown",
+        "dependency": "unknown",
+        "save": "unknown",
+        "simulation": "unknown",
+        "optimization": "unknown",
+        "website": "unknown",
+        "validation": "unknown",
+        "functional": "unknown"
+      },
+      "files": [],
+      "mapped": []
+    },
+    {
+      "id": "topic:Prestige",
+      "name": "Prestige",
+      "axes": {
+        "source": "partial",
+        "extraction": "partial",
+        "normalization": "partial",
+        "formula": "partial",
+        "cost": "partial",
+        "dependency": "partial",
+        "save": "unknown",
+        "simulation": "partial",
+        "optimization": "unknown",
+        "website": "partial",
+        "validation": "unknown",
+        "functional": "partial"
+      },
+      "files": [
+        "passive-system.js",
+        "passive-prestige.test.mjs"
+      ],
+      "mapped": []
+    },
+    {
+      "id": "topic:Production",
+      "name": "Production",
+      "axes": {
+        "source": "partial",
+        "extraction": "unknown",
+        "normalization": "partial",
+        "formula": "partial",
+        "cost": "unknown",
+        "dependency": "partial",
+        "save": "unknown",
+        "simulation": "partial",
+        "optimization": "partial",
+        "website": "unknown",
+        "validation": "unknown",
+        "functional": "partial"
+      },
+      "files": [
+        "production-model.js",
+        "production-model.test.mjs"
+      ],
+      "mapped": []
+    },
+    {
+      "id": "topic:Progression",
+      "name": "Progression",
+      "axes": {
+        "source": "partial",
+        "extraction": "partial",
+        "normalization": "partial",
+        "formula": "unknown",
+        "cost": "unknown",
+        "dependency": "unknown",
+        "save": "partial",
+        "simulation": "unknown",
+        "optimization": "unknown",
+        "website": "unknown",
+        "validation": "unknown",
+        "functional": "unknown"
+      },
+      "files": [],
+      "mapped": [
+        "black_hole_level",
+        "game_speed_multi",
+        "world_4_quest_progress",
+        "worlds_unlocked",
+        "xp_level_cap"
+      ]
+    },
+    {
+      "id": "topic:Quest",
+      "name": "Quest",
+      "axes": {
+        "source": "partial",
+        "extraction": "partial",
+        "normalization": "unknown",
+        "formula": "unknown",
+        "cost": "unknown",
+        "dependency": "unknown",
+        "save": "unknown",
+        "simulation": "unknown",
+        "optimization": "unknown",
+        "website": "unknown",
+        "validation": "unknown",
+        "functional": "unknown"
+      },
+      "files": [],
+      "mapped": []
+    },
+    {
+      "id": "topic:Radius",
+      "name": "Radius",
+      "axes": {
+        "source": "partial",
+        "extraction": "partial",
+        "normalization": "unknown",
+        "formula": "unknown",
+        "cost": "unknown",
+        "dependency": "unknown",
+        "save": "unknown",
+        "simulation": "unknown",
+        "optimization": "unknown",
+        "website": "unknown",
+        "validation": "unknown",
+        "functional": "unknown"
+      },
+      "files": [],
+      "mapped": []
+    },
+    {
+      "id": "topic:Rainbow",
+      "name": "Rainbow",
+      "axes": {
+        "source": "partial",
+        "extraction": "partial",
+        "normalization": "unknown",
+        "formula": "unknown",
+        "cost": "unknown",
+        "dependency": "unknown",
+        "save": "unknown",
+        "simulation": "unknown",
+        "optimization": "unknown",
+        "website": "unknown",
+        "validation": "unknown",
+        "functional": "unknown"
+      },
+      "files": [],
+      "mapped": []
+    },
+    {
+      "id": "topic:Rainbow%20vein",
+      "name": "Rainbow vein",
+      "axes": {
+        "source": "partial",
+        "extraction": "partial",
+        "normalization": "unknown",
+        "formula": "unknown",
+        "cost": "unknown",
+        "dependency": "unknown",
+        "save": "unknown",
+        "simulation": "unknown",
+        "optimization": "unknown",
+        "website": "unknown",
+        "validation": "unknown",
+        "functional": "unknown"
+      },
+      "files": [],
+      "mapped": []
+    },
+    {
+      "id": "topic:Relics",
+      "name": "Relics",
+      "axes": {
+        "source": "partial",
+        "extraction": "partial",
+        "normalization": "partial",
+        "formula": "unknown",
+        "cost": "unknown",
+        "dependency": "unknown",
+        "save": "unknown",
+        "simulation": "unknown",
+        "optimization": "unknown",
+        "website": "partial",
+        "validation": "unknown",
+        "functional": "unknown"
+      },
+      "files": [],
+      "mapped": []
+    },
+    {
+      "id": "topic:Reroll",
+      "name": "Reroll",
+      "axes": {
+        "source": "partial",
+        "extraction": "partial",
+        "normalization": "unknown",
+        "formula": "unknown",
+        "cost": "unknown",
+        "dependency": "unknown",
+        "save": "unknown",
+        "simulation": "unknown",
+        "optimization": "unknown",
+        "website": "unknown",
+        "validation": "unknown",
+        "functional": "unknown"
+      },
+      "files": [],
+      "mapped": []
+    },
+    {
+      "id": "topic:Research",
+      "name": "Research",
+      "axes": {
+        "source": "unknown",
+        "extraction": "unknown",
+        "normalization": "unknown",
+        "formula": "unknown",
+        "cost": "unknown",
+        "dependency": "unknown",
+        "save": "unknown",
+        "simulation": "unknown",
+        "optimization": "unknown",
+        "website": "unknown",
+        "validation": "unknown",
+        "functional": "unknown"
+      },
+      "files": [],
+      "mapped": []
+    },
+    {
+      "id": "topic:Rewards",
+      "name": "Rewards",
+      "axes": {
+        "source": "partial",
+        "extraction": "partial",
+        "normalization": "unknown",
+        "formula": "unknown",
+        "cost": "unknown",
+        "dependency": "unknown",
+        "save": "unknown",
+        "simulation": "unknown",
+        "optimization": "unknown",
+        "website": "unknown",
+        "validation": "unknown",
+        "functional": "unknown"
+      },
+      "files": [],
+      "mapped": []
+    },
+    {
+      "id": "topic:Routing",
+      "name": "Routing",
+      "axes": {
+        "source": "partial",
+        "extraction": "unknown",
+        "normalization": "partial",
+        "formula": "partial",
+        "cost": "unknown",
+        "dependency": "partial",
+        "save": "unknown",
+        "simulation": "partial",
+        "optimization": "partial",
+        "website": "unknown",
+        "validation": "unknown",
+        "functional": "partial"
+      },
+      "files": [
+        "event-simulator.js",
+        "workshop-routing.test.mjs"
+      ],
+      "mapped": []
+    },
+    {
+      "id": "topic:Sell",
+      "name": "Sell",
+      "axes": {
+        "source": "partial",
+        "extraction": "partial",
+        "normalization": "unknown",
+        "formula": "unknown",
+        "cost": "unknown",
+        "dependency": "unknown",
+        "save": "unknown",
+        "simulation": "unknown",
+        "optimization": "unknown",
+        "website": "unknown",
+        "validation": "unknown",
+        "functional": "unknown"
+      },
+      "files": [],
+      "mapped": []
+    },
+    {
+      "id": "topic:Shiny%20chance",
+      "name": "Shiny chance",
+      "axes": {
+        "source": "partial",
+        "extraction": "partial",
+        "normalization": "unknown",
+        "formula": "unknown",
+        "cost": "unknown",
+        "dependency": "unknown",
+        "save": "unknown",
+        "simulation": "unknown",
+        "optimization": "unknown",
+        "website": "unknown",
+        "validation": "unknown",
+        "functional": "unknown"
+      },
+      "files": [],
+      "mapped": []
+    },
+    {
+      "id": "topic:Skill-Tree",
+      "name": "Skill-Tree",
+      "axes": {
+        "source": "partial",
+        "extraction": "partial",
+        "normalization": "partial",
+        "formula": "unknown",
+        "cost": "partial",
+        "dependency": "partial",
+        "save": "partial",
+        "simulation": "unknown",
+        "optimization": "unknown",
+        "website": "partial",
+        "validation": "unknown",
+        "functional": "partial"
+      },
+      "files": [
+        "skill-slots.js",
+        "phase2.test.mjs"
+      ],
+      "mapped": [
+        "skill_tree_nodes_array"
+      ]
+    },
+    {
+      "id": "topic:Skins",
+      "name": "Skins",
+      "axes": {
+        "source": "partial",
+        "extraction": "partial",
+        "normalization": "unknown",
+        "formula": "unknown",
+        "cost": "unknown",
+        "dependency": "unknown",
+        "save": "unknown",
+        "simulation": "unknown",
+        "optimization": "unknown",
+        "website": "unknown",
+        "validation": "unknown",
+        "functional": "unknown"
+      },
+      "files": [],
+      "mapped": []
+    },
+    {
+      "id": "topic:Speed%20debuff",
+      "name": "Speed debuff",
+      "axes": {
+        "source": "partial",
+        "extraction": "partial",
+        "normalization": "unknown",
+        "formula": "unknown",
+        "cost": "unknown",
+        "dependency": "unknown",
+        "save": "unknown",
+        "simulation": "unknown",
+        "optimization": "unknown",
+        "website": "unknown",
+        "validation": "unknown",
+        "functional": "unknown"
+      },
+      "files": [],
+      "mapped": []
+    },
+    {
+      "id": "topic:Star%20Multiplier",
+      "name": "Star Multiplier",
+      "axes": {
+        "source": "partial",
+        "extraction": "partial",
+        "normalization": "unknown",
+        "formula": "unknown",
+        "cost": "unknown",
+        "dependency": "unknown",
+        "save": "unknown",
+        "simulation": "unknown",
+        "optimization": "unknown",
+        "website": "unknown",
+        "validation": "unknown",
+        "functional": "unknown"
+      },
+      "files": [],
+      "mapped": []
+    },
+    {
+      "id": "topic:Star%20radiant",
+      "name": "Star radiant",
+      "axes": {
+        "source": "partial",
+        "extraction": "partial",
+        "normalization": "unknown",
+        "formula": "unknown",
+        "cost": "unknown",
+        "dependency": "unknown",
+        "save": "unknown",
+        "simulation": "unknown",
+        "optimization": "unknown",
+        "website": "unknown",
+        "validation": "unknown",
+        "functional": "unknown"
+      },
+      "files": [],
+      "mapped": []
+    },
+    {
+      "id": "topic:Star%20spawn",
+      "name": "Star spawn",
+      "axes": {
+        "source": "partial",
+        "extraction": "partial",
+        "normalization": "unknown",
+        "formula": "unknown",
+        "cost": "unknown",
+        "dependency": "unknown",
+        "save": "unknown",
+        "simulation": "unknown",
+        "optimization": "unknown",
+        "website": "unknown",
+        "validation": "unknown",
+        "functional": "unknown"
+      },
+      "files": [],
+      "mapped": []
+    },
+    {
+      "id": "topic:Stargazing",
+      "name": "Stargazing",
+      "axes": {
+        "source": "partial",
+        "extraction": "partial",
+        "normalization": "partial",
+        "formula": "partial",
+        "cost": "partial",
+        "dependency": "partial",
+        "save": "unknown",
+        "simulation": "partial",
+        "optimization": "unknown",
+        "website": "partial",
+        "validation": "unknown",
+        "functional": "partial"
+      },
+      "files": [
+        "star-production.js",
+        "star-production.test.mjs"
+      ],
+      "mapped": []
+    },
+    {
+      "id": "topic:Stats",
+      "name": "Stats",
+      "axes": {
+        "source": "partial",
+        "extraction": "partial",
+        "normalization": "unknown",
+        "formula": "partial",
+        "cost": "unknown",
+        "dependency": "unknown",
+        "save": "unknown",
+        "simulation": "unknown",
+        "optimization": "unknown",
+        "website": "unknown",
+        "validation": "unknown",
+        "functional": "unknown"
+      },
+      "files": [],
+      "mapped": []
+    },
+    {
+      "id": "topic:Statues",
+      "name": "Statues",
+      "axes": {
+        "source": "partial",
+        "extraction": "partial",
+        "normalization": "unknown",
+        "formula": "unknown",
+        "cost": "unknown",
+        "dependency": "unknown",
+        "save": "unknown",
+        "simulation": "unknown",
+        "optimization": "unknown",
+        "website": "unknown",
+        "validation": "unknown",
+        "functional": "unknown"
+      },
+      "files": [],
+      "mapped": []
+    },
+    {
+      "id": "topic:Stickers",
+      "name": "Stickers",
+      "axes": {
+        "source": "partial",
+        "extraction": "partial",
+        "normalization": "partial",
+        "formula": "unknown",
+        "cost": "unknown",
+        "dependency": "unknown",
+        "save": "unknown",
+        "simulation": "unknown",
+        "optimization": "unknown",
+        "website": "unknown",
+        "validation": "unknown",
+        "functional": "unknown"
+      },
+      "files": [],
+      "mapped": []
+    },
+    {
+      "id": "topic:Store",
+      "name": "Store",
+      "axes": {
+        "source": "partial",
+        "extraction": "partial",
+        "normalization": "unknown",
+        "formula": "partial",
+        "cost": "unknown",
+        "dependency": "unknown",
+        "save": "unknown",
+        "simulation": "unknown",
+        "optimization": "unknown",
+        "website": "unknown",
+        "validation": "unknown",
+        "functional": "unknown"
+      },
+      "files": [],
+      "mapped": []
+    },
+    {
+      "id": "topic:Super",
+      "name": "Super",
+      "axes": {
+        "source": "partial",
+        "extraction": "partial",
+        "normalization": "unknown",
+        "formula": "unknown",
+        "cost": "unknown",
+        "dependency": "unknown",
+        "save": "unknown",
+        "simulation": "unknown",
+        "optimization": "unknown",
+        "website": "unknown",
+        "validation": "unknown",
+        "functional": "unknown"
+      },
+      "files": [],
+      "mapped": []
+    },
+    {
+      "id": "topic:Super%20crit%20chance",
+      "name": "Super crit chance",
+      "axes": {
+        "source": "partial",
+        "extraction": "partial",
+        "normalization": "unknown",
+        "formula": "unknown",
+        "cost": "unknown",
+        "dependency": "unknown",
+        "save": "unknown",
+        "simulation": "unknown",
+        "optimization": "unknown",
+        "website": "unknown",
+        "validation": "unknown",
+        "functional": "unknown"
+      },
+      "files": [],
+      "mapped": []
+    },
+    {
+      "id": "topic:Super%20critical",
+      "name": "Super critical",
+      "axes": {
+        "source": "partial",
+        "extraction": "partial",
+        "normalization": "unknown",
+        "formula": "unknown",
+        "cost": "unknown",
+        "dependency": "unknown",
+        "save": "unknown",
+        "simulation": "unknown",
+        "optimization": "unknown",
+        "website": "unknown",
+        "validation": "unknown",
+        "functional": "unknown"
+      },
+      "files": [],
+      "mapped": []
+    },
+    {
+      "id": "topic:Super%20shiny",
+      "name": "Super shiny",
+      "axes": {
+        "source": "partial",
+        "extraction": "partial",
+        "normalization": "unknown",
+        "formula": "unknown",
+        "cost": "unknown",
+        "dependency": "unknown",
+        "save": "unknown",
+        "simulation": "unknown",
+        "optimization": "unknown",
+        "website": "unknown",
+        "validation": "unknown",
+        "functional": "unknown"
+      },
+      "files": [],
+      "mapped": []
+    },
+    {
+      "id": "topic:Super%20shiny%20chance",
+      "name": "Super shiny chance",
+      "axes": {
+        "source": "partial",
+        "extraction": "partial",
+        "normalization": "unknown",
+        "formula": "unknown",
+        "cost": "unknown",
+        "dependency": "unknown",
+        "save": "unknown",
+        "simulation": "unknown",
+        "optimization": "unknown",
+        "website": "unknown",
+        "validation": "unknown",
+        "functional": "unknown"
+      },
+      "files": [],
+      "mapped": []
+    },
+    {
+      "id": "topic:Supergiant",
+      "name": "Supergiant",
+      "axes": {
+        "source": "partial",
+        "extraction": "partial",
+        "normalization": "unknown",
+        "formula": "unknown",
+        "cost": "unknown",
+        "dependency": "unknown",
+        "save": "unknown",
+        "simulation": "unknown",
+        "optimization": "unknown",
+        "website": "unknown",
+        "validation": "unknown",
+        "functional": "unknown"
+      },
+      "files": [],
+      "mapped": []
+    },
+    {
+      "id": "topic:Supergiant%20chance",
+      "name": "Supergiant chance",
+      "axes": {
+        "source": "partial",
+        "extraction": "partial",
+        "normalization": "unknown",
+        "formula": "unknown",
+        "cost": "unknown",
+        "dependency": "unknown",
+        "save": "unknown",
+        "simulation": "unknown",
+        "optimization": "unknown",
+        "website": "unknown",
+        "validation": "unknown",
+        "functional": "unknown"
+      },
+      "files": [],
+      "mapped": []
+    },
+    {
+      "id": "topic:Tiny",
+      "name": "Tiny",
+      "axes": {
+        "source": "partial",
+        "extraction": "partial",
+        "normalization": "unknown",
+        "formula": "unknown",
+        "cost": "unknown",
+        "dependency": "unknown",
+        "save": "unknown",
+        "simulation": "unknown",
+        "optimization": "unknown",
+        "website": "unknown",
+        "validation": "unknown",
+        "functional": "unknown"
+      },
+      "files": [],
+      "mapped": []
+    },
+    {
+      "id": "topic:Trout",
+      "name": "Trout",
+      "axes": {
+        "source": "partial",
+        "extraction": "partial",
+        "normalization": "unknown",
+        "formula": "unknown",
+        "cost": "unknown",
+        "dependency": "unknown",
+        "save": "unknown",
+        "simulation": "unknown",
+        "optimization": "unknown",
+        "website": "unknown",
+        "validation": "unknown",
+        "functional": "unknown"
+      },
+      "files": [],
+      "mapped": []
+    },
+    {
+      "id": "topic:Ultra",
+      "name": "Ultra",
+      "axes": {
+        "source": "partial",
+        "extraction": "partial",
+        "normalization": "unknown",
+        "formula": "unknown",
+        "cost": "unknown",
+        "dependency": "unknown",
+        "save": "unknown",
+        "simulation": "unknown",
+        "optimization": "unknown",
+        "website": "unknown",
+        "validation": "unknown",
+        "functional": "unknown"
+      },
+      "files": [],
+      "mapped": []
+    },
+    {
+      "id": "topic:Ultra%20crit",
+      "name": "Ultra crit",
+      "axes": {
+        "source": "partial",
+        "extraction": "partial",
+        "normalization": "unknown",
+        "formula": "unknown",
+        "cost": "unknown",
+        "dependency": "unknown",
+        "save": "unknown",
+        "simulation": "unknown",
+        "optimization": "unknown",
+        "website": "unknown",
+        "validation": "unknown",
+        "functional": "unknown"
+      },
+      "files": [],
+      "mapped": []
+    },
+    {
+      "id": "topic:Ultra%20crit%20chance",
+      "name": "Ultra crit chance",
+      "axes": {
+        "source": "partial",
+        "extraction": "partial",
+        "normalization": "unknown",
+        "formula": "unknown",
+        "cost": "unknown",
+        "dependency": "unknown",
+        "save": "unknown",
+        "simulation": "unknown",
+        "optimization": "unknown",
+        "website": "unknown",
+        "validation": "unknown",
+        "functional": "unknown"
+      },
+      "files": [],
+      "mapped": []
+    },
+    {
+      "id": "topic:Upgrade%20cap%20increase",
+      "name": "Upgrade cap increase",
+      "axes": {
+        "source": "partial",
+        "extraction": "partial",
+        "normalization": "unknown",
+        "formula": "unknown",
+        "cost": "unknown",
+        "dependency": "unknown",
+        "save": "unknown",
+        "simulation": "unknown",
+        "optimization": "unknown",
+        "website": "unknown",
+        "validation": "unknown",
+        "functional": "unknown"
+      },
+      "files": [],
+      "mapped": []
+    },
+    {
+      "id": "topic:Upgrades",
+      "name": "Upgrades",
+      "axes": {
+        "source": "partial",
+        "extraction": "partial",
+        "normalization": "partial",
+        "formula": "partial",
+        "cost": "partial",
+        "dependency": "partial",
+        "save": "partial",
+        "simulation": "partial",
+        "optimization": "partial",
+        "website": "partial",
+        "validation": "unknown",
+        "functional": "partial"
+      },
+      "files": [
+        "regular-upgrades.js",
+        "regular-upgrades.test.mjs"
+      ],
+      "mapped": [
+        "regular_upgrades_array"
+      ]
+    },
+    {
+      "id": "topic:Vein%20cards",
+      "name": "Vein cards",
+      "axes": {
+        "source": "partial",
+        "extraction": "partial",
+        "normalization": "unknown",
+        "formula": "unknown",
+        "cost": "unknown",
+        "dependency": "unknown",
+        "save": "unknown",
+        "simulation": "unknown",
+        "optimization": "unknown",
+        "website": "unknown",
+        "validation": "unknown",
+        "functional": "unknown"
+      },
+      "files": [],
+      "mapped": []
+    },
+    {
+      "id": "topic:Vein%20gain",
+      "name": "Vein gain",
+      "axes": {
+        "source": "partial",
+        "extraction": "partial",
+        "normalization": "unknown",
+        "formula": "unknown",
+        "cost": "unknown",
+        "dependency": "unknown",
+        "save": "unknown",
+        "simulation": "unknown",
+        "optimization": "unknown",
+        "website": "unknown",
+        "validation": "unknown",
+        "functional": "unknown"
+      },
+      "files": [],
+      "mapped": []
+    },
+    {
+      "id": "topic:Vein%20multiplier",
+      "name": "Vein multiplier",
+      "axes": {
+        "source": "partial",
+        "extraction": "partial",
+        "normalization": "unknown",
+        "formula": "unknown",
+        "cost": "unknown",
+        "dependency": "unknown",
+        "save": "unknown",
+        "simulation": "unknown",
+        "optimization": "unknown",
+        "website": "unknown",
+        "validation": "unknown",
+        "functional": "unknown"
+      },
+      "files": [],
+      "mapped": []
+    },
+    {
+      "id": "topic:Vein%20spawn",
+      "name": "Vein spawn",
+      "axes": {
+        "source": "partial",
+        "extraction": "partial",
+        "normalization": "unknown",
+        "formula": "unknown",
+        "cost": "unknown",
+        "dependency": "unknown",
+        "save": "unknown",
+        "simulation": "unknown",
+        "optimization": "unknown",
+        "website": "unknown",
+        "validation": "unknown",
+        "functional": "unknown"
+      },
+      "files": [],
+      "mapped": []
+    },
+    {
+      "id": "topic:Veins",
+      "name": "Veins",
+      "axes": {
+        "source": "partial",
+        "extraction": "partial",
+        "normalization": "partial",
+        "formula": "partial",
+        "cost": "unknown",
+        "dependency": "partial",
+        "save": "partial",
+        "simulation": "partial",
+        "optimization": "unknown",
+        "website": "unknown",
+        "validation": "unknown",
+        "functional": "partial"
+      },
+      "files": [
+        "vein-production.js",
+        "vein-production.test.mjs"
+      ],
+      "mapped": [
+        "vein_2x_spawn_array",
+        "vein_researched_array"
+      ]
+    },
+    {
+      "id": "topic:Void",
+      "name": "Void",
+      "axes": {
+        "source": "partial",
+        "extraction": "partial",
+        "normalization": "partial",
+        "formula": "unknown",
+        "cost": "unknown",
+        "dependency": "unknown",
+        "save": "partial",
+        "simulation": "unknown",
+        "optimization": "unknown",
+        "website": "unknown",
+        "validation": "unknown",
+        "functional": "unknown"
+      },
+      "files": [],
+      "mapped": [
+        "galactic_void_portal_chance",
+        "galactic_void_portal_multi",
+        "golden_void_portal_chance",
+        "golden_void_portal_multi",
+        "rainbow_void_portal_chance",
+        "rainbow_void_portal_multi",
+        "void_portal_chance",
+        "void_portal_multi"
+      ]
+    },
+    {
+      "id": "topic:Void%20card",
+      "name": "Void card",
+      "axes": {
+        "source": "partial",
+        "extraction": "partial",
+        "normalization": "unknown",
+        "formula": "unknown",
+        "cost": "unknown",
+        "dependency": "unknown",
+        "save": "unknown",
+        "simulation": "unknown",
+        "optimization": "unknown",
+        "website": "unknown",
+        "validation": "unknown",
+        "functional": "unknown"
+      },
+      "files": [],
+      "mapped": []
+    },
+    {
+      "id": "topic:Void%20portal%20multi",
+      "name": "Void portal multi",
+      "axes": {
+        "source": "partial",
+        "extraction": "partial",
+        "normalization": "unknown",
+        "formula": "unknown",
+        "cost": "unknown",
+        "dependency": "unknown",
+        "save": "unknown",
+        "simulation": "unknown",
+        "optimization": "unknown",
+        "website": "unknown",
+        "validation": "unknown",
+        "functional": "unknown"
+      },
+      "files": [],
+      "mapped": []
+    },
+    {
+      "id": "topic:Vydn",
+      "name": "Vydn",
+      "axes": {
+        "source": "partial",
+        "extraction": "partial",
+        "normalization": "unknown",
+        "formula": "unknown",
+        "cost": "unknown",
+        "dependency": "unknown",
+        "save": "unknown",
+        "simulation": "unknown",
+        "optimization": "unknown",
+        "website": "unknown",
+        "validation": "unknown",
+        "functional": "unknown"
+      },
+      "files": [],
+      "mapped": []
+    },
+    {
+      "id": "topic:Welcome%20to%20the%20official%20Idle%20Obelisk%20Miner%20wiki!",
+      "name": "Welcome to the official Idle Obelisk Miner wiki!",
+      "axes": {
+        "source": "partial",
+        "extraction": "partial",
+        "normalization": "not-applicable",
+        "formula": "not-applicable",
+        "cost": "not-applicable",
+        "dependency": "not-applicable",
+        "save": "not-applicable",
+        "simulation": "not-applicable",
+        "optimization": "not-applicable",
+        "website": "not-applicable",
+        "validation": "not-applicable",
+        "functional": "not-applicable"
+      },
+      "files": [],
+      "mapped": []
+    },
+    {
+      "id": "topic:Workshop",
+      "name": "Workshop",
+      "axes": {
+        "source": "partial",
+        "extraction": "partial",
+        "normalization": "partial",
+        "formula": "partial",
+        "cost": "partial",
+        "dependency": "partial",
+        "save": "partial",
+        "simulation": "partial",
+        "optimization": "partial",
+        "website": "partial",
+        "validation": "unknown",
+        "functional": "partial"
+      },
+      "files": [
+        "event-simulator.js",
+        "workshop-routing.test.mjs"
+      ],
+      "mapped": [
+        "workshop_array"
+      ]
+    },
+    {
+      "id": "topic:World%203%20gilded%20statue%20cost",
+      "name": "World 3 gilded statue cost",
+      "axes": {
+        "source": "partial",
+        "extraction": "partial",
+        "normalization": "unknown",
+        "formula": "unknown",
+        "cost": "unknown",
+        "dependency": "unknown",
+        "save": "unknown",
+        "simulation": "unknown",
+        "optimization": "unknown",
+        "website": "unknown",
+        "validation": "unknown",
+        "functional": "unknown"
+      },
+      "files": [],
+      "mapped": []
+    }
+  ],
+  "tasks": [
+    {
+      "id": "integrate:topic:Workshop",
+      "depends": [],
+      "status": "partial",
+      "blocker": null,
+      "next": "Extend Workshop replay and account scenarios"
+    },
+    {
+      "id": "integrate:topic:Upgrades",
+      "depends": [],
+      "status": "partial",
+      "blocker": null,
+      "next": "Extend Upgrades replay and account scenarios"
+    },
+    {
+      "id": "integrate:topic:Craft",
+      "depends": [],
+      "status": "partial",
+      "blocker": null,
+      "next": "Extend Craft replay and account scenarios"
+    },
+    {
+      "id": "integrate:topic:Mining",
+      "depends": [],
+      "status": "partial",
+      "blocker": null,
+      "next": "Extend Mining replay and account scenarios"
+    },
+    {
+      "id": "integrate:topic:Floors",
+      "depends": [],
+      "status": "partial",
+      "blocker": null,
+      "next": "Extend Floors replay and account scenarios"
+    },
+    {
+      "id": "integrate:topic:Obelisk",
+      "depends": [],
+      "status": "partial",
+      "blocker": null,
+      "next": "Extend Obelisk replay and account scenarios"
+    },
+    {
+      "id": "review:topic:Skill-Tree",
+      "depends": [],
+      "status": "missing",
+      "blocker": null,
+      "next": "Classify Skill-Tree and identify supported rules and prerequisites"
+    },
+    {
+      "id": "integrate:topic:Generators",
+      "depends": [],
+      "status": "partial",
+      "blocker": null,
+      "next": "Extend Generators replay and account scenarios"
+    },
+    {
+      "id": "integrate:topic:Prestige",
+      "depends": [],
+      "status": "partial",
+      "blocker": null,
+      "next": "Extend Prestige replay and account scenarios"
+    },
+    {
+      "id": "integrate:topic:Bombs",
+      "depends": [],
+      "status": "partial",
+      "blocker": null,
+      "next": "Extend Bombs replay and account scenarios"
+    },
+    {
+      "id": "integrate:topic:Coal",
+      "depends": [],
+      "status": "partial",
+      "blocker": null,
+      "next": "Extend Coal replay and account scenarios"
+    },
+    {
+      "id": "integrate:topic:Contracts",
+      "depends": [],
+      "status": "partial",
+      "blocker": null,
+      "next": "Extend Contracts replay and account scenarios"
+    },
+    {
+      "id": "integrate:topic:Drones",
+      "depends": [],
+      "status": "partial",
+      "blocker": null,
+      "next": "Extend Drones replay and account scenarios"
+    },
+    {
+      "id": "integrate:topic:Fuel",
+      "depends": [],
+      "status": "partial",
+      "blocker": null,
+      "next": "Extend Fuel replay and account scenarios"
+    },
+    {
+      "id": "integrate:topic:Gem",
+      "depends": [],
+      "status": "partial",
+      "blocker": null,
+      "next": "Extend Gem replay and account scenarios"
+    },
+    {
+      "id": "integrate:topic:Lootbugs",
+      "depends": [],
+      "status": "partial",
+      "blocker": null,
+      "next": "Extend Lootbugs replay and account scenarios"
+    },
+    {
+      "id": "integrate:topic:Offline",
+      "depends": [],
+      "status": "partial",
+      "blocker": null,
+      "next": "Extend Offline replay and account scenarios"
+    },
+    {
+      "id": "integrate:topic:Ores",
+      "depends": [],
+      "status": "partial",
+      "blocker": null,
+      "next": "Extend Ores replay and account scenarios"
+    },
+    {
+      "id": "integrate:topic:Production",
+      "depends": [],
+      "status": "partial",
+      "blocker": null,
+      "next": "Extend Production replay and account scenarios"
+    },
+    {
+      "id": "integrate:topic:Routing",
+      "depends": [],
+      "status": "partial",
+      "blocker": null,
+      "next": "Extend Routing replay and account scenarios"
+    },
+    {
+      "id": "integrate:topic:Stargazing",
+      "depends": [],
+      "status": "partial",
+      "blocker": null,
+      "next": "Extend Stargazing replay and account scenarios"
+    },
+    {
+      "id": "integrate:topic:Veins",
+      "depends": [],
+      "status": "partial",
+      "blocker": null,
+      "next": "Extend Veins replay and account scenarios"
+    },
+    {
+      "id": "review:topic:2x%20ore%20income",
+      "depends": [],
+      "status": "missing",
+      "blocker": null,
+      "next": "Classify 2x ore income and identify supported rules and prerequisites"
+    },
+    {
+      "id": "review:topic:5x%20fragment",
+      "depends": [],
+      "status": "missing",
+      "blocker": null,
+      "next": "Classify 5x fragment and identify supported rules and prerequisites"
+    },
+    {
+      "id": "review:topic:Alex",
+      "depends": [],
+      "status": "missing",
+      "blocker": null,
+      "next": "Classify Alex and identify supported rules and prerequisites"
+    },
+    {
+      "id": "review:topic:Arcanist",
+      "depends": [],
+      "status": "missing",
+      "blocker": null,
+      "next": "Classify Arcanist and identify supported rules and prerequisites"
+    },
+    {
+      "id": "review:topic:Arch%20cards",
+      "depends": [],
+      "status": "missing",
+      "blocker": null,
+      "next": "Classify Arch cards and identify supported rules and prerequisites"
+    },
+    {
+      "id": "review:topic:Archaeology",
+      "depends": [],
+      "status": "missing",
+      "blocker": null,
+      "next": "Classify Archaeology and identify supported rules and prerequisites"
+    },
+    {
+      "id": "review:topic:Armor%20penetration",
+      "depends": [],
+      "status": "missing",
+      "blocker": null,
+      "next": "Classify Armor penetration and identify supported rules and prerequisites"
+    },
+    {
+      "id": "review:topic:Attack%20speed",
+      "depends": [],
+      "status": "missing",
+      "blocker": null,
+      "next": "Classify Attack speed and identify supported rules and prerequisites"
+    },
+    {
+      "id": "review:topic:Autoclicker",
+      "depends": [],
+      "status": "missing",
+      "blocker": null,
+      "next": "Classify Autoclicker and identify supported rules and prerequisites"
+    },
+    {
+      "id": "review:topic:Banked",
+      "depends": [],
+      "status": "missing",
+      "blocker": null,
+      "next": "Classify Banked and identify supported rules and prerequisites"
+    },
+    {
+      "id": "review:topic:Bar%20card",
+      "depends": [],
+      "status": "missing",
+      "blocker": null,
+      "next": "Classify Bar card and identify supported rules and prerequisites"
+    },
+    {
+      "id": "review:topic:Bar%20multi",
+      "depends": [],
+      "status": "missing",
+      "blocker": null,
+      "next": "Classify Bar multi and identify supported rules and prerequisites"
+    },
+    {
+      "id": "review:topic:Blue",
+      "depends": [],
+      "status": "missing",
+      "blocker": null,
+      "next": "Classify Blue and identify supported rules and prerequisites"
+    },
+    {
+      "id": "review:topic:Bomb%20speed",
+      "depends": [],
+      "status": "missing",
+      "blocker": null,
+      "next": "Classify Bomb speed and identify supported rules and prerequisites"
+    },
+    {
+      "id": "review:topic:Bomb%20super%20crit",
+      "depends": [],
+      "status": "missing",
+      "blocker": null,
+      "next": "Classify Bomb super crit and identify supported rules and prerequisites"
+    },
+    {
+      "id": "review:topic:Bomber",
+      "depends": [],
+      "status": "missing",
+      "blocker": null,
+      "next": "Classify Bomber and identify supported rules and prerequisites"
+    },
+    {
+      "id": "review:topic:Bots",
+      "depends": [],
+      "status": "missing",
+      "blocker": null,
+      "next": "Classify Bots and identify supported rules and prerequisites"
+    },
+    {
+      "id": "review:topic:Buffs",
+      "depends": [],
+      "status": "missing",
+      "blocker": null,
+      "next": "Classify Buffs and identify supported rules and prerequisites"
+    },
+    {
+      "id": "review:topic:Cap",
+      "depends": [],
+      "status": "missing",
+      "blocker": null,
+      "next": "Classify Cap and identify supported rules and prerequisites"
+    },
+    {
+      "id": "review:topic:Cards",
+      "depends": [],
+      "status": "missing",
+      "blocker": null,
+      "next": "Classify Cards and identify supported rules and prerequisites"
+    },
+    {
+      "id": "review:topic:Celio",
+      "depends": [],
+      "status": "missing",
+      "blocker": null,
+      "next": "Classify Celio and identify supported rules and prerequisites"
+    },
+    {
+      "id": "review:topic:Challenges",
+      "depends": [],
+      "status": "missing",
+      "blocker": null,
+      "next": "Classify Challenges and identify supported rules and prerequisites"
+    },
+    {
+      "id": "review:topic:Chests",
+      "depends": [],
+      "status": "missing",
+      "blocker": null,
+      "next": "Classify Chests and identify supported rules and prerequisites"
+    },
+    {
+      "id": "review:topic:Cloud",
+      "depends": [],
+      "status": "missing",
+      "blocker": null,
+      "next": "Classify Cloud and identify supported rules and prerequisites"
+    },
+    {
+      "id": "review:topic:Codes",
+      "depends": [],
+      "status": "missing",
+      "blocker": null,
+      "next": "Classify Codes and identify supported rules and prerequisites"
+    },
+    {
+      "id": "review:topic:Completion",
+      "depends": [],
+      "status": "missing",
+      "blocker": null,
+      "next": "Classify Completion and identify supported rules and prerequisites"
+    },
+    {
+      "id": "review:topic:Computer",
+      "depends": [],
+      "status": "missing",
+      "blocker": null,
+      "next": "Classify Computer and identify supported rules and prerequisites"
+    },
+    {
+      "id": "review:topic:Construct",
+      "depends": [],
+      "status": "missing",
+      "blocker": null,
+      "next": "Classify Construct and identify supported rules and prerequisites"
+    },
+    {
+      "id": "review:topic:Critical",
+      "depends": [],
+      "status": "missing",
+      "blocker": null,
+      "next": "Classify Critical and identify supported rules and prerequisites"
+    },
+    {
+      "id": "review:topic:Ctrl",
+      "depends": [],
+      "status": "missing",
+      "blocker": null,
+      "next": "Classify Ctrl and identify supported rules and prerequisites"
+    },
+    {
+      "id": "review:topic:Debuffs",
+      "depends": [],
+      "status": "missing",
+      "blocker": null,
+      "next": "Classify Debuffs and identify supported rules and prerequisites"
+    },
+    {
+      "id": "review:topic:Divine",
+      "depends": [],
+      "status": "missing",
+      "blocker": null,
+      "next": "Classify Divine and identify supported rules and prerequisites"
+    },
+    {
+      "id": "review:topic:Double",
+      "depends": [],
+      "status": "missing",
+      "blocker": null,
+      "next": "Classify Double and identify supported rules and prerequisites"
+    },
+    {
+      "id": "review:topic:Drone%20calculator",
+      "depends": [],
+      "status": "missing",
+      "blocker": null,
+      "next": "Classify Drone calculator and identify supported rules and prerequisites"
+    },
+    {
+      "id": "review:topic:Duration",
+      "depends": [],
+      "status": "missing",
+      "blocker": null,
+      "next": "Classify Duration and identify supported rules and prerequisites"
+    },
+    {
+      "id": "review:topic:Elixir",
+      "depends": [],
+      "status": "missing",
+      "blocker": null,
+      "next": "Classify Elixir and identify supported rules and prerequisites"
+    },
+    {
+      "id": "review:topic:Enhancement",
+      "depends": [],
+      "status": "missing",
+      "blocker": null,
+      "next": "Classify Enhancement and identify supported rules and prerequisites"
+    },
+    {
+      "id": "review:topic:Events",
+      "depends": [],
+      "status": "missing",
+      "blocker": null,
+      "next": "Classify Events and identify supported rules and prerequisites"
+    },
+    {
+      "id": "review:topic:Events%20(Legacy)",
+      "depends": [],
+      "status": "missing",
+      "blocker": null,
+      "next": "Classify Events (Legacy) and identify supported rules and prerequisites"
+    },
+    {
+      "id": "review:topic:Fairy",
+      "depends": [],
+      "status": "missing",
+      "blocker": null,
+      "next": "Classify Fairy and identify supported rules and prerequisites"
+    },
+    {
+      "id": "review:topic:Fanq",
+      "depends": [],
+      "status": "missing",
+      "blocker": null,
+      "next": "Classify Fanq and identify supported rules and prerequisites"
+    },
+    {
+      "id": "review:topic:Fish%20bundle",
+      "depends": [],
+      "status": "missing",
+      "blocker": null,
+      "next": "Classify Fish bundle and identify supported rules and prerequisites"
+    },
+    {
+      "id": "review:topic:Fishing",
+      "depends": [],
+      "status": "missing",
+      "blocker": null,
+      "next": "Classify Fishing and identify supported rules and prerequisites"
+    },
+    {
+      "id": "review:topic:Fishing%20rod",
+      "depends": [],
+      "status": "missing",
+      "blocker": null,
+      "next": "Classify Fishing rod and identify supported rules and prerequisites"
+    },
+    {
+      "id": "review:topic:Floor%20debuff",
+      "depends": [],
+      "status": "missing",
+      "blocker": null,
+      "next": "Classify Floor debuff and identify supported rules and prerequisites"
+    },
+    {
+      "id": "review:topic:Floor%20multiplier",
+      "depends": [],
+      "status": "missing",
+      "blocker": null,
+      "next": "Classify Floor multiplier and identify supported rules and prerequisites"
+    },
+    {
+      "id": "review:topic:Founder",
+      "depends": [],
+      "status": "missing",
+      "blocker": null,
+      "next": "Classify Founder and identify supported rules and prerequisites"
+    },
+    {
+      "id": "review:topic:Friendship",
+      "depends": [],
+      "status": "missing",
+      "blocker": null,
+      "next": "Classify Friendship and identify supported rules and prerequisites"
+    },
+    {
+      "id": "review:topic:FrozenAra",
+      "depends": [],
+      "status": "missing",
+      "blocker": null,
+      "next": "Classify FrozenAra and identify supported rules and prerequisites"
+    },
+    {
+      "id": "review:topic:Galaxy",
+      "depends": [],
+      "status": "missing",
+      "blocker": null,
+      "next": "Classify Galaxy and identify supported rules and prerequisites"
+    },
+    {
+      "id": "review:topic:Gasoline",
+      "depends": [],
+      "status": "missing",
+      "blocker": null,
+      "next": "Classify Gasoline and identify supported rules and prerequisites"
+    },
+    {
+      "id": "review:topic:Giant",
+      "depends": [],
+      "status": "missing",
+      "blocker": null,
+      "next": "Classify Giant and identify supported rules and prerequisites"
+    },
+    {
+      "id": "review:topic:Gifts",
+      "depends": [],
+      "status": "missing",
+      "blocker": null,
+      "next": "Classify Gifts and identify supported rules and prerequisites"
+    },
+    {
+      "id": "review:topic:Gilded",
+      "depends": [],
+      "status": "missing",
+      "blocker": null,
+      "next": "Classify Gilded and identify supported rules and prerequisites"
+    },
+    {
+      "id": "review:topic:Gleaming",
+      "depends": [],
+      "status": "missing",
+      "blocker": null,
+      "next": "Classify Gleaming and identify supported rules and prerequisites"
+    },
+    {
+      "id": "review:topic:Golden",
+      "depends": [],
+      "status": "missing",
+      "blocker": null,
+      "next": "Classify Golden and identify supported rules and prerequisites"
+    },
+    {
+      "id": "review:topic:Health",
+      "depends": [],
+      "status": "missing",
+      "blocker": null,
+      "next": "Classify Health and identify supported rules and prerequisites"
+    },
+    {
+      "id": "review:topic:Items",
+      "depends": [],
+      "status": "missing",
+      "blocker": null,
+      "next": "Classify Items and identify supported rules and prerequisites"
+    },
+    {
+      "id": "review:topic:Julk",
+      "depends": [],
+      "status": "missing",
+      "blocker": null,
+      "next": "Classify Julk and identify supported rules and prerequisites"
+    },
+    {
+      "id": "review:topic:Jurassic",
+      "depends": [],
+      "status": "missing",
+      "blocker": null,
+      "next": "Classify Jurassic and identify supported rules and prerequisites"
+    },
+    {
+      "id": "review:topic:Logs",
+      "depends": [],
+      "status": "missing",
+      "blocker": null,
+      "next": "Classify Logs and identify supported rules and prerequisites"
+    },
+    {
+      "id": "review:topic:Loot",
+      "depends": [],
+      "status": "missing",
+      "blocker": null,
+      "next": "Classify Loot and identify supported rules and prerequisites"
+    },
+    {
+      "id": "review:topic:Lootbug%20multi",
+      "depends": [],
+      "status": "missing",
+      "blocker": null,
+      "next": "Classify Lootbug multi and identify supported rules and prerequisites"
+    },
+    {
+      "id": "review:topic:Lootfrogs",
+      "depends": [],
+      "status": "missing",
+      "blocker": null,
+      "next": "Classify Lootfrogs and identify supported rules and prerequisites"
+    },
+    {
+      "id": "review:topic:Lute",
+      "depends": [],
+      "status": "missing",
+      "blocker": null,
+      "next": "Classify Lute and identify supported rules and prerequisites"
+    },
+    {
+      "id": "review:topic:Magma",
+      "depends": [],
+      "status": "missing",
+      "blocker": null,
+      "next": "Classify Magma and identify supported rules and prerequisites"
+    },
+    {
+      "id": "review:topic:Mega",
+      "depends": [],
+      "status": "missing",
+      "blocker": null,
+      "next": "Classify Mega and identify supported rules and prerequisites"
+    },
+    {
+      "id": "review:topic:Midas%20upgrade",
+      "depends": [],
+      "status": "missing",
+      "blocker": null,
+      "next": "Classify Midas upgrade and identify supported rules and prerequisites"
+    },
+    {
+      "id": "review:topic:Misc",
+      "depends": [],
+      "status": "missing",
+      "blocker": null,
+      "next": "Classify Misc and identify supported rules and prerequisites"
+    },
+    {
+      "id": "review:topic:Omega",
+      "depends": [],
+      "status": "missing",
+      "blocker": null,
+      "next": "Classify Omega and identify supported rules and prerequisites"
+    },
+    {
+      "id": "review:topic:Omega%20crit%20chance",
+      "depends": [],
+      "status": "missing",
+      "blocker": null,
+      "next": "Classify Omega crit chance and identify supported rules and prerequisites"
+    },
+    {
+      "id": "review:topic:Options",
+      "depends": [],
+      "status": "missing",
+      "blocker": null,
+      "next": "Classify Options and identify supported rules and prerequisites"
+    },
+    {
+      "id": "review:topic:Ore%20farming",
+      "depends": [],
+      "status": "missing",
+      "blocker": null,
+      "next": "Classify Ore farming and identify supported rules and prerequisites"
+    },
+    {
+      "id": "review:topic:Pet%20level%20up%20chance",
+      "depends": [],
+      "status": "missing",
+      "blocker": null,
+      "next": "Classify Pet level up chance and identify supported rules and prerequisites"
+    },
+    {
+      "id": "review:topic:Pets",
+      "depends": [],
+      "status": "missing",
+      "blocker": null,
+      "next": "Classify Pets and identify supported rules and prerequisites"
+    },
+    {
+      "id": "review:topic:Pickaxe",
+      "depends": [],
+      "status": "missing",
+      "blocker": null,
+      "next": "Classify Pickaxe and identify supported rules and prerequisites"
+    },
+    {
+      "id": "review:topic:Pins",
+      "depends": [],
+      "status": "missing",
+      "blocker": null,
+      "next": "Classify Pins and identify supported rules and prerequisites"
+    },
+    {
+      "id": "review:topic:Points",
+      "depends": [],
+      "status": "missing",
+      "blocker": null,
+      "next": "Classify Points and identify supported rules and prerequisites"
+    },
+    {
+      "id": "review:topic:Progression",
+      "depends": [],
+      "status": "missing",
+      "blocker": null,
+      "next": "Classify Progression and identify supported rules and prerequisites"
+    },
+    {
+      "id": "review:topic:Quest",
+      "depends": [],
+      "status": "missing",
+      "blocker": null,
+      "next": "Classify Quest and identify supported rules and prerequisites"
+    },
+    {
+      "id": "review:topic:Radius",
+      "depends": [],
+      "status": "missing",
+      "blocker": null,
+      "next": "Classify Radius and identify supported rules and prerequisites"
+    },
+    {
+      "id": "review:topic:Rainbow",
+      "depends": [],
+      "status": "missing",
+      "blocker": null,
+      "next": "Classify Rainbow and identify supported rules and prerequisites"
+    },
+    {
+      "id": "review:topic:Rainbow%20vein",
+      "depends": [],
+      "status": "missing",
+      "blocker": null,
+      "next": "Classify Rainbow vein and identify supported rules and prerequisites"
+    },
+    {
+      "id": "review:topic:Relics",
+      "depends": [],
+      "status": "missing",
+      "blocker": null,
+      "next": "Classify Relics and identify supported rules and prerequisites"
+    },
+    {
+      "id": "review:topic:Reroll",
+      "depends": [],
+      "status": "missing",
+      "blocker": null,
+      "next": "Classify Reroll and identify supported rules and prerequisites"
+    },
+    {
+      "id": "review:topic:Research",
+      "depends": [],
+      "status": "missing",
+      "blocker": null,
+      "next": "Classify Research and identify supported rules and prerequisites"
+    },
+    {
+      "id": "review:topic:Rewards",
+      "depends": [],
+      "status": "missing",
+      "blocker": null,
+      "next": "Classify Rewards and identify supported rules and prerequisites"
+    },
+    {
+      "id": "review:topic:Sell",
+      "depends": [],
+      "status": "missing",
+      "blocker": null,
+      "next": "Classify Sell and identify supported rules and prerequisites"
+    },
+    {
+      "id": "review:topic:Shiny%20chance",
+      "depends": [],
+      "status": "missing",
+      "blocker": null,
+      "next": "Classify Shiny chance and identify supported rules and prerequisites"
+    },
+    {
+      "id": "review:topic:Skins",
+      "depends": [],
+      "status": "missing",
+      "blocker": null,
+      "next": "Classify Skins and identify supported rules and prerequisites"
+    },
+    {
+      "id": "review:topic:Speed%20debuff",
+      "depends": [],
+      "status": "missing",
+      "blocker": null,
+      "next": "Classify Speed debuff and identify supported rules and prerequisites"
+    },
+    {
+      "id": "review:topic:Star%20Multiplier",
+      "depends": [],
+      "status": "missing",
+      "blocker": null,
+      "next": "Classify Star Multiplier and identify supported rules and prerequisites"
+    },
+    {
+      "id": "review:topic:Star%20radiant",
+      "depends": [],
+      "status": "missing",
+      "blocker": null,
+      "next": "Classify Star radiant and identify supported rules and prerequisites"
+    },
+    {
+      "id": "review:topic:Star%20spawn",
+      "depends": [],
+      "status": "missing",
+      "blocker": null,
+      "next": "Classify Star spawn and identify supported rules and prerequisites"
+    },
+    {
+      "id": "review:topic:Stats",
+      "depends": [],
+      "status": "missing",
+      "blocker": null,
+      "next": "Classify Stats and identify supported rules and prerequisites"
+    },
+    {
+      "id": "review:topic:Statues",
+      "depends": [],
+      "status": "missing",
+      "blocker": null,
+      "next": "Classify Statues and identify supported rules and prerequisites"
+    },
+    {
+      "id": "review:topic:Stickers",
+      "depends": [],
+      "status": "missing",
+      "blocker": null,
+      "next": "Classify Stickers and identify supported rules and prerequisites"
+    },
+    {
+      "id": "review:topic:Store",
+      "depends": [],
+      "status": "missing",
+      "blocker": null,
+      "next": "Classify Store and identify supported rules and prerequisites"
+    },
+    {
+      "id": "review:topic:Super",
+      "depends": [],
+      "status": "missing",
+      "blocker": null,
+      "next": "Classify Super and identify supported rules and prerequisites"
+    },
+    {
+      "id": "review:topic:Super%20crit%20chance",
+      "depends": [],
+      "status": "missing",
+      "blocker": null,
+      "next": "Classify Super crit chance and identify supported rules and prerequisites"
+    },
+    {
+      "id": "review:topic:Super%20critical",
+      "depends": [],
+      "status": "missing",
+      "blocker": null,
+      "next": "Classify Super critical and identify supported rules and prerequisites"
+    },
+    {
+      "id": "review:topic:Super%20shiny",
+      "depends": [],
+      "status": "missing",
+      "blocker": null,
+      "next": "Classify Super shiny and identify supported rules and prerequisites"
+    },
+    {
+      "id": "review:topic:Super%20shiny%20chance",
+      "depends": [],
+      "status": "missing",
+      "blocker": null,
+      "next": "Classify Super shiny chance and identify supported rules and prerequisites"
+    },
+    {
+      "id": "review:topic:Supergiant",
+      "depends": [],
+      "status": "missing",
+      "blocker": null,
+      "next": "Classify Supergiant and identify supported rules and prerequisites"
+    },
+    {
+      "id": "review:topic:Supergiant%20chance",
+      "depends": [],
+      "status": "missing",
+      "blocker": null,
+      "next": "Classify Supergiant chance and identify supported rules and prerequisites"
+    },
+    {
+      "id": "review:topic:Tiny",
+      "depends": [],
+      "status": "missing",
+      "blocker": null,
+      "next": "Classify Tiny and identify supported rules and prerequisites"
+    },
+    {
+      "id": "review:topic:Trout",
+      "depends": [],
+      "status": "missing",
+      "blocker": null,
+      "next": "Classify Trout and identify supported rules and prerequisites"
+    },
+    {
+      "id": "review:topic:Ultra",
+      "depends": [],
+      "status": "missing",
+      "blocker": null,
+      "next": "Classify Ultra and identify supported rules and prerequisites"
+    },
+    {
+      "id": "review:topic:Ultra%20crit",
+      "depends": [],
+      "status": "missing",
+      "blocker": null,
+      "next": "Classify Ultra crit and identify supported rules and prerequisites"
+    },
+    {
+      "id": "review:topic:Ultra%20crit%20chance",
+      "depends": [],
+      "status": "missing",
+      "blocker": null,
+      "next": "Classify Ultra crit chance and identify supported rules and prerequisites"
+    },
+    {
+      "id": "review:topic:Upgrade%20cap%20increase",
+      "depends": [],
+      "status": "missing",
+      "blocker": null,
+      "next": "Classify Upgrade cap increase and identify supported rules and prerequisites"
+    },
+    {
+      "id": "review:topic:Vein%20cards",
+      "depends": [],
+      "status": "missing",
+      "blocker": null,
+      "next": "Classify Vein cards and identify supported rules and prerequisites"
+    },
+    {
+      "id": "review:topic:Vein%20gain",
+      "depends": [],
+      "status": "missing",
+      "blocker": null,
+      "next": "Classify Vein gain and identify supported rules and prerequisites"
+    },
+    {
+      "id": "review:topic:Vein%20multiplier",
+      "depends": [],
+      "status": "missing",
+      "blocker": null,
+      "next": "Classify Vein multiplier and identify supported rules and prerequisites"
+    },
+    {
+      "id": "review:topic:Vein%20spawn",
+      "depends": [],
+      "status": "missing",
+      "blocker": null,
+      "next": "Classify Vein spawn and identify supported rules and prerequisites"
+    },
+    {
+      "id": "review:topic:Void",
+      "depends": [],
+      "status": "missing",
+      "blocker": null,
+      "next": "Classify Void and identify supported rules and prerequisites"
+    },
+    {
+      "id": "review:topic:Void%20card",
+      "depends": [],
+      "status": "missing",
+      "blocker": null,
+      "next": "Classify Void card and identify supported rules and prerequisites"
+    },
+    {
+      "id": "review:topic:Void%20portal%20multi",
+      "depends": [],
+      "status": "missing",
+      "blocker": null,
+      "next": "Classify Void portal multi and identify supported rules and prerequisites"
+    },
+    {
+      "id": "review:topic:Vydn",
+      "depends": [],
+      "status": "missing",
+      "blocker": null,
+      "next": "Classify Vydn and identify supported rules and prerequisites"
+    },
+    {
+      "id": "review:topic:World%203%20gilded%20statue%20cost",
+      "depends": [],
+      "status": "missing",
+      "blocker": null,
+      "next": "Classify World 3 gilded statue cost and identify supported rules and prerequisites"
+    },
+    {
+      "id": "integrate:topic:Skill-Tree",
+      "depends": [
+        "review:topic:Skill-Tree"
+      ],
+      "status": "blocked",
+      "blocker": "review:topic:Skill-Tree",
+      "next": "Connect reviewed definitions to event simulation"
+    },
+    {
+      "id": "integrate:topic:2x%20ore%20income",
+      "depends": [
+        "review:topic:2x%20ore%20income"
+      ],
+      "status": "blocked",
+      "blocker": "review:topic:2x%20ore%20income",
+      "next": "Connect reviewed definitions to event simulation"
+    },
+    {
+      "id": "integrate:topic:5x%20fragment",
+      "depends": [
+        "review:topic:5x%20fragment"
+      ],
+      "status": "blocked",
+      "blocker": "review:topic:5x%20fragment",
+      "next": "Connect reviewed definitions to event simulation"
+    },
+    {
+      "id": "integrate:topic:Alex",
+      "depends": [
+        "review:topic:Alex"
+      ],
+      "status": "blocked",
+      "blocker": "review:topic:Alex",
+      "next": "Connect reviewed definitions to event simulation"
+    },
+    {
+      "id": "integrate:topic:Arcanist",
+      "depends": [
+        "review:topic:Arcanist"
+      ],
+      "status": "blocked",
+      "blocker": "review:topic:Arcanist",
+      "next": "Connect reviewed definitions to event simulation"
+    },
+    {
+      "id": "integrate:topic:Arch%20cards",
+      "depends": [
+        "review:topic:Arch%20cards"
+      ],
+      "status": "blocked",
+      "blocker": "review:topic:Arch%20cards",
+      "next": "Connect reviewed definitions to event simulation"
+    },
+    {
+      "id": "integrate:topic:Archaeology",
+      "depends": [
+        "review:topic:Archaeology"
+      ],
+      "status": "blocked",
+      "blocker": "review:topic:Archaeology",
+      "next": "Connect reviewed definitions to event simulation"
+    },
+    {
+      "id": "integrate:topic:Armor%20penetration",
+      "depends": [
+        "review:topic:Armor%20penetration"
+      ],
+      "status": "blocked",
+      "blocker": "review:topic:Armor%20penetration",
+      "next": "Connect reviewed definitions to event simulation"
+    },
+    {
+      "id": "integrate:topic:Attack%20speed",
+      "depends": [
+        "review:topic:Attack%20speed"
+      ],
+      "status": "blocked",
+      "blocker": "review:topic:Attack%20speed",
+      "next": "Connect reviewed definitions to event simulation"
+    },
+    {
+      "id": "integrate:topic:Autoclicker",
+      "depends": [
+        "review:topic:Autoclicker"
+      ],
+      "status": "blocked",
+      "blocker": "review:topic:Autoclicker",
+      "next": "Connect reviewed definitions to event simulation"
+    },
+    {
+      "id": "integrate:topic:Banked",
+      "depends": [
+        "review:topic:Banked"
+      ],
+      "status": "blocked",
+      "blocker": "review:topic:Banked",
+      "next": "Connect reviewed definitions to event simulation"
+    },
+    {
+      "id": "integrate:topic:Bar%20card",
+      "depends": [
+        "review:topic:Bar%20card"
+      ],
+      "status": "blocked",
+      "blocker": "review:topic:Bar%20card",
+      "next": "Connect reviewed definitions to event simulation"
+    },
+    {
+      "id": "integrate:topic:Bar%20multi",
+      "depends": [
+        "review:topic:Bar%20multi"
+      ],
+      "status": "blocked",
+      "blocker": "review:topic:Bar%20multi",
+      "next": "Connect reviewed definitions to event simulation"
+    },
+    {
+      "id": "integrate:topic:Blue",
+      "depends": [
+        "review:topic:Blue"
+      ],
+      "status": "blocked",
+      "blocker": "review:topic:Blue",
+      "next": "Connect reviewed definitions to event simulation"
+    },
+    {
+      "id": "integrate:topic:Bomb%20speed",
+      "depends": [
+        "review:topic:Bomb%20speed"
+      ],
+      "status": "blocked",
+      "blocker": "review:topic:Bomb%20speed",
+      "next": "Connect reviewed definitions to event simulation"
+    },
+    {
+      "id": "integrate:topic:Bomb%20super%20crit",
+      "depends": [
+        "review:topic:Bomb%20super%20crit"
+      ],
+      "status": "blocked",
+      "blocker": "review:topic:Bomb%20super%20crit",
+      "next": "Connect reviewed definitions to event simulation"
+    },
+    {
+      "id": "integrate:topic:Bomber",
+      "depends": [
+        "review:topic:Bomber"
+      ],
+      "status": "blocked",
+      "blocker": "review:topic:Bomber",
+      "next": "Connect reviewed definitions to event simulation"
+    },
+    {
+      "id": "integrate:topic:Bots",
+      "depends": [
+        "review:topic:Bots"
+      ],
+      "status": "blocked",
+      "blocker": "review:topic:Bots",
+      "next": "Connect reviewed definitions to event simulation"
+    },
+    {
+      "id": "integrate:topic:Buffs",
+      "depends": [
+        "review:topic:Buffs"
+      ],
+      "status": "blocked",
+      "blocker": "review:topic:Buffs",
+      "next": "Connect reviewed definitions to event simulation"
+    },
+    {
+      "id": "integrate:topic:Cap",
+      "depends": [
+        "review:topic:Cap"
+      ],
+      "status": "blocked",
+      "blocker": "review:topic:Cap",
+      "next": "Connect reviewed definitions to event simulation"
+    },
+    {
+      "id": "integrate:topic:Cards",
+      "depends": [
+        "review:topic:Cards"
+      ],
+      "status": "blocked",
+      "blocker": "review:topic:Cards",
+      "next": "Connect reviewed definitions to event simulation"
+    },
+    {
+      "id": "integrate:topic:Celio",
+      "depends": [
+        "review:topic:Celio"
+      ],
+      "status": "blocked",
+      "blocker": "review:topic:Celio",
+      "next": "Connect reviewed definitions to event simulation"
+    },
+    {
+      "id": "integrate:topic:Challenges",
+      "depends": [
+        "review:topic:Challenges"
+      ],
+      "status": "blocked",
+      "blocker": "review:topic:Challenges",
+      "next": "Connect reviewed definitions to event simulation"
+    },
+    {
+      "id": "integrate:topic:Chests",
+      "depends": [
+        "review:topic:Chests"
+      ],
+      "status": "blocked",
+      "blocker": "review:topic:Chests",
+      "next": "Connect reviewed definitions to event simulation"
+    },
+    {
+      "id": "integrate:topic:Cloud",
+      "depends": [
+        "review:topic:Cloud"
+      ],
+      "status": "blocked",
+      "blocker": "review:topic:Cloud",
+      "next": "Connect reviewed definitions to event simulation"
+    },
+    {
+      "id": "integrate:topic:Codes",
+      "depends": [
+        "review:topic:Codes"
+      ],
+      "status": "blocked",
+      "blocker": "review:topic:Codes",
+      "next": "Connect reviewed definitions to event simulation"
+    },
+    {
+      "id": "integrate:topic:Completion",
+      "depends": [
+        "review:topic:Completion"
+      ],
+      "status": "blocked",
+      "blocker": "review:topic:Completion",
+      "next": "Connect reviewed definitions to event simulation"
+    },
+    {
+      "id": "integrate:topic:Computer",
+      "depends": [
+        "review:topic:Computer"
+      ],
+      "status": "blocked",
+      "blocker": "review:topic:Computer",
+      "next": "Connect reviewed definitions to event simulation"
+    },
+    {
+      "id": "integrate:topic:Construct",
+      "depends": [
+        "review:topic:Construct"
+      ],
+      "status": "blocked",
+      "blocker": "review:topic:Construct",
+      "next": "Connect reviewed definitions to event simulation"
+    },
+    {
+      "id": "integrate:topic:Critical",
+      "depends": [
+        "review:topic:Critical"
+      ],
+      "status": "blocked",
+      "blocker": "review:topic:Critical",
+      "next": "Connect reviewed definitions to event simulation"
+    },
+    {
+      "id": "integrate:topic:Ctrl",
+      "depends": [
+        "review:topic:Ctrl"
+      ],
+      "status": "blocked",
+      "blocker": "review:topic:Ctrl",
+      "next": "Connect reviewed definitions to event simulation"
+    },
+    {
+      "id": "integrate:topic:Debuffs",
+      "depends": [
+        "review:topic:Debuffs"
+      ],
+      "status": "blocked",
+      "blocker": "review:topic:Debuffs",
+      "next": "Connect reviewed definitions to event simulation"
+    },
+    {
+      "id": "integrate:topic:Divine",
+      "depends": [
+        "review:topic:Divine"
+      ],
+      "status": "blocked",
+      "blocker": "review:topic:Divine",
+      "next": "Connect reviewed definitions to event simulation"
+    },
+    {
+      "id": "integrate:topic:Double",
+      "depends": [
+        "review:topic:Double"
+      ],
+      "status": "blocked",
+      "blocker": "review:topic:Double",
+      "next": "Connect reviewed definitions to event simulation"
+    },
+    {
+      "id": "integrate:topic:Drone%20calculator",
+      "depends": [
+        "review:topic:Drone%20calculator"
+      ],
+      "status": "blocked",
+      "blocker": "review:topic:Drone%20calculator",
+      "next": "Connect reviewed definitions to event simulation"
+    },
+    {
+      "id": "integrate:topic:Duration",
+      "depends": [
+        "review:topic:Duration"
+      ],
+      "status": "blocked",
+      "blocker": "review:topic:Duration",
+      "next": "Connect reviewed definitions to event simulation"
+    },
+    {
+      "id": "integrate:topic:Elixir",
+      "depends": [
+        "review:topic:Elixir"
+      ],
+      "status": "blocked",
+      "blocker": "review:topic:Elixir",
+      "next": "Connect reviewed definitions to event simulation"
+    },
+    {
+      "id": "integrate:topic:Enhancement",
+      "depends": [
+        "review:topic:Enhancement"
+      ],
+      "status": "blocked",
+      "blocker": "review:topic:Enhancement",
+      "next": "Connect reviewed definitions to event simulation"
+    },
+    {
+      "id": "integrate:topic:Events",
+      "depends": [
+        "review:topic:Events"
+      ],
+      "status": "blocked",
+      "blocker": "review:topic:Events",
+      "next": "Connect reviewed definitions to event simulation"
+    },
+    {
+      "id": "integrate:topic:Events%20(Legacy)",
+      "depends": [
+        "review:topic:Events%20(Legacy)"
+      ],
+      "status": "blocked",
+      "blocker": "review:topic:Events%20(Legacy)",
+      "next": "Connect reviewed definitions to event simulation"
+    },
+    {
+      "id": "integrate:topic:Fairy",
+      "depends": [
+        "review:topic:Fairy"
+      ],
+      "status": "blocked",
+      "blocker": "review:topic:Fairy",
+      "next": "Connect reviewed definitions to event simulation"
+    },
+    {
+      "id": "integrate:topic:Fanq",
+      "depends": [
+        "review:topic:Fanq"
+      ],
+      "status": "blocked",
+      "blocker": "review:topic:Fanq",
+      "next": "Connect reviewed definitions to event simulation"
+    },
+    {
+      "id": "integrate:topic:Fish%20bundle",
+      "depends": [
+        "review:topic:Fish%20bundle"
+      ],
+      "status": "blocked",
+      "blocker": "review:topic:Fish%20bundle",
+      "next": "Connect reviewed definitions to event simulation"
+    },
+    {
+      "id": "integrate:topic:Fishing",
+      "depends": [
+        "review:topic:Fishing"
+      ],
+      "status": "blocked",
+      "blocker": "review:topic:Fishing",
+      "next": "Connect reviewed definitions to event simulation"
+    },
+    {
+      "id": "integrate:topic:Fishing%20rod",
+      "depends": [
+        "review:topic:Fishing%20rod"
+      ],
+      "status": "blocked",
+      "blocker": "review:topic:Fishing%20rod",
+      "next": "Connect reviewed definitions to event simulation"
+    },
+    {
+      "id": "integrate:topic:Floor%20debuff",
+      "depends": [
+        "review:topic:Floor%20debuff"
+      ],
+      "status": "blocked",
+      "blocker": "review:topic:Floor%20debuff",
+      "next": "Connect reviewed definitions to event simulation"
+    },
+    {
+      "id": "integrate:topic:Floor%20multiplier",
+      "depends": [
+        "review:topic:Floor%20multiplier"
+      ],
+      "status": "blocked",
+      "blocker": "review:topic:Floor%20multiplier",
+      "next": "Connect reviewed definitions to event simulation"
+    },
+    {
+      "id": "integrate:topic:Founder",
+      "depends": [
+        "review:topic:Founder"
+      ],
+      "status": "blocked",
+      "blocker": "review:topic:Founder",
+      "next": "Connect reviewed definitions to event simulation"
+    },
+    {
+      "id": "integrate:topic:Friendship",
+      "depends": [
+        "review:topic:Friendship"
+      ],
+      "status": "blocked",
+      "blocker": "review:topic:Friendship",
+      "next": "Connect reviewed definitions to event simulation"
+    },
+    {
+      "id": "integrate:topic:FrozenAra",
+      "depends": [
+        "review:topic:FrozenAra"
+      ],
+      "status": "blocked",
+      "blocker": "review:topic:FrozenAra",
+      "next": "Connect reviewed definitions to event simulation"
+    },
+    {
+      "id": "integrate:topic:Galaxy",
+      "depends": [
+        "review:topic:Galaxy"
+      ],
+      "status": "blocked",
+      "blocker": "review:topic:Galaxy",
+      "next": "Connect reviewed definitions to event simulation"
+    },
+    {
+      "id": "integrate:topic:Gasoline",
+      "depends": [
+        "review:topic:Gasoline"
+      ],
+      "status": "blocked",
+      "blocker": "review:topic:Gasoline",
+      "next": "Connect reviewed definitions to event simulation"
+    },
+    {
+      "id": "integrate:topic:Giant",
+      "depends": [
+        "review:topic:Giant"
+      ],
+      "status": "blocked",
+      "blocker": "review:topic:Giant",
+      "next": "Connect reviewed definitions to event simulation"
+    },
+    {
+      "id": "integrate:topic:Gifts",
+      "depends": [
+        "review:topic:Gifts"
+      ],
+      "status": "blocked",
+      "blocker": "review:topic:Gifts",
+      "next": "Connect reviewed definitions to event simulation"
+    },
+    {
+      "id": "integrate:topic:Gilded",
+      "depends": [
+        "review:topic:Gilded"
+      ],
+      "status": "blocked",
+      "blocker": "review:topic:Gilded",
+      "next": "Connect reviewed definitions to event simulation"
+    },
+    {
+      "id": "integrate:topic:Gleaming",
+      "depends": [
+        "review:topic:Gleaming"
+      ],
+      "status": "blocked",
+      "blocker": "review:topic:Gleaming",
+      "next": "Connect reviewed definitions to event simulation"
+    },
+    {
+      "id": "integrate:topic:Golden",
+      "depends": [
+        "review:topic:Golden"
+      ],
+      "status": "blocked",
+      "blocker": "review:topic:Golden",
+      "next": "Connect reviewed definitions to event simulation"
+    },
+    {
+      "id": "integrate:topic:Health",
+      "depends": [
+        "review:topic:Health"
+      ],
+      "status": "blocked",
+      "blocker": "review:topic:Health",
+      "next": "Connect reviewed definitions to event simulation"
+    },
+    {
+      "id": "integrate:topic:Items",
+      "depends": [
+        "review:topic:Items"
+      ],
+      "status": "blocked",
+      "blocker": "review:topic:Items",
+      "next": "Connect reviewed definitions to event simulation"
+    },
+    {
+      "id": "integrate:topic:Julk",
+      "depends": [
+        "review:topic:Julk"
+      ],
+      "status": "blocked",
+      "blocker": "review:topic:Julk",
+      "next": "Connect reviewed definitions to event simulation"
+    },
+    {
+      "id": "integrate:topic:Jurassic",
+      "depends": [
+        "review:topic:Jurassic"
+      ],
+      "status": "blocked",
+      "blocker": "review:topic:Jurassic",
+      "next": "Connect reviewed definitions to event simulation"
+    },
+    {
+      "id": "integrate:topic:Logs",
+      "depends": [
+        "review:topic:Logs"
+      ],
+      "status": "blocked",
+      "blocker": "review:topic:Logs",
+      "next": "Connect reviewed definitions to event simulation"
+    },
+    {
+      "id": "integrate:topic:Loot",
+      "depends": [
+        "review:topic:Loot"
+      ],
+      "status": "blocked",
+      "blocker": "review:topic:Loot",
+      "next": "Connect reviewed definitions to event simulation"
+    },
+    {
+      "id": "integrate:topic:Lootbug%20multi",
+      "depends": [
+        "review:topic:Lootbug%20multi"
+      ],
+      "status": "blocked",
+      "blocker": "review:topic:Lootbug%20multi",
+      "next": "Connect reviewed definitions to event simulation"
+    },
+    {
+      "id": "integrate:topic:Lootfrogs",
+      "depends": [
+        "review:topic:Lootfrogs"
+      ],
+      "status": "blocked",
+      "blocker": "review:topic:Lootfrogs",
+      "next": "Connect reviewed definitions to event simulation"
+    },
+    {
+      "id": "integrate:topic:Lute",
+      "depends": [
+        "review:topic:Lute"
+      ],
+      "status": "blocked",
+      "blocker": "review:topic:Lute",
+      "next": "Connect reviewed definitions to event simulation"
+    },
+    {
+      "id": "integrate:topic:Magma",
+      "depends": [
+        "review:topic:Magma"
+      ],
+      "status": "blocked",
+      "blocker": "review:topic:Magma",
+      "next": "Connect reviewed definitions to event simulation"
+    },
+    {
+      "id": "integrate:topic:Mega",
+      "depends": [
+        "review:topic:Mega"
+      ],
+      "status": "blocked",
+      "blocker": "review:topic:Mega",
+      "next": "Connect reviewed definitions to event simulation"
+    },
+    {
+      "id": "integrate:topic:Midas%20upgrade",
+      "depends": [
+        "review:topic:Midas%20upgrade"
+      ],
+      "status": "blocked",
+      "blocker": "review:topic:Midas%20upgrade",
+      "next": "Connect reviewed definitions to event simulation"
+    },
+    {
+      "id": "integrate:topic:Misc",
+      "depends": [
+        "review:topic:Misc"
+      ],
+      "status": "blocked",
+      "blocker": "review:topic:Misc",
+      "next": "Connect reviewed definitions to event simulation"
+    },
+    {
+      "id": "integrate:topic:Omega",
+      "depends": [
+        "review:topic:Omega"
+      ],
+      "status": "blocked",
+      "blocker": "review:topic:Omega",
+      "next": "Connect reviewed definitions to event simulation"
+    },
+    {
+      "id": "integrate:topic:Omega%20crit%20chance",
+      "depends": [
+        "review:topic:Omega%20crit%20chance"
+      ],
+      "status": "blocked",
+      "blocker": "review:topic:Omega%20crit%20chance",
+      "next": "Connect reviewed definitions to event simulation"
+    },
+    {
+      "id": "integrate:topic:Options",
+      "depends": [
+        "review:topic:Options"
+      ],
+      "status": "blocked",
+      "blocker": "review:topic:Options",
+      "next": "Connect reviewed definitions to event simulation"
+    },
+    {
+      "id": "integrate:topic:Ore%20farming",
+      "depends": [
+        "review:topic:Ore%20farming"
+      ],
+      "status": "blocked",
+      "blocker": "review:topic:Ore%20farming",
+      "next": "Connect reviewed definitions to event simulation"
+    },
+    {
+      "id": "integrate:topic:Pet%20level%20up%20chance",
+      "depends": [
+        "review:topic:Pet%20level%20up%20chance"
+      ],
+      "status": "blocked",
+      "blocker": "review:topic:Pet%20level%20up%20chance",
+      "next": "Connect reviewed definitions to event simulation"
+    },
+    {
+      "id": "integrate:topic:Pets",
+      "depends": [
+        "review:topic:Pets"
+      ],
+      "status": "blocked",
+      "blocker": "review:topic:Pets",
+      "next": "Connect reviewed definitions to event simulation"
+    },
+    {
+      "id": "integrate:topic:Pickaxe",
+      "depends": [
+        "review:topic:Pickaxe"
+      ],
+      "status": "blocked",
+      "blocker": "review:topic:Pickaxe",
+      "next": "Connect reviewed definitions to event simulation"
+    },
+    {
+      "id": "integrate:topic:Pins",
+      "depends": [
+        "review:topic:Pins"
+      ],
+      "status": "blocked",
+      "blocker": "review:topic:Pins",
+      "next": "Connect reviewed definitions to event simulation"
+    },
+    {
+      "id": "integrate:topic:Points",
+      "depends": [
+        "review:topic:Points"
+      ],
+      "status": "blocked",
+      "blocker": "review:topic:Points",
+      "next": "Connect reviewed definitions to event simulation"
+    },
+    {
+      "id": "integrate:topic:Progression",
+      "depends": [
+        "review:topic:Progression"
+      ],
+      "status": "blocked",
+      "blocker": "review:topic:Progression",
+      "next": "Connect reviewed definitions to event simulation"
+    },
+    {
+      "id": "integrate:topic:Quest",
+      "depends": [
+        "review:topic:Quest"
+      ],
+      "status": "blocked",
+      "blocker": "review:topic:Quest",
+      "next": "Connect reviewed definitions to event simulation"
+    },
+    {
+      "id": "integrate:topic:Radius",
+      "depends": [
+        "review:topic:Radius"
+      ],
+      "status": "blocked",
+      "blocker": "review:topic:Radius",
+      "next": "Connect reviewed definitions to event simulation"
+    },
+    {
+      "id": "integrate:topic:Rainbow",
+      "depends": [
+        "review:topic:Rainbow"
+      ],
+      "status": "blocked",
+      "blocker": "review:topic:Rainbow",
+      "next": "Connect reviewed definitions to event simulation"
+    },
+    {
+      "id": "integrate:topic:Rainbow%20vein",
+      "depends": [
+        "review:topic:Rainbow%20vein"
+      ],
+      "status": "blocked",
+      "blocker": "review:topic:Rainbow%20vein",
+      "next": "Connect reviewed definitions to event simulation"
+    },
+    {
+      "id": "integrate:topic:Relics",
+      "depends": [
+        "review:topic:Relics"
+      ],
+      "status": "blocked",
+      "blocker": "review:topic:Relics",
+      "next": "Connect reviewed definitions to event simulation"
+    },
+    {
+      "id": "integrate:topic:Reroll",
+      "depends": [
+        "review:topic:Reroll"
+      ],
+      "status": "blocked",
+      "blocker": "review:topic:Reroll",
+      "next": "Connect reviewed definitions to event simulation"
+    },
+    {
+      "id": "integrate:topic:Research",
+      "depends": [
+        "review:topic:Research"
+      ],
+      "status": "blocked",
+      "blocker": "review:topic:Research",
+      "next": "Connect reviewed definitions to event simulation"
+    },
+    {
+      "id": "integrate:topic:Rewards",
+      "depends": [
+        "review:topic:Rewards"
+      ],
+      "status": "blocked",
+      "blocker": "review:topic:Rewards",
+      "next": "Connect reviewed definitions to event simulation"
+    },
+    {
+      "id": "integrate:topic:Sell",
+      "depends": [
+        "review:topic:Sell"
+      ],
+      "status": "blocked",
+      "blocker": "review:topic:Sell",
+      "next": "Connect reviewed definitions to event simulation"
+    },
+    {
+      "id": "integrate:topic:Shiny%20chance",
+      "depends": [
+        "review:topic:Shiny%20chance"
+      ],
+      "status": "blocked",
+      "blocker": "review:topic:Shiny%20chance",
+      "next": "Connect reviewed definitions to event simulation"
+    },
+    {
+      "id": "integrate:topic:Skins",
+      "depends": [
+        "review:topic:Skins"
+      ],
+      "status": "blocked",
+      "blocker": "review:topic:Skins",
+      "next": "Connect reviewed definitions to event simulation"
+    },
+    {
+      "id": "integrate:topic:Speed%20debuff",
+      "depends": [
+        "review:topic:Speed%20debuff"
+      ],
+      "status": "blocked",
+      "blocker": "review:topic:Speed%20debuff",
+      "next": "Connect reviewed definitions to event simulation"
+    },
+    {
+      "id": "integrate:topic:Star%20Multiplier",
+      "depends": [
+        "review:topic:Star%20Multiplier"
+      ],
+      "status": "blocked",
+      "blocker": "review:topic:Star%20Multiplier",
+      "next": "Connect reviewed definitions to event simulation"
+    },
+    {
+      "id": "integrate:topic:Star%20radiant",
+      "depends": [
+        "review:topic:Star%20radiant"
+      ],
+      "status": "blocked",
+      "blocker": "review:topic:Star%20radiant",
+      "next": "Connect reviewed definitions to event simulation"
+    },
+    {
+      "id": "integrate:topic:Star%20spawn",
+      "depends": [
+        "review:topic:Star%20spawn"
+      ],
+      "status": "blocked",
+      "blocker": "review:topic:Star%20spawn",
+      "next": "Connect reviewed definitions to event simulation"
+    },
+    {
+      "id": "integrate:topic:Stats",
+      "depends": [
+        "review:topic:Stats"
+      ],
+      "status": "blocked",
+      "blocker": "review:topic:Stats",
+      "next": "Connect reviewed definitions to event simulation"
+    },
+    {
+      "id": "integrate:topic:Statues",
+      "depends": [
+        "review:topic:Statues"
+      ],
+      "status": "blocked",
+      "blocker": "review:topic:Statues",
+      "next": "Connect reviewed definitions to event simulation"
+    },
+    {
+      "id": "integrate:topic:Stickers",
+      "depends": [
+        "review:topic:Stickers"
+      ],
+      "status": "blocked",
+      "blocker": "review:topic:Stickers",
+      "next": "Connect reviewed definitions to event simulation"
+    },
+    {
+      "id": "integrate:topic:Store",
+      "depends": [
+        "review:topic:Store"
+      ],
+      "status": "blocked",
+      "blocker": "review:topic:Store",
+      "next": "Connect reviewed definitions to event simulation"
+    },
+    {
+      "id": "integrate:topic:Super",
+      "depends": [
+        "review:topic:Super"
+      ],
+      "status": "blocked",
+      "blocker": "review:topic:Super",
+      "next": "Connect reviewed definitions to event simulation"
+    },
+    {
+      "id": "integrate:topic:Super%20crit%20chance",
+      "depends": [
+        "review:topic:Super%20crit%20chance"
+      ],
+      "status": "blocked",
+      "blocker": "review:topic:Super%20crit%20chance",
+      "next": "Connect reviewed definitions to event simulation"
+    },
+    {
+      "id": "integrate:topic:Super%20critical",
+      "depends": [
+        "review:topic:Super%20critical"
+      ],
+      "status": "blocked",
+      "blocker": "review:topic:Super%20critical",
+      "next": "Connect reviewed definitions to event simulation"
+    },
+    {
+      "id": "integrate:topic:Super%20shiny",
+      "depends": [
+        "review:topic:Super%20shiny"
+      ],
+      "status": "blocked",
+      "blocker": "review:topic:Super%20shiny",
+      "next": "Connect reviewed definitions to event simulation"
+    },
+    {
+      "id": "integrate:topic:Super%20shiny%20chance",
+      "depends": [
+        "review:topic:Super%20shiny%20chance"
+      ],
+      "status": "blocked",
+      "blocker": "review:topic:Super%20shiny%20chance",
+      "next": "Connect reviewed definitions to event simulation"
+    },
+    {
+      "id": "integrate:topic:Supergiant",
+      "depends": [
+        "review:topic:Supergiant"
+      ],
+      "status": "blocked",
+      "blocker": "review:topic:Supergiant",
+      "next": "Connect reviewed definitions to event simulation"
+    },
+    {
+      "id": "integrate:topic:Supergiant%20chance",
+      "depends": [
+        "review:topic:Supergiant%20chance"
+      ],
+      "status": "blocked",
+      "blocker": "review:topic:Supergiant%20chance",
+      "next": "Connect reviewed definitions to event simulation"
+    },
+    {
+      "id": "integrate:topic:Tiny",
+      "depends": [
+        "review:topic:Tiny"
+      ],
+      "status": "blocked",
+      "blocker": "review:topic:Tiny",
+      "next": "Connect reviewed definitions to event simulation"
+    },
+    {
+      "id": "integrate:topic:Trout",
+      "depends": [
+        "review:topic:Trout"
+      ],
+      "status": "blocked",
+      "blocker": "review:topic:Trout",
+      "next": "Connect reviewed definitions to event simulation"
+    },
+    {
+      "id": "integrate:topic:Ultra",
+      "depends": [
+        "review:topic:Ultra"
+      ],
+      "status": "blocked",
+      "blocker": "review:topic:Ultra",
+      "next": "Connect reviewed definitions to event simulation"
+    },
+    {
+      "id": "integrate:topic:Ultra%20crit",
+      "depends": [
+        "review:topic:Ultra%20crit"
+      ],
+      "status": "blocked",
+      "blocker": "review:topic:Ultra%20crit",
+      "next": "Connect reviewed definitions to event simulation"
+    },
+    {
+      "id": "integrate:topic:Ultra%20crit%20chance",
+      "depends": [
+        "review:topic:Ultra%20crit%20chance"
+      ],
+      "status": "blocked",
+      "blocker": "review:topic:Ultra%20crit%20chance",
+      "next": "Connect reviewed definitions to event simulation"
+    },
+    {
+      "id": "integrate:topic:Upgrade%20cap%20increase",
+      "depends": [
+        "review:topic:Upgrade%20cap%20increase"
+      ],
+      "status": "blocked",
+      "blocker": "review:topic:Upgrade%20cap%20increase",
+      "next": "Connect reviewed definitions to event simulation"
+    },
+    {
+      "id": "integrate:topic:Vein%20cards",
+      "depends": [
+        "review:topic:Vein%20cards"
+      ],
+      "status": "blocked",
+      "blocker": "review:topic:Vein%20cards",
+      "next": "Connect reviewed definitions to event simulation"
+    },
+    {
+      "id": "integrate:topic:Vein%20gain",
+      "depends": [
+        "review:topic:Vein%20gain"
+      ],
+      "status": "blocked",
+      "blocker": "review:topic:Vein%20gain",
+      "next": "Connect reviewed definitions to event simulation"
+    },
+    {
+      "id": "integrate:topic:Vein%20multiplier",
+      "depends": [
+        "review:topic:Vein%20multiplier"
+      ],
+      "status": "blocked",
+      "blocker": "review:topic:Vein%20multiplier",
+      "next": "Connect reviewed definitions to event simulation"
+    },
+    {
+      "id": "integrate:topic:Vein%20spawn",
+      "depends": [
+        "review:topic:Vein%20spawn"
+      ],
+      "status": "blocked",
+      "blocker": "review:topic:Vein%20spawn",
+      "next": "Connect reviewed definitions to event simulation"
+    },
+    {
+      "id": "integrate:topic:Void",
+      "depends": [
+        "review:topic:Void"
+      ],
+      "status": "blocked",
+      "blocker": "review:topic:Void",
+      "next": "Connect reviewed definitions to event simulation"
+    },
+    {
+      "id": "integrate:topic:Void%20card",
+      "depends": [
+        "review:topic:Void%20card"
+      ],
+      "status": "blocked",
+      "blocker": "review:topic:Void%20card",
+      "next": "Connect reviewed definitions to event simulation"
+    },
+    {
+      "id": "integrate:topic:Void%20portal%20multi",
+      "depends": [
+        "review:topic:Void%20portal%20multi"
+      ],
+      "status": "blocked",
+      "blocker": "review:topic:Void%20portal%20multi",
+      "next": "Connect reviewed definitions to event simulation"
+    },
+    {
+      "id": "integrate:topic:Vydn",
+      "depends": [
+        "review:topic:Vydn"
+      ],
+      "status": "blocked",
+      "blocker": "review:topic:Vydn",
+      "next": "Connect reviewed definitions to event simulation"
+    },
+    {
+      "id": "integrate:topic:World%203%20gilded%20statue%20cost",
+      "depends": [
+        "review:topic:World%203%20gilded%20statue%20cost"
+      ],
+      "status": "blocked",
+      "blocker": "review:topic:World%203%20gilded%20statue%20cost",
+      "next": "Connect reviewed definitions to event simulation"
+    }
+  ]
+}

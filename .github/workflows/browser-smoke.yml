@@ -1,7 +1,7 @@
 name: Experimental browser smoke
 on:
   push:
-    branches: [simulator-p5]
+    branches: [simulator-p5, phase2/consolidated, main]
   workflow_dispatch:
 permissions:
   contents: read

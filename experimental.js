@@ -32,7 +32,7 @@ function renderAccount(data){
  $('accountStatus').textContent='Loaded '+(account.version??'unknown version')+' · '+account.versionStatus;
  $('coverage').hidden=false;const s=account.summary;
  metrics($('coverageMetrics'),[['Stat fields',s.fields],['Interpreted fields',s.interpretedFields],['Array slots',s.arraySlots],['Mapped array slots',s.mappedArraySlots]]);
- $('coverageDetail').textContent=JSON.stringify({issues:account.issues,conflicts:s.conflicts,unresolvedFields:account.coverage.filter(x=>x.status==='unresolved').map(x=>x.key),unresolvedArraySlots:s.unresolvedArraySlots},null,2);
+ $('coverageDetail').textContent=JSON.stringify({provisionalSkills:account.arrayCoverage.filter(x=>x.key==="skill_tree_nodes_array"&&x.semanticId).map(x=>({name:x.label,level:account.skillLevels[x.semanticId],source:x.source})),issues:account.issues,conflicts:s.conflicts,unresolvedFields:account.coverage.filter(x=>x.status==='unresolved').map(x=>x.key),unresolvedArraySlots:s.unresolvedArraySlots},null,2);
  set('highest','');set('floor',account.progression.currentFloor);set('obsFloor',account.progression.currentFloor);set('floors','');set('target',account.upgrades['workshop.w1.pickaxe'].level===null?'':account.upgrades['workshop.w1.pickaxe'].level+1);
  for(const id of ['active','unattended','startHour','founder','transmuter','offlineUsed','workshopUnlocked','priceVariant','craftRounding','craftSeconds','switchSeconds','buySeconds'])set(id,'');
  $('candidate').checked=false;set('goalKind','workshop');updateGoal();updateSchedule();
@@ -148,7 +148,7 @@ $('obsApply').onclick=()=>{
 };
 function renderResult(r){
  $('result').hidden=false;const best=r.best,search=r.search;
- metrics($('resultMetrics'),[['Status',r.status],['Best real hours',fmt(best?.elapsedHours)],['Greedy real hours',fmt(search?.greedy?.elapsedHours)],['Final damage',fmt(best?.finalDamage)],...(best?.finalCombat?[['Expected remaining HP',fmt(best.finalCombat.remainingHealth)]]:[])]);
+ metrics($('resultMetrics'),[['Status',r.status],['Best real hours',fmt(best?.elapsedHours)],['Greedy real hours',fmt(search?.greedy?.elapsedHours)],['Beam real hours',fmt(search?.beam?.elapsedHours)],['Final damage',fmt(best?.finalDamage)],...(best?.finalCombat?[['Expected remaining HP',fmt(best.finalCombat.remainingHealth)]]:[])]);
  $('resultEvidence').textContent=best?'Candidate model: '+(r.evidence?.limitations??[]).join('; '):[...(r.readiness?.missing??[]),...(r.readiness?.warnings??[])].join('; ')||'No supported goal-reaching path found within this search.';
  const tbody=$('steps').querySelector('tbody');tbody.replaceChildren();for(const s of best?.steps??[]){const tr=el('tr');
   for(const v of [s.command.type+(s.command.id?' '+s.command.id:s.command.recipe?' '+s.command.recipe:'')+' — '+(s.reason??''),fmt(s.durationHours)+' h',String(s.floorBefore)+' → '+String(s.floorAfter),Object.entries(s.changes).map(([k,v])=>(v>0?'+':'')+fmt(v)+' '+k).join('; ')||'—',fmt(s.pickaxeDamageBefore)+' → '+fmt(s.pickaxeDamageAfter)])tr.append(el('td',v));tbody.append(tr)}

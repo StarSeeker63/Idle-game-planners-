@@ -1,3 +1,4 @@
+import skillSlots from './skill-slots.js';
 // Export guide rev35366 (WIP); existing workbook-audited planner mappings.
 // A descriptor is an interpretation, not proof of current-game semantics.
 import {economyCatalog,normalizeWallet} from './economy-ledger.js';
@@ -6,6 +7,7 @@ const int=v=>known(v)&&Number.isInteger(v);
 const wiki='Guides/Working With ExportStats rev35366';
 const d=(kind,unit,source=wiki)=>({kind,unit,source});
 const fields={
+ skill_tree_nodes_array:d('array','provisional skill levels','Export guide 9167 and skill data 9931'),
  ore_sell_price_multi:d('derived','multiplier','Stats/Ore rev34923; Sell rev27371'),freebie_bank_cap:d('derived','freebies','Store rev34981'),freebie_cooldown_seconds:d('derived','seconds; game/real clock unresolved','Store rev34981'),freebie_gems_bonus:d('derived','raw gem bonus; stacking unresolved','Store rev34981'),freebie_5x_chance:d('probability','percentage points','Store rev34981'),freebie_refresh_chance:d('probability','percentage points','Store rev34981'),xp_level_cap:d('derived','level cap','Prestige rev34171'),drone_damage_percent:d('derived','percent of pickaxe damage','Stats/Drones rev31215'),drone_radius_percent:d('derived','percent','Stats/Drones rev31215'),drone_movespeed_percent:d('derived','percent','Stats/Drones rev31215'),drone_attack_speed_percent:d('derived','percent','Stats/Drones rev31215'),drone_triple_damage_chance:d('probability','percentage points','Drones rev35036'),drone_rapid_fire_chance:d('probability','percentage points','Drones rev35036'),coal_drone_exp_multi:d('derived','multiplier','Stats/Drones rev31215'),
  pickaxe_damage:d('derived','damage','Stats/Pickaxe rev29802'),
  current_floor:d('progress','floor'),worlds_unlocked:d('progress','world count'),obelisk_level:d('progress','level (reached; defeat semantics unresolved)'),black_hole_level:d('progress','level'),world_4_quest_progress:d('progress','count'),
@@ -69,6 +71,12 @@ export function importAccount(input,{balances={},highestFloor=null}={}){
  const drones=Object.fromEntries(suits.map((id,i)=>[id,{owned:[0,1].includes(at(s,'drones_suit_owned_array',i))?at(s,'drones_suit_owned_array',i)===1:null,level:at(s,'drones_suit_level_array',i),equipped:flag(s,'is_drone_'+id+'_equipped'),fueled:flag(s,'is_drone_'+id+'_equipped_and_fueled'),grade:read(s,id+'_fuel_grade'),fuelSeconds:null,source:wiki}]));
  const slotMap=new Map(mapping.map(([id,k,i,source])=>[k+':'+i,{semanticId:id,unit:'level',source,status:'candidate mapping'}]));
  for(const [i,id] of suits.entries())for(const [key,unit] of [['drones_suit_owned_array','0 or 1'],['drones_suit_level_array','level']])slotMap.set(key+':'+i,{semanticId:'drone.'+id+'.'+(unit==='level'?'level':'owned'),unit,source:wiki,status:'source-extracted mapping'});
+ const skillLevels={};
+ for(const [index,id,label,cap,line] of skillSlots){
+  const key='skill_tree_nodes_array',value=at(s,key,index);
+  skillLevels[id]=value!==null&&value<=cap?value:null;
+  slotMap.set(key+':'+index,{semanticId:id,label,unit:'level',source:'9167 line '+line+' / 9931',status:skillLevels[id]===null?'unresolved':'candidate mapping'});
+ }
  const arrayCoverage=Object.entries(s).filter(([,v])=>Array.isArray(v)).flatMap(([key,arr])=>Array.from({length:arr.length},(_,i)=>({id:'stats.'+key+'['+i+']',key,index:i,rawType:typeof arr[i],...(slotMap.get(key+':'+i)??{semanticId:null,unit:'unknown',source:null,status:'unresolved'}),version})));
  const versionStatus=version==='v2.2.62'?'fixture version; mappings still candidate':version==='synthetic'?'synthetic fixture':'unvalidated version';
  const issues=[];if(!int(progression.currentFloor)||progression.currentFloor<1||progression.currentFloor>132)issues.push('Current floor missing or invalid');
@@ -78,7 +86,7 @@ export function importAccount(input,{balances={},highestFloor=null}={}){
  for(const [id,d] of Object.entries(drones))if(d.equipped===false&&d.fueled===true)issues.push('Inconsistent equipped/fueled flags '+id);
  const wallet=normalizeWallet(balances);
  const missing=[...Object.keys(wallet).filter(k=>wallet[k]===null).map(k=>'balance:'+k),...['highestFloor','damage','gameSpeed','currentFloor'].filter(k=>progression[k]===null),...['workshop level','effective workshop cap'].filter((k,i)=>i?read(s,'bomb_workshop_cap_increase')===null:upgrades['workshop.w1.pickaxe'].level===null)];
- return {raw,version,versionStatus,issues,progression,upgrades,drones,wallet,coverage,arrayCoverage,summary:{fields:coverage.length,arrays:coverage.filter(x=>x.rawType==='array').length,arraySlots:coverage.reduce((a,x)=>a+(x.slots??0),0),interpretedFields:coverage.filter(x=>x.status!=='unresolved').length,unresolvedFields:coverage.filter(x=>x.status==='unresolved').length,mappedArraySlots:arrayCoverage.filter(x=>x.status!=='unresolved').length,unresolvedArraySlots:arrayCoverage.filter(x=>x.status==='unresolved').length,knownBalances:Object.values(wallet).filter(known).length,missing,conflicts:['overcap probability semantics','floor-local effective game speed','gem damage pool','Midas maximum','price rounding','Obelisk reached vs defeated']},status:'partial interpretation; preserve every raw field'};
+ return {raw,skillLevels,version,versionStatus,issues,progression,upgrades,drones,wallet,coverage,arrayCoverage,summary:{fields:coverage.length,arrays:coverage.filter(x=>x.rawType==='array').length,arraySlots:coverage.reduce((a,x)=>a+(x.slots??0),0),interpretedFields:coverage.filter(x=>x.status!=='unresolved').length,unresolvedFields:coverage.filter(x=>x.status==='unresolved').length,mappedArraySlots:arrayCoverage.filter(x=>x.status!=='unresolved').length,unresolvedArraySlots:arrayCoverage.filter(x=>x.status==='unresolved').length,knownBalances:Object.values(wallet).filter(known).length,missing,conflicts:['overcap probability semantics','floor-local effective game speed','gem damage pool','Midas maximum','price rounding','Obelisk reached vs defeated']},status:'partial interpretation; preserve every raw field'};
 }
 // Only import the fields needed by the supported Workshop slice. Additional
 // scenario choices are supplied explicitly; no caller override of save stats.
