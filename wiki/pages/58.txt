@@ -1,0 +1,4 @@
+{| class="wikitable" style="border:3px double gray;margin: 0.5em auto;filter: contrast(0.95);"
+| style="width:45px;border:none" | [[File:Disambig gray.svg|40px|center|link=|class=notpageimage]]
+| style="border:none;" |'''This page is used to distinguish between articles with similar names.'''<div style="font-size:0.85em; line-height:1.5em;">If an [[Special:WhatLinksHere/{{FULLPAGENAME}}|internal link]] led you to this disambiguation page, you may wish to change the link to point directly to the intended article.</div>
+|}{{#ifeq:{{NAMESPACE}}|Template||[[Category:Disambiguation]]}}<noinclude>{{Documentation}}</noinclude>

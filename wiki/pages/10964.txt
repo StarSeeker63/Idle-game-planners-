@@ -1,0 +1,6 @@
+{{Disambiguation}}
+'''Super crit chance''' may refer to:
+*[[Stats#tabber-Pickaxe_Super_Crit_Chance|Pickaxe Super Crit Chance]]
+*[[Stats#tabber-Bomb_Super_Crit_Chance|Bomb Super Crit Chance]]
+*[[Arcanist#EssenceUpgrade_SuperCritChanceAndSuperCritDamage|Arcanist Super Crit Chance]]
+*[[Archaeology#Skills|Archaeology Super Crit Chance]]

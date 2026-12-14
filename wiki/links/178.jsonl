@@ -1,0 +1,103 @@
+{"line":6,"target":"Archaeology"}
+{"line":6,"target":"Fishing#Legendary Fish"}
+{"line":12,"target":"Stargazing#Stars"}
+{"line":12,"target":"Stargazing#Upgrades"}
+{"line":12,"target":"Lootbugs"}
+{"line":12,"target":"Drones#Elixir Drone Buffs"}
+{"line":12,"target":"Drones#Drone Buffs"}
+{"line":16,"target":"Offline#Star_Gains"}
+{"line":17,"target":"Skill-Tree#CtrlF"}
+{"line":18,"target":"Skill-Tree#CtrlsStars"}
+{"line":18,"target":"Stargazing#Star_Floors"}
+{"line":24,"target":"Stats#Stars"}
+{"line":26,"target":"Stats#tabber-Star Spawn Rate Multiplier"}
+{"line":28,"target":"Stats#tabber-Star-Star Auto-Catch Chance"}
+{"line":29,"target":"Stats#tabber-Star Double Spawn Chance"}
+{"line":30,"target":"Stats#tabber-Star Triple Spawn Chance"}
+{"line":31,"target":"Stats#tabber-Super Star Spawn Rate Multiplier"}
+{"line":32,"target":"Stats#tabber-Super Star Triple Chance"}
+{"line":33,"target":"Stats#tabber-Super Star 10x Spawn Chance"}
+{"line":34,"target":"Stats#tabber-Star Supernova Chance"}
+{"line":35,"target":"Stats#tabber-Star Supernova Multiplier"}
+{"line":36,"target":"Stats#tabber-Super Star Supernova Chance"}
+{"line":37,"target":"Stats#tabber-Super Star Supernova Multiplier"}
+{"line":38,"target":"Stats#tabber-Star Supergiant Chance"}
+{"line":39,"target":"Stats#tabber-Star Supergiant Multiplier"}
+{"line":40,"target":"Stats#tabber-Super Star Supergiant Chance"}
+{"line":41,"target":"Stats#tabber-Super Star Supergiant Multiplier"}
+{"line":43,"target":"Stats#tabber-Star Radiant Chance"}
+{"line":44,"target":"Stats#tabber-Star Radiant Multiplier"}
+{"line":45,"target":"Stats#tabber-Super Star Radiant Chance"}
+{"line":46,"target":"Stats#tabber-Super Star Radiant Multiplier"}
+{"line":47,"target":"Stats#tabber-All Star Multiplier"}
+{"line":48,"target":"Stats#tabber-Novagiant Combo Multiplier"}
+{"line":49,"target":"Stats#tabber-Candy Eaten"}
+{"line":91,"target":"Special:MyLanguage/Craft Chance"}
+{"line":120,"target":"Stargazing#tabber-Star Caps"}
+{"line":120,"target":"Stargazing#tabber-Aries, Gemini, Cancer Cap"}
+{"line":126,"target":"Stargazing#tabber-Star Caps"}
+{"line":132,"target":"Stargazing#tabber-Star Caps"}
+{"line":132,"target":"Stargazing#tabber-Aries, Gemini, Cancer Cap"}
+{"line":133,"target":"Arcanist#Exchange"}
+{"line":134,"target":"Skill-Tree#Skills"}
+{"line":139,"target":"Stargazing#tabber-Star Caps"}
+{"line":139,"target":"Stargazing#tabber-Aries, Gemini, Cancer Cap"}
+{"line":140,"target":"Archaeology#tabber-Legendary Idols"}
+{"line":141,"target":"Fishing#Legendary Fish"}
+{"line":147,"target":"Stargazing#tabber-Star Caps"}
+{"line":153,"target":"Stargazing#tabber-Star Caps"}
+{"line":153,"target":"Stargazing#tabber-Virgo, Aqua, Ophi Cap"}
+{"line":154,"target":"Arcanist#Exchange_Upgrades"}
+{"line":160,"target":"Stargazing#tabber-Star Caps"}
+{"line":166,"target":"Stargazing#tabber-Star Caps"}
+{"line":166,"target":"Stargazing#Black Hole"}
+{"line":167,"target":"Construct#tabber-World 4 Statues"}
+{"line":168,"target":"Skill-Tree#Skills"}
+{"line":174,"target":"Stargazing#tabber-Star Caps"}
+{"line":180,"target":"Stargazing#tabber-Star Caps"}
+{"line":181,"target":"Construct#tabber-World 4 Statues"}
+{"line":182,"target":"Skill-Tree#Skills"}
+{"line":183,"target":"Pets#tabber-Starfish Quest Skin"}
+{"line":189,"target":"Stargazing#tabber-Star Caps"}
+{"line":189,"target":"Stargazing#tabber-Virgo, Aqua, Ophi Cap"}
+{"line":190,"target":"Archaeology#tabber-Legendary Idols"}
+{"line":196,"target":"Stargazing#tabber-Star Caps"}
+{"line":202,"target":"Stargazing#tabber-Star Caps"}
+{"line":202,"target":"Stargazing#tabber-Virgo, Aqua, Ophi Cap"}
+{"line":203,"target":"Pets#tabber-Starfish Quest Skin"}
+{"line":209,"target":"Stargazing#tabber-Star Caps"}
+{"line":209,"target":"Stargazing#Black Hole"}
+{"line":210,"target":"Archaeology#tabber-Mythic Idols"}
+{"line":211,"target":"Skill-Tree#Skills"}
+{"line":217,"target":"Stargazing#tabber-Star Caps"}
+{"line":218,"target":"Archaeology#tabber-Mythic Idols"}
+{"line":220,"target":"Construct#Karma"}
+{"line":220,"target":"Construct#KarmaGilded"}
+{"line":221,"target":"Fishing#Legendary Fish"}
+{"line":227,"target":"Stargazing#tabber-Star Caps"}
+{"line":227,"target":"Stargazing#Black Hole"}
+{"line":228,"target":"Archaeology#tabber-Legendary_Idols_2"}
+{"line":229,"target":"Fishing#Legendary Fish"}
+{"line":235,"target":"Stargazing#tabber-Star Caps"}
+{"line":236,"target":"Fishing#Legendary Fish"}
+{"line":242,"target":"Stargazing#tabber-Star Caps"}
+{"line":248,"target":"Stargazing#tabber-Star Caps"}
+{"line":249,"target":"Construct#tabber-World 4 Gilded Statues"}
+{"line":255,"target":"Stargazing#tabber-Star Caps"}
+{"line":261,"target":"Stargazing#tabber-Star Caps"}
+{"line":267,"target":"Stargazing#tabber-Star Caps"}
+{"line":273,"target":"Stargazing#tabber-Star Caps"}
+{"line":632,"target":"Stargazing#Super_Stars"}
+{"line":632,"target":"Stargazing#unlockBlackHole"}
+{"line":632,"target":"Update:V1.9.0"}
+{"line":639,"target":"Lootfrogs"}
+{"line":645,"target":"Items#GoldenStrawberries"}
+{"line":663,"target":"Items#GoldenPrimalMeat"}
+{"line":669,"target":"Bombs#Golden_Bombs"}
+{"line":673,"target":"Items#GoldenLollipop"}
+{"line":675,"target":"Arcanist#Radiancy"}
+{"line":681,"target":"Arcanist#Prismism"}
+{"line":683,"target":"Items#GoldenLasagna"}
+{"line":693,"target":"Arcanist#PartyFever"}
+{"line":703,"target":"Ctrl S"}
+{"line":705,"target":"Offline#Offline_Star_Mechanic"}

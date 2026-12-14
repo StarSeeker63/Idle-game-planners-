@@ -1,0 +1,26 @@
+{| class="wikitable sticky-header text-align-center align-left-2"
+! colspan=2 | Drone !! Standard !! Polychrome !! Infernal
+|-
+| [[File:Drone Bear.png|x32px]] || Bomb Bear || 1 in 86,400 || 1 in 65,535 || 1 in 493,825
+|-
+| [[File:Drone Chain.png|x32px]] || Chain Bomber || 1 in 86,400 || 1 in 65,535 || 1 in 543,208
+|-
+| [[File:Drone Midas.png|x32px]] || Midas || 1 in 86,400 || 1 in 65,535 || 1 in 592,590
+|-
+| [[File:Drone Frogger.png|x32px]] || Frogger || 1 in 86,400 || 1 in 65,535 || 1 in 641,973
+|-
+| [[File:Drone Veinseeker.png|x32px]] || Veinseeker || 1 in 86,400 || 1 in 65,535 || 1 in 691,355
+|-
+| [[File:Drone Starburst.png|x32px]] || Starburst || 1 in 86,400 || 1 in 65,535 || 1 in 740,738
+|-
+| [[File:Drone Elixir.png|x32px]] || Elixir || 1 in 86,400 || 1 in 65,535 || 1 in 790,120
+|-
+| [[File:Drone Void.png|x32px]] || Void || 1 in 86,400 || 1 in 65,535 || 1 in 839,503
+|-
+| [[File:Drone Angler.png|x32px]] || Angler || 1 in 86,400 || 1 in 65,535 || 1 in 888,885
+|-
+| [[File:Drone Prism.png|x32px]] || Prismatic || 1 in 518,400 || 1 in 196,605 || 1 in 938,268
+|-
+| [[File:Drone Minotaur.png|x32px]] || Minotaur || 1 in 864,000 || 1 in 393,216  || 1 in 987,650
+|}
+<references/>

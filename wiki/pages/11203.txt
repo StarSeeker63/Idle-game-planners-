@@ -1,0 +1,5 @@
+{{Disambiguation}}
+'''Armor penetration''' may refer to:
+*[[Arcanist#Essence_Upgrades|Essence Armor Penetration Upgrades]]
+*[[Archaeology#Skills|Archaeology Block Armor Penetration Upgrades]]
+*[[Stats#tabber-Obelisk_Armor_Reduction|Obelisk Armor Reduction]]

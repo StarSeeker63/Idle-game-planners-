@@ -1,0 +1,9 @@
+{{Disambiguation}}
+'''Duration''' may refer to:
+*[[Items#Item_Effects|Item duration]]
+*[[Drones#Coal_Upgrades|Fuel duration]]
+*[[Drones#Drone_Suit_Buffs|Fueled Drone Buffs duration]]
+*[[Drones#Elixir_Drone_Buffs|Elixir Drone Buffs duration]]
+*[[Lootbugs#Buffs|Lootbug Buffs duration]]
+*[[Arcanist#Essence|Essence block debuff duration]]
+*[[Arcanist#Spells|Arcanist Spells duration]]

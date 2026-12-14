@@ -1,0 +1,8 @@
+{"heading":"Craft Chance","line":224,"kind":"math_tag","expression":"p_2","end_line":224,"slice":[39,55]}
+{"heading":"Craft Chance","line":226,"kind":"math_tag","expression":"2p_2 + 1(1 - p_2) = 1 + p_2","end_line":226}
+{"heading":"Craft Chance","line":230,"kind":"math_tag","expression":"\\begin{array}{l}\\mathbb{E}[\\text{Total Multiplier}]=\\\\\n(1 + p_2)(1 + 2p_3)(1 + 4p_5)(1 + 9p_{10})(1 + 19p_{20})(1 + 99p_{100})\\end{array}","end_line":231}
+{"heading":"Craft Chance","line":233,"kind":"math_tag","expression":"p_n","end_line":233,"slice":[6,22]}
+{"heading":"Craft Chance","line":233,"kind":"math_tag","expression":"n\\times","end_line":233,"slice":[49,69]}
+{"heading":"Free Craft Chance","line":236,"kind":"math_tag","expression":"p_f","end_line":236,"slice":[19,35],"occurrences":2}
+{"heading":"Free Craft Chance","line":238,"kind":"math_tag","expression":"1 + p_f + p_f^2 + p_f^3 + \\dots = \\frac{1}{1 - p_f}","end_line":238}
+{"heading":"Final Formula","line":243,"kind":"math_tag","expression":"\\mathbb{E}[\\mathrm{Bars\\ per\\ Craft}] = \\mathrm{TotalMultiplier} \\times \\frac{1}{1 - p_f} \\times \\text{Bar Card Multiplier}","end_line":243}

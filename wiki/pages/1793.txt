@@ -1,0 +1,42 @@
+local p = {}
+
+local now = os.date("*t", os.time() + 2 * 60 * 60)
+local currentMonth, currentYear = now.month, now.year
+
+local function getMonthData(month)
+	local t = os.time{year = currentYear, month = month, day = 1}
+	local monthName = os.date("%B", t)
+	local lastDay = os.date("*t", os.time{year = currentYear, month = month + 1, day = 0}).day
+	return monthName, lastDay
+end
+
+local events = {
+	{ name = "Valentines Event", icon = "Event Button Valentines.png", month = 2,  backgroundColor = "#d298bd", borderColor = "#a91228", textColor = "#000" },
+	{ name = "Easter Event",     icon = "Event Button Easter.png",     month = 4,  backgroundColor = "#49c572", borderColor = "#2ea342", textColor = "#000" },
+	{ name = "Magma Event",      icon = "Event Button Magma.png",      month = 6,  backgroundColor = "#e44f12", borderColor = "#f29d29", textColor = "#000" },
+	{ name = "Summer Event",     icon = "Event Button Summer.png",     month = 8,  backgroundColor = "#4983ab", borderColor = "#375c81", textColor = "#000" },
+	{ name = "Halloween Event",  icon = "Event Button Halloween.png",  month = 10, backgroundColor = "#662d91", borderColor = "#e66a1a", textColor = "#eee" },
+	{ name = "Christmas Event",  icon = "Event Button Christmas.png",  month = 12, backgroundColor = "#a2d3ec", borderColor = "#81a2cf", textColor = "#000" },
+}
+
+for _, e in ipairs(events) do
+	e.monthName, e.lastDay = getMonthData(e.month)
+end
+
+function p.show(frame)
+	for _, e in ipairs(events) do
+		if e.month == currentMonth then
+			return string.format("<div style='position: relative; width: fit-content; margin: 1.4em auto;'><span style='position: absolute;left: 5px;top: 50%%;transform: translateY(-50%%);'>[[File:%s|48px|link=Events#Event_List]]</span> <span class='current-event-text' style='background-color: %s; border: 1px solid %s; border-radius: 8px; padding: 6px 10px 6px 55px; color: %s;'>'''Live now: %s''' (1 %s – %d %s)</span></div>", e.icon, e.backgroundColor, e.borderColor, e.textColor, e.name, e.monthName, e.lastDay, e.monthName)
+		end
+	end
+	for _, e in ipairs(events) do
+		if e.month > currentMonth then
+			return string.format("<div class='no-event-container' style='position: relative; width: fit-content; margin: 1.4em auto; background-color: #8f8f8f; border: 1px solid #414141; border-radius: 8px; padding: 6px 10px; color: #000;'><span>'''No active event.''' Next event:</span> <span class='no-event-container-text' style='position: relative; display: inline-block; padding-left: 50px;'><span class='no-event-container-img' style='filter: grayscale(0.4);position: absolute; left: 0; top: 50%%; transform: translateY(-50%%);'>[[File:%s|48px|link=Events#Event_List]]</span>'''%s''' (1 %s – %d %s)</span></div>", e.icon, e.name, e.monthName, e.lastDay, e.monthName)
+		end
+	end
+	--rollover for january
+	local e = events[1]
+		return string.format("<div class='no-event-container' style='position: relative; width: fit-content; margin: 1.4em auto; background-color: #8f8f8f; border: 1px solid #414141; border-radius: 8px; padding: 6px 10px; color: #000;'><span>'''No active event.''' Next event:</span> <span class='no-event-container-text' style='position: relative; display: inline-block; padding-left: 50px;'><span class='no-event-container-img' style='filter: grayscale(0.4);position: absolute; left: 0; top: 50%%; transform: translateY(-50%%);'>[[File:%s|48px|link=Events#Event_List]]</span>'''%s''' (1 %s – %d %s)</span></div>", e.icon, e.name, e.monthName, e.lastDay, e.monthName)
+end
+
+return p

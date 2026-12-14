@@ -1,0 +1,18 @@
+{"heading":"Gifts","line":747,"kind":"math_tag","expression":"\\frac{1}{2500}","end_line":747,"slice":[45,72]}
+{"heading":"Multipliers","line":760,"kind":"math_tag","expression":"\\times (1 + \\text{Obelisk Level} \\times 0.08)","end_line":760,"slice":[62,120]}
+{"heading":"Multipliers","line":760,"kind":"math_tag","expression":"\\times 2","end_line":760,"slice":[124,145],"occurrences":2}
+{"heading":"Multipliers","line":760,"kind":"math_tag","expression":"\\times 3","end_line":760,"slice":[174,195]}
+{"heading":"Multipliers","line":762,"kind":"math_tag","expression":"\\times 3","end_line":762,"slice":[57,78]}
+{"heading":"Multipliers","line":764,"kind":"math_tag","expression":"\\times 5","end_line":764,"slice":[48,69]}
+{"heading":"Multipliers","line":766,"kind":"math_tag","expression":"\\times 1","end_line":766,"slice":[54,75]}
+{"heading":"Multipliers","line":766,"kind":"math_tag","expression":"\\times 2","end_line":766,"slice":[99,120]}
+{"heading":"Multipliers","line":768,"kind":"math_tag","expression":"\\times (\\text{Ascension Level} + 1)","end_line":768,"slice":[52,100]}
+{"heading":"Multipliers","line":770,"kind":"math_tag","expression":"\\times 1","end_line":770,"slice":[51,72]}
+{"heading":"Multipliers","line":770,"kind":"math_tag","expression":"\\times 3","end_line":770,"slice":[86,107]}
+{"heading":"Multipliers","line":778,"kind":"math_tag","expression":"\\times 3","end_line":778,"slice":[25,46]}
+{"heading":"Multipliers","line":778,"kind":"math_tag","expression":"\\frac{1}{20}","end_line":778,"slice":[50,75]}
+{"heading":"Multipliers","line":780,"kind":"math_tag","expression":"\\times 10","end_line":780,"slice":[33,55]}
+{"heading":"Multipliers","line":780,"kind":"math_tag","expression":"\\frac{\\text{numstickers} \\times 0.5}{100}","end_line":780,"slice":[59,113]}
+{"heading":"Multipliers","line":782,"kind":"math_tag","expression":"\\times 50","end_line":782,"slice":[39,61]}
+{"heading":"Multipliers","line":782,"kind":"math_tag","expression":"\\frac{1}{2500}","end_line":782,"slice":[65,92]}
+{"heading":"Multipliers","line":785,"kind":"math_tag","expression":"\\frac{\\text{Obelisk Level} - 36}{6} \\times \\text{roll} + \\text{round}\\left(\\frac{\\text{Bomb Cap}}{100}\\right)","end_line":785,"slice":[19,141]}

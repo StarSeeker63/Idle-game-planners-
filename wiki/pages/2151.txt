@@ -1,0 +1,2 @@
+<includeonly>{{#invoke:Stat|main}}</includeonly>
+<noinclude>{{Documentation}}</noinclude>

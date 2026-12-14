@@ -1,0 +1,51 @@
+.coal-wrap {
+	position: relative;
+	float: left;
+}
+
+.coal-full {
+	position: absolute;
+	z-index: 1;
+	left: 0;
+	top: 100%;
+	bottom: -100%;
+	color: transparent;
+	animation: coal-full 16s linear infinite;
+}
+
+.coal-full::after {
+	content: "Coal Full";
+	position: absolute;
+	top: 0;
+	left: 0;
+	white-space: nowrap;
+	padding: 2px 4px;
+	border-radius: 4px;
+	background-color: #6A5154;
+	color: yellow;
+}
+
+@keyframes coal-full {
+	0%, 62.5% {
+		opacity: 0;
+		transform: translateY(0);
+	}
+	65.625% {
+		opacity: 1;
+		transform: translateY(-100%);
+	}
+	96.875% {
+		opacity: 1;
+		transform: translateY(-100%);
+	}
+	100% {
+		opacity: 0;
+		transform: translateY(-100%);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.coal-full {
+		display: none;
+	}
+}

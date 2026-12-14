@@ -1,0 +1,1 @@
+<includeonly><span style="color:{{#if:{{{2|}}}|{{{2}}}|white}};padding:3px 4px 2px;line-height:1em;background-color:var(--iom-text-background);border-radius:4px");padding:4px 2px;border-radius:4px">{{{text|{{{1}}}}}}</span></includeonly><noinclude>{{Documentation}}</noinclude>

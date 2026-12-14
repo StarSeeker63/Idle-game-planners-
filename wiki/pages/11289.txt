@@ -1,0 +1,25 @@
+{| class="wikitable text-align-center align-left-2 sticky-header"
+! colspan="2" | Card !! Gold [[File:Gold Coin.png|16px]] !! PP [[File:Prestige Point.png|16px]] !! Gems [[File:Gem.png|16px]]
+|-
+| [[File:Lake Legendary Fish.png|32x32px]] || Rainbow Trout || {{ShortNum|25|m}} || {{ShortNum|100|q}} || {{ShortNum|30|k}}
+|-
+| [[File:Desert Legendary Fish.png|32x32px]] || Dune's Eelworm || {{ShortNum|25|m}} || {{ShortNum|200|q}} || {{ShortNum|60|k}}
+|-
+| [[File:Tundra Legendary Fish.png|32x32px]] || Glacial Shellstealer || {{ShortNum|25|m}} || {{ShortNum|300|q}} || {{ShortNum|90|k}}
+|-
+| [[File:Ocean Legendary Fish.png|32x32px]] || Megalodon || {{ShortNum|25|m}} || {{ShortNum|400|q}} || {{ShortNum|120|k}}
+|-
+| [[File:Nuclear Legendary Fish.png|32x32px]] || Radioactive Slug || {{ShortNum|25|m}} || {{ShortNum|500|q}} || {{ShortNum|150|k}}
+|-
+| [[File:Abyss Legendary Fish.png|32x32px]] || Cthulhu || {{ShortNum|25|m}} || {{ShortNum|600|q}} || {{ShortNum|180|k}}
+|-
+| [[File:Cave Legendary Fish.png|32x32px]] || Glimmering Geoduck || {{ShortNum|25|m}} || {{ShortNum|700|q}} || {{ShortNum|210|k}}
+|-
+| [[File:Volcano Legendary Fish.png|32x32px]] || Laviathan || {{ShortNum|25|m}} || {{ShortNum|800|q}} || {{ShortNum|240|k}}
+|-
+| [[File:Sky Legendary Fish.png|32x32px]] || Storm Serpent || {{ShortNum|25|m}} || {{ShortNum|900|q}} || {{ShortNum|270|k}}
+|-
+| [[File:Solaris Legendary Fish.png|32x32px]] || Melting Gibbous || {{ShortNum|25|m}} || {{ShortNum|1.00|qi}} || {{ShortNum|300|k}}
+|-
+| [[File:Galaxy Legendary Fish.png|32x32px]] || Blackened Basker || {{ShortNum|25|m}} || {{ShortNum|1.10|qi}} || {{ShortNum|330|k}}
+|}

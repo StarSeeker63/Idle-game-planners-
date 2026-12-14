@@ -1,0 +1,6 @@
+<includeonly>{{#vardefine:img|{{#if:{{{image|{{{1|}}}}}}
+ | {{{image|{{{1|}}}}}}
+ | {{#if:{{{category|}}}|{{Random|{{{category}}}|path=true}}}}
+}}}}{{#if:{{#var:img}}
+ | {{#titleicon_file:{{#var:img}}}}<span class="btn btn-hover-orange btn-active-green btn-hover-lift pageimage" style="float: left; margin-right: 8px">[[File:{{#var:img}}|64px|link=]]</span>
+}}{{{text|{{{2}}}}}}<div style="clear: left"></div></includeonly><noinclude>{{Documentation}}</noinclude>

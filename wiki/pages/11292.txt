@@ -1,0 +1,29 @@
+{| class="wikitable text-align-center align-left-2 sticky-header"
+! colspan="2" | Card !! Gold [[File:Gold Coin.png|16px]] !! PP [[File:Prestige Point.png|16px]] !! Gems [[File:Gem.png|16px]]
+|-
+| [[File:Runic Surge.png|32x32px]] || Runic Surge || {{ShortNum|25|m}} || {{ShortNum|100|m}} || {{ShortNum|1.5|m}}
+|-
+| [[File:Rainbow Rift.png|32x32px]] || Rainbow Rift || {{ShortNum|25|m}} || {{ShortNum|100|m}} || {{ShortNum|1.5|m}}
+|-
+| [[File:Manaflow.png|32x32px]] || Manaflow || {{ShortNum|25|m}} || {{ShortNum|100|m}} || {{ShortNum|1.5|m}}
+|-
+| [[File:Radiancy.png|32x32px]] || Radiancy || {{ShortNum|25|m}} || {{ShortNum|100|m}} || {{ShortNum|1.5|m}}
+|-
+| [[File:Prismism.png|32x32px]] || Prismism || {{ShortNum|25|m}} || {{ShortNum|100|m}} || {{ShortNum|1.5|m}}
+|-
+| [[File:Veinboyant.png|32x32px]] || Veinboyant || {{ShortNum|25|m}} || {{ShortNum|100|m}} || {{ShortNum|1.5|m}}
+|-
+| [[File:Diggy Diggy Hole.png|32x32px]] || Diggy Diggy Hole || {{ShortNum|25|m}} || {{ShortNum|100|m}} || {{ShortNum|1.5|m}}
+|-
+| [[File:Blue Giant.png|32x32px]] || Blue Giant || {{ShortNum|25|m}} || {{ShortNum|100|m}} || {{ShortNum|1.5|m}}
+|-
+| [[File:Draconic Hoard.png|32x32px]] || Draconic Hoard || {{ShortNum|25|m}} || {{ShortNum|100|m}} || {{ShortNum|1.5|m}}
+|-
+| [[File:Rainbow Road.png|32x32px]] || Rainbow Road || {{ShortNum|25|m}} || {{ShortNum|100|m}} || {{ShortNum|1.5|m}}
+|-
+| [[File:Party Fever.png|32x32px]] || Party Fever || {{ShortNum|25|m}} || {{ShortNum|100|m}} || {{ShortNum|1.5|m}}
+|-
+| [[File:Bomb's Blessing.png|32x32px]] || Bomb's Blessing || {{ShortNum|25|m}} || {{ShortNum|100|m}} || {{ShortNum|1.5|m}}
+|-
+| [[File:Bug Magnet.png|32x32px]] || Bug Magnet || {{ShortNum|25|m}} || {{ShortNum|100|m}} || {{ShortNum|1.5|m}}
+|}

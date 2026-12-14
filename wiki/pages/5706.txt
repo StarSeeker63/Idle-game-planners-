@@ -1,0 +1,33 @@
+{{Disambiguation}}
+'''Cap''' may refer to:
+*Bombs
+**[[Stats#tabber-Bomb_Capacity|Bomb Capacity]]
+**[[Stats#tabber-Bomb_Capacity_Gained_From_Battery|Bomb Capacity Gained From Battery]]
+**[[Stats#tabber-Bomb_Cap_Multiplier|Bomb Cap Multiplier]]
+**[[Stats#tabber-Workshop_Upgrade_Cap_Increase|Workshop Upgrade Cap Increase]]
+*Drones
+**[[Stats#tabber-Drone_Suit_Upgrade_Cap|Drone Suit Upgrade Cap]]
+**[[Stats#tabber-Coal_Capacity_Multiplier|Coal Capacity Multiplier]]
+*Prestige
+**[[Stats#tabber-Xp_Level_Cap|Xp Level Cap]]
+**[[Stats#tabber-Artifact_Upgrade_Cap_Increase|Artifact Upgrade Cap Increase]]
+**[[Stats#tabber-Artifact_Tier_4_Cap_Increase|Artifact Tier 4 Cap Increase]]
+*Lootbugs
+**[[Stats#tabber-Banked_Lootbug_Cap|Banked Lootbug Cap]]
+*Lootfrogs
+**[[Stats#tabber-Lootfrog_Capacity|Lootfrog Capacity]]
+*Chests
+**[[Stats#tabber-Banked_Freebie_Cap|Banked Freebie Cap]]
+*Contracts
+**[[Stats#tabber-Contract_Upgrade_Cap_Increase|Contract Upgrade Cap Increase]]
+*Fishing
+**[[Stats#tabber-Fishing_Drone_Capacity|Fishing Drone Capacity]]
+*Arcanist
+**[[Stats#tabber-Exchange_Wizard_Banked_Cap|Exchange Wizard Banked Cap]]
+*Misc
+**[[Stats#tabber-Gem_Upgrade_Cap_Increase|Gem Upgrade Cap Increase]]
+**[[Stats#tabber-Pet_Level_Cap|Pet Level Cap]]
+*Arcanist (Unlisted)
+**[[Stats#tabber-Mana_Cap|Mana Cap]]
+*Misc (Unlisted)
+**[[Stats#tabber-Divine_Relic_Cap_Increase|Divine Relic Cap Increase]]

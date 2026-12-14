@@ -1,0 +1,14 @@
+<includeonly>{{#invoke:RandomImage|main|size={{{size|}}}|link=Stickers|position=center
+|img1=Gem Sticker.png
+|img2=Freebie Sticker.png
+|img3=Lootbug Sticker.png
+|img4=Relic Sticker.png
+|img5=Skill Bit Sticker.png
+|img6=Fuel Sticker.png
+|img7=Cherry Sticker.png
+|img8=Sushi Sticker.png
+|img9=Steak Sticker.png
+|img10=Candy Sticker.png
+|img11=Frogspawn Sticker.png
+|img12=Golden Frog Sticker.png
+}}</includeonly><noinclude>{{Documentation}}</noinclude>

@@ -1,0 +1,1 @@
+<includeonly>{{{1|0}}}{{#vardefine: {{{2|total}}} | {{#expr: {{#var: {{{2|total}}} | 0}} + {{#if: {{{1|}}} | {{{1}}} | 0 }} }} }}/{{#var_final: {{{2|total}}} }}</includeonly><noinclude>{{Documentation}}</noinclude>

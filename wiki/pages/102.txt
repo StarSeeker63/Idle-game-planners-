@@ -1,0 +1,1 @@
+<includeonly>{{Notice|type=notice|text=This article is a [[:Category:Stubs|stub]]. You can help {{SITENAME}} by [{{fullurl:{{FULLPAGENAME}}|action=edit}} expanding it].}}[[Category:Stubs]]</includeonly><noinclude>{{Documentation}}</noinclude>

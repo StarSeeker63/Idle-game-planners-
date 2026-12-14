@@ -1,0 +1,244 @@
+{{Version|2.2.23|0.95|*2.2.20 new Lootspawn chances values}}
+{{PageImageHelper|{{RandomLootfrogImage}}}}
+<div style="display:flex">{{FakeMenuButton|image={{RandomLootfrogImage|size=90px}}|size=90px|buttonSize=114px|top=45%}}
+<div style="margin:0 5px">Lootfrogs are unlocked by buying the [[Stargazing#FroggerUpgrade|Frogger Drone Enhancement]] after unlocking the [[Stargazing#Black Hole|Black hole]], making them late game content. The frogger drone suit has to be equipped and fueled in order for lootfrogs to spawn. The chance for a lootfrog to spawn is processed alongside frogger drone's bomb firing, meaning with a frogger suit level of 15, frogs have a chance to spawn every 7.5 seconds of true time. 
+</div></div>
+
+==Spawning Mechanics==
+After completing [[File:BlackHole.png|20px]] [[Stargazing#Black Hole|Black Hole 1]], the [[File:Frogger Drone Icon.png|20px]] [[Drones#Frogger Drone|Frogger Drone]] enhancement is unlocked. For every {{Fuel Grade|Frogger Drone Icon.png|1}}, there is a +0.003% chance to spawn a Frog, as long as the player has not hit their [[File:Lootfrog Capacity.png|20px]] Banked Lootfrog Cap. When a frog spawns, it also has a chance to roll a '''3x''' or a '''10x''' spawn. These mutlipliers can stack, and spawn 30 frogs simultaneously. These count towards the player's capacity. When using a [[File:Frogspawn.png|20px]] [[Items#Frogspawn|Frogspawn]], each frog still maintains it's chance to roll 3x and 10x chances, with the player's current capacity being the amount of spawns and multiplier rolls taking place in total, allowing for a player to spawn up to 30 times their capacity simultaneously.
+
+On top of this, Frogs can independently roll to be Golden, and Big Frogs, if a frog rolls as a Big Frog and the player has the [[File:Fronks.png|20px]] [[Skill-Tree#Fronks|appropriate skill]], the frog can instead roll as a Massive Frog.
+
+==Lootfrog upgrades==
+{{See also|Stats#Lootfrogs}}
+You can improve Lootfrogs by increasing their stats<br/>
+[[File: Lootfrog Capacity.png|20px]] [[Stats#tabber-Lootfrog_Capacity|Lootfrog Capacity]] - Increases the maximum amount of lootfrogs that can be on screen at the same time<br/>
+[[File: Lootfrog Loot Multiplier.png|20px]] [[Stats#tabber-Lootfrog_Loot_Multiplier|Lootfrog Loot Multiplier]] - Increases the lootfrog loot multiplier<br/>
+[[File: Golden Lootfrog Chance.png|20px]] [[Stats#tabber-Golden_Lootfrog_Chance|Golden Lootfrog Chance]] - Increases the chance for lootfrog to appear as golden<br/>
+[[File: Golden Lootfrog Multiplier.png|20px]] [[Stats#tabber-Golden_Lootfrog_Multiplier|Golden Lootfrog Multiplier]] - Increases the golden lootfrog loot multiplier (base x2)<br/>
+[[File:Lootfrog Triple Spawn Chance.png|20px]] [[Stats#tabber-Lootfrog_Triple_Spawn_Chance|Lootfrog Triple Spawn Chance]] - Increases the chance for spawning 3 lootfrogs at once instead of 1<br/>
+[[File:Lootfrog 10x Spawn Chance.png|20px]] [[Stats#tabber-Lootfrog_10x_Spawn_Chance|Lootfrog 10x Spawn Chance]] - Increases the chance for spawning 10 lootfrogs at once instead of 1<br/>
+[[File:Big Lootfrog Chance.png|20px]] [[Stats#tabber-Big_Lootfrog_Chance|Big Lootfrog Chance]] - Increases the chance for a lootfrog to spawn as Big variant<br/>
+[[File:Big Lootfrog Multi.png|20px]] [[Stats#tabber-Big_Lootfrog_Multi|Big Lootfrog Multiplier]] - Increases the big lootfrog loot multiplier (base x5)<br/>
+[[File:Massive Lootfrog Chance.png|20px]] [[Stats#tabber-Massive_Lootfrog_Chance|Massive Lootfrog Chance]] - Increases the chance for a big lootfrog to spawn as massive variant<br/>
+[[File:Massive Lootfrog Multi.png|20px]] [[Stats#tabber-Massive_Lootfrog_Multi|Massive Lootfrog Multiplier]] - Increases the massive lootfrog loot multiplier (base x3)<br/>
+[[File:Gems From Lootfrogs.png|20px]] Lootfrog Gem Multi - Increases the amount of Gems gained from Lootfrog drops.
+
+The game also tracks two more stats, [[File:Lootfrogs Caught.png|20px]] Lootfrogs Caught and [[File:Golden Lootfrogs Caught.png|20px]] Golden Lootfrogs Caught, with the latter affecting the skill [[File:Pond Yield.png|20px]] Pond Yield
+
+==Loot==
+All Lootfrog rewards are affected by the [[Stats#tabber-Lootfrog_Loot_Multiplier|Lootfrog Loot Multiplier]], while a Big Lootfrog and a Massive Lootfrog rewards are also multiplied by the [[Stats#tabber-Big_Lootfrog_Multi|Big Lootfrog Multiplier]] and [[Stats#tabber-Massive_Lootfrog_Multi|Massive Lootfrog Multiplier]] respectively. Additionally the Golden Lootfrog rewards are further multiplied by the [[Stats#tabber-Golden_Lootfrog_Multiplier|Golden Lootfrog Multiplier]].
+
+When looting for the [[Items#Frogspawn|Frogspawn]] or the [[Items#LootbugLantern|Lootbug Lantern]] the quantity obtained is limited to a certain amount depending on the Frog type looted even if the current multipliers would grant a greater amount. For example, if both [[Stats#tabber-Lootfrog_Loot_Multiplier|Lootfrog Loot Multiplier]] and [[Stats#tabber-Golden_Lootfrog_Multiplier|Golden Lootfrog Multiplier]] are at 2x, a Golden Lootfrog that rolls to grant [[Items#Frogspawn|Frogspawn]], it will still only give 3 [[Items#Frogspawn|Frogspawn]] despite the multipliers combining to 4x.
+
+Frogspawn is limited to a maximum of x3 for basic Lootfrog and Big Lootfrog and x6 for Massive Lootfrog, while Lootbug Lantern is limited to a maximum of x3 for basic Lootfrog, x6 for Big Lootfrog and x9 for Massive Lootfrog.
+
+When looting a Lootfrog one of the following '''base rewards'''<ref name="base">Before any loot modifiers</ref> can be obtained:<br>
+{{#vardefine:froge|70}}
+{| class="wikitable sortable sticky-header align-center-2 align-center-3 align-center-4 align-center-5"
+!  colspan=2 | Reward || Chance || colspan=3 | Caps
+|-
+! [[File:Gem.png|32x32px]]
+| 50-100  Gems|| {{Weight|350}} || colspan=3 | {{ShortNum|5|m}}
+|-
+! [[File:Gem.png|32x32px]] 
+| 150-300 Gems || {{Weight|20}} || colspan=3 | {{ShortNum|5|m}}
+|-
+! [[File:Gem.png|32x32px]] 
+| 1000-3000 Gems ||  {{Weight|10}}  || colspan=3 | {{ShortNum|5|m}}
+|-
+! [[File:Relic Chest.png]] 
+| 10-20 [[Chests#Relic_Chests|Relic Chests]] || {{Weight|250}} || colspan=3 | {{ShortNum|250|k}}
+|-
+! [[File:Relic Chest.png]]
+| 100-150 [[Chests#Relic_Chests|Relic Chests]] || {{Weight|10}} || colspan=3 | {{ShortNum|250|k}}
+|-
+! [[File:Fuel.png]]
+| 15-30 [[Drones#Drone Fuel|Fuel]] || {{Weight|200}} || colspan=3 | {{ShortNum|1|m}}
+|-
+! [[File:Tier 2 Items.png]] 
+| 4-8 [[Items#Tier_2_items|Tier 2 Items]] || {{Weight|40}} || {{NA|colspan=3}}
+|-
+! [[File:Sushi.png]]
+| 3-5 [[Items#Tier_2_items|Sushi]] || {{Weight|40}} || colspan=3 | {{ShortNum|1|k}}
+|-
+! [[File:Sushi.png]] 
+| 15-30 [[Items#Tier_2_items|Sushi]] || {{Weight|10}}  || colspan=3 | {{ShortNum|1|k}}
+|-
+! [[File:Blue Cow.png]]
+| 4-10 [[Items#Tier_1_items|Blue Cow]] || {{Weight|30}} || {{NA|colspan=3}}
+|-
+! [[File:Skill Point.png]] 
+| 1-3 [[Skill-Tree|Skill Points]] || {{Weight|10}} || {{NA|colspan=3}}
+|-
+! [[File:Lootbug Lantern.png]] 
+| 1 [[Items#Tier_3_items|Lootbug Lantern]]  || {{Weight|5}}  || 3 <abbr title="Base Frogs">[[File:lootfrogs Caught.png|16px|]]</abbr>   || 6 <abbr title="Big Frogs">[[File:Big Lootfrog Multi.png|20px]]</abbr> || 9 <abbr title="Massive Frogs">[[File:Massive Lootfrog Multi.png|24px]]</abbr>
+|-
+! [[File:Frogspawn.png]] 
+|1 [[Items#Frogspawn|Frogspawn]] || {{Weight|2}} || 3 <abbr title="Base Frogs">[[File:lootfrogs Caught.png|16px|]]</abbr>   || 3 <abbr title="Big Frogs">[[File:Big Lootfrog Multi.png|20px]]</abbr> || 6 <abbr title="Massive Frogs">[[File:Massive Lootfrog Multi.png|24px]]</abbr>
+|-
+! |[[File:Frogurt.png]] 
+| 1 [[Items#Tier_4_items|Frogurt]] || {{Weight|1}}  || colspan=3 | 3
+|}
+<references />
+
+==Lootfrog Hats==
+The hats worn by Lootfrogs are entirely cosmetic, with two exceptions being the Card Hat frog, and the Flaming Hat frog<ref name="flaming">Chance is 1/100 to be on fire</ref>, which are guaranteed to give polychrome and infernal shards for the [[Cards#LootfrogMiscCard|Lootfrog]] or [[Cards#GoldenLootfrogMiscCard|Golden Lootfrog]] misc cards. Other frogs provide the normal 1/200 chance.
+Certain themed hats are only displayed during specific months (for example: specific Christmas hats are only shown in December).
+
+{|class="wikitable centered borderless" style="text-align:center" 
+|+ Special Frogs
+|-
+|colspan=2 | [[File:Lootfrog.png]] <br/> Base Frog
+|colspan=2 | [[File:Lootfrog Golden.png]] <br/> Base Golden Frog  
+|-
+| [[File: Card Frog Hat.png]]<br/> Base/Poly  || [[File: Infernal Frog Hat.png]]<br/> Infernal  || [[File: Golden Card Frog Hat.png]]<br/> Base/Poly || [[File:Golden Infernal Frog Hat.png]]<br/> Infernal
+|-
+! colspan=4 | Frogs with guaranteed card drops
+|}
+<references />
+
+===Regular Frog Variants===
+<gallery mode="packed" heights="64px">
+Lootfrog 1.png
+Lootfrog 2.png
+Lootfrog 3.png
+Lootfrog 4.png
+Lootfrog 5.png
+Lootfrog 6.png
+Lootfrog 7.png
+Lootfrog 8.png
+Lootfrog 9.png
+Lootfrog 10.png
+Lootfrog 11.png
+Lootfrog 12.png
+Lootfrog 13.png
+Lootfrog 14.png
+Lootfrog 15.png
+Lootfrog 16.png
+Lootfrog 17.png
+Lootfrog 18.png
+Lootfrog 19.png
+Lootfrog 20.png
+Lootfrog 21.png
+Lootfrog 22.png
+Lootfrog 23.png
+Lootfrog 24.png
+Lootfrog 25.png
+Lootfrog 26.png
+Lootfrog 27.png
+Lootfrog 28.png
+Lootfrog 29.png
+Lootfrog 30.png
+Lootfrog 31.png
+Lootfrog 32.png
+Lootfrog 33.png
+Lootfrog 34.png
+Lootfrog 35.png
+Lootfrog 36.png
+Lootfrog 37.png
+Lootfrog 38.png
+Lootfrog 39.png
+Lootfrog 40.png
+Lootfrog 41.png
+Lootfrog 42.png
+Lootfrog 43.png
+Lootfrog 44.png
+Lootfrog 45.png
+Lootfrog 46.png
+Lootfrog 47.png
+Lootfrog 48.png
+Lootfrog 49.png
+Lootfrog 50.png
+Lootfrog 51.png
+Lootfrog 52.png
+Lootfrog 53.png
+Lootfrog 54.png
+Lootfrog 55.png
+Lootfrog 56.png
+Lootfrog 57.png
+Lootfrog 58.png
+Lootfrog 59.png
+Lootfrog 60.png
+Lootfrog 61.png
+Lootfrog 62.png
+Lootfrog 63.png
+Lootfrog 64.png
+Lootfrog 65.png
+</gallery>
+===Golden Frog Variants===
+<gallery mode="packed" heights="64px">
+Lootfrog Golden 1.png
+Lootfrog Golden 2.png
+Lootfrog Golden 3.png
+Lootfrog Golden 4.png
+Lootfrog Golden 5.png
+Lootfrog Golden 6.png
+Lootfrog Golden 7.png
+Lootfrog Golden 8.png
+Lootfrog Golden 9.png
+Lootfrog Golden 10.png
+Lootfrog Golden 11.png
+Lootfrog Golden 12.png
+Lootfrog Golden 13.png
+Lootfrog Golden 14.png
+Lootfrog Golden 15.png
+Lootfrog Golden 16.png
+Lootfrog Golden 17.png
+Lootfrog Golden 18.png
+Lootfrog Golden 19.png
+Lootfrog Golden 20.png
+Lootfrog Golden 21.png
+Lootfrog Golden 22.png
+Lootfrog Golden 23.png
+Lootfrog Golden 24.png
+Lootfrog Golden 25.png
+Lootfrog Golden 26.png
+Lootfrog Golden 27.png
+Lootfrog Golden 28.png
+Lootfrog Golden 29.png
+Lootfrog Golden 30.png
+Lootfrog Golden 31.png
+Lootfrog Golden 32.png
+Lootfrog Golden 33.png
+Lootfrog Golden 34.png
+Lootfrog Golden 35.png
+Lootfrog Golden 36.png
+Lootfrog Golden 37.png
+Lootfrog Golden 38.png
+Lootfrog Golden 39.png
+Lootfrog Golden 40.png
+Lootfrog Golden 41.png
+Lootfrog Golden 42.png
+Lootfrog Golden 43.png
+Lootfrog Golden 44.png
+Lootfrog Golden 45.png
+Lootfrog Golden 46.png
+Lootfrog Golden 47.png
+Lootfrog Golden 48.png
+Lootfrog Golden 49.png
+Lootfrog Golden 50.png
+Lootfrog Golden 51.png
+Lootfrog Golden 52.png
+Lootfrog Golden 53.png
+Lootfrog Golden 54.png
+Lootfrog Golden 55.png
+Lootfrog Golden 56.png
+Lootfrog Golden 57.png
+Lootfrog Golden 58.png
+Lootfrog Golden 59.png
+Lootfrog Golden 60.png
+Lootfrog Golden 61.png
+Lootfrog Golden 62.png
+Lootfrog Golden 63.png
+Lootfrog Golden 64.png
+Lootfrog Golden 65.png|
+</gallery>
+
+== Trivia ==
+* {{Update|2.2.5}} nerf [[Skill-Tree#PondYield|Pond Yield]] Skill from 10k to 5k limit.
+* {{Update|2.2.1}} adds [[Skill-Tree#Fronks| Fronks]] Skill, as the first source of Massive Lootfrogs
+* {{Update|2.2.20}} nerf Frogspawn item chance from frogs, as printing Lootfrogs started to become easy
+
+==Navigation==
+{{Menu}}

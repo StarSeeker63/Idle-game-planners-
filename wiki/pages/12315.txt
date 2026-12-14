@@ -1,0 +1,7 @@
+.event-reward > summary { background:#4a3f3f; }
+.event-reward .wave, .event-reward .world, .event-reward .reward { background:#332a2a; }
+.event-reward > ul { background:#1f1717; }
+
+.event-reward.corrupt > summary { background:#632470; }
+.event-reward.corrupt .wave, .event-reward.corrupt .world, .event-reward.corrupt .reward { background:#3F1448; }
+.event-reward.corrupt > ul { background:#310A37; }

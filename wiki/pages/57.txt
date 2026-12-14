@@ -1,0 +1,2 @@
+<blockquote>{{{quote|}}}
+{{#if: {{{author|}}} | <p style="text-align:right">{{{author}}}{{#if: {{{source|}}} | {{#switch: {{{source}}} |no= | , {{{source}}} }} }}</p> }}</blockquote><noinclude>{{/doc}}</noinclude>

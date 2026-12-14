@@ -1,0 +1,35 @@
+.update-image {	transition: transform 0.5s ease-out; }
+
+.update-title { color: #fff }
+.update-website a { color: gray }
+.update-website a:hover { color: white }
+
+.update-description h2, .update-description h4, .update-description h6 { color:yellow }
+.update-description h3, .update-description h5 {color: #c97bff}
+
+.recent-update:hover .update-image {
+	transform: scale(1.1);
+}
+
+.recent-update[open] .update-description {
+	animation: update-tile-text-open 1s steps(32, end) 0.1s both;
+}
+
+@keyframes update-tile-text-open {
+	from { clip-path: inset(0 0 100% 0); }
+	to { clip-path: inset(0); }
+}
+
+.recent-update:not([open]) .update-description {
+	animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.update-image {
+		transition: none;
+	}
+
+	.recent-update[open] .update-description {
+		animation: none;
+	}
+}

@@ -1,0 +1,64 @@
+=== Enhance Cost ===
+==== Tier 1 Enhance ====
+<tabber class="sticky-header">
+|-|
+Fish Multiplier=
+{{CostTable|Fish Multiplier|255|500|class{{=}}"wikitable lighttable multi-column-lighttable sticky-header align-center-1 align-center-3 align-center-5"|linear|500|Gem|Gems|maxCost=99999}}
+
+|-|
+Fishing Drone=
+{{CostTable|Fishing Drone|25|500|class{{=}}"wikitable lighttable multi-column-lighttable sticky-header align-center-1 align-center-3"|linear|750|Gem|Gems}}
+
+|-|
+Fishing Rod Power Multi=
+{{CostTable|Fishing Rod Power Multi|20|750|class{{=}}"wikitable lighttable multi-column-lighttable sticky-header align-center-1 align-center-3"|linear|850|Gem|Gems}}
+
+|-|
+Tick Speed=
+{{CostTable|Tick Speed|20|750|class{{=}}"wikitable lighttable multi-column-lighttable sticky-header align-center-1 align-center-3"|linear|1000|Gem|Gems}}
+
+|-|
+Drone Multiplier=
+{{CostTable|Drone Multiplier|25|850|class{{=}}"wikitable lighttable multi-column-lighttable sticky-header align-center-1 align-center-3"|linear|1150|Gem|Gems}}
+
+|-|
+Token Multiplier=
+{{CostTable|Token Multiplier|20|950|class{{=}}"wikitable lighttable multi-column-lighttable sticky-header align-center-1 align-center-3"|linear|1250|Gem|Gems}}
+
+|-|
+Double Tick Chance=
+{{CostTable|Double Tick Chance|20|1050|class{{=}}"wikitable lighttable multi-column-lighttable sticky-header align-center-1 align-center-3"|linear|1450|Gem|Gems}}
+
+|-|
+Tiny Notice Chance=
+{{CostTable|Tiny Notice Chance|20|1125|class{{=}}"wikitable lighttable multi-column-lighttable sticky-header align-center-1 align-center-3"|linear|1750|Gem|Gems}}
+
+|-|
+Shiny Multiplier=
+{{CostTable|Shiny Multiplier|20|1325|class{{=}}"wikitable lighttable multi-column-lighttable sticky-header align-center-1 align-center-3"|linear|1950|Gem|Gems}}
+
+|-|
+Fishing Drone +3=
+{{CostTable|Fishing Drone +3|20|1775|class{{=}}"wikitable lighttable multi-column-lighttable sticky-header align-center-1 align-center-3"|linear|2450|Gem|Gems}}
+</tabber>
+
+==== Tier 2 Enhance ====
+<tabber>|-|
+Tier 2 Dock Ticks=
+{{CostTable|Tier 2 Dock Ticks|10|5000|class{{=}}"wikitable lighttable multi-column-lighttable text-align-center"|linear|15000|Gem|Gems}}
+
+|-|
+Triple Tick Chance=
+{{CostTable|Triple Tick Chance|20|3475|class{{=}}"wikitable lighttable multi-column-lighttable text-align-center"|linear|4450|Gem|Gems}}
+
+|-|
+Super Shiny Multi=
+{{CostTable|Super Shiny Multi|20|4250|class{{=}}"wikitable lighttable multi-column-lighttable text-align-center"|linear|5550|Gem|Gems}}
+
+|-|
+Tier 2 Dock Power=
+{{CostTable|Tier 2 Dock Power|20|4950|class{{=}}"wikitable lighttable multi-column-lighttable text-align-center"|linear|7550|Gem|Gems}}
+
+|-|
+Poly Card Multi=
+{{CostTable|Poly Card Multi|20|6250|class{{=}}"wikitable lighttable multi-column-lighttable text-align-center"|linear|9550|Gem|Gems}}</tabber>

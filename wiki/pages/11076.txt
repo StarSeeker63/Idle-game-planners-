@@ -1,0 +1,5 @@
+{{Disambiguation}}
+'''Floor debuff''' may refer to:
+*[[Floors#tabber-World_3|World 3]] or [[Floors#tabber-World_4|World 4]] Game Speed Reduction
+*[[Ores#Modifiers|Ore Modifiers]]
+*[[Offline#Offline_Penalties|Ore and Bar Offline Penalties]]

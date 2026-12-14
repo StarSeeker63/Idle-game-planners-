@@ -1,0 +1,2 @@
+{"heading":"Generator","line":294,"kind":"math_tag","expression":"\\text{Generator Level}\\times 1000 \\times \\text{Coal Capacity Multiplier} + \\text{Talos Idols} \\times 50 ","end_line":294,"slice":[49,166]}
+{"heading":"Generator","line":303,"kind":"math_tag","expression":"\\lfloor{\\text{currentLevel} - 1} + 1.5 ^ \\text{currentLevel - 1}\\rfloor{}","end_line":303}

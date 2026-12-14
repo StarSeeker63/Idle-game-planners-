@@ -1,0 +1,6 @@
+{{Disambiguation}}
+'''Buffs''' may refer to:
+*[[Lootbugs#Buffs|Lootbug buffs]]
+*[[Drones#Elixir_Drone_Buffs|Elixir drone buffs]]
+*[[Drones#Drone_Suit_Buffs|Fueled Drone buffs]]
+*[[Arcanist#Spells|Arcanist spell buffs]]

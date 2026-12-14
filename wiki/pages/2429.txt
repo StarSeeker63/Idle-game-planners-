@@ -1,0 +1,1 @@
+<includeonly>{{#vardefine:WorkshopUpgradeCapIncrease|22}}{{#expr: {{{1|}}} + {{ #var: WorkshopUpgradeCapIncrease }}}}</includeonly><noinclude>{{Documentation}}</noinclude>

@@ -1,0 +1,42 @@
+<section begin="calculator" /><div class="calculator-container calculatorgadget-enabled panel codes" style="display:none; width:fit-content;margin:0 auto;position:relative">{{#img:|src={{filepath:Caulwik.png}}|height=32|style=position:absolute;right:0;bottom:-5px;opacity:15%|}}
+{{#arraydefine:kb|"Q":17,"W":23,"E":5,"R":18,"T":20,"Y":25,"U":21,"I":9,"O":15,"P":16,"A":1,"S":19,"D":4,"F":6,"G":7,"H":8,"J":10,"K":11,"L":12,"Z":26,"X":24,"C":3,"V":22,"B":2,"N":14,"M":13|,}}
+{{#arraydefine:kb-row-starts|0,10,19|,}}
+{{#arraydefine:positions|1{{#loop:position|2|32|,{{#var:position}}}}|,}}
+{{Calculator|id=cursor|type=hidden|default=0}}
+
+<div style="display:grid; width:max-content; margin-inline:auto; gap:4px;">
+<div style="display:flex; align-items:stretch; gap:4px;"><div style="display:flex; flex:1; min-width:0; min-height:1.5em; align-items:center; gap:8px; padding:0 .4em; background:black; color:white;"><div style="display:flex; flex:1; min-width:0; contain:inline-size; overflow-x:auto; white-space:nowrap; justify-content:safe center;">{{#arrayprint:positions||%position%|{{Calculator-hideifzero
+|formula=ifgreaterorequal(cursor,%position%)
+|starthidden=1
+|1={{Calculator
+|id=c%position%
+|type=plain
+|default=0
+|mapping={ {{#arrayprint:kb|,}} }
+}}
+}}}}</div>{{Calculator button
+|contents=×
+|class=iom-button red
+|type=plain
+|style=appearance:none; background:none; border-color:transparent; padding:0 4px; color:white; -webkit-text-fill-color:white; -webkit-text-stroke-width:1px; justify-content:center; align-items:center;
+|for=cursor
+|formula=0
+}}</div>{{Calculator button
+|contents=DEL
+|class=iom-button red
+|type=plain
+|style=appearance:none; background:none; border-color:transparent; padding:0 4px; color:white; -webkit-text-fill-color:white; -webkit-text-stroke-width:1px; justify-content:center; align-items:center;
+|for=cursor
+|formula=max(cursor-1,0)
+}}</div>
+
+{{#arrayprint:kb-row-starts||%row%|{{#arrayslice:kb-row|kb|%row%|{{#switch:%row%|0=10|10=9|19=7}}}}<div style="display:flex; justify-content:center; gap:4px;">{{#arrayprint:kb-row||%key%|{{Calculator button
+|contents={{#sub:%key%|1|1}}
+|class=iom-button red
+|type=plain
+|style=appearance:none; background:none; border-color:transparent; padding:0 4px; color:white; -webkit-text-fill-color:white; -webkit-text-stroke-width:1px; justify-content:center; align-items:center;
+|for={{#arrayprint:positions|;|%position%|c%position%}};cursor
+|formula={{#arrayprint:positions|;|%position%|ifequal(cursor+1,%position%,{{#explode:%key%|:|1}},c%position%)}};min(cursor+1,{{#arraysize:positions}})
+}}}}</div>}}
+</div>
+</div><section end="calculator" />

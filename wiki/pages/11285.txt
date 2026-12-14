@@ -1,0 +1,45 @@
+{| class="wikitable text-align-center align-left-2 sticky-header"
+! colspan="2" | Card !! Gold [[File:Gold Coin.png|16px]] !! PP [[File:Prestige Point.png|16px]] !! Gems [[File:Gem.png|16px]]
+|-
+| [[File:Stone Vein.png|32x32px]] || Stone Vein || {{ShortNum|25|m}} || {{ShortNum|2.5|m}} || {{ShortNum|500|0}}
+|-
+| [[File:Magma Vein.png|32x32px]] || Magma Vein || {{ShortNum|25|m}} || {{ShortNum|3|m}} || {{ShortNum|600|0}}
+|-
+| [[File:Virtual Vein.png|32x32px]] || Virtual Vein || {{ShortNum|25|m}} || {{ShortNum|3.5|m}} || {{ShortNum|700|0}}
+|-
+| [[File:Space Vein.png|32x32px]] || Space Vein || {{ShortNum|25|m}} || {{ShortNum|4|m}} || {{ShortNum|800|0}}
+|-
+| [[File:Cloud Vein.png|32x32px]] || Cloud Vein || {{ShortNum|25|m}} || {{ShortNum|4.5|m}} || {{ShortNum|900|0}}
+|-
+| [[File:Atomic Vein.png|32x32px]] || Atomic Vein || {{ShortNum|25|m}} || {{ShortNum|5|m}} || {{ShortNum|1|k}}
+|-
+| [[File:Deepsea Vein.png|32x32px]] || Deepsea Vein || {{ShortNum|25|m}} || {{ShortNum|5.5|m}} || {{ShortNum|1.1|k}}
+|-
+| [[File:Beach Vein.png|32x32px]] || Beach Vein || {{ShortNum|25|m}} || {{ShortNum|6|m}} || {{ShortNum|1.2|k}}
+|-
+| [[File:Valley Vein.png|32x32px]] || Valley Vein || {{ShortNum|25|m}} || {{ShortNum|6.5|m}} || {{ShortNum|1.3|k}}
+|-
+| [[File:Jungle Vein.png|32x32px]] || Jungle Vein || {{ShortNum|25|m}} || {{ShortNum|7|m}} || {{ShortNum|1.4|k}}
+|-
+| [[File:Volcano Vein.png|32x32px]] || Volcano Vein || {{ShortNum|25|m}} || {{ShortNum|7.5|m}} || {{ShortNum|1.5|k}}
+|-
+| [[File:Jurassic Vein.png|32x32px]] || Jurassic Vein || {{ShortNum|25|m}} || {{ShortNum|8|m}} || {{ShortNum|1.6|k}}
+|-
+| [[File:Roman Vein.png|32x32px]] || Roman Vein || {{ShortNum|25|m}} || {{ShortNum|8.5|m}} || {{ShortNum|1.7|k}}
+|-
+| [[File:Industrial Vein.png|32x32px]] || Industrial Vein || {{ShortNum|25|m}} || {{ShortNum|9|m}} || {{ShortNum|1.8|k}}
+|-
+| [[File:Warfront Vein.png|32x32px]] || Warfront Vein || {{ShortNum|25|m}} || {{ShortNum|9.5|m}} || {{ShortNum|1.9|k}}
+|-
+| [[File:Neon Vein.png|32x32px]] || Neon Vein || {{ShortNum|25|m}} || {{ShortNum|10|m}} || {{ShortNum|2|k}}
+|-
+| [[File:Wonderland Vein.png|32x32px]] || Wonderland Vein || {{ShortNum|25|m}} || {{ShortNum|10.5|m}} || {{ShortNum|250|k}}
+|-
+| [[File:Pirate Vein.png|32x32px]] || Pirate Vein || {{ShortNum|25|m}} || {{ShortNum|11|m}} || {{ShortNum|250|k}}
+|-
+| [[File:Arabian Vein.png|32x32px]] || Arabian Vein || {{ShortNum|25|m}} || {{ShortNum|11.5|m}} || {{ShortNum|250|k}}
+|-
+| [[File:Enchanted Vein.png|32x32px]] || Enchanted Vein || {{ShortNum|25|m}} || {{ShortNum|12|m}} || {{ShortNum|1|m}}
+|-
+| [[File:Candyland Vein.png|32x32px]] || Candyland Vein || {{ShortNum|25|m}} || {{ShortNum|12.5|m}} || {{ShortNum|2.5|m}}
+|}

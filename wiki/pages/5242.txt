@@ -1,0 +1,12 @@
+{{JSCalculator}}
+{| class="wikitable"
+|+ Drone Point Calculator
+|-
+| Drone Points Needed || {{calculator|id=dronePoints|size=18|default=100|min=1|inputmode=numeric}} || {{calculator|id=pointMagnitude|type=select|mapping={"Unit": {"":1, "k":1e3, "m":1e6, "b":1e9, "t":1e12, "q":1e15, "qi":1e18, "sx":1e21, "sp":1e24, "oc":1e27, "no":1e30, "dc":1e33, "udc":1e36, "ddc":1e39, "tdc":1e42, "qadc":1e45, "qidc":1e48, "sxdc":1e51, "spdc":1e54, "ocdc":1e57, "nvdc":1e60} }|default=1}}
+|-
+| Cost of 1 Drone Point || {{calculator|id=dronePointCost|size=18|default=100|min=1|inputmode=numeric}} || {{calculator|id=costMagnitude|type=select|mapping={"Drone": {"":1, "k":1e3, "m":1e6, "b":1e9, "t":1e12, "q":1e15, "qi":1e18, "sx":1e21, "sp":1e24, "oc":1e27, "no":1e30, "dc":1e33, "udc":1e36, "ddc":1e39, "tdc":1e42, "qadc":1e45, "qidc":1e48, "sxdc":1e51, "spdc":1e54, "ocdc":1e57, "nvdc":1e60} }|default=1}}
+|-
+| '''Gold Needed''' || {{calculator|id=goldNeeded|type=plain|formula=round(dronePoints * pointMagnitude * (dronePointCost*costMagnitude + 0.25 * dronePoints * pointMagnitude - 0.25))|style=font-weight:bold|default=12.5k|class=formatNumber|NaN-text=Missing value}}
+|}<noinclude>
+==Navigation==
+{{CalculatorsNav}}{{Menu}}</noinclude>

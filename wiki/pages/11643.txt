@@ -1,0 +1,17 @@
+<includeonly>{{#vardefine:main_img|src={{filepath:{{{image}}}}}}}{{#vardefine:i|1}}{{#tag:details|
+{{#tag:summary|{{#img:|{{#var:main_img}}|class={{#ifeq:{{{flip|}}}|left|flip}}
+|style=width: 32px; height: 32px; margin-right: 4px; vertical-align: middle; z-index: 2
+}}{{{Menu Name}}}{{#img:|
+{{#var:main_img}}|class={{#ifeq:{{{flip|}}}|right|flip}}
+|style=width: 32px; height: 32px; margin-left: 4px; vertical-align: middle; z-index: 2}}{{#img:|
+src={{filepath:Info Icon.png|height=16px|width=16px}}
+|style=position: absolute; top:50%; left:16px; width: 32px; height: 32px; margin:0; cursor: pointer; transform: translateY(-50%);}}{{#if:{{{event-bg|}}}|{{#img:|src={{filepath:{{{event-bg}}}}}|style=position:absolute;left: 0px; width: 100%;top: 0;height: 110%;z-index: -1;{{{event-bg-style|}}}}}}}
+|style=display: block; color:#fe0; font-size:32pt; text-align:center; position: relative; isolation: isolate;
+}}<div class="menu-info-content" style="display:grid; overflow:hidden;"><templatestyles src="Template:MenuInfo/styles.css"/><div class="menu-info-content-inner" style="min-height:0; overflow:hidden;">{{#while:
+|{{{header{{#var:i}}|}}}
+|<div class="menu-info-div" style="position:relative; margin:8px; padding:4px 16px 4px 48px; background:{{{section-background|#5b4141}}};"><div style="position:absolute; top:0; bottom:0; left:8px; width:32px;">{{#if:{{{image{{#var:i}}|}}}|{{#img:|src={{filepath:{{{image{{#var:i}}}}}}}
+|style=position: absolute; top: 50%; left: 0; width: 32px; height: 32px; transform: translateY(-50%); object-fit: contain;}}}}</div><span class="menu-info-header" style="margin: 0; color: #fe0;">{{#if:{{{link{{#var:i}}|}}}|[[{{{link{{#var:i}}}}}|{{{header{{#var:i}}}}}]]|{{{header{{#var:i}}}}}}}</span>
+<span class="menu-info-description" style="display: block; margin-top: 0;">{{{description{{#var:i}}|}}}</span></div>{{#vardefine:i|{{#expr:{{#var:i}}+1}}}}}}</div></div>
+|class=menu-info
+|style=background: {{{background|#705559}}}; color: #f3eeee; padding: 0 0 4px 0
+}}</includeonly><noinclude>{{Documentation}}</noinclude>

@@ -1,0 +1,39 @@
+{"line":4,"target":"Stargazing#FroggerUpgrade"}
+{"line":4,"target":"Stargazing#Black Hole"}
+{"line":8,"target":"Stargazing#Black Hole"}
+{"line":8,"target":"Drones#Frogger Drone"}
+{"line":8,"target":"Items#Frogspawn"}
+{"line":10,"target":"Skill-Tree#Fronks"}
+{"line":15,"target":"Stats#tabber-Lootfrog_Capacity"}
+{"line":16,"target":"Stats#tabber-Lootfrog_Loot_Multiplier"}
+{"line":17,"target":"Stats#tabber-Golden_Lootfrog_Chance"}
+{"line":18,"target":"Stats#tabber-Golden_Lootfrog_Multiplier"}
+{"line":19,"target":"Stats#tabber-Lootfrog_Triple_Spawn_Chance"}
+{"line":20,"target":"Stats#tabber-Lootfrog_10x_Spawn_Chance"}
+{"line":21,"target":"Stats#tabber-Big_Lootfrog_Chance"}
+{"line":22,"target":"Stats#tabber-Big_Lootfrog_Multi"}
+{"line":23,"target":"Stats#tabber-Massive_Lootfrog_Chance"}
+{"line":24,"target":"Stats#tabber-Massive_Lootfrog_Multi"}
+{"line":30,"target":"Stats#tabber-Lootfrog_Loot_Multiplier"}
+{"line":30,"target":"Stats#tabber-Big_Lootfrog_Multi"}
+{"line":30,"target":"Stats#tabber-Massive_Lootfrog_Multi"}
+{"line":30,"target":"Stats#tabber-Golden_Lootfrog_Multiplier"}
+{"line":32,"target":"Items#Frogspawn","occurrences":3}
+{"line":32,"target":"Items#LootbugLantern"}
+{"line":32,"target":"Stats#tabber-Lootfrog_Loot_Multiplier"}
+{"line":32,"target":"Stats#tabber-Golden_Lootfrog_Multiplier"}
+{"line":51,"target":"Chests#Relic_Chests"}
+{"line":54,"target":"Chests#Relic_Chests"}
+{"line":57,"target":"Drones#Drone Fuel"}
+{"line":60,"target":"Items#Tier_2_items"}
+{"line":63,"target":"Items#Tier_2_items"}
+{"line":66,"target":"Items#Tier_2_items"}
+{"line":69,"target":"Items#Tier_1_items"}
+{"line":72,"target":"Skill-Tree"}
+{"line":75,"target":"Items#Tier_3_items"}
+{"line":78,"target":"Items#Frogspawn"}
+{"line":81,"target":"Items#Tier_4_items"}
+{"line":86,"target":"Cards#LootfrogMiscCard"}
+{"line":86,"target":"Cards#GoldenLootfrogMiscCard"}
+{"line":239,"target":"Skill-Tree#PondYield"}
+{"line":240,"target":"Skill-Tree#Fronks"}

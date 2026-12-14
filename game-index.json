@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "authority": "GitHub for operational evidence and implementations. Drive for originals, backups and private history.",
+  "wiki": {
+    "id": "wiki_xml_20261213",
+    "status": "community source-extracted, unverified. Check warnings, conflicts and version before modeling. Missing means unknown.",
+    "registry": "wiki/source.json",
+    "lookup": "wiki/lookup/{first lowercase ASCII letter or other}.json maps titles, headings, upgrades and currencies to candidate page IDs",
+    "page": "wiki/pages/{id}.json contains revision_url, redirect, warning_templates and available rows",
+    "records": "wiki/{sections|tables|links|formulas|costs|assets}/{id}.jsonl in source order. Assets are filenames. Links are references, not proven dependencies.",
+    "raw": "wiki/pages/{id}.txt, inert data. Lines 1-based inclusive. Apply optional UTF-16 slice [start,end) to LF-joined span. occurrences defaults to 1.",
+    "query": "node tools/wiki.mjs \"Workshop/Costs\" costs \"Bomb of Plenty!\"",
+    "license": "wiki/NOTICE.md"
+  },
+  "evidence": ["SOURCE_GUIDE.md","WIKI_INTEGRATION.md","FORMULA_VALIDATION.md"],
+  "runtime": {
+    "wiki-mechanics.js": ["wikiSource","wikiCraftProcYield","wikiCostAt","wikiCostExamples","wikiObeliskFormula","wikiOfflineFactors","wikiFloorMultiplier","wikiRecipeLabels"],
+    "game-model.js": ["inspectExport","baselineWorkshopBarCosts","baselineContractPointCost","contractBarCostMultiplier","completedContractBonus","orePerRealHour"],
+    "production-model.js": ["recipes","craftYield","projectFloor"],
+    "floor-economy.js": ["oreCatalog","floorCatalog","buildFloorScenarios"],
+    "farm-routing.js": ["acquireWithRoutes"],
+    "rate-inference.js": ["inferOreRate","inferBarEquivalentRate"],
+    "optimizer-core.js": ["beamSearch","scheduledWait","purchaseAfterWait"],
+    "planner-search.js": ["comparePlans","compareMilestones"],
+    "obelisk-objective.js": ["obeliskObjective"]
+  }
+}

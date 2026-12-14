@@ -1,0 +1,168 @@
+local p = {}
+
+local events = {
+    ["02"] = {
+        eventImage               = "Event Button Valentines.png",
+        currency1                = "Valentines Event Currency 1.png",
+        currency2                = "Valentines Event Currency 2.png",
+        currency3                = "Valentines Event Currency 3.png",
+        currency4                = "Valentines Event Currency 4.png",
+        skinIcon                 = "Valentines Event Skin Icon.png",
+        upgradeAttackDamage      = "Valentines Event Upgrade Attack Damage.png",
+        upgradeAttackSpeed       = "Valentines Event Upgrade Attack Speed.png",
+        upgradeBlockChance       = "Valentines Event Upgrade Block Chance.png",
+        upgradeCaps              = "Valentines Event Upgrade Caps.png",
+        upgradeCritChance        = "Valentines Event Upgrade Crit Chance.png",
+        upgradeCritDamage        = "Valentines Event Upgrade Crit Damage.png",
+        upgradeEnemyAttackDamage = "Valentines Event Upgrade Enemy Attack Damage.png",
+        upgradeEnemyAttackSpeed  = "Valentines Event Upgrade Enemy Attack Speed.png",
+        upgradeEventSpeed        = "Valentines Event Upgrade Event Speed.png",
+        upgradeExtraCurrency     = "Valentines Event Upgrade Extra Currency.png",
+        upgradeMaximumHealth     = "Valentines Event Upgrade Maximum Health.png",
+        upgradeMoveSpeed         = "Valentines Event Upgrade Move Speed.png",
+        upgradePrestigeBonus     = "Valentines Event Upgrade Prestige Bonus.png"
+    },
+    ["04"] = {
+        eventImage               = "Event Button Easter.png",
+        currency1                = "Easter Event Currency 1.png",
+        currency2                = "Easter Event Currency 2.png",
+        currency3                = "Easter Event Currency 3.png",
+        currency4                = "Easter Event Currency 4.png",
+        skinIcon                 = "Easter Event Skin Icon.png",
+        upgradeAttackDamage      = "Easter Event Upgrade Attack Damage.png",
+        upgradeAttackSpeed       = "Easter Event Upgrade Attack Speed.png",
+        upgradeBlockChance       = "Easter Event Upgrade Block Chance.png",
+        upgradeCaps              = "Easter Event Upgrade Caps.png",
+        upgradeCritChance        = "Easter Event Upgrade Crit Chance.png",
+        upgradeCritDamage        = "Easter Event Upgrade Crit Damage.png",
+        upgradeEnemyAttackDamage = "Easter Event Upgrade Enemy Attack Damage.png",
+        upgradeEnemyAttackSpeed  = "Easter Event Upgrade Enemy Attack Speed.png",
+        upgradeEventSpeed        = "Easter Event Upgrade Event Speed.png",
+        upgradeExtraCurrency     = "Easter Event Upgrade Extra Currency.png",
+        upgradeMaximumHealth     = "Easter Event Upgrade Maximum Health.png",
+        upgradeMoveSpeed         = "Easter Event Upgrade Move Speed.png",
+        upgradePrestigeBonus     = "Easter Event Upgrade Prestige Bonus.png"
+    },
+    ["06"] = {
+        eventImage               = "Event Button Magma.png",
+        currency1                = "Magma Event Currency 1.png",
+        currency2                = "Magma Event Currency 2.png",
+        currency3                = "Magma Event Currency 3.png",
+        currency4                = "Magma Event Currency 4.png",
+        skinIcon                 = "Magma Event Skin Icon.png",
+        upgradeAttackDamage      = "Magma Event Upgrade Attack Damage.png",
+        upgradeAttackSpeed       = "Magma Event Upgrade Attack Speed.png",
+        upgradeBlockChance       = "Magma Event Upgrade Block Chance.png",
+        upgradeCaps              = "Magma Event Upgrade Caps.png",
+        upgradeCritChance        = "Magma Event Upgrade Crit Chance.png",
+        upgradeCritDamage        = "Magma Event Upgrade Crit Damage.png",
+        upgradeEnemyAttackDamage = "Magma Event Upgrade Enemy Attack Damage.png",
+        upgradeEnemyAttackSpeed  = "Magma Event Upgrade Enemy Attack Speed.png",
+        upgradeEventSpeed        = "Magma Event Upgrade Event Speed.png",
+        upgradeExtraCurrency     = "Magma Event Upgrade Extra Currency.png",
+        upgradeMaximumHealth     = "Magma Event Upgrade Maximum Health.png",
+        upgradeMoveSpeed         = "Magma Event Upgrade Move Speed.png",
+        upgradePrestigeBonus     = "Magma Event Upgrade Prestige Bonus.png"
+    },
+    ["08"] = {
+        eventImage               = "Event Button Summer.png",
+        currency1                = "Summer Event Currency 1.png",
+        currency2                = "Summer Event Currency 2.png",
+        currency3                = "Summer Event Currency 3.png",
+        currency4                = "Summer Event Currency 4.png",
+        skinIcon                 = "Summer Event Skin Icon.png",
+        upgradeAttackDamage      = "Summer Event Upgrade Attack Damage.png",
+        upgradeAttackSpeed       = "Summer Event Upgrade Attack Speed.png",
+        upgradeBlockChance       = "Summer Event Upgrade Block Chance.png",
+        upgradeCaps              = "Summer Event Upgrade Caps.png",
+        upgradeCritChance        = "Summer Event Upgrade Crit Chance.png",
+        upgradeCritDamage        = "Summer Event Upgrade Crit Damage.png",
+        upgradeEnemyAttackDamage = "Summer Event Upgrade Enemy Attack Damage.png",
+        upgradeEnemyAttackSpeed  = "Summer Event Upgrade Enemy Attack Speed.png",
+        upgradeEventSpeed        = "Summer Event Upgrade Event Speed.png",
+        upgradeExtraCurrency     = "Summer Event Upgrade Extra Currency.png",
+        upgradeMaximumHealth     = "Summer Event Upgrade Maximum Health.png",
+        upgradeMoveSpeed         = "Summer Event Upgrade Move Speed.png",
+        upgradePrestigeBonus     = "Summer Event Upgrade Prestige Bonus.png"
+    },
+    ["10"] = {
+        eventImage               = "Event Button Halloween.png",
+        currency1                = "Halloween Event Currency 1.png",
+        currency2                = "Halloween Event Currency 2.png",
+        currency3                = "Halloween Event Currency 3.png",
+        currency4                = "Halloween Event Currency 4.png",
+        skinIcon                 = "Halloween Event Skin Icon.png",
+        upgradeAttackDamage      = "Halloween Event Upgrade Attack Damage.png",
+        upgradeAttackSpeed       = "Halloween Event Upgrade Attack Speed.png",
+        upgradeBlockChance       = "Halloween Event Upgrade Block Chance.png",
+        upgradeCaps              = "Halloween Event Upgrade Caps.png",
+        upgradeCritChance        = "Halloween Event Upgrade Crit Chance.png",
+        upgradeCritDamage        = "Halloween Event Upgrade Crit Damage.png",
+        upgradeEnemyAttackDamage = "Halloween Event Upgrade Enemy Attack Damage.png",
+        upgradeEnemyAttackSpeed  = "Halloween Event Upgrade Enemy Attack Speed.png",
+        upgradeEventSpeed        = "Halloween Event Upgrade Event Speed.png",
+        upgradeExtraCurrency     = "Halloween Event Upgrade Extra Currency.png",
+        upgradeMaximumHealth     = "Halloween Event Upgrade Maximum Health.png",
+        upgradeMoveSpeed         = "Halloween Event Upgrade Move Speed.png",
+        upgradePrestigeBonus     = "Halloween Event Upgrade Prestige Bonus.png"
+    },
+    ["12"] = {
+        eventImage               = "Event Button Christmas.png",
+        currency1                = "Christmas Event Currency 1.png",
+        currency2                = "Christmas Event Currency 2.png",
+        currency3                = "Christmas Event Currency 3.png",
+        currency4                = "Christmas Event Currency 4.png",
+        skinIcon                 = "Christmas Event Skin Icon.png",
+        upgradeAttackDamage      = "Christmas Event Upgrade Attack Damage.png",
+        upgradeAttackSpeed       = "Christmas Event Upgrade Attack Speed.png",
+        upgradeBlockChance       = "Christmas Event Upgrade Block Chance.png",
+        upgradeCaps              = "Christmas Event Upgrade Caps.png",
+        upgradeCritChance        = "Christmas Event Upgrade Crit Chance.png",
+        upgradeCritDamage        = "Christmas Event Upgrade Crit Damage.png",
+        upgradeEnemyAttackDamage = "Christmas Event Upgrade Enemy Attack Damage.png",
+        upgradeEnemyAttackSpeed  = "Christmas Event Upgrade Enemy Attack Speed.png",
+        upgradeEventSpeed        = "Christmas Event Upgrade Event Speed.png",
+        upgradeExtraCurrency     = "Christmas Event Upgrade Extra Currency.png",
+        upgradeMaximumHealth     = "Christmas Event Upgrade Maximum Health.png",
+        upgradeMoveSpeed         = "Christmas Event Upgrade Move Speed.png",
+        upgradePrestigeBonus     = "Christmas Event Upgrade Prestige Bonus.png"
+    }
+}
+
+local function getActiveMonth()
+	local m = tonumber(os.date('!*t', os.time() + 2 * 60 * 60).month)
+	if m % 2 == 0 then
+		return string.format("%02d", m), false
+	else
+		return string.format("%02d", m + 1), true
+	end
+end
+
+local function getImage(field)
+	local activeMonth, isGray = getActiveMonth()
+	local event = events[activeMonth]
+	if not event then return "", false end
+	return event[field or "eventImage"] or "", isGray
+end
+
+function p.main(frame)
+	local field = frame.args.field or "eventImage"
+	local size = frame.args.size or "20x20px"
+	local link = frame.args.link or ""
+	local nameOnly = frame.args.fileNameOnly
+	local filename, isGray = getImage(field)
+	
+	if filename == "" then return "" end
+	
+	if nameOnly == "true"then
+		return (filename:gsub("%.png$", ""))
+	end
+	
+	if isGray then
+		return string.format('<span style="filter: grayscale(0.7);">[[File:%s|%s|link=%s|frameless]]</span>', filename, size, link)
+	else
+		return string.format('[[File:%s|%s|link=%s|frameless]]', filename, size, link)
+	end
+end
+
+return p

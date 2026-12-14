@@ -1,0 +1,112 @@
+<!--Search engine tags, do not change/remove! -->{{#seo:|title=Idle Obelisk Miner Wiki
+|site_name=Idle Obelisk Miner Wiki
+|description=The official Idle Obelisk Miner encyclopaedia, written and maintained by players. This wiki was founded in May of 2025, after ceceding from the Fandom cluster to gain access to more customisation, create more engaging content, and be advert free.
+|image=https://static.wikitide.net/shminerwiki/e/ee/Obelisk_Wiki_Logo.png
+|keywords=Idle Obelisk Miner, Idle Obelisk Miner wiki, Idle Obelisk Miner guide, Idle Obelisk Miner tips, Idle Obelisk Miner iOS, Idle Obelisk Miner Android, Idle Obelisk Miner mobile game, IOM wiki, IOM guide, IOM tips, incremental games wiki, idle games wiki, mobile idle games, mining idle games}}<!---->{{#description2: The official Idle Obelisk Miner encyclopaedia, written and maintained by players. This wiki was founded in May of 2025, after ceceding from the Fandom cluster to gain access to more customisation, create more engaging content, and be advert free.}}<!--
+-->{{#titleicon_file:File:Happybot Animated.png}}<div class="homepage-intro">[[File:Obelisk Wiki Logo.png|150px|left|text-middle]]
+'''Idle Obelisk Miner''', developed by '''Checkbox Entertainment''', is an idle / incremental game about mining rocks, crafting bars and progressing through various menus full of varied mechanics to progress further in the game, with the core gameplay loop revolving around acquiring more resources to defeat the next [[Obelisk]] and unlock new content.</div>
+
+The '''IOM Wiki''' is written and maintained by players<!--- and sometimes AI Slop--->. The Wiki was founded in May 2025, after forking away from Fandom to allow for more customization, better content, and no advertisements. 
+{{clear||left}}
+All contributions to the wiki are welcome, and we encourage you to [[special:CreateAccount|create an account]] to interact with our wiki community. 
+
+<div style="text-align:center;margin-bottom:8px">'''Useful Links'''</div>
+<div style="display:flex;flex-wrap:wrap;justify-content:center;gap:12px 20px">
+<div style="display:flex;flex-direction:column;align-items:center;gap:4px"><span style="display:flex;align-items:center;justify-content:center;width:32px;height:32px">[[File:Discord.png|32x32px|link=https://discord.com/invite/t6Y6QRa]]</span> [https://discord.com/invite/t6Y6QRa Discord]</div>
+<div style="display:flex;flex-direction:column;align-items:center;gap:4px"><span style="display:flex;align-items:center;justify-content:center;width:32px;height:32px">[[File:Obelisk Level 5 Icon.png|32x32px|link=https://discord.com/invite/d7Qs3664wv]]</span> [https://discord.com/invite/d7Qs3664wv Wiki Discord]</div>
+<div style="display:flex;flex-direction:column;align-items:center;gap:4px"><span style="display:flex;align-items:center;justify-content:center;width:32px;height:32px">[[File:App Store.png|32x32px|link=https://apps.apple.com/us/app/idle-obelisk-miner/id6448125670]]</span> [https://apps.apple.com/us/app/idle-obelisk-miner/id6448125670 App Store]</div>
+<div style="display:flex;flex-direction:column;align-items:center;gap:4px"><span style="display:flex;align-items:center;justify-content:center;width:32px;height:32px">[[File:Google Play.png|32x32px|link=https://play.google.com/store/apps/details?id=com.checkbox.minershminer]]</span> [https://play.google.com/store/apps/details?id=com.checkbox.minershminer Google Play]</div>
+<div style="display:flex;flex-direction:column;align-items:center;gap:4px"><span style="display:flex;align-items:center;justify-content:center;width:32px;height:32px">[[File:Credits Icon.png|32x32px|link=https://idleobeliskminer.com/]]</span> [https://idleobeliskminer.com/ Website]</div>
+<div style="display:flex;flex-direction:column;align-items:center;gap:4px"><span style="display:flex;align-items:center;justify-content:center;width:32px;height:32px">[[File:Reddit Icon.png|32x32px|link=https://www.reddit.com/r/IdleObeliskMiner/]]</span> [https://www.reddit.com/r/IdleObeliskMiner/ r/IOM]</div>
+</div>
+==Recent Updates==
+<div class="recent-updates">
+{{RecentUpdateLine
+|image=Stats Icon.png
+|website=https://idleobeliskminer.com/patchnotes/completionbreakdown
+|title=Completion breakdown and event tweaks
+|type=Patch
+|date=6 Dec 2026
+|description=<h2>[[File:Stats Icon.png|24px|url=]] Completion point breakdown [[Completion|screen]]</h2><blockquote style="margin-left:15px;padding-left:8px;background-color:rgba(255,255,255,0.2)"><p style="display:flex;align-items:center;gap:8px">{{#img:|src={{filepath:Starfish.png}}|height=64px|style=flex:none}}<span>''Man, I haven't seen a complete breakdown this good since Blank hit OB67''</span></p></blockquote>
+:[[File:CheckboxIcon.png|16px]] The Use Item or Fire Bomb button has to be initially pressed on before holding down on it functions
+:[[File:CheckboxIcon.png|16px]] [[Skins]] select will reflect your body type choice, default skin will reflect an [[Skins#Easter Eggs|easter egg skin]] if equipped
+
+<h2>[[File:Christmas Coin.png|24px]] Event</h2>
+:[[File:CheckboxIcon.png|16px]]  You can now choose when to fire a snowball, with an option to auto-fire. Offline gains will always auto fire.
+:[[File:CheckboxIcon.png|16px]]  The dropdown for [[File:Snowflake.png|16px]] snowflake stats moved to the top of the screen, under the player and enemy dropdown
+:[[File:CheckboxIcon.png|16px]]  Stat dropdowns now have a button sprite on them to clearly indicate they are pressable
+:[[File:CheckboxIcon.png|16px]]  Option added to make the event background see-thru
+:[[File:CheckboxIcon.png|16px]]  The event UI shows your miner name instead of Player if 10+ name rerolls have been done
+:[[File:CheckboxIcon.png|16px]]  [[Events#Event_Buddies|Event Buddies]] now follow you in the [[Events#Fight|fight]] menu
+:[[File:CheckboxIcon.png|16px]] Fix some event upgrades having blurry text
+:[[File:CheckboxIcon.png|16px]] Adjusted how [[Event#Refinery|upgrades]] display text to match the rest of the game
+:[[File:CheckboxIcon.png|16px]]  Misc UI improvements
+:[[File:CheckboxIcon.png|16px]]  FPS fixes when processing event [[offline]] ticks}}
+{{RecentUpdateLine
+|image = Christmas event imagery.png
+|date = November 29, 2026
+|type = Update
+|title = V2.2.61: New Event + Things and stuff
+|link = Events
+|description =
+==New Event System!==
+Starting December 1st the new Event system will go live!
+
+This is an overhauled v2.0 of the previous Event system- with improved mechanics, depth and rewards!
+
+Not going to spoil much else - enjoy it on December 1st!
+
+Note: We worked hard and fast to get this ready for December so the event is not in its final form - expect it to improve on subsequent event months!
+
+===Noteworthy Event Changes:===
+You don't need to hold back on claiming rewards when you reach a new world to "game" getting better rewards, instead more rewards are available to claim whenever you reach a new world!
+The event now runs on a tick system like arch/fishing etc. You'll see the offline gains inside the event menu after an offline session instead of on the main offline screen
+The menu hamburger in the event tab lets you switch between mining under your finger or above, pick your preference!
+===Other additions===
+* Card odds are now displayed in-game, click the "Card Odds" button at the top of the Cards menu to view them. This menu dynamically displays content you have unlocked.
+* Interactable [[Fishing#Aquarium|Aquarium]]! You can now play with your fishy friends via the aquarium button at the top right of the fishing menu (Tellacon bullied me into letting him add this)
+* Your fisher and drones now have a fishing wire and bobble
+* Buying a challenge upgrade lingers for a few seconds after purchase when hide maxed is toggled (To hopefully stop people thinking their coins got consumed for nothing)
+* [[File:Item Chest.png|14px]] [[Item chests]] now open about 6x faster
+* Added an option to show your gains per second/min/hour in the resource popups
+  * NOTE: This won't be perfect when your gains come from infrequent "God RNG" rolls when you have low odds for some stats (e.g. hitting a rainbow * portal golden ore on a galactic rainbow floor. Not sure there is a fix for this, just the nature of the game at some progression points!)
+* Added an option to remove the confirmation when trading wizards
+* Fixed the wizard trade animation having 3 orbs if the trade had 1 or 2 orbs
+* Can toggle the hide buffs >X days option between various amounts
+* [[Challenges]] show percent completion
+* Notification the first time you turn true timers on
+* Popup appears whenever an option is toggled
+* [[Obelisk#rewards|Obelisk rewards|]] clarify if its a sticker
+* Made the [[File:Jurassic Vein.png|16px]] jurassic [[Veins#Jurassic|vein]] small and large art more similar
+* [[Veins|Veins]] display in the minecart made consistent with other tabs
+* Fix scenarios of pet quests being stuck past their xp req until you gain 1 xp
+* Option to hide frogger, elixir and rune craft popups
+* Name reroll price {{Gems|5}} > {{Gems|1}}
+* [[File:Happybot Icon.png|16px]] Happy bot and [[File:Starfish Icon.png|16px]] starfish don't randomly get 2x easier at level 15, levelling up base made easier instead
+* Opening the item/bomb bag wont trigger a mining press
+* Fishing menu info displayed better
+* Display added to tell what currencies wizards ask for without selecting them
+===Fanfare===
+* Fanfare added when feeding the black hole
+* Ramped up the visuals when gild/poly/infernaling a card
+* Fanfare added when rolling an easter egg [[Skins|miner skin]]}}
+{{RecentUpdateLine
+|image = Update placeholder.png
+|date = 27 October 2026
+|type = Update
+|title = V2.2.51
+|link = Update:V2.2.51
+|description = Visual tweaks, server optimizations, bug fixes
+}}
+{{RecentUpdateLine
+|image = Update placeholder.png
+|date = 26 October 2026
+|type = Update
+|title = V2.2.50: New Player Experience
+|link = Update:V2.2.50
+|description =🗿 Reworked Obelisk rewards! (Big buff) (If you have already beaten obelisks, you will be able to get all of these (its retroactive))<br>🎁 New tab: Rewards - Claim all your obelisk rewards here<br>🔓 New tab: Unlocks - Browse everything you have unlocked via obelisk defeats<br>💪 Obelisk fight visuals made a lil nicer
+}}
+</div>
+
+==Content==
+<div dir="ltr">{{Template:MainMenuContent}}</div>

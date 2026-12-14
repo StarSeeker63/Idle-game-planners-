@@ -1,0 +1,24 @@
+{{JSCalculator}}
+{| class="wikitable"
+|+ Gems per 2x Speed Buff from Lootbugs
+|-
+| Gems per Freebie || {{calculator|id=freebie_gems_bonus|size=10|default=5|min=5|type=number|inputmode=numeric|step=1}}
+|-
+| Freebie Cooldown in seconds<ref>This should be cooldown ''without'' 2x Speed buff.</ref> ||{{calculator|id=freebie_cooldown_seconds|default=600|size=10|min=0|type=number|inputmode=numeric|step=1}}
+|-
+|Lootbug Loot Multi || {{calculator|id=lootbug_loot_multi|default=1|size=10|min=1|type=number|inputmode=decimal|step=0.1}}
+|-
+| Jackpot Chance (%) || {{calculator|id=freebie_5x_chance|size=10|default=0|min=0|max=100|type=number|inputmode=numeric|step=1}}
+|-
+| Instant Refresh Chance (%) || {{calculator|id=freebie_refresh_chance|size=10|default=0|min=0|max=100|type=number|inputmode=numeric|step=1}}
+|-
+| Stonks unlocked || {{calculator|id=stonks|type=checkbox|checked=false}}
+|- 
+| Stonks Multi || {{calculator|id=stonks_multi|size=10|default=1|min=1|max=3|type=number|inputmode=decimal|step=0.1}}
+|-
+| Additional Gem Income per Lootbug || {{calculator|id=gpb|type=plain|default=5|decimals=4|formula=((600*lootbug_loot_multi/freebie_cooldown_seconds)*((freebie_gems_bonus+(freebie_5x_chance/100*freebie_gems_bonus*4)+if(stonks,0.01*(200*stonks_multi),0))/(1-freebie_refresh_chance/100)))|style=font-weight:bold|class=formatDecimal|NaN-text=Missing value}}
+|}
+<references />
+<noinclude>
+==Navigation==
+{{CalculatorsNav}}{{Menu}}</noinclude>

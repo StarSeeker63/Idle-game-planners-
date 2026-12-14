@@ -1,0 +1,59 @@
+{| class="wikitable text-align-center align-left-2 sticky-header"
+! colspan="2" | Card !! Gold [[File:Gold Coin.png|16px]] !! PP [[File:Prestige Point.png|16px]] !! Gems [[File:Gem.png|16px]]
+|-
+| [[File:Archaeology Tier 1 Dirt.png|32x32px]] || Tier 1 Dirt || {{ShortNum|25|m}} || {{ShortNum|500|m}} || {{ShortNum|1|k}}
+|-
+| [[File:Archaeology Tier 2 Dirt.png|32x32px]] || Tier 2 Dirt || {{ShortNum|25|m}} || {{ShortNum|500|m}} || {{ShortNum|1.125|k}}
+|-
+| [[File:Archaeology Tier 3 Dirt.png|32x32px]] || Tier 3 Dirt || {{ShortNum|25|m}} || {{ShortNum|500|m}} || {{ShortNum|1.25|k}}
+|-
+| [[File:Archaeology Tier 4 Dirt.png|32x32px]] || Tier 4 Dirt || {{ShortNum|25|m}} || {{ShortNum|500|m}} || {{ShortNum|3.625|k}}
+|-
+| [[File:Archaeology Tier 1 Common.png|32x32px]] || Tier 1 Common || {{ShortNum|25|m}} || {{ShortNum|500|m}} || {{ShortNum|1.375|k}}
+|-
+| [[File:Archaeology Tier 2 Common.png|32x32px]] || Tier 2 Common || {{ShortNum|25|m}} || {{ShortNum|500|m}} || {{ShortNum|1.5|k}}
+|-
+| [[File:Archaeology Tier 3 Common.png|32x32px]] || Tier 3 Common || {{ShortNum|25|m}} || {{ShortNum|500|m}} || {{ShortNum|1.625|k}}
+|-
+| [[File:Archaeology Tier 4 Common.png|32x32px]] || Tier 4 Common || {{ShortNum|25|m}} || {{ShortNum|500|m}} || {{ShortNum|3.75|k}}
+|-
+| [[File:Archaeology Tier 1 Rare.png|32x32px]] || Tier 1 Rare || {{ShortNum|25|m}} || {{ShortNum|500|m}} || {{ShortNum|1.75|k}}
+|-
+| [[File:Archaeology Tier 2 Rare.png|32x32px]] || Tier 2 Rare || {{ShortNum|25|m}} || {{ShortNum|500|m}} || {{ShortNum|1.875|k}}
+|-
+| [[File:Archaeology Tier 3 Rare.png|32x32px]] || Tier 3 Rare || {{ShortNum|25|m}} || {{ShortNum|500|m}} || {{ShortNum|2|k}}
+|-
+| [[File:Archaeology Tier 4 Rare.png|32x32px]] || Tier 4 Rare || {{ShortNum|25|m}} || {{ShortNum|500|m}} || {{ShortNum|3.875|k}}
+|-
+| [[File:Archaeology Tier 1 Epic.png|32x32px]] || Tier 1 Epic || {{ShortNum|25|m}} || {{ShortNum|500|m}} || {{ShortNum|2.125|k}}
+|-
+| [[File:Archaeology Tier 2 Epic.png|32x32px]] || Tier 2 Epic || {{ShortNum|25|m}} || {{ShortNum|500|m}} || {{ShortNum|2.25|k}}
+|-
+| [[File:Archaeology Tier 3 Epic.png|32x32px]] || Tier 3 Epic || {{ShortNum|25|m}} || {{ShortNum|500|m}} || {{ShortNum|2.375|k}}
+|-
+| [[File:Archaeology Tier 4 Epic.png|32x32px]] || Tier 4 Epic || {{ShortNum|25|m}} || {{ShortNum|500|m}} || {{ShortNum|4|k}}
+|-
+| [[File:Archaeology Tier 1 Legendary.png|32x32px]] || Tier 1 Legendary || {{ShortNum|25|m}} || {{ShortNum|500|m}} || {{ShortNum|2.5|k}}
+|-
+| [[File:Archaeology Tier 2 Legendary.png|32x32px]] || Tier 2 Legendary || {{ShortNum|25|m}} || {{ShortNum|500|m}} || {{ShortNum|2.625|k}}
+|-
+| [[File:Archaeology Tier 3 Legendary.png|32x32px]] || Tier 3 Legendary || {{ShortNum|25|m}} || {{ShortNum|500|m}} || {{ShortNum|2.75|k}}
+|-
+| [[File:Archaeology Tier 4 Legendary.png|32x32px]] || Tier 4 Legendary || {{ShortNum|25|m}} || {{ShortNum|500|m}} || {{ShortNum|4.125|k}}
+|-
+| [[File:Archaeology Tier 1 Mythic.png|32x32px]] || Tier 1 Mythic || {{ShortNum|25|m}} || {{ShortNum|500|m}} || {{ShortNum|2.875|k}}
+|-
+| [[File:Archaeology Tier 2 Mythic.png|32x32px]] || Tier 2 Mythic || {{ShortNum|25|m}} || {{ShortNum|500|m}} || {{ShortNum|3|k}}
+|-
+| [[File:Archaeology Tier 3 Mythic.png|32x32px]] || Tier 3 Mythic || {{ShortNum|25|m}} || {{ShortNum|500|m}} || {{ShortNum|3.125|k}}
+|-
+| [[File:Archaeology Tier 4 Mythic.png|32x32px]] || Tier 4 Mythic || {{ShortNum|25|m}} || {{ShortNum|500|m}} || {{ShortNum|4.25|k}}
+|-
+| [[File:Archaeology Tier 1 Divine.png|32x32px]] || Tier 1 Divine || {{ShortNum|25|m}} || {{ShortNum|500|m}} || {{ShortNum|3.25|k}}
+|-
+| [[File:Archaeology Tier 2 Divine.png|32x32px]] || Tier 2 Divine || {{ShortNum|25|m}} || {{ShortNum|500|m}} || {{ShortNum|3.375|k}}
+|-
+| [[File:Archaeology Tier 3 Divine.png|32x32px]] || Tier 3 Divine || {{ShortNum|25|m}} || {{ShortNum|500|m}} || {{ShortNum|3.5|k}}
+|-
+| [[File:Archaeology Tier 4 Divine.png|32x32px]] || Tier 4 Divine || {{ShortNum|25|m}} || {{ShortNum|500|m}} || {{ShortNum|4.375|k}}
+|}

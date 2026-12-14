@@ -1,0 +1,1 @@
+<includeonly>{{#invoke:CurrentEventImages|main|field={{{field|eventImage}}}|size={{{size|20x20px}}}|link={{{link|}}}|fileNameOnly={{{fileNameOnly|}}}}}</includeonly><noinclude>{{Documentation}}</noinclude>

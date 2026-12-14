@@ -1,0 +1,15 @@
+{| class="wikitable text-align-center align-left-2 sticky-header"
+! colspan="2" | Card !! Gold [[File:Gold Coin.png|16px]] !! PP [[File:Prestige Point.png|16px]] !! Gems [[File:Gem.png|16px]]
+|-
+| [[File:White Orb.png|32x32px]] || White Orb || {{ShortNum|25|m}} || {{ShortNum|100|m}} || {{ShortNum|1.5|m}}
+|-
+| [[File:Green Orb.png|32x32px]] || Green Orb || {{ShortNum|25|m}} || {{ShortNum|100|m}} || {{ShortNum|1.5|m}}
+|-
+| [[File:Purple Orb.png|32x32px]] || Purple Orb || {{ShortNum|25|m}} || {{ShortNum|100|m}} || {{ShortNum|1.5|m}}
+|-
+| [[File:Orange Orb.png|32x32px]] || Orange Orb || {{ShortNum|25|m}} || {{ShortNum|100|m}} || {{ShortNum|1.5|m}}
+|-
+| [[File:Red Orb.png|32x32px]] || Red Orb || {{ShortNum|25|m}} || {{ShortNum|100|m}} || {{ShortNum|1.5|m}}
+|-
+| [[File:Yellow Orb.png|32x32px]] || Yellow Orb || {{ShortNum|25|m}} || {{ShortNum|100|m}} || {{ShortNum|1.5|m}}
+|}

@@ -1,0 +1,1 @@
+<div style="display:none" class="pageimage">{{{1}}}</div><noinclude>{{Documentation}}</noinclude>

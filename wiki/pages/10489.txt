@@ -1,0 +1,59 @@
+=== Complete Resource Checklist ===
+This is a checklist all of the resources needed to upgrade all statues in one sitting. For a per statue breakdown, see this [[Construct#tabber-World 3 Gilded Statue Cost|table]]. It is not recommended to hoard all resources before you start to gild statues as upgrading along the way will increase gem gain, damage and multipliers.
+{| class="wikitable lighttable"
+! Veins
+|-
+| 2.05b {{Sprite|Volcano Vein||x20|Volcano Veins}}
+|-
+| 2.35b {{Sprite|Roman Vein||x20|Roman Veins}}
+|-
+| 3.35b  {{Sprite|Industrial Vein||x20|Industrial Veins}}
+|-
+|6.5b {{Sprite|Warfront Vein||x20|Warfront Veins}}
+|-
+| 11.4b {{Sprite|Neon Vein||x20|Neon Veins}}
+|-
+! Bars
+|-
+|8.75qi {{Sprite|Infernite Bar||x20|Infernite Bars}}
+|-
+|8.75qi {{Sprite|Cyrogem Bar||x20|Cyrogem Bars}}
+|-
+| 50.8qi {{Sprite|Tricerastone Bar||x20|Tricerastone Bars}}
+|- 
+| 825.5q {{Sprite|Duelysium Bar||x20|Duelysium Bars}}
+|-
+|825.5q {{Sprite|Arcusite Bar||x20|Arcusite Bars}}
+|-
+|645.9qi {{Sprite|Phalanxite Bar||x20|Phalanxite Bars}}
+|-
+|45.85qi {{Sprite|Guardium Bar||x20|Guardium Bars}}
+|-
+|1.65sx {{Sprite|Cognite Bar||x20|Cognite Bars}}
+|-
+|2.17sx {{Sprite|Steamstone Bar||x20|Steamstone Bars}}
+|-
+|220.4qi {{Sprite|Equinine Bar||x20|Equinine Bars}}
+|-
+|3.65sx {{Sprite|Dynamite Bar||x20|Dynamite Bars}}
+|-
+|4.77sx {{Sprite|Genevium Bar||x20|Genevium Bars}}
+|-
+|3.34sx {{Sprite|Manhattite Bar||x20|Manhattite Bars}}
+|-
+|2.74sx {{Sprite|Rationium Bar||x20|Rationium Bars}}
+|-
+|10.19sx {{Sprite|Vaporium Bar||x20|Vaporium Bars}}
+|-
+|11.52sx {{Sprite|Palmite Bar||x20|Palmite Bars}}
+|-
+|10.41sx {{Sprite|Ransomite Bar||x20|Ransomite Bars}}
+|-
+|9.99sx {{Sprite|MVPD-1988 Bar||x20|MVPD-1988 Bars}}
+|-
+|
+|-
+! Other
+|-
+| {{Gems|180000}}
+|}

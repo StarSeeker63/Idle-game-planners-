@@ -1,0 +1,175 @@
+{| class="wikitable text-align-center align-left-2 sticky-header"
+! colspan="2" | Card !! Gold [[File:Gold Coin.png|16px]] !! PP [[File:Prestige Point.png|16px]] !! Gems [[File:Gem.png|16px]]
+|-
+| [[File:Tin Ore.png|32x32px]] || Tin Ore || {{ShortNum|25|m}} || {{ShortNum|250|k}} || {{ShortNum|50|0}}
+|-
+| [[File:Copper Ore.png|32x32px]] || Copper Ore || {{ShortNum|25|m}} || {{ShortNum|250|k}} || {{ShortNum|60|0}}
+|-
+| [[File:Mithril Ore.png|32x32px]] || Mithril Ore || {{ShortNum|25|m}} || {{ShortNum|250|k}} || {{ShortNum|70|0}}
+|-
+| [[File:Adamant Ore.png|32x32px]] || Adamant Ore || {{ShortNum|25|m}} || {{ShortNum|250|k}} || {{ShortNum|80|0}}
+|-
+| [[File:Runite Ore.png|32x32px]] || Runite Ore || {{ShortNum|25|m}} || {{ShortNum|250|k}} || {{ShortNum|90|0}}
+|-
+| [[File:Citrine Ore.png|32x32px]] || Citrine Ore || {{ShortNum|25|m}} || {{ShortNum|250|k}} || {{ShortNum|100|0}}
+|-
+| [[File:Amethyst Ore.png|32x32px]] || Amethyst Ore || {{ShortNum|25|m}} || {{ShortNum|250|k}} || {{ShortNum|110|0}}
+|-
+| [[File:Topaz Ore.png|32x32px]] || Topaz Ore || {{ShortNum|25|m}} || {{ShortNum|250|k}} || {{ShortNum|120|0}}
+|-
+| [[File:Obsidian Ore.png|32x32px]] || Obsidian Ore || {{ShortNum|25|m}} || {{ShortNum|250|k}} || {{ShortNum|130|0}}
+|-
+| [[File:Demonite Ore.png|32x32px]] || Demonite Ore || {{ShortNum|25|m}} || {{ShortNum|250|k}} || {{ShortNum|140|0}}
+|-
+| [[File:VR-Tin Ore.png|32x32px]] || VR-Tin Ore || {{ShortNum|25|m}} || {{ShortNum|250|k}} || {{ShortNum|150|0}}
+|-
+| [[File:VR-Amethyst Ore.png|32x32px]] || VR-Amethyst Ore || {{ShortNum|25|m}} || {{ShortNum|250|k}} || {{ShortNum|160|0}}
+|-
+| [[File:VR-Demonite Ore.png|32x32px]] || VR-Demonite Ore || {{ShortNum|25|m}} || {{ShortNum|250|k}} || {{ShortNum|170|0}}
+|-
+| [[File:VR-ERROR Ore.png|32x32px]] || VR-ERROR Ore || {{ShortNum|25|m}} || {{ShortNum|250|k}} || {{ShortNum|180|0}}
+|-
+| [[File:Lunarium Ore.png|32x32px]] || Lunarium Ore || {{ShortNum|25|m}} || {{ShortNum|250|k}} || {{ShortNum|190|0}}
+|-
+| [[File:Earth-C-137 Ore.png|32x32px]] || Earth-C-137 Ore || {{ShortNum|25|m}} || {{ShortNum|250|k}} || {{ShortNum|200|0}}
+|-
+| [[File:Meteorite Ore.png|32x32px]] || Meteorite Ore || {{ShortNum|25|m}} || {{ShortNum|250|k}} || {{ShortNum|210|0}}
+|-
+| [[File:Singularity Ore.png|32x32px]] || Singularity Ore || {{ShortNum|25|m}} || {{ShortNum|250|k}} || {{ShortNum|220|0}}
+|-
+| [[File:Halium Ore.png|32x32px]] || Halium Ore || {{ShortNum|25|m}} || {{ShortNum|250|k}} || {{ShortNum|230|0}}
+|-
+| [[File:Blasphemite Ore.png|32x32px]] || Blasphemite Ore || {{ShortNum|25|m}} || {{ShortNum|250|k}} || {{ShortNum|240|0}}
+|-
+| [[File:Angelite Ore.png|32x32px]] || Angelite Ore || {{ShortNum|25|m}} || {{ShortNum|250|k}} || {{ShortNum|250|0}}
+|-
+| [[File:Elysium Ore.png|32x32px]] || Elysium Ore || {{ShortNum|25|m}} || {{ShortNum|250|k}} || {{ShortNum|260|0}}
+|-
+| [[File:Enemite Ore.png|32x32px]] || Enemite Ore || {{ShortNum|25|m}} || {{ShortNum|250|k}} || {{ShortNum|270|0}}
+|-
+| [[File:Beepboopium Ore.png|32x32px]] || Beepboopium Ore || {{ShortNum|25|m}} || {{ShortNum|250|k}} || {{ShortNum|280|0}}
+|-
+| [[File:Radion-73 Ore.png|32x32px]] || Radion-73 Ore || {{ShortNum|25|m}} || {{ShortNum|250|k}} || {{ShortNum|290|0}}
+|-
+| [[File:Cranium Ore.png|32x32px]] || Cranium Ore || {{ShortNum|25|m}} || {{ShortNum|250|k}} || {{ShortNum|300|0}}
+|-
+| [[File:Lapis Ore.png|32x32px]] || Lapis Ore || {{ShortNum|25|m}} || {{ShortNum|250|k}} || {{ShortNum|310|0}}
+|-
+| [[File:Quartz Ore.png|32x32px]] || Quartz Ore || {{ShortNum|25|m}} || {{ShortNum|250|k}} || {{ShortNum|320|0}}
+|-
+| [[File:Glacialite Ore.png|32x32px]] || Glacialite Ore || {{ShortNum|25|m}} || {{ShortNum|250|k}} || {{ShortNum|330|0}}
+|-
+| [[File:Twinklestone Ore.png|32x32px]] || Twinklestone Ore || {{ShortNum|25|m}} || {{ShortNum|250|k}} || {{ShortNum|340|0}}
+|-
+| [[File:Sandcasium Ore.png|32x32px]] || Sandcasium Ore || {{ShortNum|25|m}} || {{ShortNum|250|k}} || {{ShortNum|350|0}}
+|-
+| [[File:Clamite Ore.png|32x32px]] || Clamite Ore || {{ShortNum|25|m}} || {{ShortNum|250|k}} || {{ShortNum|360|0}}
+|-
+| [[File:Thunderstone Ore.png|32x32px]] || Thunderstone Ore || {{ShortNum|25|m}} || {{ShortNum|250|k}} || {{ShortNum|370|0}}
+|-
+| [[File:Crabrock Ore.png|32x32px]] || Crabrock Ore || {{ShortNum|25|m}} || {{ShortNum|250|k}} || {{ShortNum|380|0}}
+|-
+| [[File:Hailstone Ore.png|32x32px]] || Hailstone Ore || {{ShortNum|25|m}} || {{ShortNum|250|k}} || {{ShortNum|390|0}}
+|-
+| [[File:Frostbite Ore.png|32x32px]] || Frostbite Ore || {{ShortNum|25|m}} || {{ShortNum|250|k}} || {{ShortNum|400|0}}
+|-
+| [[File:Icebloom Ore.png|32x32px]] || Icebloom Ore || {{ShortNum|25|m}} || {{ShortNum|250|k}} || {{ShortNum|410|0}}
+|-
+| [[File:Pinguinus Ore.png|32x32px]] || Pinguinus Ore || {{ShortNum|25|m}} || {{ShortNum|250|k}} || {{ShortNum|420|0}}
+|-
+| [[File:Macawrock Ore.png|32x32px]] || Macawrock Ore || {{ShortNum|25|m}} || {{ShortNum|250|k}} || {{ShortNum|430|0}}
+|-
+| [[File:Cocore Ore.png|32x32px]] || Cocore Ore || {{ShortNum|25|m}} || {{ShortNum|250|k}} || {{ShortNum|440|0}}
+|-
+| [[File:Rafflenium Ore.png|32x32px]] || Rafflenium Ore || {{ShortNum|25|m}} || {{ShortNum|250|k}} || {{ShortNum|450|0}}
+|-
+| [[File:Carnivorian Ore.png|32x32px]] || Carnivorian Ore || {{ShortNum|25|m}} || {{ShortNum|250|k}} || {{ShortNum|460|0}}
+|-
+| [[File:Infernite Ore.png|32x32px]] || Infernite Ore || {{ShortNum|25|m}} || {{ShortNum|250|k}} || {{ShortNum|470|0}}
+|-
+| [[File:Blood-Onyx Ore.png|32x32px]] || Blood-Onyx Ore || {{ShortNum|25|m}} || {{ShortNum|250|k}} || {{ShortNum|480|0}}
+|-
+| [[File:Cyrogem Ore.png|32x32px]] || Cyrogem Ore || {{ShortNum|25|m}} || {{ShortNum|250|k}} || {{ShortNum|490|0}}
+|-
+| [[File:Pinnaclite Ore.png|32x32px]] || Pinnaclite Ore || {{ShortNum|25|m}} || {{ShortNum|250|k}} || {{ShortNum|500|0}}
+|-
+| [[File:Omeletite Ore.png|32x32px]] || Omeletite Ore || {{ShortNum|25|m}} || {{ShortNum|2.5|t}} || {{ShortNum|1.5|k}}
+|-
+| [[File:Resinite Ore.png|32x32px]] || Resinite Ore || {{ShortNum|25|m}} || {{ShortNum|2.5|t}} || {{ShortNum|1.5|k}}
+|-
+| [[File:Impactium Ore.png|32x32px]] || Impactium Ore || {{ShortNum|25|m}} || {{ShortNum|2.5|t}} || {{ShortNum|1.5|k}}
+|-
+| [[File:Tricerastone Ore.png|32x32px]] || Tricerastone Ore || {{ShortNum|25|m}} || {{ShortNum|2.5|t}} || {{ShortNum|1.5|k}}
+|-
+| [[File:Duelysium Ore.png|32x32px]] || Duelysium Ore || {{ShortNum|25|m}} || {{ShortNum|2.5|t}} || {{ShortNum|1.5|k}}
+|-
+| [[File:Arcusite Ore.png|32x32px]] || Arcusite Ore || {{ShortNum|25|m}} || {{ShortNum|2.5|t}} || {{ShortNum|1.5|k}}
+|-
+| [[File:Phalanxite Ore.png|32x32px]] || Phalanxite Ore || {{ShortNum|25|m}} || {{ShortNum|2.5|t}} || {{ShortNum|1.5|k}}
+|-
+| [[File:Guardium Ore.png|32x32px]] || Guardium Ore || {{ShortNum|25|m}} || {{ShortNum|2.5|t}} || {{ShortNum|1.5|k}}
+|-
+| [[File:Cognite Ore.png|32x32px]] || Cognite Ore || {{ShortNum|25|m}} || {{ShortNum|2.5|t}} || {{ShortNum|1.5|k}}
+|-
+| [[File:Telophite Ore.png|32x32px]] || Telophite Ore || {{ShortNum|25|m}} || {{ShortNum|2.5|t}} || {{ShortNum|1.5|k}}
+|-
+| [[File:Steamstone Ore.png|32x32px]] || Steamstone Ore || {{ShortNum|25|m}} || {{ShortNum|2.5|t}} || {{ShortNum|1.5|k}}
+|-
+| [[File:Equinine Ore.png|32x32px]] || Equinine Ore || {{ShortNum|25|m}} || {{ShortNum|2.5|t}} || {{ShortNum|1.5|k}}
+|-
+| [[File:Dynamite Ore.png|32x32px]] || Dynamite Ore || {{ShortNum|25|m}} || {{ShortNum|2.5|t}} || {{ShortNum|1.5|k}}
+|-
+| [[File:Genevium Ore.png|32x32px]] || Genevium Ore || {{ShortNum|25|m}} || {{ShortNum|2.5|t}} || {{ShortNum|1.5|k}}
+|-
+| [[File:Manhattite Ore.png|32x32px]] || Manhattite Ore || {{ShortNum|25|m}} || {{ShortNum|2.5|t}} || {{ShortNum|1.5|k}}
+|-
+| [[File:Rationium Ore.png|32x32px]] || Rationium Ore || {{ShortNum|25|m}} || {{ShortNum|2.5|t}} || {{ShortNum|1.5|k}}
+|-
+| [[File:Vaporium Ore.png|32x32px]] || Vaporium Ore || {{ShortNum|25|m}} || {{ShortNum|2.5|t}} || {{ShortNum|1.5|k}}
+|-
+| [[File:Palmite Ore.png|32x32px]] || Palmite Ore || {{ShortNum|25|m}} || {{ShortNum|2.5|t}} || {{ShortNum|1.5|k}}
+|-
+| [[File:Ransomite Ore.png|32x32px]] || Ransomite Ore || {{ShortNum|25|m}} || {{ShortNum|2.5|t}} || {{ShortNum|1.5|k}}
+|-
+| [[File:MVPD-1988 Ore.png|32x32px]] || MVPD-1988 Ore || {{ShortNum|25|m}} || {{ShortNum|2.5|t}} || {{ShortNum|1.5|k}}
+|-
+| [[File:Chronite Ore.png|32x32px]] || Chronite Ore || {{ShortNum|25|m}} || {{ShortNum|2.5|t}} || {{ShortNum|125|k}}
+|-
+| [[File:Hattium Ore.png|32x32px]] || Hattium Ore || {{ShortNum|25|m}} || {{ShortNum|2.5|t}} || {{ShortNum|125|k}}
+|-
+| [[File:Pishalvite Ore.png|32x32px]] || Pishalvite Ore || {{ShortNum|25|m}} || {{ShortNum|2.5|t}} || {{ShortNum|125|k}}
+|-
+| [[File:Teatimium Ore.png|32x32px]] || Teatimium Ore || {{ShortNum|25|m}} || {{ShortNum|2.5|t}} || {{ShortNum|125|k}}
+|-
+| [[File:Rumium Ore.png|32x32px]] || Rumium Ore || {{ShortNum|25|m}} || {{ShortNum|2.5|t}} || {{ShortNum|125|k}}
+|-
+| [[File:Anchorium Ore.png|32x32px]] || Anchorium Ore || {{ShortNum|25|m}} || {{ShortNum|2.5|t}} || {{ShortNum|125|k}}
+|-
+| [[File:Mateyum Ore.png|32x32px]] || Mateyum Ore || {{ShortNum|25|m}} || {{ShortNum|2.5|t}} || {{ShortNum|125|k}}
+|-
+| [[File:Hookite Ore.png|32x32px]] || Hookite Ore || {{ShortNum|25|m}} || {{ShortNum|2.5|t}} || {{ShortNum|125|k}}
+|-
+| [[File:Carpetite Ore.png|32x32px]] || Carpetite Ore || {{ShortNum|25|m}} || {{ShortNum|2.5|t}} || {{ShortNum|125|k}}
+|-
+| [[File:Djinnium Ore.png|32x32px]] || Djinnium Ore || {{ShortNum|25|m}} || {{ShortNum|2.5|t}} || {{ShortNum|125|k}}
+|-
+| [[File:Sinbadium Ore.png|32x32px]] || Sinbadium Ore || {{ShortNum|25|m}} || {{ShortNum|2.5|t}} || {{ShortNum|125|k}}
+|-
+| [[File:Turbanite Ore.png|32x32px]] || Turbanite Ore || {{ShortNum|25|m}} || {{ShortNum|2.5|t}} || {{ShortNum|125|k}}
+|-
+| [[File:Carriagum Ore.png|32x32px]] || Carriagum Ore || {{ShortNum|25|m}} || {{ShortNum|2.5|t}} || {{ShortNum|1.25|m}}
+|-
+| [[File:Crystal-Rose Ore.png|32x32px]] || Crystal-Rose Ore || {{ShortNum|25|m}} || {{ShortNum|2.5|t}} || {{ShortNum|1.25|m}}
+|-
+| [[File:Frogstone Ore.png|32x32px]] || Frogstone Ore || {{ShortNum|25|m}} || {{ShortNum|2.5|t}} || {{ShortNum|1.25|m}}
+|-
+| [[File:Slipperite Ore.png|32x32px]] || Slipperite Ore || {{ShortNum|25|m}} || {{ShortNum|2.5|t}} || {{ShortNum|1.25|m}}
+|-
+| [[File:Jellystone Ore.png|32x32px]] || Jellystone Ore || {{ShortNum|25|m}} || {{ShortNum|2.5|t}} || {{ShortNum|1.25|m}}
+|-
+| [[File:Lollipopite Ore.png|32x32px]] || Lollipopite Ore || {{ShortNum|25|m}} || {{ShortNum|2.5|t}} || {{ShortNum|1.25|m}}
+|-
+| [[File:Mintium Ore.png|32x32px]] || Mintium Ore || {{ShortNum|25|m}} || {{ShortNum|2.5|t}} || {{ShortNum|1.25|m}}
+|-
+| [[File:Neopolium Ore.png|32x32px]] || Neopolium  Ore || {{ShortNum|25|m}} || {{ShortNum|2.5|t}} || {{ShortNum|1.25|m}}
+|}

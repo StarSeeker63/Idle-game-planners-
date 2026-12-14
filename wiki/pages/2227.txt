@@ -1,0 +1,8 @@
+<includeonly>{{#invoke:RandomImage|main |link=Craft#Craft_Chance|position=center|size={{{size|}}}
+|img1 = Double Craft Chance.png
+|img2 = Triple Craft Chance.png
+|img3 = 5x Craft Chance.png
+|img4 = 10x Craft Chance.png
+|img5 = 20x Craft Chance.png
+|img6 = 100x Craft Chance.png
+}}</includeonly><noinclude>{{Documentation}}</noinclude>

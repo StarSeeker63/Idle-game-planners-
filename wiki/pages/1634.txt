@@ -1,0 +1,19 @@
+local p = {}
+
+function p.main(frame)
+    local args = frame:getParent().args or {}
+    local tabs = {}
+
+    local i = 1
+    while args["text" .. i] and args["item" .. i] do
+        table.insert(tabs, args["text" .. i] .. "=" .. args["item" .. i])
+        i = i + 1
+    end
+
+    local content = table.concat(tabs, "|-|")
+    local result = frame:callParserFunction{ name = "#tag", args = { "tabber", content } }
+
+    return '<div class="multitab">' .. result .. '</div>'
+end
+
+return p

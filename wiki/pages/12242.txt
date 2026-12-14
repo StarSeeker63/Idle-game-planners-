@@ -1,0 +1,54 @@
+{{See also|Guides/Cards/Tap_Tap}}
+<div style="display: flex; gap: 20px; align-items: flex-start;flex-wrap: wrap;flex-direction: row-reverse;justify-content: flex-end;">
+<div style="flex: 1">Prerequisites: Unlock Infernal Misc Cards in Archaeology Ascension (Obelisk 66)
+# Tap the 4 dots
+# Tap Fishing
+# Spell GOLDFISHES by tapping a fish that starts with the letter in the Aquarium tab, then the same fish in Your Aquarium
+# For Example
+##Infernal Shard 1 - G
+### Tap the [[File:Guppy.png]] Guppy in the Aquarium tab to select it
+### Open Your Aquarium with the button in the top right
+### Tap the [[File:Guppy.png]] Guppy in Your Aquarium
+##Infernal Shard 2 - O
+### Tap the [[File:Obsidian-Tooth Barracuda.png]] Obsidian-Tooth Barracuda in the Aquarium tab to select it
+### Open Your Aquarium with the button in the top right
+### Tap the [[File:Obsidian-Tooth Barracuda.png]] Obsidian-Tooth Barracuda in Your Aquarium
+##Infernal Shard 3 - L
+### Tap the [[File:Lava Snail.png]] Lava Snail in the Aquarium tab to select it
+### Open Your Aquarium with the button in the top right
+### Tap the [[File:Lava Snail.png]] Lava Snail in Your Aquarium
+##Infernal Shard 4 - D
+### Tap the [[File:Dark Matter Blackdragon.png]] Dark Matter Blackdragon in the Aquarium tab to select it
+### Open Your Aquarium with the button in the top right
+### Tap the [[File:Dark Matter Blackdragon.png]] Dark Matter Blackdragon in Your Aquarium
+##Infernal Shard 5 - F
+### Tap the [[File:Frostshell Crab.png]] Frostshell Crab in the Aquarium tab to select it
+### Open Your Aquarium with the button in the top right
+### Tap the [[File:Frostshell Crab.png]] Frostshell Crab in Your Aquarium
+##Infernal Shard 6 - I
+### Tap the [[File:Ionizing Eel.png]] Ionizing Eel in the Aquarium tab to select it
+### Open Your Aquarium with the button in the top right
+### Tap the [[File:Ionizing Eel.png]] Ionizing Eel in Your Aquarium
+##Infernal Shard 7 - S
+### Tap the [[File:Shocksailfish.png]] Shocksailfish in the Aquarium tab to select it
+### Open Your Aquarium with the button in the top right
+### Tap the [[File:Shocksailfish.png]] Shocksailfish in Your Aquarium
+##Infernal Shard 8 - H
+### Tap the [[File:Hadal Crusher.png]] Hadal Crusher in the Aquarium tab to select it
+### Open Your Aquarium with the button in the top right
+### Tap the [[File:Hadal Crusher.png]] Hadal Crusher in Your Aquarium
+##Infernal Shard 9 - E
+### Tap the [[File:Elephant's Blob.png]] Elephant's Blob in the Aquarium tab to select it
+### Open Your Aquarium with the button in the top right
+### Tap the [[File:Elephant's Blob.png]] Elephant's Blob in Your Aquarium
+##Infernal Shard 10 - S
+### Tap the [[File:Snow-bellied Swarmer.png]] Snow-bellied Swarmer in the Aquarium tab to select it
+### Open Your Aquarium with the button in the top right
+### Tap the [[File:Snow-bellied Swarmer.png]] Snow-bellied Swarmer in Your Aquarium
+</div>
+<div style="flex: 0 0 auto;">[[File:Aqarium.png]]<br>Tap a fish here to select it<br>
+[[File:Docks_with_your_aqarium_arrow.png]]<br>Open Your Aquarium here.<br>
+[[File:Your aqarium.png]]<br>Tap the same fish here, if the first letter matches the current letter in GOLDFISHES you'll always get a shard.</div>
+</div>
+[[Category:Cards]]
+[[Category:Video Guides]]

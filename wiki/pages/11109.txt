@@ -1,0 +1,7 @@
+{{Disambiguation}}
+'''Vein multiplier''' may refer to:
+*[[Stats#tabber-Vein_Spawn_Rate_Multiplier|Vein Spawn Rate Multiplier]]
+*[[Stats#tabber-Vein_Income_Multiplier|Vein Income Multiplier]]
+*[[Stats#tabber-Golden_Vein_Multiplier|Golden Vein Multiplier]]
+*[[Stats#tabber-Rainbow_Vein_Multiplier|Rainbow Vein Multiplier]]
+*[[Stats#tabber-Gleaming_Vein_Multiplier|Gleaming Vein Multiplier]]

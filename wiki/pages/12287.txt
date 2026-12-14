@@ -1,0 +1,148 @@
+{{WIP}}
+
+<!--- dumping [[w:MOS:YOU]] issues here rather than flat out removing them.We proivde encyclopedic concept onman namespace, this namespace can instead be used for, education, and theorycrafting. (ack) --->
+
+== Major Event Rework ==
+{{Notice|type=warning|text=The event system has just received a major rework.<br>As such, information on this page may be sparse and incomplete.<br>Contributions are greatly appreciated, consider [https://discord.com/invite/d7Qs3664wv joining the wiki discord].}}
+
+== Gems==
+Although there is an advantage in spending the gems as soon as possible, gems are (probably) entirely optional (see "Time To Beat" section below), although the first upgrades are quite cheap and thus desirable.
+
+If planning on a full Corrupted Mode, Gem Bars can be crafted in advance.  
+
+;First run
+* Total gem cost for all gem upgrades in the first run is 1333 Gem Bars, requiring ~20h of crafting and 19,995 gems. 
+* The game '''will not turn off''' refining after reaching max if Auto is selected, not even if it reaches max Corrupted Mode spend. This has to be watched to turn it off as needed. 
+* For players on a low gem budget, prioritize Coin income (495 gems) and the 5 Boons (1500 gems total), if possible. Auto Refining is not needed. For the rest, the first few upgrades are quite cheap. The cost for 80% of the base upgrades is ~9,000 gems, 50% of the upgrades for 3,300 gems, or 30% for 1,320 gems. 
+* There is a total of 1350 gems in rewards through the base run (until wave 100), plus the ones that may drop from Gifts. 
+
+;Corrupted Mode
+* Gem Bars and Gem Bar Upgrades '''<u>do not reset</u>''' in Corrupted mode (''unlocked after reaching wave 100''). 
+* Some upgrades (+5 Attack Damage, +15% Max Health, +20% Coin Income) gain 5 extra levels with the same scaling, Unlock a Boon gains 5 extra levels (with different scaling) and two new upgrades unlock.  
+* The '''extra''' cost is 300 bars/4.5k gems (Boons), 633 bars/9.5k gems (+5 Attack Damage), 949 bars/14.2k gems (+15 Max Health), 177 bars/2.6k gems (+20% coin income), 1250 bars/18.7k gems (x1.1 Max Health) and 5500 bars/82.5k gems (x1.05 Coin Income). '''Total extra''' cost is 132,135 gems. '''Max cost''' is 152,130 gems. Mind that 60k of those gems are just the last 5 levels if x1.05 Coin Income. Total Refining time for max. is around '''169 hours''' on base speed. 
+* Consider your current Health while buying. The x1.1 Max Health will probably be more powerful than the base +15 Health (at least first two levels) when you start the Corrupted run. 
+* If you're not rushing the event, you can probably spend almost no gems. Prioritize the Boons, the +20% coin income and just the first levels of the rest, adjusting as needed. The last 5 levels of x1.05 Coin Income are probably overkill. 
+
+== Corruption / Prestige ==
+The Event is reset after reaching Wave 100. Although the main traditional Event rewards (the Seasonal Miner Skin and the Seasonal Lootbug Skin) are reached on Wave 50, and the traditional extended reward (The Seasonal Bag Skin) is reached on wave 100. 
+
+With very active play and full use of gems, this can be reached in less than 3 days. 
+
+This changes some of the naïve calculations one could consider at the start, when it may have seemed like the event wouldn't reset. 
+* '''Snowflake Auto Catch, Gem Bars and Gem Bar Upgrades don't reset. All the rest is reset'''. 
+* This considerably '''increases''' the value of the Snowflake Auto-Catch, while lowering in relative terms all the rest of the Snowflake Passive Upgrades
+* This lowers the value of the Snowflake Upgrades on the first run. 
+* This lowers considerably the value of several Refinery and Training upgrades (Auto mine, Refining speed), especially on the first run.
+* This lowers the value of the Coal Sprite and the Blizzard (0.5% Chance per Catch, 10 Snowflakes Fall) on the first run. Jingle Bug is still very useful. 
+
+== Worst Boons==
+Boons are very limited on the first run. And some of them only add very secondary stats. Avoid (if possible) on the first run: 
+* Miner's Grit (+3 tap damage)
+* Bellow's Charm (+15% refine speed). 
+* Deep Veins (+2 max resources)
+* Titan's Grip (mostly tap damage, with a little extra auto-mine which is probably not worth it)
+
+If the player is forced to choose among 3 of them, Titan's Grip is the less bad choice unless very early on the run, when the effect of Bellow's Charm for the Gem bars will be noticeable. 
+
+On the second run the Boons will be maxed after defeating the boss on wave 170 with no extra Boons from Gem Bars, wave 150 with only the 5 additional Boons available in the standard run (67 Bars / 1,005 Gems), or 135 with all 10 additional Boons available in the corrupted run (367 bars / 5,505 Gems). 
+
+== Ore auto-mining and auto-refining ==
+Since, once the screen is full, new ores appear removing the oldest ore, and auto-mine roll is done when Ore appears, '''spawn time is very important''', while max on field is almost irrelevant (for passive farming). Also, Auto Mine % is very important, while Tap Damage is basically worthless for auto-mining.
+
+Auto-refining it's not strictly necessary on the first run (the player can load up to 20 bars on each queue, for up to 200 Baubles, 160 Cookies, 140 Gingerbread and 100 Sleigh Bells, and most of the auto time is spent waiting for Ores), though it's relatively cheap and useful if the plan is to offline a lot. This is specially true on Gems if the goal is to spend the max (total refining time is ~20 hours on first run, ~170h on total, both on base speed). 
+
+Auto-refining on the Corrupted run it will be mandatory, regardless of choice, because this ability locks the Corrupted ones. 
+
+'''Refine speed''' is not very useful, except for the Gem Bars. 
+
+The traps to avoid (to buy sparingly, if at all, or leave for last)
+* Bauble: +1 Resource Tap Damage
+* Milk & Cookies: +10% Refining Speed 
+* Gingerbread: +1 Max Resources on Field
+
+== Training ==
+
+=== The locked options===
+* Between Juggernaut (+80 HP) and Golden Touch (Coin x1,20)
+** TL;DR: Juggernaut on the first run. On the second, it probably depends on gem spending. 
+** The first temptation is Golden Touch for quicker progress / speedrun, and because a multiplier usually trumps a flat bonus. However, depending on Boons, Juggernaut can be a considerable part of the miner's later HP pool. On the first run, after maxing Gem upgrades, Bauble Bar extra health, Vitality and Gingerbread Armor, the miner will have 465 Health, not counting possible Boons (Ember Heart, Giant's Might, Dragon Heart). 
+** Getting an extra +80HP from Bigger Body would require 10 levels at 909k coins, and getting that from Snowflakes would require 41,290 Snowflakes, also steep. Splitting could be something like 5157 snowflakes for +48HP and 188k coins for +32HP, so Juggernaut also speeds the game considerably. 
+** Seen from another angle, the full Bigger Body upgrade would be 6.53m coins, the last 10 levels  can be substituted with Juggernaut, saving 5.62m coins. One would need to earn about 28m coins from the event in order to get ahead from Golden Touch (this is a possibility on the Corrupted run). 
+** If you're planning on saving gems, however, Golden Touch on a Corrupted run will help with less Gems upgrades needed, while +80 base HP (while considerable) can be reached with other upgrades (including cheaper Gem upgrades)
+* Between Berserker (-0.25s Attack Time) and Executioner (+0.5x Crit Damage), opinions are divided about the first run. But there is an '''Attack Time cap = 0.4s'''. So (at least) '''in Corrupted the right answer is Executioner''', because the miner will reach the attack speed cap without Berserker. 
+
+=== The traps ===
+As stated above about the unneeded stats, some of the nodes are much less valuable. 
+
+On the first run, one should buy sparingly (at least, until they're comparatively very cheap): 
+* Miner's Grit (5th tier, +1 Resource Tap Damage per level) - first few levels are probably acceptable, just not as soon as unlocked. 
+* Family Business (8th tier, +0.5% Resource Auto Mine, +2% Refine Speed) - The extra Auto Mine is not worth the price until much later. 
+* Bauble Knuckles (9th tier, unlocked by Family Business, +1 Resource Tap Damage -0.1s Resource Spawn). Same as previous, the useful part is not worth the price.
+
+Not exactly a trap, but probably worth de-emphasizing until later: 
+* Shiny Decorations (4th tier, golden resource chance) - Refinery probably won't be maxed on the first run, and later upgrades are much less efficient anyway. This only locks Miner's Grit. The next tier can be unlocked with Footwork, which is much better.
+
+On the Corrupted run, the Family Business -> Bauble Knuckles is needed to unlock the useful Twisted Tools (x1.03 coin income), specially useful to save on Gem upgrades. Still, one should buy the minimum needed until they're comparatively cheap. 
+
+=== Best combat stats ===
+(WIP, probably better advice on Discord)
+* Once you get Health Regen, the main obstacle are the bosses, who have an extra big crit (and thus, RNG will dominate your last waves). That burst can negate your health regen. High Dodge (Footwork, Quick Step) seems to be the best defense. Lowering Enemy Crit (Ice Plating, Power Sap) is also good.  Higher damage and crit, and faster speed, make the combat shorter and you receive less crits. But in the end, you need the extra Health to endure. 
+* Lowering Enemy Damage (Weary Enemies, Power Sap) is also useful. Extra Armor... certainly helps a bit.
+
+== Snowflakes ==
+
+=== Expected Value===
+The generation rate is capped to one every 6-10s, plus Blizzard (average extra 4.5%, there is an additional cap of 10 in screen so it's 9 extra every 200), so it's 450 Snowflakes/hour, 470/hour with Blizzard. 
+
+Blizzard will take ~125 hours to pay for itself (2500/20, x expected value, x %auto-catch), so unless you're going to offline a lot,  it's better to leave if for the second run. If you're very active you'll pay it back sooner, but you'll also prestige sooner. 
+
+Golden snowflakes are taken from the general pool and Rainbow from the Golden pool, so, e.g. with +16% of golden snowflakes and +3% of rainbow snowflakes, the game will show a 84% of common Snowflake, a 15.52% of Golden and a 0.48% of Rainbow (3% of 16%). Auto-catch is rolled the same for all of them. 
+
+Rainbow multiplies Golden. Both start at 5. So Golden x8 and Rainbow x5 will give a x40 on a Rainbow. The game will show this worth on the passive upgrades. 
+
+With the mentioned examples, the Expected Value of every snowflake  is 84% x 1 + 15.52% x 8 + 0.48% x 40  = 0.84 + 1.24 + 0.19 = 2.274. 100% catch rate would generate 1078/hour. Assuming a 52% auto-catch rate, the resulting production is 560 Snowflakes / hour. The value of each passive upgrade can be computed from this. At 52% catch rate the cost is 794 snowflakes, and this will generate 1078*0.04 = 43 snowflakes / hour, paying for itself on 18 hours. However, Auto-Catch is extra useful, as it's not reset on Corruption.
+
+=== Optimal Upgrade Path ===
+The optimal path for upgrading generation power is: 
+* Golden Chance x4
+* Golden Multiplier
+* Golden Chance, Golden Multiplier (one of each), x4, up to 8/5
+* Rainbow chance, Golden Chance, Golden Multiplier (one of each), x3, up to 11/8/3. This is approx. where you will reach Wave 100 with a 76%-80% auto-catch rate
+* Rainbow Multiplier, Rainbow Chance (one of each) x2, up to 11/8/5/2. Time required for reach this (at 100% catch rate, so, mostly online) from the start is 22h
+* After this is (mostly) one-of-each until 15/10/10/7 (another 28 hours, maybe not worth it), and the last 8 Rainbow Multiplier upgrades (extra 65 hours, very probably not worth it)
+
+The times shown are bare minimum, calculated for a max. snowfall rate, and '''without the Snowflake auto-catch'''. Time for upgrading snowfall rate and auto-catch is in addition to this.
+
+You can also follow this: 
+
+[[File:Passive snowflake upgrade order.webp|thumb|Passive snowflake upgrade order|none|351x351px]]
+
+== Time to beat ==
+With full use of gems and fairly active play, the first run can be completed on 3 days, and the whole event, up to wave 500, can be done in 7 additional days, for a total of 10 days. 
+
+This won't max any of the possible upgrade paths, and the extra unused upgrades could probably substitute for a good amount of gems (if not all of them). E.g:
+* Snowflake Upgrades for Max. Health 1.02 at lv. 8 is worth about 65 Health, which translates into ~13k gems spent on +15 Max Health. 
+* Snowflake Upgrades for Attack Dmg 1.02x at lv 7 is worth about 14 Attack Dmg, or about 7.5k gems on +5 Attack Dmg. from Gem Bars
+* Same (but pricier) on Snowflakes Upgrades For Coin Income 1.03x (though the few extra levels on this this wouldn't fully substitute for the 60k gems on the last 5 levels of +20% Coin Income from Gem Bars, if you aren't rushing the event you will generate a lot extra Coins during the additional 20 days). 
+
+A possible end state (among many): 
+* Refinery (ignoring tap damage): All Gem Bar, Cookie Bar and Holly Bar Upgrades maxed, Bauble Bars on Attack 18, Max Health 19, Gingerbread at Crit Dmg 18, Sleigh at Armor 13, Health Regen 12, Dodge Chance 13. This is just +2 Attack Dmg, 4 Health, +0.1x Crit Dmg, +2 armor, +1.2 Regen/s and +1% dodge change from max. possible upgrades. 
+* Training: Vitality at 66, all maxed until tier 8, then Bigger Body 16/20, Power Sap 19/20, Gingerbread Leech full, Krampus Armor 12, Twisted Tools full, Songbird 12/20, Yule Power 15/20, Magic Hat 9/10, Enchanted Coal 8/15, Healing Cookies 10/20. This is quite far from full upgrades
+* Snowflakes: Auto Catch 100%, Snowfall Rate 20/20, Golden Snowflake Chance 20/25, Mult 18/20, Rainbow Snowflake 15/20, Mult 13/20. Upgrades Attack Dmg 10/30, Max. Health 15/35, Crit Dmg 8/20, Max Health x1.02 7/15, Attack Dmg 1.02x 6/15, Coin Income 7/10. This is VERY far from full upgrades. 
+
+== Max Gifts ==
+* The first run has Rewards of 135 gifts up to wave 100
+* The second run has Rewards of 202 additional gifts up to wave 500
+* The Gift timer is ~2h between Gifts appearing on the Fight screen, although if you wait longer, the next gift will not wait until the first is collected to start running its timer (similar to the Founder timer). Two gifts won't appear one right after another, but times of 25 minutes between appearances have been attested, and the next gift won't delay (thus, if you spend >4h away, and then check every 30 min, you should find 2 Gifts on the first hour, and the next one 2 hours from the first). This means just 2 Gifts lost for every night's sleep. 
+* Supposing 5 days for the first run, this would allow for up to 50 extra Gifts on the first run. 
+* On the Corrupted Mode the speed is x1.30, thus the timer is reduced to 92 min, and there are a possible 15.65gifts/day (13.65 with sleep). Allowing for 25 days, this means a max. of ~341 extra Gifts from Fight (if one needed not sleep). 
+* The max. Gifts from the whole Event would then reach 135+198+50+341 = '''724 gifts''', 337 from the Rewards and the rest from timed Gifts. As Gifts appear randomly on screen, spooning wouldn't improve this. If one need not sleep, one could improve this by an additional 60 Gifts (2 per day). 
+
+== Trivia ==
+[[Update:V2.2.61]] introduced a completely new event system. For information about its predecessor, visit [[Events (Legacy)]].
+
+== Navigation ==
+{{GuidesNav}}
+{{Menu}}
+
+[[Category:Guides]]

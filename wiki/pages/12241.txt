@@ -1,0 +1,15 @@
+{{See also|Guides/Cards/Tap_Tap_Infernal}}
+<div style="display: flex; gap: 20px; align-items: flex-start;flex-wrap: wrap;flex-direction: row-reverse;justify-content: flex-end;">
+<div style="flex: 1">Prerequisites: Unlock Fishing (Obelisk 37)
+# Tap the 4 dots
+# Tap Fishing
+# Tap Your Aquarium button in the top right
+# Tap the aquarium
+## You have a small chance to get the card each time you tap, it may take a while!
+</div>
+<div style="flex: 0 0 auto;">[[File:Docks_with_your_aqarium_arrow.png]]<br>Open Your Aquarium by tapping this button<br>
+[[File:Your aqarium.png]]<br>Tap here to get the card</div>
+</div>
+
+[[Category:Cards]]
+[[Category:Video Guides]]

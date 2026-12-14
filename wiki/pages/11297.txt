@@ -1,0 +1,99 @@
+<tabber class="sticky-header">Tier 1 Docks=
+{| class="wikitable sticky-header text-align-center align-left-2"
+|+Tier 1 Docks
+! colspan=2 | Fish !! Normal !! Polychrome !! Infernal
+|-
+| [[File:Guppy.png]] || Guppy || 1 in 1,500 || 1 in 15,000 || rowspan=24 | 1 in 100b 
+|-
+| [[File:Bass.png]] || Bass || 1 in 1,650 || 1 in 16,500
+|-
+| [[File:Catfish.png]] || Catfish || 1 in 1,815 || 1 in 18,150
+|-
+| [[File:Golden Trout.png]] || Golden Trout || 1 in 1,996 || 1 in 19,965
+|-
+| [[File:Sandscale Carp.png]] || Sandscale Carp || 1 in 2,196 || 1 in 21,961
+|-
+| [[File:Armored Roller.png]] || Armored Roller || 1 in 2,415 || 1 in 24,157
+|-
+| [[File:Spiny Puffer.png]] || Spiny Puffer || 1 in 2,657 || 1 in 26,573
+|-
+| [[File:Scarabshoe Crab.png]] || Scarabshoe Crab || 1 in 2,923 || 1 in 29,230
+|-
+| [[File:Snow-bellied Swarmer.png]] || Snow-bellied Swarmer || 1 in 3,215 || 1 in 32,153
+|-
+| [[File:Frostshell Crab.png]] || Frostshell Crab || 1 in 3,536 || 1 in 35,369
+|-
+| [[File:Frostdrip Spearfish.png]] || Frostdrip Spearfish || 1 in 3,890 || 1 in 38,906
+|-
+| [[File:Auroreel.png]] || Auroreel || 1 in 4,279 || 1 in 42,796
+|-
+| [[File:Coralstar.png]] || Coralstar || 1 in 4,707 || 1 in 47,076
+|-
+| [[File:Anchorfin Stingray.png]] || Anchorfin Stingray || 1 in 5,178 || 1 in 51,784
+|-
+| [[File:Pearlescent Tetra.png]] || Pearlescent Tetra || 1 in 5,696 || 1 in 56,962
+|-
+| [[File:Gem Whale.png]] || Gem Whale || 1 in 6,265 || 1 in 62,658
+|-
+| [[File:Ionizing Eel.png]] || Ionizing Eel || 1 in 6,892 || 1 in 68,924
+|-
+| [[File:Gammangler Fish.png]] || Gammangler Fish || 1 in 7,581 || 1 in 75,817
+|-
+| [[File:Elephant's Blob.png]] || Elephant's Blob || 1 in 8,339 || 1 in 83,398
+|-
+| [[File:Wastefish.png]] || Wastefish || 1 in 9,173 || 1 in 91,738
+|-
+| [[File:Hadal Crusher.png]] || Hadal Crusher || 1 in 10,091 || 1 in 100,912
+|-
+| [[File:Live Sea Mine.png]] || Live Sea Mine || 1 in 11,100 || 1 in 111,003
+|-
+| [[File:Ventilator Remora.png]] || Ventilator Remora || 1 in 12,210 || 1 in 122,104
+|-
+| [[File:Wreckshell Pilferer.png]] || Wreckshell Pilferer || 1 in 13,431 || 1 in 134,314
+|}
+|-|
+Tier 2 Docks=
+{| class="wikitable sticky-header text-align-center align-left-2"
+|+Tier 2 Docks
+! colspan=2 | Fish !! Normal !! Polychrome !! Infernal
+|-
+| [[File:Stonescale Carp.png]] || Stonescale Carp || 1 in 1,477,459 || 1 in 14,774,599 ||rowspan=20|1 in 200b
+|-
+| [[File:Sturgem.png]] || Sturgem || 1 in 1,625,205 || 1 in 16,252,058
+|-
+| [[File:Conductive Eel.png]] || Conductive Eel || 1 in 1,787,726 || 1 in 17,877,264
+|-
+| [[File:Arapaim-al.png]] || Arapaim-al || 1 in 1,966,499 || 1 in 19,664,991
+|-
+| [[File:Molten Archerfish.png]] || Molten Archerfish || 1 in 2,163,149 || 1 in 21,631,490
+|-
+| [[File:Lava Snail.png]] || Lava Snail || 1 in 2,379,463 || 1 in 23,794,639
+|-
+| [[File:Obsidian-Tooth Barracuda.png]] || Obsidian-Tooth Barracuda || 1 in 2,617,410 || 1 in 26,174,103
+|-
+| [[File:Basalturtle.png]] || Basalturtle || 1 in 2,879,151 || 1 in 28,791,513
+|-
+| [[File:Sunglazed Flying Fish.png]] || Sunglazed Flying Fish || 1 in 3,167,066 || 1 in 31,670,665
+|-
+| [[File:Cloudcutter Manta.png]] || Cloudcutter Manta || 1 in 3,483,773 || 1 in 34,837,731
+|-
+| [[File:Shocksailfish.png]] || Shocksailfish || 1 in 3,832,150 || 1 in 38,321,504
+|-
+| [[File:Lunar Sunfish.png]] || Lunar Sunfish || 1 in 4,215,365 || 1 in 42,153,655
+|-
+| [[File:Lanternfish Comet.png]] || Lanternfish Comet || 1 in 4,636,902 || 1 in 46,369,020
+|-
+| [[File:UFO.png]] || UFO || 1 in 5,100,592 || 1 in 51,005,922
+|-
+| [[File:Sub-Solar Squid.png]] || Sub-Solar Squid || 1 in 5,610,651 || 1 in 56,106,515
+|-
+| [[File:Planetary Jellyfish.png]] || Planetary Jellyfish || 1 in 6,171,716 || 1 in 61,717,166
+|-
+| [[File:Heliocentric Clam.png]] || Heliocentric Clam || 1 in 6,788,888 || 1 in 67,888,883
+|-
+| [[File:Gamma Rayburst Shrimp.png]] || Gamma Rayburst Shrimp || 1 in 7,467,777 || 1 in 74,677,771
+|-
+| [[File:Galaxia Whale.png]] || Galaxia Whale || 1 in 8,214,554 || 1 in 82,145,548
+|-
+| [[File:Dark Matter Blackdragon.png]] || Dark Matter Blackdragon || 1 in 9,036,010 || 1 in 90,360,103
+|}</tabber>

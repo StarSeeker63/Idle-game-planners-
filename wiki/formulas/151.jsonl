@@ -1,0 +1,5 @@
+{"heading":"Prestige Points","line":18,"kind":"math_tag","expression":"\\text{Prestige Points} = 12 \\times 1.084^{(\\text{level} - 10)} \\times \\text{PP Gain Multiplier}","end_line":18}
+{"heading":"Prestige Points","line":22,"kind":"math_tag","expression":"\\text{Prestige Points} = 12\\times1.084^{(\\text{level}-10)}\\times (1+0.05\\times(\\text{level}-200))\\times\\text{PP Gain Multiplier}","end_line":22}
+{"heading":"Prestige Points","line":24,"kind":"math_tag","expression":"0.7\\times","end_line":24,"slice":[81,103]}
+{"heading":"Prestige Points","line":24,"kind":"math_tag","expression":"2.1\\times","end_line":24,"slice":[116,138]}
+{"heading":"Required Exp Calculator","line":121,"kind":"math_tag","expression":"(1.2^{(\\text{Current Level -1})} - 1)\\times 250","end_line":121,"slice":[0,60]}

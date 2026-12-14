@@ -1,0 +1,1 @@
+<includeonly><span>{{#if:{{{1|}}}|{{ShortNum|{{{1}}}|{{{2|0}}}}}}} [[File:Gem.png|frameless|x20px|text-bottom]] Gem{{#ifeq:{{{1}}}{{{2|}}}|1||s}}</span></includeonly><noinclude>{{Documentation}}</noinclude>

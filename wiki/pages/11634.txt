@@ -1,0 +1,7 @@
+{{Disambiguation}}
+'''Attack speed''' may refer to:
+*[[Stats#tabber-Pickaxe_Attack_Speed|Pickaxe Attack Speed]]
+*[[Stats#tabber-Drone_Attack_Speed|Drone Attack Speed]]
+*[[Events#Event_Upgrades|Event Attack Speed upgrade]]
+*[[Arcanist#Essence_Upgrades|Arcanist Attack Speed]] (Essence Upgrade)
+*[[Archaeology#Mod_Chances|Archaeology Speed Mod]] (x2 attack speed)

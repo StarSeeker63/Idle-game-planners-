@@ -1,0 +1,1 @@
+<includeonly>[[Challenges|{{#arraydefine: pool | Challenges Button.png, Challenges Button Extreme.png, Challenges Button Divine.png}}{{#img:|src={{filepath:{{#arrayindex: pool | {{#expr: {{#time: U}} mod {{#arraysize: pool}} }} }}}}|height={{{size|}}}}}]]</includeonly><noinclude>{{Documentation}}</noinclude>

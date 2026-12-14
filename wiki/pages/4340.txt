@@ -1,0 +1,73 @@
+local p = {}
+
+function p._makeButton(args)
+    local backImage = args.backImage or "Blank Button"
+    local buttonSize = args.buttonSize or "56px"
+    local link = args.link or ""
+    local top = args.top or "50%"
+    local left = args.left or "50%"
+    local layout = args.layout or ""
+    local size = args.size or ""
+    local image = args.image or ""
+    local text = args.text or ""
+    local outerStyles = args.styles or ""
+
+    local transformY = (layout == "inline") and "-52%" or "-55%"
+    local transform = args.transform or ("translate(-50%," .. transformY .. ")")
+    local layoutDisplay = (layout == "inline") and "inline-block" or "block"
+
+    local outer = mw.html.create("span")
+        :css("display", "inline-block")
+        :css("text-align", "center")
+
+    if outerStyles ~= "" then
+        for style in string.gmatch(outerStyles, "([^;]+)") do
+            local key, value = string.match(style, '(%S+)%s*:%s*(%S+)')
+            if key and value then
+                outer:css(key, value)
+            end
+        end
+    end
+
+    local inner = mw.html.create("span")
+        :css("position", "relative")
+        :css("display", "inline-block")
+        :css("color", "#fff")
+        :wikitext(string.format("[[File:%s.png|%s|link=%s]]", backImage, buttonSize, link))
+
+    if image ~= "" then
+        local imageSpan = mw.html.create("span")
+            :css("position", "absolute")
+            :css("top", top)
+            :css("left", left)
+            :css("transform", transform)
+            :css("pointer-events", "none")
+            :css("font-size", size)
+            :css("width", size)
+            :css("display", "flex")
+            :css("align-items", "center")
+            :css("justify-content", "center")
+            :wikitext(image)
+        inner:node(imageSpan)
+    end
+
+    outer:node(inner)
+
+    if link ~= "" then
+        local linkText = text ~= "" and text or ""
+        local linkSpan = mw.html.create("span")
+            :css("display", layoutDisplay)
+            :css("vertical-align", "middle")
+            :wikitext(linkText ~= "" and string.format("[[%s|%s]]", link, linkText) or "[[" .. link .. "]]")
+        outer:node(linkSpan)
+    end
+
+    return tostring(outer)
+end
+
+function p.makeButton(frame)
+    local args = frame:getParent() and frame:getParent().args or frame.args
+    return p._makeButton(args)
+end
+
+return p

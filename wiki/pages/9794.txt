@@ -1,0 +1,58 @@
+<tabber>
+|-|
+Freebie Gift Chance=
+{{Stat|Freebie Gift Chance|The chance for a gift to be included with your freebie claim.
+| '''Construct''' | The World 3 {{Sprite|18 Statue Soprano Normal|Construct#Praed|16x16|Statue of Soprano}}
+| spriteOverride=Gift}}
+
+|-|
+Freebie 100x Gift Chance=
+{{Stat|Freebie 100x Gift Chance|The chance to obtain 100 gifts from a freebie claim.
+| '''Construct''' | The World 3 {{Sprite|18 Statue Soprano Normal|Construct#Praed|16x16|Statue of Soprano}}
+| spriteOverride=Gift}}
+
+|-|
+Freebie Skill Bit Chance=
+{{Stat|Freebie Skill Bit Chance|The chance to get a skill bit from a freebie claim.
+| '''Store''' |The [[File:Skillsurgebundle_vp.png|16px]] [[Store#SkillSurgeBundle|Skill Surge Bundle]]
+| '''Challenges''' |[[File:Challenge_Coin.png|16px]] [[Challenges#RegularReward_SkillBitChance|Skill Bit Chance]]
+| '''Construct''' |[[File:5 Statue Friendship Platinized.png|16px]] [[Construct#CaulwikPlatinized|World 1: Platinized Statue of Friendship]]
+| spriteOverride=Skill Bit}}
+|-|
+Freebie Relic Chest Chance=
+{{Stat|Freebie Relic Chest Chance|The chance to get a Relic Chest from a freebie claim.
+| '''Base''' | 10%
+| '''Skills''' |
+The {{Sprite|Gems & Chests|Skill-Tree#GemsAndChests|16x16|Gems & Chest}} skill
+<br>The {{Sprite|Free That's a Great Price!|Skills#FreeThatsAGreatPrice|16x16|Free? That's a Great Price}} Skill
+<br/>The {{Sprite|Treasure Hunter|Skills#TreasureHunter|16x16}} Skill
+| spriteOverride=Relic Chest}}
+|-|
+Freebie Bonus Relic Chest Chance=
+{{Stat|Freebie Bonus Relic Chest Chance|The second, independant chance to get a Relic Chest from a freebie claim.
+| '''Store''' | The {{Sprite|Capitalistbundle vp|Store#CapitalistBundle|16x16|Capitalist Bundle}}
+| '''Cards''' |
+{{Card|cardType=Standard|cardImage=Relic_Chest.png}}[[Cards#CardEffects_Misc_Relic|Relic Chest Misc Card]]
+| spriteOverride=Relic Chest}}
+|-|
+Divine Relic Cap Increase=
+{{Stat|Divine Relic Cap Increase|Increases the Divine Relic Cap
+| '''Base''' | 5
+| '''Challenges''' |{{Sprite|Divine_Chest|Challenges#DivineReward_DivineRelicCaps|16x16|Divine Relic Caps}}
+| '''Cards''' |
+{{Card|cardType=Standard|cardImage=Abyss_Legendary_Fish_Head.png}}[[Cards#CardEffects_LegFish_Cthulhu|Cthulhu Legendary Fish Card]]
+| spriteOverride=Divine Chest}}
+|-|
+Relic Chest Mythic Relic Chance=
+{{Stat|Relic Chest Mythic Relic Chance|The chance to receive a mythic relic from a relic chest
+| '''Base''' | 1/100
+| '''Skins''' |
+The [[Skins#SkinReward1|1st Miner Skin Reward]] (1/98)
+<br>The [[Skins#SkinReward1|7th Miner Skin Reward]] (1/93)
+| spriteOverride=Mythic Chest}}
+|-|
+Relic Cap=
+{{Stat|Relic Cap|Increase to a relic's cap
+| '''Archaeology''' |[[File:Zeus_Idol.png|16px]] [[Archaeology#Zeus|Zeus Idol]] (Legendary Relic: Vein Income Multiplier + Star Spawn Rate. Mythic Relic: Pet Level Up Chance + Star Supernova Chance)
+| spriteOverride=Relic Chest}}
+</tabber>

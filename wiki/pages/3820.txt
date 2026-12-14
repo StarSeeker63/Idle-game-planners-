@@ -1,0 +1,54 @@
+local p = {}
+local FakeMenuButton = require("Module:FakeMenuButton")
+
+function p._renderCard(args)
+	local cardBackingWindowSize
+	local leftPercentage
+
+	local cardImageWidth = 16
+	local cardImageHeight = 16
+	local topPercentage = args.top or '39%'
+	
+	local sizeMultiplier = tonumber(args.sizeMultiplier) or 1
+	
+	if args.cardType == 'Standard' or args.cardType == 'Infernal' then
+	    cardBackingWindowSize = 22
+	    leftPercentage = '51%'
+	elseif args.cardType == 'Gilded' or args.cardType == 'Polychrome' then
+	    cardBackingWindowSize = 24
+	    leftPercentage = '55%'
+	elseif args.cardType == 'Pre-Poly' then
+		cardBackingWindowSize = 28
+	    leftPercentage = '50%'
+	elseif args.cardType == 'Pre-Infernal' then
+		cardBackingWindowSize = 30
+	    leftPercentage = '50%'
+	else
+		error("Invalid cardType provided: " .. tostring(args.cardType) .. ". Can only be [Standard,Gilded,Pre-Poly,Polychrome,Pre-Infernal,Infernal]")
+	end
+	
+	local calculatedImageWidth = math.floor((cardImageWidth - 1) * sizeMultiplier) -- -1 for better scaling/positioning
+	local calculatedImageHeight = math.floor((cardImageHeight - 1)* sizeMultiplier) -- -1 for better scaling/positioning
+	local calculatedButtonSize = math.floor(cardBackingWindowSize * sizeMultiplier)
+	
+    local buttonArgs = {
+	    backImage = 'Card Backing ' .. args.cardType, 
+		buttonSize = calculatedButtonSize .. 'px',
+	    size = "20px",
+		image = '[[File:' .. args.cardImage .. '|' .. calculatedImageWidth .. 'x' .. calculatedImageHeight .. 'px]]', 
+        left = args.left or leftPercentage,
+        top = args.top or topPercentage
+    }
+
+    if args.transform and args.transform ~= "" then
+        buttonArgs.transform = args.transform
+    end
+
+    return FakeMenuButton._makeButton(buttonArgs)
+end
+
+function p.main(frame)
+    return p._renderCard(frame:getParent().args)
+end
+
+return p

@@ -1,0 +1,41 @@
+local p = {}
+
+function p.main(frame)
+    math.randomseed(os.time() + math.random())
+
+    local args = frame.args
+    local parent = frame:getParent()
+    if parent and next(parent.args) ~= nil then
+        args = parent.args
+    end
+
+    local size = args["size"] or ""
+    local link = args["link"] or ""
+    local position = args["position"] or ""
+
+    local images = {}
+    for key, value in pairs(args) do
+        if type(key) == "string" and mw.ustring.match(key, "^img%d*$") and value ~= "" then
+            table.insert(images, value)
+        end
+    end
+
+    if #images == 0 then
+        return "No images provided"
+    end
+
+    local filename = images[math.random(#images)]
+
+    local props = {}
+    if size ~= "" then
+        table.insert(props, size)
+    else
+        table.insert(props, "frameless")
+    end
+    if link ~= "" then table.insert(props, "link=" .. link) end
+    if position ~= "" then table.insert(props, position) end
+
+    return string.format('[[File:%s|%s]]', filename, table.concat(props, "|"))
+end
+
+return p

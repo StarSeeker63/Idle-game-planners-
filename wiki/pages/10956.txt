@@ -1,0 +1,4 @@
+{{Disambiguation}}
+'''Bomb super crit''' may refer to:
+*[[Stats#tabber-Bomb_Super_Crit_Chance|Bomb Super Crit Chance]]
+*[[Stats#tabber-Bomb_Super_Crit_Damage|Bomb Super Crit Damage]]

@@ -1,0 +1,9 @@
+Prerequisites: None
+
+*Setup
+** Tap the 4 dots
+** Tap Setup Pins
+** Tap the Stats button to pin it
+
+* Repeatedly Tap Stats
+** You have a small chance to get the card each time you open the Stats menu, it may take a while!

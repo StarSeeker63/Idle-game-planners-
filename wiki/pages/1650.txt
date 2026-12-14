@@ -1,0 +1,70 @@
+<noinclude>
+</noinclude>
+<!--styles are trying to mimic actual in-game design-->
+{| class="wikitable white-links no-inner-borders centered squared-cells text-align-center" style="background-color:#212021"
+! colspan="4" style="background: linear-gradient(to right, #6b5152 50%, #212021 50%);text-align:left;color:white;"|'''Permanent'''
+|-
+| [[File:Prestige_Button.png|56px|link=Prestige]]<br>'''[[Prestige]]'''
+| [[File:Drones_Button.png|56px|link=Drones]]<br>'''[[Drones]]'''
+| [[File:Chests_Button.png|56px|link=Chests]]<br>'''[[Chests]]'''
+| [[File:Relics_Button.png|56px|link=Chests#Relic_Chests]]<br>'''[[Chests#Relic_Chests|Relics]]'''
+|-
+| [[File:Store_Button.png|56px|link=Store]]<br>'''[[Store]]'''
+| [[File:Workshop_Button.png|56px|link=Workshop]]<br>'''[[Workshop]]'''
+| [[File:Skill-Tree Button.png|56px|link=Skill-Tree]]<br>'''[[Skill-Tree]]'''
+| {{RandomChallengeCoinImageButton|size=56px}}<br>'''[[Challenges]]'''
+|-
+| [[File:Cards_Button.png|56px|link=Cards]]<br>'''[[Cards]]'''
+| [[File:Pets_Button.png|56px|link=Pets]]<br>'''[[Pets]]'''
+| {{RandomConstructImageButton|42px|class=iom-button red}}<br>'''[[Construct]]'''
+| [[File:Stargazing_Button.png|56px|link=Stargazing]]<br>'''[[Stargazing]]'''
+|-
+| [[File:Arch_Button.png|56px|link=Archaeology]]<br>'''[[Archaeology]]'''
+| [[File:Fishing_Button.png|56px|link=Fishing]]<br>'''[[Fishing]]'''
+| [[File:Arcanist_Button.png|56px|link=Arcanist]]<br>'''[[Arcanist]]'''
+|
+|-
+! colspan="4" style="background: linear-gradient(to right, #6b5152 50%, #212021 50%);text-align:left;color:white;"|'''This Prestige'''
+|-
+| [[File:Craft_Button.png|56px|link=Craft]]<br>'''[[Craft]]'''
+| [[File:Upgrades_Button.png|56px|link=Upgrades]]<br>'''[[Upgrades]]'''
+| [[File:Sell_Button.png|56px|link=Sell]]<br>'''[[Sell]]'''
+| [[File:Contracts_Button.png|56px|link=Contracts]]<br>'''[[Contracts]]'''
+|-
+! colspan="4" style="background: linear-gradient(to right, #6b5152 50%, #212021 50%);text-align:left;color:white;"|'''Miscellaneous'''
+|-
+| [[File:Stats_Button.png|56px|link=Stats]]<br>'''[[Stats]]'''
+| [[File:Cloud_Button.png|56px|link=Cloud]]<br>'''[[Cloud]]'''
+| [[File:Options_Button.png|56px|link=Options]]<br>'''[[Options]]'''
+| [[File:Logs_Button.png|56px|link=Logs]]<br>'''[[Logs]]'''
+|-
+! colspan="4" style="background: linear-gradient(to right, #6b5152 50%, #212021 50%);text-align:left;color:white;"|'''Others'''
+|-
+| {{RandomObeliskImage|size=56x56px}}<br>'''[[Obelisk]]'''
+| {{CurrentEventImage|size=48px|link=Events}}<br>'''[[Events]]'''
+| {{FakeMenuButton|image=[[File:Gift.png]]|size=30px|link=Codes|text='''Codes'''}}
+| {{FakeMenuButton|image=[[File:FounderIcon.png|35px]]|size=30px|link=Founder|text='''Founder'''}}
+|- 
+| {{FakeMenuButton|image={{RandomFloorImage|size=32x32px}}|size=38px|link=Floors|text='''Floors'''}}
+| {{FakeMenuButton|image={{RandomOreImage|size=32x32px}}|size=38px|link=Ores|text='''Ores'''}}
+| {{FakeMenuButton|image={{RandomVeinImage|size=32x32px}}|size=38px|link=Veins|text='''Veins'''}}
+| {{FakeMenuButton|image={{RandomItemImage|size=32x32px}}|size=38px|link=Items|text=''' Items'''}}
+|-
+| {{FakeMenuButton|image={{RandomSkinImage|size=44x44px}}|size=44px|link=Skins|text='''Skins'''}}
+| {{FakeMenuButton|image={{RandomStickerImage|size=38x38px}}|size=38px|link=Stickers|text='''Stickers'''}}
+| {{FakeMenuButton|image={{RandomLootbugImage|size=38x44px}}|size=44px|link=Lootbugs|text='''Lootbugs'''}}
+| {{FakeMenuButton|image={{RandomLootfrogImage|size=44x44px}}|size=44px|top=50%|link=Lootfrogs|text='''Lootfrogs'''}}
+|-
+| {{FakeMenuButton|image={{RandomBombImage|size=34x34px}}|size=38px|link=Bombs|text='''Bombs'''}}
+| {{FakeMenuButton|image=[[File:Hourglass.png]]|size=30px|link=Offline|text='''Offline'''}}
+| {{FakeMenuButton|image={{#fas:thumbtack}}|size=30px|link=Pins|text='''Pins'''}}
+| {{FakeMenuButton|image={{#fas:calculator}}|size=30px|link=Calculators|text='''Calculators'''}}
+|-
+| {{FakeMenuButton|image={{#fas:book-open}}|size=30px|link=Guides|text='''Guides'''}}
+| {{FakeMenuButton|image={{#fas:circle-question}}|size=30px|link=Obelisk:FAQ|text='''FAQ'''}}
+|-
+! colspan="4" style="background: linear-gradient(to right, #6b5152 50%, #212021 50%);text-align:left;color:white;"|'''Wiki'''
+|-
+| style="font-size:0.95em;height:105px;padding-top:12px;vertical-align: top;" | {{FakeMenuButton|image={{#fas:comment}}|size=30px|link=Obelisk:Contact|text='''Contact Us!'''}}
+| style="font-size:0.95em;height:105px;padding-top:12px;vertical-align: top;" | {{FakeMenuButton|image={{#fas:link}}|size=30px|link=External Resources|text='''External Resources'''}}
+|}

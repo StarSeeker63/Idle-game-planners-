@@ -1,0 +1,31 @@
+<includeonly><templatestyles src="Template:EventSkill/styles.css"/><div class="node event-skill"
+style="position:static;grid-column:{{{col}}};grid-row:{{{row}}};text-align:center"><details
+name="evtskill" class="event-skill-details" style="position:static;overflow:visible"><summary class="clickable"
+style="display:inline-block;position:static;cursor:pointer"><span class="name"
+style="display:inline-block;position:static;background-color:var(--iom-background-colour,#10131a);color:#fff;white-space:nowrap">{{{name}}}</span>{{#img:|src={{filepath:{{{image}}}}}
+|class=iom-button red
+|width=32px|height=32px
+|id={{anchorencode:{{{name}}}}}
+|style=display:block;margin-inline:auto;text-align:center
+}}<span class="cap" style="display:block;text-align:center">{{{cap}}}</span></summary><div class="event-skill-popup"
+style="position:absolute;top:auto;left:0;right:0;z-index:100;display:grid;justify-items:center"><div class="panel brown"
+style="display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;min-height:70px;max-width:100%;box-sizing:border-box">{{#img:
+|src={{filepath:{{{image}}}}}
+|width=32px|height=32px
+|id={{anchorencode:{{{name}}}}}
+|style=grid-column:1;grid-row:1;margin:auto 0
+}}<div class="middle-third"
+style="grid-column:2;grid-row:1;display:flex;flex-direction:column;gap:8px;min-width:0;width:150px;max-width:100%;overflow-wrap:break-word"><span
+style="padding:4px 2px 2px;line-height:1em;background-color:var(--iom-text-background);display:block;height:min-content;border-radius:4px"><span class="skill-name"
+style="color:orange;float:inline-start;margin:auto 0">{{{name}}}</span><span class="tooltip-cap"
+style="float:right;color:#fff">Max Lv {{{cap}}}</span></span><span
+style="background-color:var(--iom-text-background);border-radius:4px;color:#fff;padding:4px 2px 2px;line-height:1em;display:block;height:min-content">{{{description}}}</span>{{#if:{{{unlock|}}}|<span
+style="background-color:#500;border-color:#f00;border-radius:4px;color:#fff;padding:4px 2px 2px;line-height:1em;display:block;height:min-content">{{{unlock}}}</span>}}</div>{{#if:{{{cost|}}}|{{#tag:details|<summary class="iom-button red"
+style="grid-column:3;grid-row:1">Show Costs</summary><div class="cost-popup"
+style="position:absolute;top:100%;left:0;right:0;z-index:101;width:max-content;max-width:100%;margin:0 auto;box-sizing:border-box;max-height:60vh;overflow:auto">{{#invoke:Costs|exponential
+|base={{{cost}}}
+|scaling={{{scaling|1.25}}}
+|cap={{{cap}}}
+|image=Christmas Coin.png
+|name=Christmas Coins
+}}</div>|name=costs|class=costs cost-details painezor-contents}}}}</div></div></details></div></includeonly><noinclude>{{documentation}}</noinclude>

@@ -1,0 +1,2 @@
+{"heading":"Event Upgrades","line":174,"kind":"math_tag","expression":"L","end_line":174,"slice":[172,186]}
+{"heading":"Event Upgrades","line":174,"kind":"math_tag","expression":"\\text{round}(\\text{base} \\times 1.25^{L-1})","end_line":174,"slice":[200,256]}

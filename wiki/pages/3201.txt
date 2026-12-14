@@ -1,0 +1,36 @@
+local p = {}
+
+function p.main(frame)
+	_frame = frame
+	local args = frame:getParent().args
+	
+	local name = args[1]
+	local description = args[2]
+	local sprite = args.spriteOverride or name
+	local descriptionName = args.descriptionName or "Description"
+	local imageSize = args.imageSize or "32x32px"
+	
+	local tableString = "{| class=\"wikitable\" style=\"max-width: 50em;\"\n"
+	tableString = tableString .. "|colspan=\"2\" style=\"padding: 0.4em 0.5em;\" |"
+	tableString = tableString .. "[[File:" .. sprite .. ".png|frameless|" .. imageSize .. "]] " .. name .. "\n|-\n"
+	tableString = tableString .. "|" .. descriptionName .. "\n|" .. description .. "\n|-\n"
+	
+	local rowCount = 0
+	local sourcesAndInteractions = ""
+	for i = 3, 40, 2 do
+		if args[i] then
+			sourcesAndInteractions = sourcesAndInteractions .. "|<div class=\"mw-collapsible mw-collapsed\">" .. args[i] .. " <div class=\"mw-collapsible-content\">" .. args[i + 1] .. "</div></div>\n|-\n"
+			rowCount = rowCount + 1
+		else
+			break
+		end
+	end
+	
+	tableString = tableString .. "| rowspan=" .. rowCount .. " |Sources\n|"
+	tableString = tableString .. sourcesAndInteractions
+	
+	tableString = tableString .. "\n|}"
+	return tableString
+end
+
+return p

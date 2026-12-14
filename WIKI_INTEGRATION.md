@@ -2,6 +2,8 @@
 Date: 2026-12-13
 
 ## Source snapshot
+Update 2026-12-13. The description below covers the original integration. Licensed page bodies and targeted records now live under wiki/ with terms in wiki/NOTICE.md. The XML remains private.
+
 User supplied MediaWiki export Idle+Obelisk+Miner+Wiki-20261213063140.xml.
 SHA-256: 31bd45d95fe2246f53aaeb7793b3e882d9e46d764aa8dacd3118dc562f03c696.
 Parsed with Python ElementTree: 2,148,270 bytes; 479 pages with nonempty revision text (354 main namespace, 95 templates, 25 Lua modules, five Calculator pages). 105 redirects. 529 literal CostTable invocations (not 529 unique or validated upgrades). The source XML remains in the project; this repository contains selected derived data and revision links, not a republication of contributor metadata or the raw wiki. No private account export published.

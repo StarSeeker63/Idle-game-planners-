@@ -1,0 +1,53 @@
+require("Module:Mw.html extension")
+local Costs = {}
+
+function Costs.data(value)
+	local text = ('%.15g'):format(value)
+	return tostring(mw.html.create('data'):attr('value', text):wikitext(text))
+end
+
+function Costs.table(args, exponential)
+	local output = mw.html.create('table'):addClass('wikitable lighttable')
+	output:tagIf(args.caption, 'caption'):wikitext(args.caption):doneIf(args.caption)
+	local heading = output:tag('tr')
+	heading:tag('th'):wikitext('Level')
+	heading:tag('th'):wikitext('Cost')
+
+	local base = tonumber(args.base)
+	local scaling = tonumber(args.scaling)
+	local total = 0
+
+	for level = 1, tonumber(args.cap) do
+		local cost = math.floor((exponential and base * scaling ^ (level - 1) or base + scaling * (level - 1)) + 0.5)
+
+		total = total + cost
+
+		local row = output:tag('tr')
+		row:tag('td'):wikitext(level)
+		row:tag('td'):wikitext(
+			Costs.data(cost),
+			' [[File:', args.image, '|14px|link=|alt=]] ',
+			args.name
+		)
+	end
+
+	local totalRow = output:tag('tr')
+	totalRow:tag('th'):wikitext('Total cost')
+	totalRow:tag('td'):wikitext(
+		Costs.data(total),
+		' [[File:', args.image, '|14px|link=|alt=]] ',
+		args.name
+	)
+
+	return tostring(output)
+end
+
+function Costs.linear(frame)
+	return Costs.table(frame.args, false)
+end
+
+function Costs.exponential(frame)
+	return Costs.table(frame.args, true)
+end
+
+return Costs

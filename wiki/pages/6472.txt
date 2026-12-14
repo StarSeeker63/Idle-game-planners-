@@ -1,0 +1,6 @@
+<includeonly>{{#invoke:RandomImage|main|size={{{size|}}}|link=Floors|position=center
+|img1=Galactic Floor Icon.png
+|img2=Golden Floor Icon.png
+|img3=Prismatic Floor Icon.png
+|img4=Rainbow Floor Icon.png
+}}</includeonly><noinclude>{{Documentation}}</noinclude>

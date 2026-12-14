@@ -1,0 +1,56 @@
+{"line":12,"target":"Skill-Tree#AutoBomb"}
+{"line":12,"target":"Obelisk"}
+{"line":16,"target":"Stats#tabber-Bomb_Damage"}
+{"line":17,"target":"Stats#tabber-Bomb_Crit_Chance"}
+{"line":18,"target":"Stats#tabber-Bomb_Crit_Damage"}
+{"line":19,"target":"Stats#tabber-Bomb_Recharge_Rate"}
+{"line":20,"target":"Stats#tabber-Free_Bomb_Chance"}
+{"line":21,"target":"Stats#tabber-Bomb_Capacity"}
+{"line":22,"target":"Stats#tabber-Additional_Bomb_Multiplier"}
+{"line":23,"target":"Stats#tabber-Bomb_Super_Crit_Chance"}
+{"line":24,"target":"Stats#tabber-Bomb_Super_Crit_Damage"}
+{"line":25,"target":"Stats#tabber-Bomb_Ultra_Crit_Chance"}
+{"line":26,"target":"Stats#tabber-Bomb_Ultra_Crit_Damage"}
+{"line":27,"target":"Stats#tabber-Bomb_Omega_Crit_Chance"}
+{"line":28,"target":"Stats#tabber-Bomb_Omega_Crit_Damage"}
+{"line":29,"target":"Stats#tabber-Cherry_Charge_3x_Chance"}
+{"line":30,"target":"Stats#tabber-Bomb_Capacity_gained_From_Battery"}
+{"line":31,"target":"Stats#tabber-Bomb_Cap_Multiplier"}
+{"line":38,"target":"Obelisk:FAQ#What_is_the_best_way_to_get_bars?"}
+{"line":42,"target":"Update:V2.2.1"}
+{"line":46,"target":"Fishing"}
+{"line":46,"target":"Construct"}
+{"line":46,"target":"Stargazing"}
+{"line":51,"target":"#tabber-Golden"}
+{"line":51,"target":"Fishing#tabber-Radioactive_Slug"}
+{"line":53,"target":"#tabber-Golden_2"}
+{"line":53,"target":"Fishing#tabber-Storm_Serpent"}
+{"line":55,"target":"#tabber-Golden_3"}
+{"line":55,"target":"Construct#tabber-World_3_Platinized_Statues"}
+{"line":57,"target":"#tabber-Golden_4"}
+{"line":57,"target":"Fishing#tabber-Glimmering_Geoduck"}
+{"line":59,"target":"#tabber-Golden_5"}
+{"line":59,"target":"Stargazing#Black_Hole"}
+{"line":102,"target":"Workshop"}
+{"line":104,"target":"Workshop#World_3_Upgrades"}
+{"line":117,"target":"Fishing#tabber-Radioactive_Slug{{!}}Radioactive Slug"}
+{"line":119,"target":"Workshop#World_3_Upgrades"}
+{"line":134,"target":"Workshop"}
+{"line":149,"target":"Fishing#tabber-Storm_Serpent{{!}}Storm Serpent"}
+{"line":165,"target":"Store"}
+{"line":169,"target":"Workshop"}
+{"line":180,"target":"Workshop"}
+{"line":197,"target":"Store"}
+{"line":211,"target":"Construct#tabber-World_3_Platinized_Statues{{!}}World 3 Platinized Statue"}
+{"line":229,"target":"Skill-Tree"}
+{"line":243,"target":"Fishing#tabber-Glimmering_Geoduck{{!}}Glimmering Geoduck"}
+{"line":259,"target":"Workshop"}
+{"line":263,"target":"Guides/Cherry_Bomb_Guide"}
+{"line":274,"target":"Store"}
+{"line":289,"target":"Workshop"}
+{"line":304,"target":"Store#Founders_Bundle"}
+{"line":320,"target":"Skill-Tree"}
+{"line":335,"target":"Stargazing#Black_Hole{{!}}Black Hole"}
+{"line":347,"target":"Stats#tabber-Bomb_Recharge_Rate"}
+{"line":349,"target":"Update:V2.2.1"}
+{"line":349,"target":"Options"}

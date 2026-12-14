@@ -1,0 +1,124 @@
+{"line":3,"target":"ores"}
+{"line":3,"target":"veins"}
+{"line":3,"target":"Drones#Generator"}
+{"line":6,"target":"Obelisk"}
+{"line":8,"target":"Obelisk"}
+{"line":9,"target":"Fishing#CthulhuTribute"}
+{"line":10,"target":"Fishing#BlackenedBaskerTribute"}
+{"line":15,"target":"#Upgrades"}
+{"line":15,"target":"#Drone_Suits"}
+{"line":15,"target":"#Drone_Suit_Upgrades"}
+{"line":22,"target":"Stats#Pickaxe Damage"}
+{"line":36,"target":"Drones/Costs#Base_Drone_Upgrade_Costs"}
+{"line":40,"target":"Obelisk"}
+{"line":42,"target":"Skills#MechanicalEvolution"}
+{"line":42,"target":"Drones#Coal Upgrades"}
+{"line":42,"target":"Archaeology#Dionysus"}
+{"line":52,"target":"Stats#Bomb_Damage"}
+{"line":55,"target":"Bombs#Chain_Bomb"}
+{"line":64,"target":"Stats#Vein_Spawn_Rate"}
+{"line":67,"target":"Stats#Triple_Star_Chance"}
+{"line":70,"target":"Drones#Elixir_Drone_Buffs"}
+{"line":73,"target":"Drones#Void_Drone_Mechanics"}
+{"line":76,"target":"Fishing"}
+{"line":80,"target":"Stats#Galactic Floor Chance"}
+{"line":118,"target":"Lootfrogs"}
+{"line":121,"target":"Stats#tabber-Drone_Exp_Gain_Multiplier"}
+{"line":122,"target":"Stats#tabber-Game_Speed_Multiplier"}
+{"line":123,"target":"Stats#tabber-Drone_Fuel_Duration_Multiplier"}
+{"line":137,"target":"Fishing#Upgrades_T2_MidasDroneEnhancement"}
+{"line":140,"target":"Stargazing#BH1"}
+{"line":170,"target":"Archaeology#Dionysus"}
+{"line":171,"target":"Cards#CardEffects_Drones_BearDrone"}
+{"line":172,"target":"Fishing#BlackenedBaskerTribute"}
+{"line":173,"target":"Stargazing#BH9"}
+{"line":179,"target":"Archaeology#Dionysus"}
+{"line":180,"target":"Cards#CardEffects_Drones_ChainDrone"}
+{"line":181,"target":"Construct#Kromak"}
+{"line":182,"target":"Fishing#BlackenedBaskerTribute"}
+{"line":184,"target":"Pets#tabber-Totem_2"}
+{"line":185,"target":"Pets#tabber-Rhino_2"}
+{"line":186,"target":"Skill-Tree#IBuriedItHere"}
+{"line":187,"target":"Stargazing#Phoenix"}
+{"line":193,"target":"Archaeology#Dionysus"}
+{"line":194,"target":"Cards#CardEffects_Drones_MidasDrone"}
+{"line":195,"target":"Construct#SatioPlatinized"}
+{"line":196,"target":"Fishing#Upgrades_T2_MidasDroneEnhancement"}
+{"line":196,"target":"Fishing#BlackenedBaskerTribute"}
+{"line":197,"target":"Stargazing#Phoenix"}
+{"line":198,"target":"Arcanist#ExchangeUpgrade_MidasDroneGradeCap"}
+{"line":204,"target":"Archaeology#Dionysus"}
+{"line":205,"target":"Cards#CardEffects_Drones_FroggerDrone"}
+{"line":206,"target":"Construct#Loop"}
+{"line":207,"target":"Fishing#BlackenedBaskerTribute"}
+{"line":208,"target":"Skill-Tree#FrogFrenzy"}
+{"line":214,"target":"Archaeology#Dionysus"}
+{"line":215,"target":"Cards#CardEffects_Drones_VeinseekerDrone"}
+{"line":216,"target":"Construct#Berty"}
+{"line":217,"target":"Fishing#Upgrades_T2_VeinseekerGradeCap"}
+{"line":217,"target":"Fishing#BlackenedBaskerTribute"}
+{"line":218,"target":"Stargazing#Phoenix"}
+{"line":219,"target":"Workshop#Upgrades_W4_VeinseekerDroneGradeCap"}
+{"line":225,"target":"Archaeology#Dionysus"}
+{"line":226,"target":"Cards#CardEffects_Drones_StarburstDrone"}
+{"line":227,"target":"Drones#CoalUpgrades_StarburstDroneGradeCap"}
+{"line":228,"target":"Fishing#BlackenedBaskerTribute"}
+{"line":229,"target":"Stargazing#Phoenix"}
+{"line":235,"target":"Archaeology#Dionysus"}
+{"line":236,"target":"Cards#CardEffects_Drones_ElixirDrone"}
+{"line":237,"target":"Fishing#BlackenedBaskerTribute"}
+{"line":238,"target":"Floors#WQ9"}
+{"line":239,"target":"Stargazing#ElixirAndVoidGradeCap_SSUpgrade"}
+{"line":245,"target":"Archaeology#Dionysus"}
+{"line":246,"target":"Archaeology#Nyx"}
+{"line":247,"target":"Cards#CardEffects_Drones_VoidDrone"}
+{"line":248,"target":"Construct#Vak"}
+{"line":249,"target":"Drones#CoalUpgrades_VoidDroneGradeCap"}
+{"line":250,"target":"Fishing#GlacialShellstealerTribute"}
+{"line":250,"target":"Fishing#BlackenedBaskerTribute"}
+{"line":251,"target":"Skill-Tree#CallOfTheVoid"}
+{"line":252,"target":"Skill-Tree#PortalSchmortal"}
+{"line":253,"target":"Stargazing#ElixirAndVoidGradeCap_SSUpgrade"}
+{"line":259,"target":"Archaeology#Dionysus"}
+{"line":260,"target":"Cards#CardEffects_Drones_AnglerDrone"}
+{"line":261,"target":"Fishing#BlackenedBaskerTribute"}
+{"line":262,"target":"Pets#tabber-Mr_Nibbles_2"}
+{"line":268,"target":"Archaeology#Dionysus"}
+{"line":269,"target":"Archaeology#Mnemosyne"}
+{"line":270,"target":"Cards#CardEffects_Drones_PrismDrone"}
+{"line":271,"target":"Challenges#DivineReward_DwarfAndPrismDroneGradeCap"}
+{"line":272,"target":"Construct#Vak"}
+{"line":273,"target":"Fishing#BlackenedBaskerTribute"}
+{"line":279,"target":"Archaeology#Dionysus"}
+{"line":280,"target":"Cards#CardEffects_Drones_MinotaurDrone"}
+{"line":281,"target":"Challenges#DivineReward_MinotaurDroneGradeCap"}
+{"line":282,"target":"Construct#VakGilded"}
+{"line":283,"target":"Fishing#BlackenedBaskerTribute"}
+{"line":284,"target":"Skill-Tree#MessWithTheBull"}
+{"line":292,"target":"Drones#Coal Upgrades","occurrences":2}
+{"line":292,"target":"Drones#Elixir Drone Buffs"}
+{"line":314,"target":"Drones/Costs#Coal_Production"}
+{"line":316,"target":"Drones/Costs#Fuel_Duration"}
+{"line":318,"target":"Drones/Costs#Coal_Capacity"}
+{"line":320,"target":"Drones/Costs#Fuel_Save_Chance"}
+{"line":322,"target":"Drones/Costs#Drone_Experience_Gain"}
+{"line":324,"target":"Drones/Costs#Drone_Suit_Upgrade_Cap"}
+{"line":326,"target":"Drones/Costs#Starburst_Drone_Grade_Cap"}
+{"line":328,"target":"Drones/Costs#Void_Portal_Base_Multi"}
+{"line":330,"target":"Drones/Costs#Gleaming_Veins_Multiplier"}
+{"line":332,"target":"Drones/Costs#Lootfrog_10x_Spawn_Chance"}
+{"line":334,"target":"Drones/Costs#Unlock_Drone_Infernal_Cards"}
+{"line":336,"target":"Drones/Costs#Void Drone Grade Cap"}
+{"line":338,"target":"Drones/Costs#All Void Portal Multis"}
+{"line":340,"target":"Drones/Costs#Gems from Lootfrogs"}
+{"line":342,"target":"Drones/Costs#Lootbug Loot Multi"}
+{"line":344,"target":"Drones/Costs#Unlock Spell Bug Magnet"}
+{"line":348,"target":"Drones#Drone Suit Upgrades"}
+{"line":348,"target":"Cards#CardEffects_Drones_ElixirDrone"}
+{"line":377,"target":"contracts"}
+{"line":377,"target":"Obelisk:FAQ#Q:_What_is_the_\"Plat_Strat\"?"}
+{"line":382,"target":"Stats#tabber-Void_Portal_Base_Multiplier"}
+{"line":393,"target":"External_Resources#Decision-Making_Calculators"}
+{"line":407,"target":"Stats#tabber-Golden_Void_Portal_Chance"}
+{"line":411,"target":"Stats#tabber-Rainbow_Void_Portal_Chance"}
+{"line":415,"target":"Stats#tabber-Galactic_Void_Portal_Chance"}

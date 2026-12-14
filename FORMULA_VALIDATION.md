@@ -1,5 +1,7 @@
 # Formula validation queue (2026-12-12)
 
+2026-12-13 inventory only. wiki_xml_20261213 contains 684 math tags plus 14 explicit CostTable formulas. All 529 cost calls remain unevaluated. Preserve conflicting evidence and unknowns. No model status changed.
+
 Source: recovered Idle_Obelisk_Master_Reference.md in ChatGPT project Library. This document distinguishes calculator evidence from observed in-game validation.
 
 ## Known save states (do not merge)

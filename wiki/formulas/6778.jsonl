@@ -1,0 +1,11 @@
+{"heading":"Optimal Prestiging","line":27,"kind":"math_tag","expression":"\\frac{100\\% \\text{ (base)}+210\\% \\text{ (the bonus at Tier 21)}}{100\\% \\text{ (base)}+200\\% \\text{ (the bonus at Tier 20)}}-1\\approx3\\%","end_line":27,"slice":[471,619]}
+{"heading":"Monster Scaling Calculations","line":77,"kind":"math_tag","expression":"i = W - 1","end_line":77,"slice":[4,26]}
+{"heading":"Monster Scaling Calculations","line":78,"kind":"math_tag","expression":"\\text{HP} = 11 + 7i","end_line":78,"slice":[2,34]}
+{"heading":"Monster Scaling Calculations","line":79,"kind":"math_tag","expression":"\\text{Damage} = 3 + 0.6i","end_line":79,"slice":[2,39]}
+{"heading":"Monster Scaling Calculations","line":80,"kind":"math_tag","expression":"\\text{Attack speed} = 0.82 + 0.02i","end_line":80,"slice":[2,49]}
+{"heading":"Monster Scaling Calculations","line":81,"kind":"math_tag","expression":"\\text{Crit chance} = 1 + i","end_line":81,"slice":[2,41]}
+{"heading":"Monster Scaling Calculations","line":82,"kind":"math_tag","expression":"\\text{Crit damage} = 1.05 + 0.05i","end_line":82,"slice":[2,48]}
+{"heading":"Upgrades","line":99,"kind":"math_tag","expression":"\\text{round}((\\text{base} + \\text{flat bonuses}) \\times (1 + 0.1 \\times \\text{gem HP levels}) \\times \\text{prestige multiplier})","end_line":99,"slice":[155,296]}
+{"heading":"Upgrades","line":99,"kind":"math_tag","expression":"1 + P \\times \\text{prestige step}","end_line":99,"slice":[372,418]}
+{"heading":"Upgrades","line":99,"kind":"math_tag","expression":"P","end_line":99,"slice":[426,440]}
+{"heading":"Upgrades","line":100,"kind":"math_tag","expression":"1 + 1.25 \\times \\text{gem speed levels} + 0.03 \\times \\text{T1 event speed levels} + 0.05 \\times \\text{T3 event speed levels}","end_line":100,"slice":[256,394]}

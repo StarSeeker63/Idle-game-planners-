@@ -1,0 +1,1 @@
+<includeonly>{{#invoke:CurrentEvent|show}}</includeonly><noinclude>{{Documentation}}</noinclude>

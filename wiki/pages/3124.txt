@@ -1,0 +1,1 @@
+<includeonly>{{#arraydefine: pool | Statue Icon.png, Gilded Statue Icon.png, Platinized Statue Icon.png}}[[Construct|{{#img:|src={{filepath:{{#arrayindex: pool | {{#expr: {{#time: U}} mod {{#arraysize: pool}} }} }}}}|height={{{1|{{{size}}}}}}|style={{{2|{{{style|}}}}}}|class={{{3|{{{class|}}}}}}}}]]</includeonly><noinclude>{{Documentation}}</noinclude>

@@ -1,0 +1,6 @@
+{"heading":"[[File:Drone Damage.png|24x24px]]  Drone Damage","line":12,"kind":"costtable_formula","expression":"baseCost*(costScaling)^(n)","end_line":12}
+{"heading":"[[File:Drone Radius.png|24x24px]] Drone Radius","line":16,"kind":"costtable_formula","expression":"baseCost*(costScaling)^(n)","end_line":16}
+{"heading":"[[File:Drone Movespeed.png|24x24px]] Drone Movespeed","line":20,"kind":"costtable_formula","expression":"baseCost*(costScaling)^(n)","end_line":20}
+{"heading":"[[File:Drone Attack Speed.png|24x24px]] Drone Attack Speed","line":24,"kind":"costtable_formula","expression":"baseCost*(costScaling)^(n)","end_line":24,"slice":[0,199]}
+{"heading":"[[File:Drone Triple Damage.png]] Drone Triple Damage Chance","line":28,"kind":"costtable_formula","expression":"baseCost*(costScaling)^(n)","end_line":28,"slice":[0,206]}
+{"heading":"[[File:Drone Rapid Fire Chance.png|24x24px]] Drone Rapid Fire Chance","line":32,"kind":"costtable_formula","expression":"baseCost*(costScaling)^(n)","end_line":32}

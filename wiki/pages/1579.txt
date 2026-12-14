@@ -1,0 +1,1 @@
+<includeonly>[{{fullurl:{{#if:{{{page|}}}|{{{page}}}|{{#if:{{{1|}}}|{{{1}}}|{{FULLPAGENAME}}}}}}|action=edit}} {{#if:{{{text|}}}|{{{text}}}|{{#if:{{{2|}}}|{{{2}}}|edit}}}}]</includeonly><noinclude>{{Documentation}}</noinclude>

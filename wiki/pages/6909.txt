@@ -1,0 +1,15 @@
+<div style="display: flex; gap: 20px; align-items: flex-start;flex-wrap: wrap;flex-direction: row-reverse;justify-content: flex-end;">
+<div style="flex: 1">Prerequisites: None
+# Tap the 4 dots
+# Tap Cards
+# Open Menu Options (Top left)
+# Tap Hide Maxed Cards
+# Repeatedly tap
+## You have a small chance to get the card each time you tap, it may take a while!
+
+</div>
+<div style="flex: 0 0 auto;">[[File:ScreenRecording_10-26-2026 13-28-25_1.mov]]</div>
+</div>
+
+[[Category:Cards]]
+[[Category:Video Guides]]

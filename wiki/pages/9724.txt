@@ -1,0 +1,4 @@
+{{Disambiguation}}
+'''Pet level up chance''' may refer to:
+*[[Stats#tabber-Pet_Level_Up_Chance|Pet Level Up Chance modifiers]]
+*[[Pets#Leveling|Level up chance tables for each pet]]

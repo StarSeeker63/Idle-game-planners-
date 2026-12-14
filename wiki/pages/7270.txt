@@ -1,0 +1,10 @@
+<includeonly><templatestyles src="Template:Calculator-hideifzero/styles.css"/><{{{element|{{#if:{{{block|}}}|div|span}}}}}
+class="{{#if:{{{class|}}}|calculator-field calculator-hideifzero {{#if:{{{starthidden|}}}|calculator-value-false}} {{{class}}}|calculator-field calculator-hideifzero {{#if:{{{starthidden|}}}|calculator-value-false}}}}"
+data-calculator-type="passthru"
+{{#if:{{{style|}}}|style="{{{style}}}"}}
+data-calculator-formula="{{{formula}}}"
+{{#if:{{{aria-live|}}}|data-calculator-aria-live="{{{aria-live}}}"}}
+{{#if:{{{aria-atomic|}}}|data-calculator-aria-atomic="{{{aria-atomic}}}"}}
+{{#if:{{{role|}}}|role="{{{role}}}"}}
+{{#if:{{{class-live|}}}|data-calculator-class="{{{class-live}}}"}}
+>{{{text|{{{1}}}}}}</{{{element|{{#if:{{{block|}}}|div|span}}}}}>{{#ifeq:{{NAMESPACE}}|Calculator|[[Category:Calculators]]}}{{#ifeq:{{NAMESPACE}}||[[Category:Pages using Calculators]]}}</includeonly><noinclude>{{Documentation}}</noinclude>

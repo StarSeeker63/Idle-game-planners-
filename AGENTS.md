@@ -4,6 +4,7 @@
 Build an accurate local-first Idle Obelisk Miner progression simulator and optimizer. Optimize minimum **real elapsed time** to a user-selected goal (next Obelisk, floor, unlock, damage, production, or farther milestone), respecting the user's actual active/unattended-online/offline schedule. Invest in production or unlocks when doing so improves total time. The user delegates engineering decisions and does not want manual scenario comparisons or repeated research.
 
 ## Start here (in order)
+For targeted evidence lookups start with game-index.json and only the relevant paths. Read database history only for database work. The licensed wiki/ snapshot is approved for noncommercial sharing per wiki/NOTICE.md. Keep originals and contributor metadata private. Check licensing again on refresh.
 1. Read README.md, PROJECT_BASELINE.md (design intent), ROADMAP.md (current priorities), SOURCE_GUIDE.md (evidence), WIKI_INTEGRATION.md and FORMULA_VALIDATION.md (conflicts), then the latest DEVELOPMENT_LOG.md entry. Trust actual code and tests over older status comments.
 2. Run npm test on the existing branch before changing code. Inventory files with git ls-files. Use npm run serve for the local browser UI.
 3. Check .local-sources/ for the separate private bundle. Do not assume ChatGPT Project uploads are accessible. If missing, continue source-independent tasks; report exactly which local evidence is missing and do not invent it.

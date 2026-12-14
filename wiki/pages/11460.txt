@@ -1,0 +1,7 @@
+<includeonly><span style="display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; line-height: 1;">
+<span style="display: block; margin-bottom: -6px; z-index: 1;">{{#img:|src={{filepath:{{{1}}}}}|height=32px|width=32px}}</span>
+<span style="display: inline-flex; align-items: center; background-color: black; border-radius: 4px; padding: 2px 6px; z-index: 2; position: relative; white-space: nowrap;">
+<span style="display: flex; margin-right: 6px;">{{#img:|src={{filepath:Fuel.png}}|height=16px|width=16px}}</span>
+<span style="color: yellow; font-size: 16px; font-family: 'Share Tech Mono', monospace; font-weight: bold; line-height: 1;">{{{2}}}</span>
+</span>
+</span></includeonly><noinclude>{{Documentation}}</noinclude>

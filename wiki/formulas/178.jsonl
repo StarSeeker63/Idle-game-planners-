@@ -1,0 +1,6 @@
+{"heading":"Super Stars Upgrade Costs","line":613,"kind":"costtable_formula","expression":"baseCost*(costScaling+n*0.01)^n","end_line":613}
+{"heading":"Super Stars Upgrade Costs","line":616,"kind":"costtable_formula","expression":"baseCost*(costScaling+n*0.01)^n","end_line":616}
+{"heading":"Super Stars Upgrade Costs","line":619,"kind":"costtable_formula","expression":"baseCost*(costScaling+n*0.01)^n","end_line":619}
+{"heading":"Super Stars Upgrade Costs","line":622,"kind":"costtable_formula","expression":"baseCost*(costScaling+n*0.01)^n","end_line":622}
+{"heading":"Super Stars Upgrade Costs","line":625,"kind":"costtable_formula","expression":"baseCost*(costScaling+n*0.01)^n","end_line":625}
+{"heading":"Super Stars Upgrade Costs","line":628,"kind":"costtable_formula","expression":"baseCost*(costScaling+n*0.01)^n","end_line":628}
