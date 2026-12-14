@@ -1,0 +1,18 @@
+import assert from 'node:assert/strict';
+import {prototypeFixture} from './prototype-fixture.js';
+import {applyObservationToConfig} from './calibration-config.js';
+import {runAccountPlan} from './account-prototype.js';
+const f=prototypeFixture(),scope=f.scenario.resourceScope,zero=Object.fromEntries(scope.map(k=>[k,0]));
+const observation={version:'synthetic',conditionId:'browser-fixture',purpose:'production-only',floor:16,mode:'active',damage:100,gameSpeed:1,realHours:1,constantConditions:true,conditions:{},wallet:{before:zero,after:{...zero,'Topaz.ore':500,'Obsidian.ore':500},adjustments:zero}};
+const base={accountOptions:f.accountOptions,scenario:f.scenario,goal:f.goal,search:f.search};
+const {config,profile}=applyObservationToConfig(base,observation,{version:'synthetic',shareTolerance:0});
+assert.equal(profile.status,'measured');assert.equal(profile.conditions.gameVersion,'synthetic');assert.equal(profile.active.orePerGameHour,1000);
+assert.equal(config.scenario.profiles[16].filter(r=>r.mode==='active').length,1);
+assert.equal(config.scenario.profiles[16].find(r=>r.mode==='unattended').status,'synthetic');
+assert.equal(base.scenario.profiles[16][0].status,'synthetic');
+assert.equal(runAccountPlan({...config,exportData:f.exportData}).status,'goal-reached');
+assert.throws(()=>applyObservationToConfig(base,observation,{version:'v9.9.9',shareTolerance:0}),/version/);
+assert.throws(()=>applyObservationToConfig(base,{...observation,mode:'offline'},{version:'synthetic',shareTolerance:0}),/schedule/);
+assert.throws(()=>applyObservationToConfig(base,{...observation,floor:1},{version:'synthetic',shareTolerance:0}),/accessible/);
+assert.throws(()=>applyObservationToConfig({...base,scenario:{...base.scenario,calculatedMining:{16:{}}}},observation,{version:'synthetic',shareTolerance:0}),/calculated mining/);
+console.log('P5 calibrated configuration replacement and mode preservation passed');

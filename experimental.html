@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; worker-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Obelisk Optimizer — Experimental Account Planner</title>
+<link rel="stylesheet" href="./experimental.css"></head>
+<body><main>
+<header><p class="eyebrow">IDLE OBELISK MINER / EXPERIMENTAL</p><h1>Account progression planner</h1><p class="muted">Replayable, schedule-aware planning for supported mechanics. Candidate predictions are not validated game forecasts.</p><p><a href="./index.html">Existing planner</a> · <a href="./demo.html">Original demo</a></p></header>
+<section class="panel"><h2>1 / Load account</h2><p>Everything stays in this browser. Import your EXPORTSTATS JSON, or explore the fictional fixture. No save values are uploaded or stored automatically.</p>
+<div class="flex"><label class="field">Game export<input id="exportFile" type="file" accept=".json,application/json"></label><button id="demo" type="button">Load fictional demo</button><button id="clear" type="button">Clear account</button></div>
+<p id="accountStatus" role="status" class="muted">No account loaded.</p><div id="coverage" hidden><div class="metrics" id="coverageMetrics"></div><details><summary>Import coverage and unresolved mappings</summary><pre id="coverageDetail"></pre></details></div></section>
+<section class="panel" id="scenarioPanel"><h2>2 / Configure scenario</h2><p class="muted">The export omits wallets and highest reached floor. Production profiles require supported formulas or explicit rates. The simple setup supports World 1 Workshop, damage, resource balances, timed skill purchases, and terminal expected Obelisk goals. Advanced config can specify additional supported subsystems.</p>
+<div class="flex"><label class="field">Highest reached floor<input id="highest" type="number" min="1" max="132" step="1"></label><label class="field">Starting floor<input id="floor" type="number" min="1" max="132" step="1"></label><label class="field">Accessible farming floors (comma-separated)<input id="floors" type="text" placeholder="e.g. 15,16,17,18"></label></div>
+<div class="flex"><label class="field">Goal<select id="goalKind"><option value="workshop">Workshop damage level</option><option value="floor">Unlock a floor</option><option value="damage">Pickaxe damage</option><option value="production">Sustained production per real hour</option><option value="resource">Resource balance</option><option value="workshopUpgrade">Workshop purchase (Worlds 1–4)</option><option value="skill">Skill Tree level</option><option value="contracts">Completed contracts (advanced)</option><option value="obelisk">Obelisk target (expected combat)</option></select></label><label class="field" id="resourceField" hidden>Resource<select id="goalResource"></select></label><label id="generalTarget" class="field">Target<input id="target" type="number" min="0" step="any"></label></div>
+<label class="field" id="durationField" hidden>Hold for (real hours)<input id="holdHours" type="number" min="0" step="any">Target is the minimum modeled output per real hour. Total time includes the hold. Stored items and manual crafts do not count.</label>
+<fieldset id="combatFields" hidden><legend>Current Obelisk — expected combat</legend><p class="muted">Enter the target's actual remaining HP and effective armor, not its original health or base armor. The target is a terminal expected-value fight; rewards and subsequent unlocks are not modeled. Verify imported crit values, and choose explicit clock conventions.</p>
+<div class="flex"><label class="field">Remaining HP<input id="combatHP" type="number" min="0" step="any"></label><label class="field">Effective armor<input id="combatArmor" type="number" min="0" step="any"></label><label class="field">Real seconds until next fight is ready<input id="combatReady" type="number" min="0" step="any"></label></div>
+<div class="flex"><label class="field">Fight duration (fight seconds)<input id="combatDuration" type="number" min="0" step="any"></label><label class="field">Attacks per fight second<input id="combatAttack" type="number" min="0" step="any"></label><label class="field">Cooldown (cooldown seconds)<input id="combatCooldown" type="number" min="0" step="any"></label></div>
+<div class="flex"><label class="field">Fight seconds per real second<input id="combatClock" type="number" min="0" step="any"></label><label class="field">Cooldown seconds per real second<input id="combatCooldownClock" type="number" min="0" step="any"></label></div>
+<div class="inputGrid"><label class="field">Critical chance (%)<input id="combatChance0" type="number" min="0" step="any"></label><label class="field">Critical multiplier<input id="combatMulti0" type="number" min="1" step="any"></label><label class="field">Super critical chance (%)<input id="combatChance1" type="number" min="0" step="any"></label><label class="field">Super critical multiplier<input id="combatMulti1" type="number" min="1" step="any"></label><label class="field">Ultra critical chance (%)<input id="combatChance2" type="number" min="0" step="any"></label><label class="field">Ultra critical multiplier<input id="combatMulti2" type="number" min="1" step="any"></label><label class="field">Omega critical chance (%)<input id="combatChance3" type="number" min="0" step="any"></label><label class="field">Omega critical multiplier<input id="combatMulti3" type="number" min="1" step="any"></label></div>
+<label class="check"><input id="combatCap" type="checkbox"> Explicitly assume crit chances above 100% are capped at 100% (candidate only).</label>
+<label class="check"><input id="combatConvention" type="checkbox"> Model cooldown starting after an attempt; each fight consumes its full duration. No mining, bombs or drones during the fight in this simple scenario.</label></fieldset>
+<div class="flex"><label class="field">Active hours/day<input id="active" type="number" min="0" max="24" step="any"></label><label class="field">Unattended online hours/day<input id="unattended" type="number" min="0" max="24" step="any"></label><label class="field">Starting schedule hour (0 = start of active block)<input id="startHour" type="number" min="0" max="23.999999" step="any"></label></div>
+<p id="offlineText" class="muted"></p><div class="flex"><label class="field">Founder?<select id="founder"><option value="">Unknown</option><option value="yes">Yes</option><option value="no">No</option></select></label><label class="field">Transmuter?<select id="transmuter"><option value="">Unknown</option><option value="no">No (simple setup)</option><option value="yes">Yes (advanced config)</option></select></label><label class="field">Initial consumed offline game hours<input id="offlineUsed" type="number" min="0" step="any"></label></div>
+<div class="flex"><label class="field">Workshop unlocked?<select id="workshopUnlocked"><option value="">Unknown</option><option value="yes">Yes</option><option value="no">No</option></select></label><label class="field">Workshop price rule<select id="priceVariant"><option value="">Choose source alternative</option><option value="wiki-floor">Wiki floor rounding</option><option value="workbook-cumulative-round">Workbook cumulative rounding</option></select></label><label class="field">Craft cost rounding<select id="craftRounding"><option value="">Choose</option><option value="floor">Floor</option><option value="nearest">Nearest</option></select></label></div>
+<div class="flex"><label class="field">Seconds per paid craft<input id="craftSeconds" type="number" min="0" step="any"></label><label class="field">Floor switch seconds<input id="switchSeconds" type="number" min="0" step="any"></label><label class="field">Purchase seconds<input id="buySeconds" type="number" min="0" step="any"></label></div>
+<label class="check"><input id="candidate" type="checkbox"> Use explicitly supplied candidate profiles and timing assumptions. Simple setup assumes equal expected yield per node, no Transmuter or additional support clocks, no mining while crafting, and the exported game speed for these floors. Do not use it if those assumptions are inappropriate.</label>
+<p class="muted">For each selected floor, provide total expected ore per simulated game hour, before offline penalties. The simple setup does not infer combined bomb/drone targeting. A provisional profile is valid only in the supplied damage interval; a measured profile applies at its recorded damage.</p>
+<section id="floorSetup" hidden>
+<h3>Floor unlocks</h3>
+<p class="muted">Enter the highest floor already reached and include it in accessible floors. Future floors are added automatically for rate inputs. The goal ends when the selected floor unlocks. Switching floors requires active time. Offline clears are excluded.</p>
+<div class="flex">
+<label class="field">Clears on highest floor<input type="number" min="0" step="any" id="initialClears"></label>
+<label class="field">Clear requirement multiplier<input type="number" min="0" step="any" id="floorMultiplier"></label>
+<label class="field">Requirement rounding<select id="floorRounding"><option value="">Choose</option><option value="ceil">Up</option><option value="round">Nearest</option><option value="floor">Down</option></select></label>
+<label class="field">Count online clears<select id="floorModes"><option value="">Choose</option><option value="active">Active only</option><option value="both">Active and unattended</option></select></label>
+</div>
+<label><input type="checkbox" id="floorGate"> All gates through the target are satisfied except the remaining clears</label>
+</section>
+<details id="damageInvestments" hidden>
+<summary>Compare later-world Workshop investments</summary>
+<p class="muted">Choose purchases to compare with saving your bars. These use candidate calculator ratios and approximate large-number prices from the wiki. The simple setup applies pickaxe damage only. Bomb output requires advanced support profiles.</p>
+<div id="investmentChoices"></div>
+<label class="field">Confirmed Obelisk unlocks through<input type="number" min="0" id="investmentGate"></label>
+</details>
+<div id="workshopSetup" hidden>
+<div class="flex"><label class="field">Workshop upgrade<select id="workshopItem"></select></label>
+<label class="field">Confirmed Obelisk unlocks through<input type="number" min="0" id="workshopThrough"></label></div>
+<p class="muted" id="workshopPath"></p><p id="workshopBill" role="status"></p>
+<label><input type="checkbox" id="fixedWorkshop"> Use wiki floor pricing, accept approximate large-number costs and hold this upgrade’s effects fixed during the route</label>
+</div>
+<div id="skillSetup" hidden>
+<div id="skillMount"></div>
+<p class="muted">The timed plan uses the skill and balances above. It keeps skill bonuses fixed and excludes external skill point, bit and gem income. Use advanced configuration for passive freebie claims.</p>
+<div class="flex">
+<label class="field">Seconds per skill purchase<input id="skillSeconds" type="number" min="0" step="any"></label>
+<label class="field" id="batchField">Seconds per bit batch<input id="bitSeconds" type="number" min="0" step="any"></label>
+<label class="field" id="packField">Seconds per pack<input id="packSeconds" type="number" min="0" step="any"></label>
+</div>
+<label><input id="fixedSkills" type="checkbox"> Hold bonuses fixed and use only the balances entered above</label>
+</div>
+<button id="build" type="button">Prepare relevant inputs</button>
+<div id="simpleInputs" hidden><h3>Relevant wallet and crafting inputs</h3><div id="walletInputs" class="inputGrid"></div><h3>Floor production profiles</h3><div id="rateInputs"></div></div>
+<details id="advanced"><summary>Advanced local configuration</summary><p class="muted">Optional: load or edit a config using accountOptions, scenario, goal, search. This is the same schema as the local CLI. Imported configuration remains local.</p><label>Local config JSON<input id="configFile" type="file" accept=".json,application/json"></label><label>Configuration<textarea id="config" rows="10" spellcheck="false" placeholder="Load config or prepare the simple setup"></textarea></label><button id="useConfig" type="button">Use advanced configuration</button><p id="configStatus" role="status"></p></details></section>
+<section class="panel" id="observationPanel"><h2>3 / Calibrate a production interval</h2><p class="muted">Optional. Record an actual constant-condition interval with before/after inventories, elapsed time, and all known unrelated resource movements. Nothing is uploaded. A measured profile covers only its recorded damage, version, mode and conditions; it does not establish future upgrade effects.</p>
+<div class="flex"><label class="field">Observation floor<input id="obsFloor" type="number" min="1" max="132" step="1"></label><label class="field">Observation mode<select id="obsMode"><option value="active">Active</option><option value="unattended">Unattended online</option><option value="offline">Offline</option></select></label><label class="field">Allowed absolute ore-share deviation (0–1; fallback only)<input id="obsTolerance" type="number" min="0" max="1" step="any" placeholder="Choose explicitly"></label></div>
+<div class="flex"><button id="obsTemplate" type="button">Create blank observation template</button><label class="field">Load local observation JSON<input id="obsFile" type="file" accept=".json,application/json"></label></div>
+<label>Observation data (fill every applicable null; confirm constant conditions)<textarea id="obsData" rows="10" spellcheck="false"></textarea></label>
+<div class="flex"><button id="obsAudit" type="button">Audit observation</button><button id="obsApply" type="button">Prepare calibrated configuration</button></div>
+<p class="muted">Preparing a configuration replaces the selected floor/mode's existing profiles in a copy. Other modes are preserved. Review the advanced configuration, then select “Use advanced configuration” before calculating.</p>
+<p id="obsStatus" role="status"></p><pre id="obsResult" hidden></pre></section>
+<section class="panel"><h2>4 / Plan</h2><div class="flex"><label class="field">Search depth<input id="depth" type="number" min="1" max="200" step="1" value="16"></label><label class="field">Beam width<input id="width" type="number" min="1" max="300" step="1" value="100"></label><label class="field">Real-hour horizon<input id="horizon" type="number" min="0" step="any" value="12"></label><label class="field">Total transition limit<input id="budget" type="number" min="1" max="100000" step="1" value="25000"></label></div>
+<div class="flex"><button class="primary" id="run" type="button">Calculate plan</button><button id="cancel" type="button" disabled>Cancel search</button></div>
+<p id="status" role="status" aria-live="polite">Ready to load an account.</p>
+<div id="result" hidden><div id="resultMetrics" class="metrics"></div><p id="resultEvidence" class="muted"></p><div class="tablewrap"><table id="steps"><thead><tr><th>Action</th><th>Real time</th><th>Floor</th><th>Resource change</th><th>Damage</th></tr></thead><tbody></tbody></table></div><details><summary>Search diagnostics / evidence</summary><pre id="diagnostics"></pre></details></div></section>
+<div id="previewMount"></div><section class="panel" id="skillPanel"><h2>Skill Tree · purchase preview</h2>
+<p class="muted">Uses provisional levels from the loaded export. Enter confirmed balances and Obelisk level for this snapshot. Parent links are treated as prerequisites. Conflicting prices block the route. This preview excludes effects and elapsed time.</p>
+<div class="flex"><label class="field">Skill<select id="skillGoal"></select></label>
+<label class="field">Target level<input type="number" min="1" max="3" id="skillRank" value="1"></label>
+<label class="field">Obelisk level<input id="skillGate" type="number" min="0"></label>
+<label class="field">Skill points<input id="skillPoints" type="number" min="0"></label>
+<label class="field">Skill bits<input id="skillBits" type="number" min="0"></label></div>
+<label><input type="checkbox" id="combineBits"> Combine bits if needed</label>
+<div class="flex"><label class="field">Gems<input id="skillGems" type="number" min="0"></label>
+<label class="field">Maximum available packs to buy (125 gems each)<input id="skillPacks" type="number" min="0" value="0"></label></div>
+<p class="muted">Preview spends available points first, then selected bits, then packs up to your limit. Leave the limit at zero to protect gems.</p>
+<button type="button" id="skillPlan">Preview skill purchases</button>
+<pre id="skillResult" role="status"></pre></section>
+</main><script type="module" src="./experimental.js"></script></body></html>

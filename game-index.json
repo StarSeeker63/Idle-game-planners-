@@ -1,6 +1,6 @@
 {
   "schema": 2,
-  "authority": "GitHub for operational evidence and implementations. Drive for originals, backups and private history.",
+  "authority": "Committed GitHub evidence only. Follow AGENTS.md and continue supported work with unknowns preserved.",
   "wiki": {
     "id": "wiki_xml_20261213",
     "status": "community source-extracted, unverified. Check warnings, conflicts and version before modeling. Missing means unknown.",
@@ -64,6 +64,30 @@
     ],
     "obelisk-objective.js": [
       "obeliskObjective"
+    ],
+    "simulation-catalog.js": [
+      "sliceCatalog",
+      "validateCatalog",
+      "workshopPrices"
+    ],
+    "event-simulator.js": [
+      "createSliceSimulator"
+    ],
+    "mining-model.js": [
+      "rockCatalog",
+      "calculateMining",
+      "estimateFloorPush"
+    ],
+    "combat-model.js": [
+      "obeliskBase",
+      "expectedObeliskAttempt"
+    ],
+    "stat-graph.js": [
+      "compileStatGraph"
+    ],
+    "autonomous-planner.js": [
+      "discoverActions",
+      "planAutomatically"
     ]
   },
   "catalog": {
@@ -73,7 +97,9 @@
     "fields": "save-schema.json",
     "query": "node tools/catalog.mjs <mechanic|upgrade|resource|dependency|effect|formula|asset|save|source|link|record|status> <term> [limit]",
     "status": "simulation=partial, optimization=partial, website=partial or validation=unknown (one per query)",
-    "records": "skill:<id> or <kind>:<page>:<1-based row> within wiki_xml_20261213"
+    "records": "skill:<id> or <kind>:<page>:<1-based row> within wiki_xml_20261213",
+    "derived": "workbook-evidence.json",
+    "gaps": "missing-data.json"
   },
   "sources": [
     {
@@ -88,7 +114,7 @@
     },
     {
       "id": "research",
-      "scope": "Drive 03 - Formula References, master reference and three reports. See SOURCE_GUIDE.md."
+      "scope": "Tracked evidence only. See SOURCE_GUIDE.md and missing-data.json."
     },
     {
       "id": "simulator-p5",
@@ -104,5 +130,12 @@
       ],
       "scope": "Separate GitHub implementation. Excluded from main coverage."
     }
-  ]
+  ],
+  "workshop": {
+    "record": "costs:7963:8",
+    "generate": "node tools/workshop.mjs",
+    "demo": "node tools/replay-workshop.mjs",
+    "status": "Bounded candidate search and replay. Price variants conflict. See WORKSHOP.md.",
+    "search": "node tools/plan-workshop.mjs"
+  }
 }

@@ -90,6 +90,7 @@ export function build(){
   const records=[]
   for(const g of groups.values()){
     const n=g.name, skill=n==='Skill-Tree'
+    if(n==='Workshop') g.replay={record:'costs:7963:8',module:'event-simulator.js',planner:'autonomous-planner.js',scope:'World 1 pickaxe only'}
     const simulation=has('Ores|Mining|Craft|Production|Floors|Offline|Routing|Obelisk|Workshop|Contracts',n)
     const optimization=has('Obelisk|Workshop|Contracts|Upgrades|Routing|Production|Craft|Floors',n)
     const website=has('Pickaxe|Bombs|Mining|Craft|Contracts|Prestige|Workshop|Gem|Stargazing|Drones|Relics|Pets|Skill-Tree|Fishing|Archaeology|Obelisk|Floors|Upgrades',n)
@@ -99,9 +100,9 @@ export function build(){
     const covered=g.branchSource||g.relatedFields?.length||g.sheets||g.statPages||g.pages.length||g.fields.length||simulation||optimization||website
     records.push({...g,id:'topic:'+encodeURIComponent(n),status:{
       source:state(covered),extraction:state(g.relatedFields?.length||g.statPages||g.sheets||g.pages.length||g.fields.length),
-      normalization:state(skill||g.fields.length||has('Floors|Ores',n)),
+      normalization:state(skill||g.fields.length||has('Workshop|Floors|Ores',n)),
       formula:state(g.formulaRows||simulation),cost:state(n==='Cards'||g.costRows||skill||has('Upgrades|Craft',n)),
-      dependency:state(skill||has('Floors|Craft|Ores',n)),save:state(g.fields.length||g.relatedFields?.length),
+      dependency:state(skill||has('Workshop|Floors|Craft|Ores',n)),save:state(g.fields.length||g.relatedFields?.length),
       simulation:state(simulation),optimization:state(optimization),website:state(website),
       validation:reference?'not-applicable':'unknown'}})
   }

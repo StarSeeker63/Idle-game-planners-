@@ -1,0 +1,66 @@
+// Account-driven prototype entry point. No browser or server dependency.
+import {importAccount,prepareAccountSimulation} from './account-import.js';
+import {createSliceSimulator} from './event-simulator.js';
+import {planAutomatically} from './autonomous-planner.js';
+import {supportCurrencyIds} from './economy-ledger.js';
+const known=x=>typeof x==='number'&&Number.isFinite(x)&&x>=0;
+export function accountReadiness(account,scenario,goal){
+ const missing=[],warnings=[...account.issues];
+ if(account.progression.highestFloor===null)missing.push('Highest reached floor (not current occupied floor)');
+ if(account.versionStatus==='unvalidated version'&&scenario.allowUnverifiedVersion!==true)missing.push('Consent for unvalidated export version');
+ if(!scenario.schedule)missing.push('Play schedule and starting phase');
+ if(!Array.isArray(scenario.resourceScope)||!scenario.resourceScope.length)missing.push('Tracked resource scope');
+ else for(const k of scenario.resourceScope)if(!known(account.wallet[k]))missing.push('Balance: '+k);
+ if(!scenario.profiles&&!scenario.calculatedMining&&!scenario.jointProfiles)missing.push('Supported production profile or explicit calculated mining scenario');
+ if(typeof scenario.founder!=='boolean')missing.push('Founder status');
+ if(typeof scenario.transmuterEnabled!=='boolean')missing.push('Transmuter status');
+ if(scenario.allowCandidate!==true)missing.push('Candidate model consent');
+ if(goal?.kind==='workshopUpgrade'&&(!scenario.workshopProduction||scenario.workshopProduction.effectVariant==='purchase-only'&&scenario.workshopProduction.targetId!==goal.id))missing.push('Matching Workshop upgrade scenario')
+ if(goal?.kind==='skill'&&(!scenario.skillRoute||scenario.skillRoute.id!==goal.id||scenario.skillRoute.target!==goal.target))missing.push('Matching skill route and target')
+ if(goal?.kind==='floor'&&goal.target>scenario.floorProgress?.confirmedGateThrough)missing.push('Target exceeds confirmed floor gate');
+ if(goal?.kind==='floor'&&!scenario.floorProgress)missing.push('Confirmed floor gates, initial clears and clear-rate scenario');
+ if(goal?.kind==='obelisk'&&!scenario.combat)missing.push('Current target Obelisk HP, armor, cooldown and combat clock assumptions');
+ if(goal?.kind==='production'&&!scenario.resourceScope?.includes(goal.resource))missing.push('Production requires a tracked resource');
+ if(goal?.kind==='resource'&&!scenario.resourceScope?.includes(goal.resource)&&!(scenario.support&&supportCurrencyIds.includes(goal.resource)))missing.push('Goal resource must be tracked');
+ if(scenario.support)for(const [id,key] of [['Gems','gems'],['Coal','coal'],['Fuel','fuelItems']])if(!known(scenario.support.generator?.[key])&&!known(account.wallet[id]))missing.push('Support balance: '+id);
+ if(goal?.kind==='droneSuit'&&!scenario.support)missing.push('Tracked or eligible drone suit and support scenario');
+ if(goal?.kind==='droneGrade'&&!scenario.support?.gradeProgression)missing.push('Explicit drone grade progress, cap and XP model');
+ if(goal?.kind==='contracts'&&!scenario.contracts)missing.push('Known contract offers and current completed count');
+ return {ready:missing.length===0&&warnings.length===0,missing:[...new Set(missing)],warnings};
+}
+export function runAccountPlan({exportData,accountOptions={},scenario={},goal,search={}}){
+ const account=importAccount(exportData,accountOptions),readiness=accountReadiness(account,scenario,goal);
+ const coverage={version:account.version,versionStatus:account.versionStatus,summary:account.summary,fields:account.coverage,arraySlots:account.arrayCoverage,issues:account.issues};
+ if(!readiness.ready)return {status:'blocked-by-information',readiness,coverage,best:null};
+ let sim;
+ try{sim=createSliceSimulator(prepareAccountSimulation(account,scenario));if(goal?.kind==='workshopUpgrade')sim.remainingWorkshopBill(sim.initial,goal.target)}catch(e){return {status:'blocked-by-information',readiness:{ready:false,missing:[String(e.message??e)],warnings:readiness.warnings},coverage,best:null}}
+ const plan=planAutomatically({...search,sim,goal});
+ if(!plan.best)return {status:plan.status,readiness,coverage,search:plan,best:null};
+ const replay=sim.replay(plan.best.commands),steps=[];let previous=sim.initial;
+ for(const [i,s] of replay.trace.entries()){
+  const before=sim.wallet(previous),after=sim.wallet(s),changes={};
+  for(const k of Object.keys(after))if(known(before[k])&&known(after[k])&&after[k]!==before[k])changes[k]=after[k]-before[k];
+  const unlockedFloor=s.floorProgress&&s.floorProgress.highestFloor>previous.floorProgress.highestFloor?s.floorProgress.highestFloor:null;
+  steps.push({unlockedFloor,command:plan.best.commands[i],floorBefore:previous.floor,floorAfter:s.floor,elapsedHours:s.elapsedHours,durationHours:s.elapsedHours-previous.elapsedHours,changes,pickaxeDamageBefore:previous.pickaxeDamage,pickaxeDamageAfter:s.pickaxeDamage,combatRemainingHP:s.combat?.remainingHealth??null,reason:plan.best.trace[i]?.reason??null});
+  previous=s;
+ }
+ return {status:plan.status,readiness,coverage,search:plan,best:{productionWindow:replay.state.productionWindow??null,elapsedHours:plan.best.elapsedHours,commands:plan.best.commands,steps,finalUpgradeLevel:goal.kind==='workshopUpgrade'?replay.state.workshopProduction.levels[goal.id]:null,finalSkillLevel:goal.kind==='skill'?replay.state.skillLevels[goal.id]:null,finalDamage:replay.state.pickaxeDamage,finalWorkshopLevel:replay.state.workshopLevel,finalCombat:replay.state.combat??null,finalFloorProgress:replay.state.floorProgress??null},evidence:{status:sim.evidence.status,limitations:scenario.skillRoute?[...sim.evidence.limitations,scenario.skillRoute.chronokeeperEffects===true?'Only tracked Chronokeeper effects change. Provisional prerequisites and expected rewards.':'Provisional skill mappings and prerequisites. Skill effects held fixed. Bit income may be expected value.']:sim.evidence.limitations,priceVariant:sim.evidence.priceVariant,craftRounding:sim.evidence.craftRounding}};
+}
+// Calibration of a single constant-condition observation. Do not extrapolate
+// across equipment, floors, damage, schedule, or depletion transitions.
+export function calibrateObservation({before,after,adjustments,realHours,gameSpeed,mode,eligibleGameHours,penaltyFactors,constantConditions,conditionId,predictedPrePenaltyRates}){
+ if(constantConditions!==true||typeof conditionId!=='string'||!conditionId||!known(realHours)||realHours===0||!known(gameSpeed)||gameSpeed===0||!['active','unattended','offline'].includes(mode))throw Error('Explicit constant-condition observation required');
+ const gameHours=mode==='offline'?eligibleGameHours:realHours*gameSpeed;
+ if(!known(gameHours)||gameHours===0||gameHours>realHours*gameSpeed+1e-10)throw Error('Invalid eligible game hours');
+ const prePenaltyRates={},observedRealRates={},residuals={};
+ const keys=Object.keys(before??{});if(!keys.length||!after||Object.keys(after).length!==keys.length||!adjustments||!penaltyFactors)throw Error('Explicit matched observation wallets required');
+ for(const k of keys){
+  if(!known(before[k])||!known(after[k])||!Number.isFinite(adjustments[k])||!known(penaltyFactors[k])||penaltyFactors[k]===0)throw Error('Missing observation field '+k);
+  // Signed adjustment = independently known spending minus unrelated inflow.
+  const net=after[k]-before[k]+adjustments[k];if(net<0)throw Error('Unresolved net resource loss '+k);
+  observedRealRates[k]=net/realHours;prePenaltyRates[k]=net/gameHours/penaltyFactors[k];
+  if(!known(prePenaltyRates[k]))throw Error('Rate overflow '+k);
+  if(predictedPrePenaltyRates!==undefined){const predicted=predictedPrePenaltyRates[k];if(!known(predicted))throw Error('Missing comparison rate '+k);residuals[k]={predicted,observed:prePenaltyRates[k],difference:prePenaltyRates[k]-predicted,relative:predicted===0?null:prePenaltyRates[k]/predicted-1};}
+ }
+ return {status:'measured-single-condition; not globally validated',conditionId,mode,realHours,gameHours,prePenaltyRates,observedRealRates,residuals};
+}

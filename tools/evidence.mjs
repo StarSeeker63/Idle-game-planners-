@@ -1,0 +1,70 @@
+import {pathToFileURL} from 'node:url'
+import {readFileSync, writeFileSync} from 'node:fs'
+import {importAccount} from '../account-import.js'
+import {regularDamageDefinitions} from '../regular-upgrades.js'
+import {contractCatalog} from '../contract-system.js'
+import {gemCatalog} from '../gem-upgrades.js'
+import {coalCatalog} from '../coal-investment.js'
+import {workshopEffects} from '../workshop-production.js'
+
+const read = path => JSON.parse(readFileSync(path))
+export function buildEvidence() {
+  const phase = read('phase2.json')
+  const fields = Object.keys(read('save-schema.json').fields)
+  const account = importAccount({stats:Object.fromEntries(fields.map(key=>[key,null]))})
+  const records = []
+  function add(module, kind, id, citation, data) {
+    records.push({id:kind+':'+id,module,citation,data})
+  }
+  for (const [id,{source,path,status}] of Object.entries(account.upgrades)) {
+    if (source.includes('C01 ')) add('account-import.js','mapping',id,source,{path,status})
+  }
+  for (const {id,source,...data} of regularDamageDefinitions) {
+    add('regular-upgrades.js','regular',id,source+' (C01 Upgrades, C04 Sheet1)',
+      {...data,unit:'additive fraction per level',priceCurve:null})
+  }
+  for (const [id,{cell,...effects}] of Object.entries(workshopEffects)) {
+    add('workshop-production.js','workshop',id,'C01 Workshop '+cell,
+      {effects,unit:'linear pool increment per level'})
+  }
+  for (const [id,{sources,baseCap,priceKey,effect,increment,status}] of Object.entries(contractCatalog)) {
+    add('contract-system.js','contract',id,sources.join('; '),{baseCap,priceKey,effect,increment,status})
+  }
+  for (const [id,{source,...data}] of Object.entries(gemCatalog)) {
+    add('gem-upgrades.js','gem',id,source,{...data,unit:'gems per level'})
+  }
+  for (const [id,{source,...data}] of Object.entries(coalCatalog)) {
+    if (source.includes('C01 ')) add('coal-investment.js','coal',id,source,{...data,unit:'base coal cost and fractional pool increment'})
+  }
+  const gaps = []
+  function gap(id,reason,reference,fallback) {
+    gaps.push({id,reason,reference,fallback})
+  }
+  for (const {id} of read('workbooks.json')) {
+    gap('cells:'+id,'Full cell data unavailable','workbooks.json','Use only cited derived records and tracked rules.')
+  }
+  for (const {id} of regularDamageDefinitions) {
+    gap('price:'+id,'Missing per-level quantity curve','regular-upgrades.js','Require a known level quote or skip purchase.')
+  }
+  gap('effect:gem.pickaxe','Conflicting damage scaling','FORMULA_VALIDATION.md','Keep alternative models explicit.')
+  gap('table:fishing.aquarium','Malformed table','ROADMAP.md','Exclude affected rows.')
+  gap('transition:prestige','Incomplete reset and rebuild semantics','TASKS.md','Keep reference projections separate from executable resets.')
+  for (const row of phase.workshop.filter(r=>r.blocked)) {
+    gap('blocked:'+row.id,row.blocked,'phase2.json','Skip blocked transition.')
+  }
+  for (const topic of phase.topics.filter(t=>t.axes.extraction==='unknown'||t.axes.source==='unknown')) {
+    gap(topic.id,'Review pending for '+topic.name+' (coverage flag only)','phase2.json','Use individually cited rules where present.')
+  }
+  const unresolved = account.coverage.filter(x=>x.status==='unresolved').map(x=>x.key).sort()
+  if (unresolved.length) {
+    gap('save:fields','Unresolved importer fields','save-schema.json','Retain raw fields. Skip dependent calculations.')
+    gaps.at(-1).fields=unresolved
+  }
+  return {
+    'workbook-evidence.json':{schema:1,scope:'Selected derived candidates from tracked modules. Citations can combine workbook and wiki evidence. No raw cells or gameplay validation. Mapping slots are zero-based. See missing-data.json for conflicts.',records},
+    'missing-data.json':{schema:1,policy:'Open issues only. Unknown is never zero. Continue independent work. Record further gaps in tools/evidence.mjs. Coverage flags are not exhaustive.',gaps}
+  }
+}
+if (process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href) {
+  for (const [file,data] of Object.entries(buildEvidence())) writeFileSync(file,JSON.stringify(data,null,2)+'\n')
+}

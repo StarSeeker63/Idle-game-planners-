@@ -1,0 +1,35 @@
+name: Node regression tests
+on:
+  push:
+    branches: [simulator-p2, simulator-p3, simulator-p4, simulator-p5, phase2/consolidated, main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check generated catalogs and inventory
+        run: |
+          node tools/workshop-catalog.mjs
+          node tools/skill-slots.mjs
+          node tools/skill-catalog.mjs
+          node tools/phase2.mjs
+          git diff --exit-code -- workshop-catalog.js skill-slots.js skill-catalog.js phase2.json
+      - run: npm test
+      - name: Test safe cost normalization
+        run: python3 tools/test_normalize_costs.py
+      - name: Run synthetic account CLI smoke test
+        run: |
+          node tools/plan-account.mjs --demo > /tmp/obelisk-demo.json
+          node --input-type=module -e 'import {readFileSync} from "node:fs"; const r=JSON.parse(readFileSync("/tmp/obelisk-demo.json","utf8")); if(r.status!=="goal-reached")process.exit(1); console.log(JSON.stringify({status:r.status,bestHours:r.best.elapsedHours,greedyHours:r.search.greedy.elapsedHours,beamHours:r.search.beam.elapsedHours,finalDamage:r.best.finalDamage,steps:r.best.steps.length}))'
+
+      - name: Run reproducible simulation and search benchmarks
+        run: node tools/benchmark-simulator.mjs

@@ -1,0 +1,369 @@
+{
+  "schema": 1,
+  "scope": "Selected derived candidates from tracked modules. Citations can combine workbook and wiki evidence. No raw cells or gameplay validation. Mapping slots are zero-based. See missing-data.json for conflicts.",
+  "records": [
+    {
+      "id": "mapping:workshop.w1.plenty",
+      "module": "account-import.js",
+      "citation": "C01 Jason AR136:AY136; Workshop B19:H21",
+      "data": {
+        "path": "stats.workshop_array[5]",
+        "status": "candidate mapping"
+      }
+    },
+    {
+      "id": "mapping:workshop.w1.transmuter",
+      "module": "account-import.js",
+      "citation": "C01 Jason AR145:AY145; Workshop B46:H48",
+      "data": {
+        "path": "stats.workshop_array[14]",
+        "status": "candidate mapping"
+      }
+    },
+    {
+      "id": "mapping:contract.w1.worldBarCost",
+      "module": "account-import.js",
+      "citation": "C01 Jason AR177:AY177; Contracts D14; Statmath F156",
+      "data": {
+        "path": "stats.contracts_array[7]",
+        "status": "candidate mapping"
+      }
+    },
+    {
+      "id": "mapping:contract.w1.recharge",
+      "module": "account-import.js",
+      "citation": "C01 Jason AR173:AY173; Contracts D10; Statmath F30",
+      "data": {
+        "path": "stats.contracts_array[3]",
+        "status": "candidate mapping"
+      }
+    },
+    {
+      "id": "mapping:workshop.w1.pickaxe",
+      "module": "account-import.js",
+      "citation": "C01 Workshop F25; C04 H21; existing planner slot mapping",
+      "data": {
+        "path": "stats.workshop_array[7]",
+        "status": "candidate mapping"
+      }
+    },
+    {
+      "id": "mapping:contract.w1.completedDamage",
+      "module": "account-import.js",
+      "citation": "C01 Contracts D7; existing planner",
+      "data": {
+        "path": "stats.contracts_array[0]",
+        "status": "candidate mapping"
+      }
+    },
+    {
+      "id": "mapping:contract.w1.tripleCraft",
+      "module": "account-import.js",
+      "citation": "C01 Contracts D8; existing planner",
+      "data": {
+        "path": "stats.contracts_array[1]",
+        "status": "candidate mapping"
+      }
+    },
+    {
+      "id": "mapping:contract.w1.damage",
+      "module": "account-import.js",
+      "citation": "C01 Contracts D13; existing planner",
+      "data": {
+        "path": "stats.contracts_array[6]",
+        "status": "candidate mapping"
+      }
+    },
+    {
+      "id": "mapping:contract.w1.tenCraft",
+      "module": "account-import.js",
+      "citation": "C01 Contracts D16; existing planner",
+      "data": {
+        "path": "stats.contracts_array[9]",
+        "status": "candidate mapping"
+      }
+    },
+    {
+      "id": "mapping:gem.pickaxe",
+      "module": "account-import.js",
+      "citation": "C01 Jason AR123:AY123; Store D10:E10; effect conflict",
+      "data": {
+        "path": "stats.gem_upgrades_array[0]",
+        "status": "candidate mapping"
+      }
+    },
+    {
+      "id": "mapping:gem.chestMeter",
+      "module": "account-import.js",
+      "citation": "C01 Jason AR124:AY124; Store D13:E13",
+      "data": {
+        "path": "stats.gem_upgrades_array[1]",
+        "status": "candidate mapping"
+      }
+    },
+    {
+      "id": "mapping:gem.itemsPerChest",
+      "module": "account-import.js",
+      "citation": "C01 Jason AR125:AY125; Store D14:E14",
+      "data": {
+        "path": "stats.gem_upgrades_array[2]",
+        "status": "candidate mapping"
+      }
+    },
+    {
+      "id": "mapping:gem.oreSell",
+      "module": "account-import.js",
+      "citation": "C01 Jason AR126:AY126; Store D15:E15",
+      "data": {
+        "path": "stats.gem_upgrades_array[3]",
+        "status": "candidate mapping"
+      }
+    },
+    {
+      "id": "mapping:gem.bombDamageCapacity",
+      "module": "account-import.js",
+      "citation": "C01 Jason AR127:AY127; Store D11:E11",
+      "data": {
+        "path": "stats.gem_upgrades_array[4]",
+        "status": "candidate mapping"
+      }
+    },
+    {
+      "id": "mapping:gem.freebieCap",
+      "module": "account-import.js",
+      "citation": "C01 Jason AR128:AY128; Store D12:E12",
+      "data": {
+        "path": "stats.gem_upgrades_array[5]",
+        "status": "candidate mapping"
+      }
+    },
+    {
+      "id": "regular:regular.damage.1",
+      "module": "regular-upgrades.js",
+      "citation": "Upgrades rev34919; C01 D12; C04 H67 (C01 Upgrades, C04 Sheet1)",
+      "data": {
+        "slot": 8,
+        "baseCap": 10,
+        "xp": 32,
+        "coefficient": 0.1,
+        "resource": "Runite.bar",
+        "unit": "additive fraction per level",
+        "priceCurve": null
+      }
+    },
+    {
+      "id": "regular:regular.damage.2",
+      "module": "regular-upgrades.js",
+      "citation": "Upgrades rev34919; C01 D16; C04 H68 (C01 Upgrades, C04 Sheet1)",
+      "data": {
+        "slot": 12,
+        "baseCap": 10,
+        "xp": 48,
+        "coefficient": 0.15,
+        "resource": "Amethyst.bar",
+        "unit": "additive fraction per level",
+        "priceCurve": null
+      }
+    },
+    {
+      "id": "workshop:w2Bomb",
+      "module": "workshop-production.js",
+      "citation": "C01 Workshop F50",
+      "data": {
+        "effects": {
+          "bombDamage": 0.35
+        },
+        "unit": "linear pool increment per level"
+      }
+    },
+    {
+      "id": "workshop:w3Bomb",
+      "module": "workshop-production.js",
+      "citation": "C01 Workshop F60",
+      "data": {
+        "effects": {
+          "bombDamage": 0.15
+        },
+        "unit": "linear pool increment per level"
+      }
+    },
+    {
+      "id": "workshop:w3Pickaxe",
+      "module": "workshop-production.js",
+      "citation": "C01 Workshop F66",
+      "data": {
+        "effects": {
+          "pickaxeDamage": 0.08
+        },
+        "unit": "linear pool increment per level"
+      }
+    },
+    {
+      "id": "workshop:pickaxeBomb",
+      "module": "workshop-production.js",
+      "citation": "C01 Workshop F85",
+      "data": {
+        "effects": {
+          "pickaxeDamage": 0.1,
+          "bombDamage": 0.1
+        },
+        "unit": "linear pool increment per level"
+      }
+    },
+    {
+      "id": "workshop:recharge",
+      "module": "workshop-production.js",
+      "citation": "C01 Workshop F94",
+      "data": {
+        "effects": {
+          "recharge": 0.0025
+        },
+        "unit": "linear pool increment per level"
+      }
+    },
+    {
+      "id": "contract:completedDamage",
+      "module": "contract-system.js",
+      "citation": "Contracts rev30728; Stats/Contracts rev30955; C01 Contracts D7:D16",
+      "data": {
+        "baseCap": 1,
+        "priceKey": "contractCompletedDamage",
+        "effect": "damage pool per completion",
+        "increment": 0.01,
+        "status": "source-corroborated; current-game validation pending"
+      }
+    },
+    {
+      "id": "contract:damage",
+      "module": "contract-system.js",
+      "citation": "Contracts rev30728; Stats/Contracts rev30955; C01 Contracts D7:D16",
+      "data": {
+        "baseCap": 3,
+        "priceKey": "contractDamage",
+        "effect": "damage pool",
+        "increment": 0.15,
+        "status": "source-corroborated; current-game validation pending"
+      }
+    },
+    {
+      "id": "contract:tripleCraft",
+      "module": "contract-system.js",
+      "citation": "Contracts rev30728; Stats/Contracts rev30955; C01 Contracts D7:D16",
+      "data": {
+        "baseCap": 5,
+        "priceKey": "contractTripleCraft",
+        "effect": "triple_craft_chance",
+        "increment": 1,
+        "status": "source-corroborated; current-game validation pending"
+      }
+    },
+    {
+      "id": "contract:tenCraft",
+      "module": "contract-system.js",
+      "citation": "Contracts rev30728; Stats/Contracts rev30955; C01 Contracts D7:D16",
+      "data": {
+        "baseCap": 1,
+        "priceKey": "contractTenCraft",
+        "effect": "craft_10x_chance",
+        "increment": 1,
+        "status": "source-corroborated; current-game validation pending"
+      }
+    },
+    {
+      "id": "contract:recharge",
+      "module": "contract-system.js",
+      "citation": "Contracts rev30728; Stats/Contracts rev30955; C01 Contracts D7:D16",
+      "data": {
+        "baseCap": 5,
+        "priceKey": "contractRecharge",
+        "effect": "bomb recharge rate pool",
+        "increment": 0.03,
+        "status": "source-corroborated; current-game validation pending"
+      }
+    },
+    {
+      "id": "contract:worldBarCost",
+      "module": "contract-system.js",
+      "citation": "Contracts rev30728; Stats/Contracts rev30955; C01 Contracts D7:D16",
+      "data": {
+        "baseCap": 3,
+        "priceKey": "contractWorldBar",
+        "effect": "World upgrade bar cost pool",
+        "increment": 0.05,
+        "status": "source-corroborated; current-game validation pending"
+      }
+    },
+    {
+      "id": "gem:pickaxe",
+      "module": "gem-upgrades.js",
+      "citation": "Store rev34981; C01 Store D10:E10",
+      "data": {
+        "slot": 0,
+        "baseCap": 10,
+        "price": 200,
+        "effect": "pickaxe damage",
+        "unit": "gems per level"
+      }
+    },
+    {
+      "id": "gem:freebieCap",
+      "module": "gem-upgrades.js",
+      "citation": "Store rev34981; C01 Store D12:E12",
+      "data": {
+        "slot": 5,
+        "baseCap": 2,
+        "price": 250,
+        "effect": "freebie bank capacity",
+        "unit": "gems per level"
+      }
+    },
+    {
+      "id": "gem:oreSell",
+      "module": "gem-upgrades.js",
+      "citation": "Store rev34981; C01 Store D15:E15",
+      "data": {
+        "slot": 3,
+        "baseCap": 2,
+        "price": 850,
+        "effect": "ore sell price",
+        "unit": "gems per level"
+      }
+    },
+    {
+      "id": "gem:bombDamageCapacity",
+      "module": "gem-upgrades.js",
+      "citation": "Store rev34981; Stats/Bombs rev30608; C01 Store D11:E11; Statmath J24,J34,C34",
+      "data": {
+        "slot": 4,
+        "baseCap": 10,
+        "price": 225,
+        "effect": "bomb damage and capacity",
+        "unit": "gems per level"
+      }
+    },
+    {
+      "id": "coal:fuelDuration",
+      "module": "coal-investment.js",
+      "citation": "Drones rev35036; Drones/Costs rev32835; C01 Drone D41, Statmath K76",
+      "data": {
+        "base": 750,
+        "cap": 25,
+        "gate": 3,
+        "increment": 0.01,
+        "unit": "base coal cost and fractional pool increment"
+      }
+    },
+    {
+      "id": "coal:droneXP",
+      "module": "coal-investment.js",
+      "citation": "Drones rev35036; Drones/Costs rev32835; C01 Drone D44, Statmath K82",
+      "data": {
+        "base": 3000,
+        "cap": 25,
+        "gate": 12,
+        "increment": 0.05,
+        "unit": "base coal cost and fractional pool increment"
+      }
+    }
+  ]
+}

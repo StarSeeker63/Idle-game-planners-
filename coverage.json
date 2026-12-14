@@ -3943,6 +3943,12 @@
       "C01/Workshop",
       "C02/workshop"
     ],
+    "replay": {
+      "record": "costs:7963:8",
+      "module": "event-simulator.js",
+      "planner": "autonomous-planner.js",
+      "scope": "World 1 pickaxe only"
+    },
     "id": "topic:Workshop",
     "status": {
       "source": "partial",
@@ -3950,7 +3956,7 @@
       "normalization": "partial",
       "formula": "partial",
       "cost": "partial",
-      "dependency": "unknown",
+      "dependency": "partial",
       "save": "partial",
       "simulation": "partial",
       "optimization": "partial",

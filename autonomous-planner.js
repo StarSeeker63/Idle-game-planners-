@@ -1,0 +1,298 @@
+// State-dependent action discovery and bounded replay search.
+// Uses the existing simulator; no game mechanics or rates invented here.
+import {productionTargetWait} from './generator-model.js';
+const valid=x=>typeof x==='number'&&Number.isFinite(x)&&x>=0;
+const eps=(a,b)=>8*Number.EPSILON*Math.max(Math.abs(a),Math.abs(b));
+const enough=(a,b)=>valid(a)&&a+eps(a,b)>=b;
+function goalFns(sim,goal){
+ if(!goal||!valid(goal.target))throw Error('Explicit goal required');
+ if(goal.kind==='production'){
+  if(!valid(goal.hours)||!goal.hours||!goal.target||typeof goal.resource!=='string')throw Error('Invalid production goal');
+  return {target:goal.target,value:s=>!Object.hasOwn(s.balances,goal.resource)?null:
+   s.productionWindow?.resource===goal.resource&&s.productionWindow.hours>=goal.hours?s.productionWindow.minimumRate:0};
+ }
+ if(goal.kind==='resource'&&typeof goal.resource==='string')return {value:s=>sim.wallet(s)[goal.resource],target:goal.target};
+ if(goal.kind==='skill'){
+  const configured=sim.actionInfo(sim.initial).skillGoal
+  if(!configured||configured.id!==goal.id||configured.target!==goal.target)throw Error('Skill goal must match scenario')
+  return {value:s=>s.skillLevels[goal.id],target:goal.target}
+ }
+ if(goal.kind==='damage')return {value:s=>s.pickaxeDamage,target:goal.target};
+ if(goal.kind==='contracts')return {value:s=>s.contracts?.completed,target:goal.target};
+ if(goal.kind==='floor'&&Number.isInteger(goal.target)&&goal.target>=1&&goal.target<=132)return {value:s=>s.floorProgress?.highestFloor,target:goal.target};
+ if(goal.kind==='droneSuit'&&typeof goal.drone==='string'&&goal.target===1)return {value:s=>s.support?(Object.hasOwn(s.support.drones,goal.drone)?1:sim.actionInfo(s).suitUnlockQuotes?.some(q=>q.id===goal.drone)?0:null):null,target:1};
+ if(goal.kind==='droneGrade'&&typeof goal.drone==='string'&&Number.isSafeInteger(goal.target)&&goal.target>0)return {value:s=>s.support?.drones[goal.drone]?.grade??(sim.actionInfo(s).suitUnlockQuotes?.some(q=>q.id===goal.drone)?0:null),target:goal.target};
+ if(goal.kind==='workshopUpgrade'&&typeof goal.id==='string'&&Number.isSafeInteger(goal.target)&&goal.target>0){
+  const target=sim.actionInfo(sim.initial).workshopTarget
+  if(target&&target!==goal.id)throw Error('Workshop target mismatch')
+  return {value:s=>s.workshopProduction?.levels[goal.id],target:goal.target}
+ }
+ if(goal.kind==='workshop')return {value:s=>s.workshopLevel,target:goal.target};
+ if(goal.kind==='obelisk'&&Number.isInteger(goal.target)&&goal.target>0)return {value:s=>s.combat?.level===goal.target?(s.combat.expectedDefeated?1:0):null,target:1};
+ throw Error('Unsupported goal');
+}
+const key=s=>JSON.stringify(s); // all dynamic state, including phase, clocks and wallets
+function sortedUnique(actions){return [...new Map(actions.map(a=>[JSON.stringify(a.events),a])).values()].sort((a,b)=>a.id<b.id?-1:a.id>b.id?1:0)}
+export function discoverActions(sim,s,goal,{remainingHours=720,reserves={},allowSupport=true}={}){
+ const info=sim.actionInfo(s),wallet=sim.wallet(s),out=[],blocked=[];
+ if(!valid(remainingHours))throw Error('Invalid remaining horizon');
+ for(const [k,v] of Object.entries(reserves))if(!valid(v)||!valid(wallet[k]))throw Error('Unknown/invalid reserve '+k);
+ const active=info.mode==='active',fit=seconds=>active&&seconds/3600<=Math.min(info.untilBoundary,remainingHours);
+ const spendable=k=>valid(wallet[k])?Math.max(0,wallet[k]-(reserves[k]??0)):null;
+ const affordable=costs=>Object.entries(costs).every(([k,v])=>enough(spendable(k),v));
+ const add=(id,events,reason)=>out.push({id,events,reason});
+ const targets=new Map(),vectors=new Map();
+ const target=(k,v)=>{if(!valid(v)||!valid(wallet[k])){blocked.push('Unknown acquisition resource '+k);return}if(v>wallet[k]+eps(v,wallet[k])){if(!targets.has(k))targets.set(k,new Set());targets.get(k).add(v)}};
+ // Buy next supported upgrade if affordable; also work backwards from all
+ // required bars to their ore recipes. Unknown costs remain blockers.
+ const demands=[];
+ const demand=(id,costs,withReserve=true)=>demands.push({id,costs:Object.fromEntries(Object.entries(costs).map(([k,v])=>[k,v+(withReserve?(reserves[k]??0):0)]))});
+ if(goal.kind==='resource')demand('goal',{[goal.resource]:goal.target},false);
+ let pointTarget=goal.kind==='resource'&&goal.resource==='Skill points'?goal.target:null
+ const chestInvestment=goal.kind==='resource'&&['Item chests','Relic chests'].includes(goal.resource)&&info.chronoInvestment
+ if((goal.kind==='skill'||chestInvestment)&&info.skillQuote){
+  const q=info.skillQuote,cost={'Skill points':q.cost}
+  pointTarget=q.remainingCost+(reserves['Skill points']??0)
+  demand('skill',cost)
+  if(affordable(cost)&&fit(q.seconds))add('skill:'+q.id,[{type:'buySkill',id:q.id,level:q.level}],'Purchase '+q.name+' level '+q.level)
+ }
+ if(pointTarget!==null&&info.packQuote&&wallet['Skill points']<pointTarget){
+  const q=info.packQuote,cost={Gems:q.cost}
+  demand('skill-pack',cost)
+  if(fit(q.seconds)&&affordable(cost))add('pack:skill',[{type:'buySkillPack'}],'Buy a Skill Point Pack for '+q.cost+' gems')
+ }
+ if(pointTarget!==null&&info.bitSeconds!==undefined){
+  const count=Math.ceil(pointTarget-wallet['Skill points'])
+  if(count>0&&Number.isSafeInteger(count*10)){
+   const cost={'Skill bits':count*10}
+   demand('skill-points',cost)
+   const available=Math.floor((spendable('Skill bits')??0)/10)
+   const batch=Math.min(count,available)
+   if(fit(info.bitSeconds)&&batch>0)add('combine:bits',[{type:'combineSkillBits',count:batch}],'Combine ten skill bits per point')
+  }
+ }
+ if(info.workshopQuote){
+  if(fit(info.buySeconds)&&affordable(info.workshopQuote))add('purchase:workshop',[{type:'purchase'}],'Increase pickaxe damage using current quote');
+  demand('workshop',info.workshopQuote);
+ }
+ if(goal.kind==='workshopUpgrade'&&info.workshopTarget){
+  const bill=sim.remainingWorkshopBill(s,goal.target)
+  demand('remaining Workshop purchases',bill)
+ }
+ if(!info.workshopTarget||goal.kind==='workshopUpgrade')for(const q of info.workshopProductionQuotes??[]){if(fit(q.seconds)&&affordable(q.costs))add('workshop-production:'+q.id,[{type:'buyWorkshopProduction',id:q.id}],info.workshopTarget?'Purchase '+q.effect+' (fixed effects)':'Invest bars in '+q.effect);demand('workshop-production:'+q.id,q.costs);}
+ if(info.contractOffer){const o=info.contractOffer;if(fit(o.seconds)&&affordable(o.costs))add('contract:'+o.id,[{type:'completeContract',id:o.id}],'Complete known contract for points and completion bonus');demand('contract:'+o.id,o.costs);}
+ for(const q of info.contractQuotes??[]){if(fit(q.seconds)&&affordable(q.costs))add('contract-upgrade:'+q.id,[{type:'buyContractUpgrade',id:q.id}],'Reinvest points in '+q.effect);demand('contract-upgrade:'+q.id,q.costs);}
+ for(const q of info.regularQuotes??[]){if(fit(q.seconds)&&affordable(q.costs))add('regular:'+q.id,[{type:'buyRegular',id:q.id}],'Improve regular damage pool');demand('regular:'+q.id,q.costs);}
+ for(const reason of info.regularBlockers??[])blocked.push(reason);
+ for(const q of info.gemQuotes??[]){if(fit(q.seconds)&&affordable(q.costs))add('gem:'+q.id,[{type:'buyGem',id:q.id}],'Invest Gems in '+q.effect);demand('gem:'+q.id,q.costs);}
+ if(allowSupport)for(const [list,type] of [[info.suitUnlockQuotes,'unlockDroneSuit'],[info.coalQuotes,'buyCoalUpgrade']])for(const q of list??[]){if(fit(q.seconds)&&affordable(q.costs))add(type+':'+q.id,[{type,id:q.id}],q.effect);demand(type+':'+q.id,q.costs);}
+ if(allowSupport)for(const q of info.suitQuotes??[]){if(fit(q.seconds)&&affordable(q.costs))add('suit:'+q.id,[{type:'buyDroneSuit',id:q.id}],'Invest Drone points in '+q.effect);demand('suit:'+q.id,q.costs);}
+ if(allowSupport)for(const q of info.baseDroneQuotes??[]){if(fit(q.seconds)&&affordable(q.costs))add('base-drone:'+q.id,[{type:'buyBaseDrone',id:q.id}],'Invest Drone points in '+q.effect);demand('base-drone:'+q.id,q.costs);}
+ // Limited, useful batches: one item, the next grade threshold, and the
+ // available active window. They remain alternative actions, not compulsory
+ // spending. A batch may cross a grade, so one-item and deferred refill stay
+ // eligible. Fuel duration uses the grade at purchase time.
+ const fuelBatches=new Set();
+ const fuelPlans=new Map();
+ if(allowSupport&&info.support&&info.supportActions){
+  const costs=info.supportActions.fuelCosts;
+  const maxMake=Math.floor(Math.min(...Object.entries(costs).map(([k,v])=>v>0?(spendable(k)??0)/v:Infinity),Number.MAX_SAFE_INTEGER));
+  const available=Math.floor(spendable('Fuel')??0);
+  const demandFuel=count=>{
+   if(!Number.isSafeInteger(count)||count<1)return;
+   const missing=Math.max(0,count-available);
+   if(missing){fuelBatches.add(missing);demand('fuel:'+missing,Object.fromEntries(Object.entries(costs).map(([k,v])=>[k,v*missing])));}
+  };
+  // Fuel can also be required by generator investments. Back-chain each
+  // independent demand, accounting for reserves already in its target.
+  for(const d of [...demands])if(valid(d.costs.Fuel)&&d.costs.Fuel>wallet.Fuel)demandFuel(Math.ceil(d.costs.Fuel-wallet.Fuel)+available);
+  if(goal.kind==='resource'&&goal.resource==='Fuel')demandFuel(Math.max(0,Math.ceil(Math.max(goal.target,reserves.Fuel??0)-wallet.Fuel)+available));
+  for(const [id,d] of Object.entries(s.support.drones))if(d.equipped){
+   const quote=info.supportActions.refuelInfo?.[id],counts=new Set();
+   if(d.fuelSeconds===0)counts.add(1);
+   if(quote&&quote.gradeFuelSeconds!==null&&quote.gradeFuelSeconds>d.fuelSeconds){const n=Math.ceil((quote.gradeFuelSeconds-d.fuelSeconds)/quote.secondsPerItem);if(Number.isSafeInteger(n)&&n>0)counts.add(n);}
+   // Fill only to the next meaningful event, not arbitrarily to the
+   // entire horizon. Grade-free production retains the previous one-item
+   // policy until an explicit additional burn model is supplied.
+   if(counts.size){fuelPlans.set(id,counts);for(const n of counts)demandFuel(n);}
+  }
+  if(s.support.fuelItems<1)demandFuel(1);
+  for(const n of fuelBatches){
+   if(active&&maxMake>0){const count=Math.min(n,maxMake);if(count>0)add('makeFuel:'+count,[{type:'makeFuel',count}],'Acquire a useful fuel batch');}
+  }
+ }
+ // Back-chain needed Drone points into Gold, then needed Gold into ore.
+ // Each conversion has an explicit price and active action cost.
+ if(info.conversion?.dronePoints)for(const d of [...demands]){
+  const v=d.costs['Drone points'];if(!valid(v)||!valid(wallet['Drone points'])||enough(wallet['Drone points'],v))continue;
+  const count=Math.ceil(v-wallet['Drone points']);if(!Number.isSafeInteger(count))continue;
+  const q=sim.quoteDronePoints(s,count);
+  if(fit(q.seconds)&&affordable(q.costs))add('points:'+count,[{type:'buyDronePoints',count}],'Buy Drone points needed for '+d.id);
+  demand('points:'+d.id,q.costs);
+ }
+ if(info.conversion?.sell)for(const d of [...demands]){
+  const v=d.costs.Gold;if(!valid(v)||!valid(wallet.Gold)||enough(wallet.Gold,v))continue;
+  const deficit=v-wallet.Gold,amount=info.conversion.sell.rounding==='floor-batch'?Math.ceil(deficit):deficit;
+  for(const [ore,unit] of Object.entries(info.conversion.sell.unitPrices)){
+   const available=spendable(ore);if(!(unit>0)||available===null)continue;
+   const want=Math.ceil(amount/unit);
+   if(!Number.isSafeInteger(want)||want<=0)continue;
+   const count=Math.min(want,Math.floor(available));
+   if(count>0&&fit(info.conversion.sell.seconds)&&(info.conversion.sell.rounding==='raw-expected'||Math.floor(count*unit)>0))add('sell:'+ore+':'+count,[{type:'sellOre',ore,count}],'Sell ore for '+d.id);
+   target(ore,want+(reserves[ore]??0));
+  }
+ }
+ // Keep every purchase's requirements separate. A cheap intermediate purchase
+ // must not inherit the target of a more expensive competing purchase.
+ for(const {id,costs} of demands){
+  const oreVector={},directVector={};
+  for(const [k,v] of Object.entries(costs)){
+   if(!valid(wallet[k])){blocked.push('Unknown balance '+k);continue}
+   if(enough(wallet[k],v))continue;
+   target(k,v);directVector[k]=v;
+   const recipe=info.recipes.find(r=>r.bar===k);
+   if(!recipe){oreVector[k]=v;continue}
+   const deficit=v-wallet[k],want=Math.ceil(deficit/recipe.barsPerPaidCraft);
+   if(!Number.isSafeInteger(want)||want<=0){blocked.push('Unsupported craft quantity '+k);continue}
+   const ore=spendable(recipe.ore);if(ore===null){blocked.push('Unknown ore balance '+recipe.ore);continue}
+   const timeCap=info.craftSeconds===0?Number.MAX_SAFE_INTEGER:Math.floor(Math.min(info.untilBoundary,remainingHours)*3600/info.craftSeconds);
+   const can=Math.min(want,timeCap,Math.floor((ore+eps(ore,recipe.cost))/recipe.cost));
+   if(active&&can>0)add('craft:'+recipe.id+':'+can,[{type:'craft',recipe:recipe.id,paidCrafts:can}],'Craft bars needed for '+id);
+   const oreNeed=recipe.cost*want+(reserves[recipe.ore]??0);
+   target(recipe.ore,oreNeed);oreVector[recipe.ore]=Math.max(oreVector[recipe.ore]??0,oreNeed);
+  }
+  for(const [kind,vec] of [['direct',directVector],['craft',oreVector]])if(Object.keys(vec).length>1)vectors.set(id+':'+kind,vec);
+ }
+ if(info.passive?.banked>0&&fit(info.passive.claimSeconds))add('claim:freebies',[{type:'claimFreebies'}],'Claim banked freebie rewards');
+ if(info.lootbugs?.banked>0&&fit(info.lootbugs.claimSeconds))add('claim:lootbugs',[{type:'claimLootbugs'}],'Claim banked lootbug free and golden rewards');
+ if(fit(info.switchSeconds))for(const f of info.accessibleFloors)if(f!==s.floor)add('floor:'+f,[{type:'switch',floor:f}],goal.kind==='floor'&&f===s.floorProgress?.highestFloor?'Move to the highest unlocked floor to earn clears':'Compare another confirmed accessible floor');
+ if(info.combat&&!info.combat.expectedDefeated&&info.combat.readyAt<=s.elapsedHours&&info.combat.fightHours<=Math.min(info.untilBoundary,remainingHours)&&active)add('combat:attempt',[{type:'fight'}],'Attempt current Obelisk; HP persists');
+ if(active&&allowSupport&&info.support){
+  if(s.support.fuelItems>0)for(const [id,counts] of fuelPlans)for(const want of counts){
+   const count=Math.min(want,Math.floor(spendable('Fuel')??0));if(count>0)add('refuel:'+id+':'+count,[{type:'refuel',id,count}],'Refuel toward next supported milestone');
+  }
+  // The simulator validates actual fuel price and equipment limits.
+  if(s.support.fuelItems===0&&info.supportActions&&affordable(info.supportActions.fuelCosts))add('makeFuel',[{type:'makeFuel',count:1}],'Craft fuel for equipped drones');
+  const equipped=Object.entries(s.support.drones).filter(([,d])=>d.equipped).map(([id])=>id).sort();
+  for(const [id,d] of Object.entries(s.support.drones))if(!d.equipped){
+   if(equipped.length<info.supportActions.slots)add('equip:'+id,[{type:'equip',ids:[...equipped,id].sort()}],'Try an available suit');
+   for(const old of equipped)add('replace:'+old+':'+id,[{type:'equip',ids:equipped.filter(x=>x!==old).concat(id).sort()}],'Compare alternative suit');
+  }
+ }
+ // The replay command invokes the actual event step, rather than reconstructing
+ // timing by rounding durations. Include a plain next-event wait even when no
+ // direct target is currently productive (e.g. awaiting the active block).
+ if(remainingHours>0){
+  let p;try{p=sim.production(s)}catch(e){blocked.push(String(e.message??e))}
+  if(p){
+   if(goal.kind==='production'&&goal.hours<=remainingHours&&p.rates[goal.resource]>=goal.target)
+    add('sustain:'+goal.resource,[{type:'sustainProduction',resource:goal.resource,target:goal.target,hours:goal.hours}],'Maintain '+goal.resource+' at '+goal.target+' or more per real hour for '+goal.hours+' real hours');
+   const boundary=Math.min(remainingHours,p.untilBoundary,p.untilCap>0?p.untilCap:Infinity,p.untilSupport??Infinity,p.untilPush??Infinity,p.untilPassive??Infinity,p.untilLootbug??Infinity,
+    info.combat&&!info.combat.expectedDefeated&&info.combat.readyAt>s.elapsedHours?info.combat.readyAt-s.elapsedHours:Infinity);
+   if(boundary>0 && !(goal.kind==='workshop' && [...targets].some(([k,values])=>[...values].some(v=>{const dt=productionTargetWait(p,k,wallet[k],v);return dt>0&&dt<=boundary}))))add('wait:boundary',[{type:'eventWait',maxHours:boundary}],boundary===p.untilPush?'Finish clears to unlock floor '+(s.floor+1):'Advance to next schedule, support, cap or cooldown event');
+   for(const [k,values] of targets)if(boundary>0)for(const v of values){
+    const dt=productionTargetWait(p,k,wallet[k],v);
+    if(dt>0&&dt<=boundary)add('wait:'+k,[{type:'eventWait',maxHours:boundary,target:{[k]:v}}],'Farm until required resource is available');
+   }
+   for(const [id,vec] of vectors){
+    const dt=Math.max(...Object.entries(vec).map(([k,v])=>enough(wallet[k],v)?0:productionTargetWait(p,k,wallet[k],v)));
+    if(dt>0&&dt<=boundary)add('wait-vector:'+id,[{type:'eventWait',maxHours:boundary,target:vec}],'Farm until simultaneous acquisition targets are available');
+   }
+  }
+ }
+ return {actions:sortedUnique(out),blocked:[...new Set(blocked)]};
+}
+export function planAutomatically({sim,goal,depth=16,beamWidth=40,maxTransitions=20000,maxTotalTransitions=null,horizonHours=720,reserves={},allowSupport=true,additionalWidths=[],incumbentCommands=null}){
+ if(!Number.isInteger(depth)||depth<1||depth>200||!Number.isInteger(beamWidth)||beamWidth<1||!Number.isInteger(maxTransitions)||maxTransitions<1||!valid(horizonHours))throw Error('Invalid search budget');
+ if(!Array.isArray(additionalWidths)||additionalWidths.length>5||additionalWidths.some(w=>!Number.isInteger(w)||w<1||w>beamWidth))throw Error('Invalid additional search widths');
+ if(maxTotalTransitions!==null&&(!Number.isSafeInteger(maxTotalTransitions)||maxTotalTransitions<1))throw Error('Invalid total transition budget');
+ const g=goalFns(sim,goal),initial=sim.initial,initialValue=g.value(initial);
+ const unavailable=initialValue==null||!valid(initialValue);
+ if(unavailable)return {status:'blocked-by-information',reason:'Goal not represented by the current simulation',best:null,greedy:null,beam:null};
+ const reached=s=>enough(g.value(s),g.target);
+ const remaining=s=>Math.max(0,g.target-g.value(s))/Math.max(1,g.target);
+ // Secondary score accounts for progress toward the next Workshop quote,
+ // not just immediate damage. It is a ranking heuristic, NOT a lower bound.
+ function rank(s){
+  if(goal.kind==='skill')return [remaining(s),-s.skillIndex,-sim.wallet(s)['Skill points'],-(sim.wallet(s)['Skill bits']??0),s.elapsedHours]
+  if(goal.kind==='contracts'&&s.contracts){const o=sim.actionInfo(s).contractOffer;let short=0;if(o)for(const [k,v] of Object.entries(o.costs))short+=valid(s.balances[k])?Math.max(0,v-s.balances[k])/Math.max(1,v):1;return [remaining(s),short,s.elapsedHours];}
+  if(goal.kind==='droneGrade'&&s.support?.drones[goal.drone])return [remaining(s),-(s.support.drones[goal.drone].gradeXP??0),s.elapsedHours];
+  if(goal.kind==='floor'&&s.floorProgress)return [remaining(s),-s.floorProgress.clears,s.floor===s.floorProgress.highestFloor?0:1,s.elapsedHours];
+  if(goal.kind==='obelisk'&&s.combat)return [s.combat.remainingHealth,s.elapsedHours];
+ const info=sim.actionInfo(s);
+  const needs=goal.kind==='resource'?{[goal.resource]:goal.target}:goal.kind==='workshopUpgrade'?(sim.remainingWorkshopBill(s,goal.target)??info.workshopProductionQuotes.find(q=>q.id===goal.id)?.costs):info.workshopQuote;
+  let short=0,uncrafted=0,usefulRate=0;
+  let rates={}; // Incomplete joint profiles cannot supply a rate tie-breaker.
+  try{rates=sim.production(s).rates}catch(error){
+   if(!error.message.startsWith("No joint profile"))throw error;
+  }
+  if(goal.kind==='production')return [remaining(s),-Math.min(goal.target,rates[goal.resource]??0),s.elapsedHours];
+  for(const [k,v] of Object.entries(needs??{})){
+   const recipe=info.recipes.find(r=>r.bar===k);
+   if(!valid(s.balances[k])){short++;continue}
+   const available=s.balances[k]-(goal.kind==='resource'?0:reserves[k]??0);
+   const deficit=Math.max(0,v-available);
+   const ore=recipe?Math.max(0,s.balances[recipe.ore]-(reserves[recipe.ore]??0)):0;
+   const potential=recipe?ore/recipe.cost*recipe.barsPerPaidCraft:0;
+   if(deficit>0)usefulRate+=(rates[k]??0)/v;
+   if(recipe&&deficit>potential)usefulRate+=(rates[recipe.ore]??0)*recipe.barsPerPaidCraft/recipe.cost/v;
+   short+=Math.max(0,deficit-potential)/Math.max(1,v);
+   uncrafted+=deficit/Math.max(1,v);
+  }
+  return [remaining(s),short,uncrafted,s.elapsedHours,-usefulRate];
+ }
+ const cmp=(a,b)=>{
+  const x=a.rank??=rank(a.state),y=b.rank??=rank(b.state);
+  for(let i=0;i<x.length;i++){const v=x[i]-y[i];if(v)return v}
+  return a.order-b.order;
+ };
+ function run(width,limit=maxTransitions){
+  let frontier=[{state:initial,commands:[],trace:[],order:0}],best=null,attempted=0,expanded=0,order=0,budget=false,depthCut=false;const visited=new Set(),blocked=new Set(),rejected=Object.create(null);
+  if(reached(initial))best=frontier[0];
+  for(let d=0;d<depth&&frontier.length&&!budget;d++){
+   const next=[],layer=new Set();
+   for(const node of frontier){
+    if(best&&node.state.elapsedHours>=best.state.elapsedHours)continue;
+    const stateKey=key(node.state);if(visited.has(stateKey))continue;visited.add(stateKey);
+    const options=discoverActions(sim,node.state,goal,{remainingHours:Math.max(0,horizonHours-node.state.elapsedHours),reserves,allowSupport});
+    options.blocked.forEach(x=>blocked.add(x));
+    for(const a of options.actions){
+     if(attempted>=limit){budget=true;break}attempted++;
+     let s;
+     try{s=sim.replay(a.events,node.state).state;const w=sim.wallet(s);
+      for(const [k,v] of Object.entries(reserves))if(!enough(w[k],v))throw Error('Resource reserve '+k);
+     }catch(e){const reason=String(e.message??e);rejected[reason]=(rejected[reason]??0)+1;if(/Unknown|Missing|No joint profile|Unsupported|Ambiguous/.test(reason))blocked.add(reason);else if(!/Unaffordable|requires|not accessible|locked or capped|Unavailable fuel|Invalid equipment|Damage cannot overcome armor|cooldown|not available|Resource reserve|overcap|Time precision|Event budget|No available combat target/.test(reason))throw e;continue}
+     if(s.elapsedHours>horizonHours||s.elapsedHours<node.state.elapsedHours)continue;
+     const k=key(s);if(visited.has(k)||layer.has(k))continue;layer.add(k);expanded++;
+     const child={state:s,commands:[...node.commands,...a.events],trace:[...node.trace,{action:a.id,reason:a.reason,elapsedHours:s.elapsedHours}],order:++order};
+     if(reached(s)){if(!best||s.elapsedHours<best.state.elapsedHours)best=child}
+     else if(!best||s.elapsedHours<best.state.elapsedHours)next.push(child);
+    }if(budget)break;
+   }
+   next.sort(cmp);if(next.length>width)depthCut=true;frontier=next.slice(0,width);
+  }
+  if(best){const replay=sim.replay(best.commands);if(key(replay.state)!==key(best.state)||!reached(replay.state))throw Error('Deterministic replay mismatch')}
+  return {reached:!!best,elapsedHours:best?.state.elapsedHours??null,commands:best?.commands??[],trace:best?.trace??[],attempted,expanded,budgetLimited:budget||depthCut||frontier.length>0,blocked:[...blocked],rejected,status:best?'goal-reached':blocked.size?'blocked-or-budget-limited':'not-reached-within-search',optimality:'not proven'};
+ }
+ for(const [k,v] of Object.entries(reserves))if(!enough(sim.wallet(initial)[k],v))return {status:'blocked-by-information',reason:'Initial reserve unavailable '+k,best:null,greedy:null,beam:null};
+ const widths=[1,...(beamWidth===1?[]:[beamWidth]),...[...new Set(additionalWidths)].filter(w=>w!==1&&w!==beamWidth).sort((a,b)=>a-b)];
+ // Allocate the optional total budget across runs, carrying unused
+ // transitions forward. The default per-run contract is unchanged.
+ let remainingBudget=maxTotalTransitions;
+ const runs=widths.map((width,i)=>{
+  const limit=remainingBudget===null?maxTransitions:Math.min(maxTransitions,Math.floor(remainingBudget/(widths.length-i)));
+  const result=run(width,limit);if(remainingBudget!==null)remainingBudget-=result.attempted;
+  return {width,result};
+ });
+ const greedy=runs[0].result,beam=beamWidth===1?greedy:runs[1].result,additional=runs.slice(beamWidth===1?1:2);
+ let incumbent=null;
+ if(incumbentCommands!==null){
+  if(!Array.isArray(incumbentCommands)||incumbentCommands.length>depth)throw Error('Invalid incumbent commands');
+  if(!allowSupport&&incumbentCommands.some(e=>['equip','refuel','makeFuel','buyDroneSuit','buyBaseDrone','unlockDroneSuit','buyCoalUpgrade'].includes(e.type)))throw Error('Incumbent violates support policy');
+  const replay=sim.replay(incumbentCommands);
+  if(!reached(replay.state)||replay.state.elapsedHours>horizonHours||replay.trace.some(s=>Object.entries(reserves).some(([k,v])=>!enough(sim.wallet(s)[k],v))))throw Error('Incumbent violates current goal or constraints');
+  incumbent={reached:true,elapsedHours:replay.state.elapsedHours,commands:structuredClone(incumbentCommands),trace:replay.trace.map((s,i)=>({action:incumbentCommands[i].type,reason:'Replayed prior feasible plan',elapsedHours:s.elapsedHours})),attempted:0,expanded:0,status:'goal-reached',optimality:'not proven'};
+ }
+ const best=[beam,greedy,...additional.map(x=>x.result),incumbent].filter(x=>x?.reached).sort((a,b)=>a.elapsedHours-b.elapsedHours)[0]??null;
+ return {status:best?'goal-reached':beam.status,best,greedy,beam,additional,incumbent,goal,evidence:sim.evidence.status,diagnostics:{budgetLimited:beam.budgetLimited,blocked:beam.blocked,impossibleProven:false,totalBudget:maxTotalTransitions,totalAttempted:greedy.attempted+(beamWidth===1?0:beam.attempted)+additional.reduce((a,x)=>a+x.result.attempted,0)}};
+}
