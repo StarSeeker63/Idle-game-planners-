@@ -1,3 +1,4 @@
+import workshop from './workshop-catalog.js'
 import {readFileSync,writeFileSync,existsSync} from 'node:fs'
 import {importAccount} from '../account-import.js'
 import {skills} from './catalog.mjs'
@@ -37,6 +38,10 @@ const topics=read('coverage.json').map(({name,id,status,fields,relatedFields=[]}
   for(const k of ['simulation','normalization','dependency','functional'])axes[k]='partial'
   if(row[3])axes.optimization='partial'
  }
+ if(name==='Workshop'){
+  files.push('workshop-catalog.js','workshop-production.js','workshop-catalog.test.mjs')
+  axes.cost='partial'
+ }
  if(name==='Chests'){
   files.push('experimental.js','account-import.js','autonomous-planner.js')
   axes.formula=axes.website='partial'
@@ -72,6 +77,7 @@ tasks.sort((a,b)=>Number(!!a.blocker)-Number(!!b.blocker)||rank(a)-rank(b))
 const data={method:'Partial means evidence of some implementation or source coverage. Unknown means unreviewed. Website includes displays. Save counts recognized names, not usable values. No full credit without end-to-end review. Excludes four reference topics. Topics may overlap.',scoped:scoped.length,tally,
  integrated:scoped.filter(t=>['simulation','optimization','functional','website','save'].every(k=>t.axes[k]==='partial')).map(t=>t.name),
  save:{schema:Object.keys(fields).length,recognized:recognized.size,skillCandidates:skills().filter(x=>x.labelMatch).length},
+ workshop:Object.entries(workshop).map(([id,d])=>({id:'workshop.w1.'+id,slot:d.slot,requires:d.needs?['workshop.w1.'+d.needs]:[],obelisk:d.obelisk,resources:Object.keys(d.prices),source:d.source,effects:id==='pickaxe'?'candidate multiplier':['plenty','transmuter'].includes(id)?'profile-dependent':'purchase only'})),
  topics,tasks}
 writeFileSync('phase2.json',JSON.stringify(data,null,2)+'\n')
 console.log(data.scoped,tally,data.integrated,data.save)

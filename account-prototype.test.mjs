@@ -8,7 +8,7 @@ assert.ok(result.best.steps.some(s=>s.command.type==='craft'));assert.ok(result.
 assert.equal(Object.hasOwn(result.coverage,'raw'),false);
 const blocked=runAccountPlan({...f,accountOptions:{}});assert.equal(blocked.status,'blocked-by-information');assert.ok(blocked.readiness.missing.some(s=>s.startsWith('Highest')));assert.ok(blocked.readiness.missing.includes('Balance: Topaz.ore'));
 const account=importAccount({...f.exportData,stats:{...f.exportData.stats,unknown_arr:[1,2],drones_suit_owned_array:[0,1],constructor:123}});
-assert.equal(account.arrayCoverage.length,12);assert.equal(account.summary.mappedArraySlots,4);assert.equal(account.summary.unresolvedArraySlots,8);assert.equal(account.arrayCoverage.find(x=>x.id==='stats.workshop_array[5]').semanticId,'workshop.w1.plenty');
+assert.equal(account.arrayCoverage.length,12);assert.equal(account.summary.mappedArraySlots,10);assert.equal(account.summary.unresolvedArraySlots,2);assert.equal(account.arrayCoverage.find(x=>x.id==='stats.workshop_array[5]').semanticId,'workshop.w1.plenty');
 assert.equal(account.coverage.find(x=>x.key==='constructor').status,'unresolved');assert.equal(account.arrayCoverage.find(x=>x.id==='stats.drones_suit_owned_array[1]').semanticId,'drone.chain.owned');
 const old=runAccountPlan({...f,exportData:{...f.exportData,version:'v9.9.9'}});assert.equal(old.status,'blocked-by-information');
 const o={before:{'Topaz.ore':100},after:{'Topaz.ore':260},adjustments:{'Topaz.ore':24},realHours:1,gameSpeed:2,mode:'offline',eligibleGameHours:2,penaltyFactors:{'Topaz.ore':.92},constantConditions:true,conditionId:'synthetic-observation',predictedPrePenaltyRates:{'Topaz.ore':110}};

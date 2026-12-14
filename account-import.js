@@ -1,3 +1,4 @@
+import workshopCatalog from './workshop-catalog.js';
 import skillSlots from './skill-slots.js';
 // Export guide rev35366 (WIP); existing workbook-audited planner mappings.
 // A descriptor is an interpretation, not proof of current-game semantics.
@@ -42,6 +43,8 @@ const read=(s,k)=>Object.hasOwn(s,k)&&known(s[k])?s[k]:null;
 const at=(s,k,i)=>Array.isArray(s[k])&&int(s[k][i])?s[k][i]:null;
 const flag=(s,k)=>typeof s[k]==='boolean'?s[k]:null;
 const mapping=[
+ ...Object.entries(workshopCatalog).filter(([id])=>!['pickaxe','plenty','transmuter'].includes(id))
+  .map(([id,d])=>['workshop.w1.'+id,'workshop_array',d.slot,d.source]),
  ['workshop.w1.plenty','workshop_array',5,'C01 Jason AR136:AY136; Workshop B19:H21'],
  ['workshop.w1.transmuter','workshop_array',14,'C01 Jason AR145:AY145; Workshop B46:H48'],
  ['contract.w1.worldBarCost','contracts_array',7,'C01 Jason AR177:AY177; Contracts D14; Statmath F156'],
@@ -143,6 +146,14 @@ export function prepareAccountSimulation(account,scenario){
  }
  if(scenario.regular){for(const id of ['regular.damage.1','regular.damage.2']){const level=a.upgrades[id]?.level;if(level!==null&&level!==undefined&&scenario.regular.levels?.[id]!==level)throw Error('Regular level conflicts with export '+id);}
   // Effective cap bonus and XP remain explicit until verified from export fields.
+ }
+ if(resolved.workshopProduction?.effectVariant==='purchase-only'){
+  const config=resolved.workshopProduction
+  config.upgrades={...config.upgrades}
+  for(const id of Object.keys(workshopCatalog)){
+   const imported=a.upgrades['workshop.w1.'+id].level
+   if(!Object.hasOwn(config.upgrades,id))config.upgrades[id]=imported
+  }
  }
  if(resolved.workshopProduction){for(const [id,l] of Object.entries(resolved.workshopProduction.upgrades??{})){const imported=a.upgrades['workshop.w1.'+id]?.level;if(imported!=null){if(l!==null&&l!==imported)throw Error('Workshop production level conflicts with export '+id);resolved.workshopProduction.upgrades[id]=imported;}}if(resolved.workshopProduction.capBonus!==undefined&&resolved.workshopProduction.capBonus!==bonus)throw Error('Workshop production cap conflicts with export');resolved.workshopProduction.capBonus=bonus;}
  if(resolved.contracts?.worldBarModel!==undefined){const l=a.upgrades['contract.w1.worldBarCost']?.level,m=read(s,'bar_upgrade_cost_reduction');if(l!=null){if(resolved.contracts.levels?.worldBarCost!==undefined&&resolved.contracts.levels.worldBarCost!==l)throw Error('World bar level conflicts with export');resolved.contracts.levels={...resolved.contracts.levels,worldBarCost:l};}if(m!==null){if(resolved.contracts.startingWorldBarMultiplier!==undefined&&resolved.contracts.startingWorldBarMultiplier!==m)throw Error('World bar multiplier conflicts with export');resolved.contracts.startingWorldBarMultiplier=m;}}

@@ -17,6 +17,11 @@ function goalFns(sim,goal){
  if(goal.kind==='floor'&&Number.isInteger(goal.target)&&goal.target>=1&&goal.target<=132)return {value:s=>s.floorProgress?.highestFloor,target:goal.target};
  if(goal.kind==='droneSuit'&&typeof goal.drone==='string'&&goal.target===1)return {value:s=>s.support?(Object.hasOwn(s.support.drones,goal.drone)?1:sim.actionInfo(s).suitUnlockQuotes?.some(q=>q.id===goal.drone)?0:null):null,target:1};
  if(goal.kind==='droneGrade'&&typeof goal.drone==='string'&&Number.isSafeInteger(goal.target)&&goal.target>0)return {value:s=>s.support?.drones[goal.drone]?.grade??(sim.actionInfo(s).suitUnlockQuotes?.some(q=>q.id===goal.drone)?0:null),target:goal.target};
+ if(goal.kind==='workshopUpgrade'&&typeof goal.id==='string'&&Number.isSafeInteger(goal.target)&&goal.target>0){
+  const target=sim.actionInfo(sim.initial).workshopTarget
+  if(target&&target!==goal.id)throw Error('Workshop target mismatch')
+  return {value:s=>s.workshopProduction?.levels[goal.id],target:goal.target}
+ }
  if(goal.kind==='workshop')return {value:s=>s.workshopLevel,target:goal.target};
  if(goal.kind==='obelisk'&&Number.isInteger(goal.target)&&goal.target>0)return {value:s=>s.combat?.level===goal.target?(s.combat.expectedDefeated?1:0):null,target:1};
  throw Error('Unsupported goal');
@@ -65,7 +70,7 @@ export function discoverActions(sim,s,goal,{remainingHours=720,reserves={},allow
   if(fit(info.buySeconds)&&affordable(info.workshopQuote))add('purchase:workshop',[{type:'purchase'}],'Increase pickaxe damage using current quote');
   demand('workshop',info.workshopQuote);
  }
- for(const q of info.workshopProductionQuotes??[]){if(fit(q.seconds)&&affordable(q.costs))add('workshop-production:'+q.id,[{type:'buyWorkshopProduction',id:q.id}],'Invest bars in '+q.effect);demand('workshop-production:'+q.id,q.costs);}
+ if(!info.workshopTarget||goal.kind==='workshopUpgrade')for(const q of info.workshopProductionQuotes??[]){if(fit(q.seconds)&&affordable(q.costs))add('workshop-production:'+q.id,[{type:'buyWorkshopProduction',id:q.id}],info.workshopTarget?'Purchase '+q.effect+' (fixed effects)':'Invest bars in '+q.effect);demand('workshop-production:'+q.id,q.costs);}
  if(info.contractOffer){const o=info.contractOffer;if(fit(o.seconds)&&affordable(o.costs))add('contract:'+o.id,[{type:'completeContract',id:o.id}],'Complete known contract for points and completion bonus');demand('contract:'+o.id,o.costs);}
  for(const q of info.contractQuotes??[]){if(fit(q.seconds)&&affordable(q.costs))add('contract-upgrade:'+q.id,[{type:'buyContractUpgrade',id:q.id}],'Reinvest points in '+q.effect);demand('contract-upgrade:'+q.id,q.costs);}
  for(const q of info.regularQuotes??[]){if(fit(q.seconds)&&affordable(q.costs))add('regular:'+q.id,[{type:'buyRegular',id:q.id}],'Improve regular damage pool');demand('regular:'+q.id,q.costs);}
@@ -204,7 +209,7 @@ export function planAutomatically({sim,goal,depth=16,beamWidth=40,maxTransitions
   if(goal.kind==='floor'&&s.floorProgress)return [remaining(s),-s.floorProgress.clears,s.elapsedHours];
   if(goal.kind==='obelisk'&&s.combat)return [s.combat.remainingHealth,s.elapsedHours];
  const info=sim.actionInfo(s);
-  const needs=goal.kind==='resource'?{[goal.resource]:goal.target}:info.workshopQuote;
+  const needs=goal.kind==='resource'?{[goal.resource]:goal.target}:goal.kind==='workshopUpgrade'?info.workshopProductionQuotes[0]?.costs:info.workshopQuote;
   let short=0,uncrafted=0,usefulRate=0;
   let rates={}; // Incomplete joint profiles cannot supply a rate tie-breaker.
   try{rates=sim.production(s).rates}catch(error){
