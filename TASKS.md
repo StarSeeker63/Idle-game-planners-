@@ -77,4 +77,5 @@ User instructed not to stop for another routine prompt after a milestone. Contin
 ## 2026-12-17 Generator update
 
 - [x] Added supported generator level goals, multi-batch Fuel acquisition, live Coal gates, an isolated account scenario and a browser demo. Covered missing prices, reserve boundaries, offline caps, fluid rounding, partial production profiles and replay.
-- [ ] Allow a selected Coal upgrade to be the goal. Compare prerequisite generator purchases and Fuel reserves with saving Coal. Keep unknown ranks, gates and prices explicit. Exact cycle policies, omitted Fuel prices and live behavior remain unresolved.
+- [x] Direct Coal upgrade goals now compare prerequisite generator purchases, optional investments and reserves. The isolated planner handles the 16 listed purchase targets. Only production and capacity change that scenario after purchase. Exact clock policies, omitted Fuel prices and live behavior remain unresolved.
+- [ ] Extend the browser setup to optional passive Gem claims on generator and Coal routes. Reuse the joint scenario and shared wallet, keep direct Gem income excluded when the passive system owns it, and show claim timing. Preserve the isolated no-income option.

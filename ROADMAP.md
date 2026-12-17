@@ -71,3 +71,9 @@ The GitHub-only evidence workflow is active. See missing-data.json and workbook-
 Generator level goals now run through the account planner, shared event simulator and experimental browser. The isolated setup needs no mining inputs. It supports optional Coal investments, cycle timing, repeated Fuel batches and per-level spending. The planner distinguishes a missing production profile from an explicit zero rate. The current inventory records partial integration for 13 topics. Full game validation is still deferred.
 
 Next extend the same acquisition flow to direct Coal upgrade targets, including prerequisite generator levels, explicit missing prices and competing Fuel reserves. Preserve the existing joint-profile path for accounts with passive Gem income. Keep the remaining evidence gaps in `missing-data.json`.
+
+## 2026-12-17 Direct Coal purchases
+
+The experimental planner now targets any of the 16 documented Coal upgrades in the isolated generator setup. It can compare saving for the next rank, increasing production, adding capacity and meeting generator prerequisites. The simple browser setup protects Coal, Fuel and Gems. Missing mandatory prices stop the route. Optional price gaps leave supported alternatives available. The inventory now has 14 topics with partial coverage across the five integration areas.
+
+Next expose optional passive Gem claims for generator and Coal targets in the browser. The advanced joint path already demonstrates a claim funding a generator prerequisite. Reuse its reward ownership and timing. Keep isolated plans independent of mining profiles and show why a Gem shortfall blocks them.

@@ -281,3 +281,14 @@ Started from `28266bf` on `phase2/consolidated` with 108 passing Node tests. The
 - Identical synthetic level 19 to 20 scenario with 500 Coal, 7,475 Gems, no Fuel and rank 0 Coal Production. Depth 20, width 40, 110 real hours and a 6,000-transition shared limit. Greedy took 97.6974 hours. Beam bought Coal Production first and took 97.2624 hours. Both replayed, with 811 combined attempts. This is a software regression fixture. Gameplay accuracy and global optimality remain unproven.
 
 Next support direct Coal upgrade goals with prerequisite generator purchases. Preserve missing prices and clock assumptions.
+
+## 2026-12-17 Direct Coal purchases and prerequisite planning
+
+Started from `91ea306` on `phase2/consolidated` with 118 passing Node tests.
+
+- `coal-investment.js` maps 16 source rows to gated rank bills. `support-system.js`, `event-simulator.js`, `account-import.js` and `account-prototype.js` separate the isolated purchase targets from joint effects and expose current capacity, ranks and price citations. `autonomous-planner.js` compares rank purchases with generator prerequisites, combined Fuel batches and optional capacity or production. It reports missing prices, storage limits, minimum action counts and isolated Gem shortfalls.
+- `experimental.html`, `experimental.js`, `experimental.css` and `prototype-fixture.js` add the Coal demo, goal selector, reserve controls, preview and replay progress. `game-index.json`, `tools/phase2.mjs`, `phase2.json`, `tools/evidence.mjs` and `missing-data.json` record the implementation and gaps. Regenerated `workbook-evidence.json` without content changes. Updated `README.md`, `FORMULA_VALIDATION.md`, `TASKS.md` and `ROADMAP.md`.
+- `coal-goal.test.mjs` adds 11 tests. `tools/browser-smoke.mjs` covers the demo, gate, 16 choices, source row, missing price, cap, reserves, mobile width and clearing. Local checks passed with 129 Node tests, six Python tests, the account CLI demo, simulation and search benchmarks, Chrome smoke and Git whitespace checks.
+- Synthetic Coal Production rank 1 from generator level 5 with 9 Fuel and no Gems took 2.5 hours with greedy search and 2 hours 5 minutes with generator investment. Reserving all 9 Fuel restored the 2.5-hour route. The Coal demo reached rank 2 in 16.875 hours and preserved 100 Coal, 1 Fuel and 5 Gems. No gameplay validation or optimality claim.
+
+Next add the browser option for explicit passive Gem claims while preserving the existing isolated route.

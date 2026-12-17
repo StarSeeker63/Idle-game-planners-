@@ -1,5 +1,6 @@
 // State-dependent action discovery and bounded replay search.
 // Uses the existing simulator; no game mechanics or rates invented here.
+import {coalBill,coalTargets} from './coal-investment.js';
 import {generatorBill,missingGeneratorPrice,productionTargetWait} from './generator-model.js';
 const valid=x=>typeof x==='number'&&Number.isFinite(x)&&x>=0;
 const eps=(a,b)=>8*Number.EPSILON*Math.max(Math.abs(a),Math.abs(b));
@@ -10,6 +11,9 @@ function goalFns(sim,goal){
   if(!valid(goal.hours)||!goal.hours||!goal.target||typeof goal.resource!=='string')throw Error('Invalid production goal');
   return {target:goal.target,value:s=>!Object.hasOwn(s.balances,goal.resource)?null:
    s.productionWindow?.resource===goal.resource&&s.productionWindow.hours>=goal.hours?s.productionWindow.minimumRate:0};
+ }
+ if(goal.kind==='coalUpgrade'){
+  return {value:s=>Object.hasOwn(coalTargets,goal.id)?s.support?.coalLevels?.[goal.id]:null,target:goal.target}
  }
  if(goal.kind==='generatorLevel'&&Number.isSafeInteger(goal.target)&&goal.target>0){
   return {value:s=>s.support?.generatorLevel,target:goal.target}
@@ -88,21 +92,38 @@ export function discoverActions(sim,s,goal,{remainingHours=720,reserves={},allow
  for(const q of info.regularQuotes??[]){if(fit(q.seconds)&&affordable(q.costs))add('regular:'+q.id,[{type:'buyRegular',id:q.id}],'Improve regular damage pool');demand('regular:'+q.id,q.costs);}
  for(const reason of info.regularBlockers??[])blocked.push(reason);
  for(const q of info.gemQuotes??[]){if(fit(q.seconds)&&affordable(q.costs))add('gem:'+q.id,[{type:'buyGem',id:q.id}],'Invest Gems in '+q.effect);demand('gem:'+q.id,q.costs);}
- const generatorGoal=goal.kind==='generatorLevel'
- if(allowSupport&&generatorGoal&&s.support?.generatorLevel){
-  const bill=generatorBill(s.support.generatorLevel,goal.target)
+ const coalGoal=goal.kind==='coalUpgrade'
+ const generatorGoal=goal.kind==='generatorLevel'||coalGoal
+ if(allowSupport&&generatorGoal&&info.coalInfo?.generatorLevel){
+  const upgrade=coalGoal?coalBill(goal.id,s.support.coalLevels?.[goal.id],goal.target,info.coalInfo.confirmedSuitCap):null
+  const bill=generatorBill(info.coalInfo.generatorLevel,upgrade?.gate??goal.target)
   if(bill.missingLevel)blocked.push(missingGeneratorPrice(bill.missingLevel))
   // Offer the whole batch as well as the next quote. Recompute both after
   // every purchase or refill. No partial bill can stand in for the full cost.
   else if(bill.steps.length>1)demand('remaining generator purchases',{Fuel:bill.fuel})
+  if(upgrade?.steps.length){
+   const price=upgrade.steps[0].coal,capacity=info.coalInfo.capacity
+   const canExpand=info.coalQuotes.some(q=>q.id==='generatorLevel'||q.id==='coalCapacity'&&q.id!==goal.id)
+   if(price+(reserves.Coal??0)>capacity&&!canExpand){
+    blocked.push(upgrade.name+' needs '+(price+(reserves.Coal??0))+' Coal including reserves. Current capacity is '+capacity+'.')
+    if(s.support.generatorLevel&&!info.coalQuotes.some(q=>q.id==='generatorLevel'))blocked.push(missingGeneratorPrice(s.support.generatorLevel+1))
+   }
+   if(!bill.missingLevel){
+    // Waiting for a combined bill is optional. Keep separate quotes for
+    // earlier upgrades and capacity-limited Fuel batches.
+    const missing=Math.max(0,Math.ceil(bill.fuel+(reserves.Fuel??0)-wallet.Fuel))
+    const {Coal,Gems}=info.supportActions.fuelCosts
+    const combined=upgrade.coal+missing*Coal
+    if(combined+(reserves.Coal??0)<=capacity&&(missing||upgrade.steps.length>1))
+     demand('Coal ranks and required Fuel',{Coal:combined,Gems:missing*Gems})
+   }
+  }
  }
  if(allowSupport)for(const [list,type] of [[info.suitUnlockQuotes,'unlockDroneSuit'],[info.coalQuotes,'buyCoalUpgrade']])for(const q of list??[]){
   let reason=q.effect
   if(q.id==='generatorLevel')reason='Spend '+q.costs.Fuel+' Fuel for generator level '+q.level
-  if(q.id==='coalProduction'||q.id==='coalCapacity'){
-   const name=q.id==='coalProduction'?'Coal Production':'Coal Capacity'
-   reason='Spend '+q.costs.Coal+' Coal on '+name+' level '+q.level
-  }
+  if(type==='buyCoalUpgrade'&&Object.hasOwn(coalTargets,q.id))
+   reason='Spend '+q.costs.Coal+' Coal on '+coalTargets[q.id].name+' level '+q.level
   if(fit(q.seconds)&&affordable(q.costs))add(type+':'+q.id,[{type,id:q.id}],reason)
   demand(type+':'+q.id,q.costs)
  }
@@ -230,14 +251,35 @@ export function planAutomatically({sim,goal,depth=16,beamWidth=40,maxTransitions
  const g=goalFns(sim,goal),initial=sim.initial,initialValue=g.value(initial);
  const unavailable=initialValue==null||!valid(initialValue);
  if(unavailable)return {status:'blocked-by-information',reason:'Goal not represented by the current simulation',best:null,greedy:null,beam:null};
- if(goal.kind==='generatorLevel'){
-  const bill=generatorBill(initialValue,g.target)
-  if(bill.missingLevel)return {status:'blocked-by-information',reason:missingGeneratorPrice(bill.missingLevel),best:null,greedy:null,beam:null}
+ const coalGoal=goal.kind==='coalUpgrade'
+ if(coalGoal||goal.kind==='generatorLevel'){
+  const blocked=reason=>({status:'blocked-by-information',reason,best:null,greedy:null,beam:null})
+  const start=sim.actionInfo(initial),info=start.coalInfo
+  let required=goal.target,ranks=0
+  if(coalGoal){
+   let bill
+   try{bill=coalBill(goal.id,initialValue,g.target,info.confirmedSuitCap)}catch(e){return blocked(e.message)}
+   required=bill.gate
+   ranks=bill.steps.length
+   if(required>info.generatorLevel&&!initial.support.generatorLevel)return blocked('Generator level '+required+' requires a generator investment model.')
+  }
+  const route=generatorBill(info.generatorLevel,required)
+  if(route.missingLevel)return blocked(missingGeneratorPrice(route.missingLevel))
+  // In the isolated setup no action can add Gems. Joint profiles may have
+  // claimable income, so leave those to the simulator and the shared wallet.
+  if(info.generatorOnly&&route.fuel>0){
+   const wallet=sim.wallet(initial),costs=start.supportActions.fuelCosts
+   const count=Math.max(0,Math.ceil(route.fuel+(reserves.Fuel??0)-wallet.Fuel))
+   const short=count*costs.Gems+(reserves.Gems??0)-wallet.Gems
+   if(short>0)return {status:'insufficient-resources',reason:'Generator upgrades need '+short+(short===1?' more Gem':' more Gems')+' after reserves. This setup has no external Gem income.',best:null,greedy:null,beam:null}
+  }
+  const minimumActions=route.steps.length+ranks
+  if(minimumActions>depth)return {status:'not-reached-within-search',reason:'At least '+minimumActions+' purchase actions are required, plus any waits or Fuel crafting. Increase the search depth above '+depth+'.',best:null,greedy:null,beam:null}
  }
  const reached=s=>enough(g.value(s),g.target);
  const remaining=s=>Math.max(0,g.target-g.value(s))/Math.max(1,g.target);
- // Secondary score accounts for progress toward the next Workshop quote,
- // not just immediate damage. It is a ranking heuristic, NOT a lower bound.
+ // Rank incomplete paths by the next reachable purchase. This heuristic
+ // can guide pruning without proving an optimal completion time.
  function rank(s){
   if(goal.kind==='skill')return [remaining(s),-s.skillIndex,-sim.wallet(s)['Skill points'],-(sim.wallet(s)['Skill bits']??0),s.elapsedHours]
   if(goal.kind==='contracts'&&s.contracts){const o=sim.actionInfo(s).contractOffer;let short=0;if(o)for(const [k,v] of Object.entries(o.costs))short+=valid(s.balances[k])?Math.max(0,v-s.balances[k])/Math.max(1,v):1;return [remaining(s),short,s.elapsedHours];}
@@ -245,12 +287,22 @@ export function planAutomatically({sim,goal,depth=16,beamWidth=40,maxTransitions
   if(goal.kind==='floor'&&s.floorProgress)return [remaining(s),-s.floorProgress.clears,s.floor===s.floorProgress.highestFloor?0:1,s.elapsedHours];
   if(goal.kind==='obelisk'&&s.combat)return [s.combat.remainingHealth,s.elapsedHours];
  const info=sim.actionInfo(s);
-  if(goal.kind==='generatorLevel'){
+  if(coalGoal||goal.kind==='generatorLevel'){
+   const {generatorLevel,capacity}=info.coalInfo
+   const gate=coalGoal?coalTargets[goal.id].gate:goal.target
+   const locked=Math.max(0,gate-generatorLevel)
+   const next=coalGoal?coalTargets[goal.id].prices[g.value(s)]+(reserves.Coal??0):0
+   const storageGap=Math.max(0,next-capacity)
    const q=info.coalQuotes.find(q=>q.id==='generatorLevel')
+   if(coalGoal&&!locked&&(!storageGap||!q)){
+    const needed=storageGap?info.coalQuotes.find(x=>x.id==='coalCapacity')?.costs.Coal:undefined
+    const target=needed!==undefined?needed+(reserves.Coal??0):next
+    return [remaining(s),0,storageGap,0,Math.max(0,target-sim.wallet(s).Coal),0,s.elapsedHours]
+   }
    const costs=info.supportActions.fuelCosts,wallet=sim.wallet(s)
    const need=Math.max(0,Math.ceil(q.costs.Fuel+(reserves.Fuel??0)-wallet.Fuel))
    const shortage=k=>Math.max(0,need*costs[k]+(reserves[k]??0)-wallet[k])
-   return [remaining(s),shortage('Gems'),shortage('Coal'),need,s.elapsedHours]
+   return [remaining(s),locked,storageGap,shortage('Gems'),shortage('Coal'),need,s.elapsedHours]
   }
   const needs=goal.kind==='resource'?{[goal.resource]:goal.target}:goal.kind==='workshopUpgrade'?(sim.remainingWorkshopBill(s,goal.target)??info.workshopProductionQuotes.find(q=>q.id===goal.id)?.costs):info.workshopQuote;
   let short=0,uncrafted=0,usefulRate=0;

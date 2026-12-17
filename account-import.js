@@ -1,3 +1,4 @@
+import {coalTargets} from './coal-investment.js';
 import {createGeneratorModel} from './generator-model.js';
 import workshopCatalog from './workshop-catalog.js';
 import skillSlots from './skill-slots.js';
@@ -120,9 +121,9 @@ function prepareGeneratorOnly(account,scenario){
  // A blank level disables that investment. Its existing effect is already in
  // the exported cycle or multiplier. Zero means the player confirmed rank 0.
  const levels=g.coalUpgrades
- if(levels!==undefined&&(!levels||Object.keys(levels).some(id=>!['coalProduction','coalCapacity'].includes(id))))
-  throw Error('Only Coal Production and Coal Capacity are supported in generator-only planning')
- const coalInvestment=levels===undefined?undefined:{model:'C01-multiplicative-pool',generatorLevel:level,buySeconds,levels}
+ if(levels!==undefined&&(!levels||Object.keys(levels).some(id=>!Object.hasOwn(coalTargets,id))))
+  throw Error('Unknown Coal upgrade selection')
+ const coalInvestment=levels===undefined?undefined:{model:'C01-multiplicative-pool',generatorLevel:level,buySeconds,levels,confirmedSuitCap:g.confirmedSuitCap}
  const {capacity,coalPerGameHour}=createGeneratorModel(investment,levels).values(level)
  const {Coal:coal,Gems:gems,Fuel:fuelItems}=account.wallet
  const generator={enabled:true,investment,coal,gems,fuelItems,capacity,coalPerGameHour,runs:g.runs,hephaestusDiscount:g.hephaestusDiscount}

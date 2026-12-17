@@ -18,6 +18,15 @@ export function generatorFixture(){
  return {...f,goal:{kind:'generatorLevel',target:7}}
 }
 
+export function coalFixture(){
+ const f=generatorFixture()
+ f.goal={kind:'coalUpgrade',id:'coalCapacity',target:2}
+ Object.assign(f.scenario.generatorOnly,{level:4,coalUpgrades:{coalCapacity:0}})
+ f.accountOptions.balances={Coal:100,Gems:35,Fuel:1}
+ f.search={depth:15,beamWidth:40,horizonHours:36,maxTotalTransitions:5000,reserves:{Coal:100,Gems:5,Fuel:1}}
+ return f
+}
+
 export function skillFixture(){
  const f=prototypeFixture()
  f.exportData.stats.skill_tree_nodes_array=Array(69).fill(0)

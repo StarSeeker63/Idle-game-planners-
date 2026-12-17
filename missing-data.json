@@ -51,6 +51,18 @@
       "fallback": "Require a known level quote or skip purchase."
     },
     {
+      "id": "save:coal.ranks",
+      "reason": "Current Coal upgrade ranks and the effective Drone Suit Upgrade Cap rank limit have no confirmed export slots.",
+      "reference": "save-schema.json",
+      "fallback": "Ask for the selected rank. Hold omitted investments fixed. Require a confirmed cap above the two base ranks (Drones rev35036 line 42)."
+    },
+    {
+      "id": "effects:coal.targets",
+      "reason": "The isolated scenario omits the effects of 14 Coal targets outside generator production and capacity. Joint scenarios model only the five existing upgrade effects.",
+      "reference": "coal-investment.js",
+      "fallback": "Allow purchases with documented prices and gates in isolation. Do not predict additional drone, portal, card, loot or spell benefits."
+    },
+    {
       "id": "price:generator.level",
       "reason": "Generator purchases lack reconciled Fuel prices for targets 2, 11, 12, 15 and 27 onward. Drones rev35036 line 307 and Drones/Costs rev32835 row 19 use different representations with unresolved indexing and rounding.",
       "reference": "wiki/costs/7850.jsonl",

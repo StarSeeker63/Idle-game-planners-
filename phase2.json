@@ -5,18 +5,19 @@
     "source": 141,
     "extraction": 139,
     "normalization": 36,
-    "formula": 26,
-    "cost": 16,
+    "formula": 27,
+    "cost": 17,
     "dependency": 24,
     "save": 22,
     "simulation": 24,
     "optimization": 19,
-    "website": 22,
+    "website": 23,
     "validation": 0,
     "functional": 24
   },
   "integrated": [
     "Chests",
+    "Coal",
     "Contracts",
     "Craft",
     "Drones",
@@ -1174,19 +1175,28 @@
         "source": "partial",
         "extraction": "partial",
         "normalization": "partial",
-        "formula": "unknown",
-        "cost": "unknown",
+        "formula": "partial",
+        "cost": "partial",
         "dependency": "partial",
         "save": "partial",
         "simulation": "partial",
         "optimization": "partial",
-        "website": "unknown",
+        "website": "partial",
         "validation": "unknown",
         "functional": "partial"
       },
       "files": [
         "coal-investment.js",
-        "suit-coal.test.mjs"
+        "suit-coal.test.mjs",
+        "coal-goal.test.mjs",
+        "generator-model.js",
+        "support-system.js",
+        "account-import.js",
+        "event-simulator.js",
+        "autonomous-planner.js",
+        "account-prototype.js",
+        "experimental.js",
+        "tools/browser-smoke.mjs"
       ],
       "mapped": [
         "coal_capacity_multi",
@@ -3898,6 +3908,13 @@
       "next": "Extend Generators replay and account scenarios"
     },
     {
+      "id": "integrate:topic:Coal",
+      "depends": [],
+      "status": "partial",
+      "blocker": null,
+      "next": "Extend Coal replay and account scenarios"
+    },
+    {
       "id": "integrate:topic:Prestige",
       "depends": [],
       "status": "partial",
@@ -3917,13 +3934,6 @@
       "status": "partial",
       "blocker": null,
       "next": "Extend Chests replay and account scenarios"
-    },
-    {
-      "id": "integrate:topic:Coal",
-      "depends": [],
-      "status": "partial",
-      "blocker": null,
-      "next": "Extend Coal replay and account scenarios"
     },
     {
       "id": "integrate:topic:Contracts",

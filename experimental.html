@@ -6,11 +6,19 @@
 <body><main>
 <header><p class="eyebrow">IDLE OBELISK MINER / EXPERIMENTAL</p><h1>Account progression planner</h1><p class="muted">Replayable, schedule-aware planning for supported mechanics. Candidate predictions are not validated game forecasts.</p><p><a href="./index.html">Existing planner</a> · <a href="./demo.html">Original demo</a></p></header>
 <section class="panel"><h2>1 / Load account</h2><p>Everything stays in this browser. Import your EXPORTSTATS JSON, or explore the fictional fixture. No save values are uploaded or stored automatically.</p>
-<div class="flex"><label class="field">Game export<input id="exportFile" type="file" accept=".json,application/json"></label><button id="demo" type="button">Load fictional demo</button><button id="generatorDemo" type="button">Load generator demo</button><button id="clear" type="button">Clear account</button></div>
+<div class="flex"><label class="field">Game export<input id="exportFile" type="file" accept=".json,application/json"></label><button id="demo" type="button">Load fictional demo</button><button id="generatorDemo" type="button">Load generator demo</button><button id="coalDemo" type="button">Load Coal demo</button><button id="clear" type="button">Clear account</button></div>
 <p id="accountStatus" role="status" class="muted">No account loaded.</p><div id="coverage" hidden><div class="metrics" id="coverageMetrics"></div><details><summary>Import coverage and unresolved mappings</summary><pre id="coverageDetail"></pre></details></div></section>
-<section class="panel" id="scenarioPanel"><h2>2 / Configure scenario</h2><p class="muted">The export omits wallets and highest reached floor. Production profiles require supported formulas or explicit rates. The simple setup supports generator levels, World 1 Workshop, damage, resource balances, timed skill purchases, and terminal expected Obelisk goals. Advanced config can specify additional supported subsystems.</p>
+<section class="panel" id="scenarioPanel"><h2>2 / Configure scenario</h2><p class="muted">The export omits wallets and highest reached floor. Production profiles require supported formulas or explicit rates. The simple setup supports Coal upgrades, generator levels, World 1 Workshop, damage, resource balances, timed skill purchases, and terminal expected Obelisk goals. Advanced config can specify additional supported subsystems.</p>
 <div class="flex" id="floorFields"><label class="field">Highest reached floor<input id="highest" type="number" min="1" max="132" step="1"></label><label class="field">Starting floor<input id="floor" type="number" min="1" max="132" step="1"></label><label class="field">Accessible farming floors (comma-separated)<input id="floors" type="text" placeholder="e.g. 15,16,17,18"></label></div>
-<div class="flex"><label class="field">Goal<select id="goalKind"><option value="workshop">Workshop damage level</option><option value="generatorLevel">Generator level</option><option value="floor">Unlock a floor</option><option value="damage">Pickaxe damage</option><option value="production">Sustained production per real hour</option><option value="resource">Resource balance</option><option value="workshopUpgrade">Workshop purchase (Worlds 1–4)</option><option value="skill">Skill Tree level</option><option value="contracts">Completed contracts (advanced)</option><option value="obelisk">Obelisk target (expected combat)</option></select></label><label class="field" id="resourceField" hidden>Resource<select id="goalResource"></select></label><label id="generalTarget" class="field">Target<input id="target" type="number" min="0" step="any"></label></div>
+<div class="flex"><label class="field">Goal<select id="goalKind"><option value="workshop">Workshop damage level</option><option value="generatorLevel">Generator level</option><option value="coalUpgrade">Coal upgrade rank</option><option value="floor">Unlock a floor</option><option value="damage">Pickaxe damage</option><option value="production">Sustained production per real hour</option><option value="resource">Resource balance</option><option value="workshopUpgrade">Workshop purchase (Worlds 1–4)</option><option value="skill">Skill Tree level</option><option value="contracts">Completed contracts (advanced)</option><option value="obelisk">Obelisk target (expected combat)</option></select></label><label class="field" id="resourceField" hidden>Resource<select id="goalResource"></select></label><label id="generalTarget" class="field">Target<input id="target" type="number" min="0" step="any"></label></div>
+<section id="coalSetup" hidden>
+<div class="flex">
+<label class="field">Coal upgrade<select id="coalItem"></select></label>
+<label class="field">Current rank<input type="number" id="coalOwned" min="0" placeholder="0 if unpurchased"></label>
+<label class="field" id="suitCapField" hidden>Confirmed maximum rank<input id="suitCap" type="number" min="2" max="7" placeholder="Required above 2"></label>
+</div>
+<p id="coalGate" class="muted"></p>
+</section>
 <label class="field" id="durationField" hidden>Hold for (real hours)<input id="holdHours" type="number" min="0" step="any">Target is the minimum modeled output per real hour. Total time includes the hold. Stored items and manual crafts do not count.</label>
 <fieldset id="combatFields" hidden><legend>Current Obelisk — expected combat</legend><p class="muted">Enter the target's actual remaining HP and effective armor, not its original health or base armor. The target is a terminal expected-value fight; rewards and subsequent unlocks are not modeled. Verify imported crit values, and choose explicit clock conventions.</p>
 <div class="flex"><label class="field">Remaining HP<input id="combatHP" type="number" min="0" step="any"></label><label class="field">Effective armor<input id="combatArmor" type="number" min="0" step="any"></label><label class="field">Real seconds until next fight is ready<input id="combatReady" type="number" min="0" step="any"></label></div>
@@ -31,6 +39,13 @@
 <label class="field">Available Gems<input id="genGems" type="number" min="0"></label>
 <label class="field">Hephaestus discount<select id="genDiscount"><option value="">Choose</option><option value="no">No</option><option value="yes">Yes</option></select></label>
 </div>
+<details id="reservePanel"><summary>Protect balances during the plan</summary>
+<p class="muted">The planner keeps these amounts after every action. Leave a field blank for no reserve.</p>
+<div class="flex">
+<label class="field">Coal reserve<input id="keepCoal" type="number" min="0" step="any"></label>
+<label class="field">Fuel reserve<input id="keepFuel" type="number" min="0"></label>
+<label class="field">Gem reserve<input id="keepGems" type="number" min="0"></label>
+</div></details>
 <div class="metrics" id="genTotals"></div>
 <p id="genPreview" role="status"></p>
 <h3>Production and timing</h3>
@@ -46,14 +61,14 @@
 <label class="field">Production model<select id="genModel"><option value="">Choose</option><option value="source-cycle-fluid">Continuous average</option><option value="source-cycle-discrete">Whole cycles</option></select></label>
 <label class="field" id="genProgressField" hidden>Cycle progress (0 to below 1)<input id="genProgress" type="number" min="0" max="1" step="any"></label>
 </div>
-<details><summary>Compare optional Coal upgrades</summary>
+<details id="coalOptions"><summary>Compare optional Coal upgrades</summary>
 <p class="muted">Enter a known level to let the planner compare buying that upgrade with saving for Fuel. A blank field holds the effect fixed. Enter 0 for a confirmed unpurchased upgrade. Both use the purchase time above.</p>
 <div class="flex">
-<label class="field">Coal Production level<input id="genProductionLevel" type="number" min="0" max="25"></label>
-<label class="field">Coal Capacity level<input id="genCapacityLevel" type="number" min="0" max="25"></label>
+<label class="field" id="productionOption">Coal Production level<input id="genProductionLevel" type="number" min="0" max="25"></label>
+<label class="field" id="capacityOption">Coal Capacity level<input id="genCapacityLevel" type="number" min="0" max="25"></label>
 </div></details>
 <p class="muted">This estimate holds game speed and other bonuses fixed, excludes other income and drone use, and makes Fuel instantly during active play. Whole cycles pause when disabled, reset at capacity and keep their progress through upgrades.</p>
-<label class="check"><input type="checkbox" id="genConfirm">I have unlocked Drone Fuel at Obelisk 18 or later. Use these assumptions and the listed target-level prices from Drones/Costs (revision 32835).</label>
+<label class="check"><input type="checkbox" id="genConfirm">I have unlocked Drone Fuel at Obelisk 18 or later. Use these assumptions and the listed target-level prices from Drones/Costs (revision 32835). Only Coal Production and Coal Capacity change this simulation after purchase.</label>
 </section>
 <div id="miningFields">
 <div class="flex"><label class="field">Workshop unlocked?<select id="workshopUnlocked"><option value="">Unknown</option><option value="yes">Yes</option><option value="no">No</option></select></label><label class="field">Workshop price rule<select id="priceVariant"><option value="">Choose source alternative</option><option value="wiki-floor">Wiki floor rounding</option><option value="workbook-cumulative-round">Workbook cumulative rounding</option></select></label><label class="field">Craft cost rounding<select id="craftRounding"><option value="">Choose</option><option value="floor">Floor</option><option value="nearest">Nearest</option></select></label></div>

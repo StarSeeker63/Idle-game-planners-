@@ -65,19 +65,19 @@ export function portalYieldWeights({originalOreId,equipped,chance,baseMultiplier
 // Exact manual firing outcomes may be recorded separately; automatic fire is
 // a fluid expectation with explicit desired deployment rates and no Cherry,
 // Battery, Founder, Infinity or D20 recursion. Those require event outcomes.
-export function createSupportClock(input){
+export function createSupportClock(input,{generatorOnly=false}={}){
  const c=copy(input);if(c.allowCandidate!==true||c.chargeModel!=='fluid-expected'||typeof c.fixedGrades!=='boolean')throw Error('Confirm expected charge model and grade policy');
  const gradeConfig=c.gradeProgression;
- const coalInvestment=c.coalInvestment===undefined?null:createCoalInvestment(c.coalInvestment,{movingGenerator:c.generator?.investment!==undefined});
+ const coalInvestment=c.coalInvestment===undefined?null:createCoalInvestment(c.coalInvestment,{movingGenerator:c.generator?.investment!==undefined,generatorOnly});
  const fuelSave=c.fuelSave??null;
  if(c.fuelSave!==undefined&&(!fuelSave||fuelSave.model!=='expected-debit-full-stock'))throw Error('Explicit fuel save expectation policy required');
  const initialSave=fuelSave?prob(fuelSave.startingChance,'fuel save chance'):0;
- if(Object.hasOwn(coalInvestment?.initial??{},'fuelSave')){
+ if(!generatorOnly&&Object.hasOwn(coalInvestment?.initial??{},'fuelSave')){
   if(!fuelSave)throw Error('Coal fuel save upgrade requires explicit fuel save model');
   if(initialSave+.01*(coalCatalog.fuelSave.cap-coalInvestment.initial.fuelSave)>1+16*Number.EPSILON)throw Error('Unsupported potential fuel save probability above one');
  }
  const saveChance=s=>fuelSave?Math.min(1,initialSave+(coalInvestment?coalInvestment.fuelSaveDelta(s.coalLevels):0)):0;
- if(coalInvestment&&Object.hasOwn(coalInvestment.initial,'droneXP')&&!gradeConfig)throw Error('Coal XP upgrade requires grade progression');
+ if(!generatorOnly&&coalInvestment&&Object.hasOwn(coalInvestment.initial,'droneXP')&&!gradeConfig)throw Error('Coal XP upgrade requires grade progression');
  if(c.fixedGrades&&gradeConfig!==undefined||!c.fixedGrades&&(!gradeConfig||gradeConfig.model!=='calculator-triangular-expected'||gradeConfig.fuelDurationRounding!=='calculator-floor'))throw Error('Explicit grade progression model required');
  const recharge=n(c.rechargeMultiplier,'bomb recharge multiplier'),auto=bool(c.autoUnlocked,'Auto-Bomber unlock');
  const slots=integer(c.droneSlots,'drone slots');if(slots>5)throw Error('Drone slots exceed documented maximum');
@@ -142,7 +142,7 @@ export function createSupportClock(input){
   const x=freeze(s);owned.add(x);return x}
  const check=s=>{if(!owned.has(s))throw Error('Foreign support state')};
  const initial=state({charges:Object.fromEntries(Object.entries(bombDefs).map(([id,b])=>[id,b.charges])),drones:Object.fromEntries(Object.entries(droneDefs).map(([id,d])=>[id,{equipped:d.equipped,fuelSeconds:d.fuelSeconds,grade:d.grade,...(gradeConfig?{gradeXP:gradeConfig.suits[id].progressXP}:{})}])),coal,gems:n(g.gems,'gems'),fuelItems:integer(g.fuelItems,'fuel items'),cherryCharges:n(c.cherryCharges,'cherry charges'),...(Object.keys(suitPurchases).length?{suitLevels:Object.fromEntries(Object.entries(suitPurchases).filter(([id])=>Object.hasOwn(droneDefs,id)).map(([id,x])=>[id,x.level]))}:{}),...(Object.keys(basePurchases).length?{baseLevels:Object.fromEntries(Object.entries(basePurchases).map(([id,x])=>[id,x.level]))}:{}),...(coalInvestment?{coalLevels:coalInvestment.initial}:{}),...(generatorModel?{generatorLevel:generatorModel.initialLevel}:{}),...(generatorModel?.discrete?{coalCycleProgress:generatorModel.initialCycleProgress}:{})});
- const fuelMultiplier=s=>c.fuelDurationMultiplier*(coalInvestment?coalInvestment.ratio(s.coalLevels,'fuelDuration'):1);
+ const fuelMultiplier=s=>c.fuelDurationMultiplier*(!generatorOnly&&coalInvestment?coalInvestment.ratio(s.coalLevels,'fuelDuration'):1);
  const xpMultiplier=s=>gradeConfig?gradeConfig.xpMultiplier*(coalInvestment?coalInvestment.ratio(s.coalLevels,'droneXP'):1):null;
  const gradeCap=id=>gradeConfig?.suits[id]?.cap??suitUnlocks[id]?.gradeCap;
  const fuelCosts=Object.freeze(generatorFuelCosts(g.hephaestusDiscount));
@@ -237,6 +237,11 @@ export function createSupportClock(input){
  function buySuit(s,id){check(s);const q=suitQuotes(s).find(x=>x.id===id);if(!q)throw Error('Suit upgrade locked or capped');return state({...s,suitLevels:{...s.suitLevels,[id]:q.level}})}
  function unlockQuotes(s){check(s);return Object.entries(suitUnlocks).filter(([id])=>!Object.hasOwn(s.drones,id)).map(([id,x])=>({id,costs:{'Drone points':droneSuitUpgrades[id].unlockPoints},seconds:x.buySeconds,effect:'unlock '+id,status:'source price/gate; explicit candidate initial state'}))}
  function unlockSuit(s,id){check(s);if(!unlockQuotes(s).some(q=>q.id===id))throw Error('Suit unlock locked or already owned');return state({...s,drones:{...s.drones,[id]:{equipped:false,grade:0,fuelSeconds:0,...(gradeConfig?{gradeXP:0}:{})}},...(suitPurchases[id]?{suitLevels:{...s.suitLevels,[id]:0}}:{})})}
+ function coalInfo(s){
+  check(s)
+  return {generatorOnly,generatorLevel:s.generatorLevel??c.coalInvestment?.generatorLevel,capacity:generatorValues(s).capacity,
+   confirmedSuitCap:c.coalInvestment?.confirmedSuitCap}
+ }
  function coalQuotes(s){check(s);const q=generatorModel?.quote(s.generatorLevel);return [...(coalInvestment?coalInvestment.quotes(s.coalLevels,s.generatorLevel):[]),...(q?[q]:[])]}
  function buyCoal(s,id){check(s);const q=coalQuotes(s).find(q=>q.id===id);if(!q)throw Error('Coal upgrade locked or capped');if(id==='generatorLevel'){if(s.fuelItems<q.costs.Fuel)throw Error('Unaffordable Fuel');return state({...s,fuelItems:s.fuelItems-q.costs.Fuel,generatorLevel:q.level})}if(s.coal<q.costs.Coal)throw Error('Unaffordable Coal');return state({...s,coal:s.coal-q.costs.Coal,coalLevels:{...s.coalLevels,[id]:q.level}})}
  function creditGems(s,amount){check(s);n(amount,'Gem credit');return state({...s,gems:n(s.gems+amount,'Gem balance')})}
@@ -245,7 +250,7 @@ export function createSupportClock(input){
  function increaseBombCapacity(s,increment){check(s);n(increment,'capacity increment');return state({...s,bombCapIncrease:n((s.bombCapIncrease??0)+increment,'capacity increase')})}
  function baseQuotes(s){check(s);return Object.entries(basePurchases).flatMap(([id,d])=>{const q=quoteBaseDroneUpgrade(id,s.baseLevels[id]);return q?[{id,level:q.level,costs:{'Drone points':q.dronePoints},seconds:d.buySeconds,rawEffect:q.rawBonus,effect:q.stat,status:q.status}]:[]})}
  function buyBase(s,id){check(s);const q=baseQuotes(s).find(x=>x.id===id);if(!q)throw Error('Base drone upgrade locked or capped');return state({...s,baseLevels:{...s.baseLevels,[id]:q.level}})}
- return Object.freeze({initial,plan,advance,equip,makeFuel,refuel,refuelInfo,recordFire,suitQuotes,buySuit,unlockQuotes,unlockSuit,coalQuotes,buyCoal,baseQuotes,buyBase,spendGems,creditGems,increaseBombCapacity,setRechargeFactor,actionInfo:Object.freeze({slots,fuelCosts}),evidence:(gradeConfig?'fluid expected charges and grade XP; explicit grade caps/modes; calculator fuel rounding; no mark/targeting physics':'fluid expected charges; fixed grades; explicit firing/mode choices; no mark/targeting physics')+(fuelSave?'; opt-in fractional expected Fuel wallet; full batch stock required in expected state; random savings not guaranteed':'')});
+ return Object.freeze({initial,plan,advance,equip,makeFuel,refuel,refuelInfo,recordFire,suitQuotes,buySuit,unlockQuotes,unlockSuit,coalInfo,coalQuotes,buyCoal,baseQuotes,buyBase,spendGems,creditGems,increaseBombCapacity,setRechargeFactor,actionInfo:Object.freeze({slots,fuelCosts}),evidence:(gradeConfig?'fluid expected charges and grade XP; explicit grade caps/modes; calculator fuel rounding; no mark/targeting physics':'fluid expected charges; fixed grades; explicit firing/mode choices; no mark/targeting physics')+(fuelSave?'; opt-in fractional expected Fuel wallet; full batch stock required in expected state; random savings not guaranteed':'')});
 }
 
 // Drones rev35036 and Drones/Costs rev32835; Module:CostTable rev30599

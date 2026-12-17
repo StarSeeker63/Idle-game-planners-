@@ -39,6 +39,11 @@ const topics=read('coverage.json').map(({name,id,status,fields,relatedFields=[]}
   for(const k of ['simulation','normalization','dependency','functional'])axes[k]='partial'
   if(row[3])axes.optimization='partial'
  }
+ if(name==='Coal'){
+  files.push('coal-goal.test.mjs','generator-model.js','support-system.js','account-import.js','event-simulator.js',
+   'autonomous-planner.js','account-prototype.js','experimental.js','tools/browser-smoke.mjs')
+  axes.cost=axes.formula=axes.website='partial'
+ }
  if(name==='Generators'){
   files.push('generator-route.test.mjs','support-system.js','coal-investment.js','account-import.js',
    'event-simulator.js','autonomous-planner.js','account-prototype.js','experimental.js','tools/browser-smoke.mjs')
@@ -80,7 +85,7 @@ const tasks=scoped.map(t=>{
  next:simulated?'Extend '+t.name+' replay and account scenarios':'Connect reviewed definitions to event simulation'}
 })
 for(const t of scoped)if(t.axes.simulation!=='partial')tasks.push({id:'review:'+t.id,depends:[],status:'missing',blocker:null,next:'Classify '+t.name+' and identify supported rules and prerequisites'})
-const priority=['Workshop','Upgrades','Craft','Mining','Floors','Obelisk','Skill-Tree','Generators','Prestige']
+const priority=['Workshop','Upgrades','Craft','Mining','Floors','Obelisk','Skill-Tree','Generators','Coal','Prestige']
 const rank=t=>priority.indexOf(t.id.split(':').at(-1))<0?99:priority.indexOf(t.id.split(':').at(-1))
 tasks.sort((a,b)=>Number(!!a.blocker)-Number(!!b.blocker)||rank(a)-rank(b))
 const data={method:'Partial means evidence of some implementation or source coverage. Unknown means unreviewed. Website includes displays. Save counts recognized names, not usable values. No full credit without end-to-end review. Excludes four reference topics. Topics may overlap.',scoped:scoped.length,tally,

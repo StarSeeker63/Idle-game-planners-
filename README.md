@@ -70,3 +70,13 @@ With your own export, select **Generator level**. Enter the current level, walle
 The optional Coal Production and Coal Capacity fields let search compare spending Coal now with saving it for Fuel. Leave an upgrade blank to hold its effect fixed. Enter zero only for a confirmed rank of zero. The isolated scenario assumes no additional Gems, no mining or drone spending, and instant Fuel batches during active play. Advanced scenarios can combine generator investment with explicit support profiles.
 
 For CLI or worker use, see `generatorFixture()` in `prototype-fixture.js`. Use `goal.kind = "generatorLevel"` with a positive integer target. The isolated setup uses `scenario.generatorOnly` and `accountOptions.balances`. Search reserves can protect Coal, Fuel and Gems. The joint setup uses `scenario.support.generator.investment` instead. Only listed target-level prices are modeled. A missing price stops that route and identifies the first affected level.
+
+## Coal upgrade goals
+
+In `experimental.html`, select **Load Coal demo** and **Calculate plan**. This fictional account needs generator level 5 before it can buy two Coal Capacity ranks. Open **Protect balances during the plan** to change the amounts of Coal, Fuel and Gems to keep.
+
+For a personal plan, load your export and choose **Coal upgrade rank**. Select one of the 16 listed upgrades and enter its current and target ranks. Use zero only when you know you have never bought it. The export does not provide a reliable rank mapping. For Drone Suit Upgrade Cap above rank 2, enter the confirmed maximum rank of that upgrade. The preview lists the minimum bill and largest single price. Storage upgrades and optional investments can add to the bill. The timeline shows actual simulated spending.
+
+- The isolated planner requires a confirmed Drone Fuel unlock. Coal Production and Coal Capacity update output and storage. The other 14 targets end at purchase. The planner makes no predictions about their effects on drones, cards, spells or other rewards.
+- A missing mandatory generator price blocks the affected route. A missing optional price still permits saving Coal or buying a supported capacity increase. Increase search depth and the real-hour horizon for longer routes.
+- The worker and CLI accept `{"kind":"coalUpgrade","id":"coalCapacity","target":2}`. Set the current rank in `scenario.generatorOnly.coalUpgrades`. Use `confirmedSuitCap` within `generatorOnly` for additional Drone Suit Upgrade Cap ranks. See `coalFixture()` in `prototype-fixture.js` for a complete example and `coalTargets` in `coal-investment.js` for IDs. Advanced joint profiles use `scenario.support.coalInvestment.levels` and retain the five modeled targets and their effect prerequisites.
