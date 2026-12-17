@@ -6,7 +6,7 @@
 <body><main>
 <header><p class="eyebrow">IDLE OBELISK MINER / EXPERIMENTAL</p><h1>Account progression planner</h1><p class="muted">Replayable, schedule-aware planning for supported mechanics. Candidate predictions are not validated game forecasts.</p><p><a href="./index.html">Existing planner</a> · <a href="./demo.html">Original demo</a></p></header>
 <section class="panel"><h2>1 / Load account</h2><p>Everything stays in this browser. Import your EXPORTSTATS JSON, or explore the fictional fixture. No save values are uploaded or stored automatically.</p>
-<div class="flex"><label class="field">Game export<input id="exportFile" type="file" accept=".json,application/json"></label><button id="demo" type="button">Load fictional demo</button><button id="generatorDemo" type="button">Load generator demo</button><button id="coalDemo" type="button">Load Coal demo</button><button id="clear" type="button">Clear account</button></div>
+<div class="flex"><label class="field">Game export<input id="exportFile" type="file" accept=".json,application/json"></label><button id="demo" type="button">Load fictional demo</button><button id="generatorDemo" type="button">Load generator demo</button><button id="coalDemo" type="button">Load Coal demo</button><button id="freebieDemo" type="button">Load Freebie demo</button><button id="clear" type="button">Clear account</button></div>
 <p id="accountStatus" role="status" class="muted">No account loaded.</p><div id="coverage" hidden><div class="metrics" id="coverageMetrics"></div><details><summary>Import coverage and unresolved mappings</summary><pre id="coverageDetail"></pre></details></div></section>
 <section class="panel" id="scenarioPanel"><h2>2 / Configure scenario</h2><p class="muted">The export omits wallets and highest reached floor. Production profiles require supported formulas or explicit rates. The simple setup supports Coal upgrades, generator levels, World 1 Workshop, damage, resource balances, timed skill purchases, and terminal expected Obelisk goals. Advanced config can specify additional supported subsystems.</p>
 <div class="flex" id="floorFields"><label class="field">Highest reached floor<input id="highest" type="number" min="1" max="132" step="1"></label><label class="field">Starting floor<input id="floor" type="number" min="1" max="132" step="1"></label><label class="field">Accessible farming floors (comma-separated)<input id="floors" type="text" placeholder="e.g. 15,16,17,18"></label></div>
@@ -46,6 +46,26 @@
 <label class="field">Fuel reserve<input id="keepFuel" type="number" min="0"></label>
 <label class="field">Gem reserve<input id="keepGems" type="number" min="0"></label>
 </div></details>
+<label class="check"><input type="checkbox" id="useFreebies">Include Gems from Freebie Packs. I can claim all banked packs in one action.</label>
+<div id="freebieSetup" hidden>
+<h3>Freebie Packs</h3>
+<p class="muted">Gems become available when you finish claiming during active play. Enter the ordinary payout you see per pack. Random bonuses, refreshes and other rewards are excluded.</p>
+<div class="inputGrid">
+<label class="field">Packs banked now<input id="packBanked" type="number" min="0"></label>
+<label class="field">Gems per pack<input id="packGems" type="number" min="1"></label>
+<label class="field">Real seconds to claim all<input id="packClaim" type="number" min="0" step="any"></label>
+<label class="field">Pack timer<select id="packClock"><option value="">Choose</option><option value="banked-only">Use existing packs only</option><option value="game-seconds">Game seconds</option><option value="real-seconds">Real seconds</option></select></label>
+</div>
+<div id="packTiming" hidden>
+<div class="inputGrid">
+<label class="field">Bank capacity<input id="packCap" type="number" min="1"></label>
+<label class="field">Seconds per pack<input id="packCooldown" type="number" min="0" step="any"></label>
+<label class="field">Seconds elapsed on next pack<input id="packProgress" type="number" min="0" step="any"></label>
+<label class="field">Bank packs during<select id="packModes"><option value="">Choose</option><option value="all">All modes until offline cap</option><option value="online">Active and unattended</option><option value="active">Active only</option></select></label>
+</div>
+<p class="muted">Use the selected timer for both fields. Game seconds scale with game speed. The timer stops at capacity and restarts from zero when you claim a full bank. Enter 0 elapsed for a full bank.</p>
+</div>
+</div>
 <div class="metrics" id="genTotals"></div>
 <p id="genPreview" role="status"></p>
 <h3>Production and timing</h3>

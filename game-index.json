@@ -85,6 +85,9 @@
     "stat-graph.js": [
       "compileStatGraph"
     ],
+    "passive-system.js": [
+      "createPassiveEngine"
+    ],
     "coal-investment.js": [
       "coalTargets",
       "coalBill",
@@ -142,6 +145,13 @@
       "scope": "Separate GitHub implementation. Excluded from main coverage."
     }
   ],
+  "freebies": {
+    "rules": "wiki/pages/154.txt lines 13–19 and 44–49 (Store rev34981)",
+    "config": "scenario.generatorOnly.freebies for generatorLevel and coalUpgrade",
+    "demo": "freebieFixture() in prototype-fixture.js or Load Freebie demo in experimental.html",
+    "tests": "freebie-route.test.mjs",
+    "status": "Optional active collection of ordinary Gems. See save:freebie.payout and clock:freebie in missing-data.json."
+  },
   "coal": {
     "records": "costs:7850:20 through costs:7850:35 (Drones/Costs rev32835)",
     "gates": "wiki/pages/160.txt lines 314–344 (Drones rev35036)",

@@ -67,7 +67,7 @@ Open `experimental.html` on the local server. Select **Load generator demo**, th
 
 With your own export, select **Generator level**. Enter the current level, wallet, extra capacity, any additional cycle speed multiplier, discount, operating modes and real seconds per upgrade. The export can provide the cycle duration and capacity multiplier. Keep the extra speed multiplier separate from exported game speed. Confirm that Drone Fuel is unlocked. In whole-cycle mode supply the elapsed fraction of the current cycle. Choose a horizon long enough to include the next active window.
 
-The optional Coal Production and Coal Capacity fields let search compare spending Coal now with saving it for Fuel. Leave an upgrade blank to hold its effect fixed. Enter zero only for a confirmed rank of zero. The isolated scenario assumes no additional Gems, no mining or drone spending, and instant Fuel batches during active play. Advanced scenarios can combine generator investment with explicit support profiles.
+The optional Coal Production and Coal Capacity fields let search compare spending Coal now with saving it for Fuel. Leave an upgrade blank to hold its effect fixed. Enter zero only for a confirmed rank of zero. By default the isolated scenario has no additional Gem income. It excludes mining and drone spending and uses instant Fuel batches during active play. Advanced scenarios can combine generator investment with explicit support profiles.
 
 For CLI or worker use, see `generatorFixture()` in `prototype-fixture.js`. Use `goal.kind = "generatorLevel"` with a positive integer target. The isolated setup uses `scenario.generatorOnly` and `accountOptions.balances`. Search reserves can protect Coal, Fuel and Gems. The joint setup uses `scenario.support.generator.investment` instead. Only listed target-level prices are modeled. A missing price stops that route and identifies the first affected level.
 
@@ -80,3 +80,15 @@ For a personal plan, load your export and choose **Coal upgrade rank**. Select o
 - The isolated planner requires a confirmed Drone Fuel unlock. Coal Production and Coal Capacity update output and storage. The other 14 targets end at purchase. The planner makes no predictions about their effects on drones, cards, spells or other rewards.
 - A missing mandatory generator price blocks the affected route. A missing optional price still permits saving Coal or buying a supported capacity increase. Increase search depth and the real-hour horizon for longer routes.
 - The worker and CLI accept `{"kind":"coalUpgrade","id":"coalCapacity","target":2}`. Set the current rank in `scenario.generatorOnly.coalUpgrades`. Use `confirmedSuitCap` within `generatorOnly` for additional Drone Suit Upgrade Cap ranks. See `coalFixture()` in `prototype-fixture.js` for a complete example and `coalTargets` in `coal-investment.js` for IDs. Advanced joint profiles use `scenario.support.coalInvestment.levels` and retain the five modeled targets and their effect prerequisites.
+
+## Optional Gems from Freebie Packs
+
+In `experimental.html`, select **Load Freebie demo** and **Calculate plan**. The fictional account starts 20 Gems short. It waits 25 minutes for three more packs, claims four together, crafts five Fuel and reaches generator level 6 at 25 minutes 5 seconds.
+
+For either **Generator level** or **Coal upgrade rank**, enable **Include Gems from Freebie Packs** only if you can claim all banked packs together. Enter the current pack count, ordinary Gems per pack and real seconds needed to claim the batch. Your starting Gem balance should include only spendable Gems.
+
+- **Use existing packs only** works without a cooldown or timer reading.
+- **Game seconds** and **Real seconds** allow new packs. Select eligible play modes and enter the elapsed portion of the next cooldown in matching units. The export supplies bank capacity and cooldown when known. The candidate clock pauses in disabled modes and after the offline cap. A full bank stops the timer and resets progress.
+- A claim must fit within active play. It empties the bank at the start and credits the shared wallet at completion. The generator and eligible pack clock continue during the claim. Random bonuses and other rewards are excluded.
+
+For worker or CLI use, see `freebieFixture()` in `prototype-fixture.js`. Omit `scenario.generatorOnly.freebies` to exclude this income. A plan with this option reports claims, packs, Gems collected and the ending bank in `best.freebies`.

@@ -136,3 +136,13 @@ The gate table in Drones rev35036, `wiki/pages/160.txt` lines 314–344, supplie
 The isolated scenario models the acquisitions separately from their effects. Only Coal Production and Coal Capacity modify that clock. Fuel Save affects refueling in its existing joint model and never discounts generator purchases or Fuel crafting. Other joint effects require the existing explicit drone, grade, fuel and profile models. Missing price, mapping and effect records remain in `missing-data.json`.
 
 `coal-goal.test.mjs` checks the tracked source rows, gates, caps, partial prices, replay, clock boundaries, reserves and alternative routes with synthetic input. These are structural checks. No game or external calculator comparison was performed.
+
+## 2026-12-17 — Freebie Pack claims for generator purchases
+
+Store rev34981 (`wiki/pages/154.txt` lines 13, 16 and 19) describes a cooldown affected by game speed, a capped bank, optional claim-all and a base Gem reward. Lines 44–49 describe additional effects excluded here. The export fields `freebie_bank_cap` and `freebie_cooldown_seconds` provide candidate inputs. Neither the current bank and partial timer nor the final ordinary Gem payout can be established from the raw bonus field. See `save:freebie.payout` and `clock:freebie` in `missing-data.json`.
+
+The candidate timing assumptions follow the existing passive engine and the Offline rev31039 eligibility cap. Timed modes use seconds elapsed toward the next pack. For real-second inputs, multiply both elapsed time and period by the fixed game speed before advancing the game clock. Use game-second inputs directly. Disabled periods pause the timer. Reaching capacity resets the timer and prevents overflow. Existing-packs-only mode has no timer.
+
+During active play a claim removes the whole starting bank and takes the entered real duration. Packs earned during that duration stay banked. At completion the support wallet receives the starting count multiplied by the player-entered Gems per ordinary pack. No other Gem rates, procs or chest balances participate in the isolated model. The full joint model retains its other rewards.
+
+`freebie-route.test.mjs` checks timing, exact spending, batching, protected balances, mode transitions, unsupported inputs and deterministic replay. These synthetic checks do not establish game accuracy.

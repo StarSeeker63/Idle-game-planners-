@@ -292,3 +292,15 @@ Started from `91ea306` on `phase2/consolidated` with 118 passing Node tests.
 - Synthetic Coal Production rank 1 from generator level 5 with 9 Fuel and no Gems took 2.5 hours with greedy search and 2 hours 5 minutes with generator investment. Reserving all 9 Fuel restored the 2.5-hour route. The Coal demo reached rank 2 in 16.875 hours and preserved 100 Coal, 1 Fuel and 5 Gems. No gameplay validation or optimality claim.
 
 Next add the browser option for explicit passive Gem claims while preserving the existing isolated route.
+
+## 2026-12-17 — Optional Freebie Pack claims for generator and Coal routes
+
+Started from `8765688` on `phase2/consolidated` with 129 passing Node tests.
+
+- `account-import.js`, `passive-system.js` and `event-simulator.js` connect an optional Gems-only reward scope to the existing generator wallet. Existing packs need no timer. Timed banking batches ticks and respects the chosen clock, modes, capacity and remaining offline allowance. The full joint reward model retains per-pack events.
+- `autonomous-planner.js` considers timed claims at Fuel thresholds and before an active window closes. The initial shortfall check now accounts for existing packs. An initial four-step test exposed a redundant partial Fuel batch in greedy search. Equal coverage now favors a funded wallet. `account-prototype.js` reports claims, pack totals, bank state and Gem credits on replay.
+- `experimental.html`, `experimental.js` and `prototype-fixture.js` add the optional inputs, cost preview, demo and timed results. `game-index.json`, `tools/phase2.mjs`, `phase2.json`, `tools/evidence.mjs` and `missing-data.json` record the references and remaining gaps. Regenerated `workbook-evidence.json` without content changes. Updated `README.md`, `FORMULA_VALIDATION.md`, `TASKS.md` and `ROADMAP.md`.
+- `freebie-route.test.mjs` adds nine tests. `tools/browser-smoke.mjs` covers both purchase goals, the timer, existing packs, the no-income fallback, switching, mobile width and clearing. Local checks passed with 138 Node tests, six Python tests, the CLI account demo, one-year simulator and search benchmarks, Chrome smoke and Git whitespace checks.
+- The synthetic generator demo took 25 minutes 5 seconds for both searches. With five reserved Gems and no spendable Gems the Coal demo collected 30 Gems in two claims. Beam search reached Coal Capacity rank 2 at 16.875 hours versus 16.975111 hours for greedy with identical inputs. This tests scheduling and replay only. Payout, clock and cap behavior remain provisional. No global optimum or gameplay validation is claimed.
+
+Next support direct Coal, Fuel and Gem balances through the same generator setup.

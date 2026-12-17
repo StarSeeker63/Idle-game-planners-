@@ -77,3 +77,9 @@ Next extend the same acquisition flow to direct Coal upgrade targets, including 
 The experimental planner now targets any of the 16 documented Coal upgrades in the isolated generator setup. It can compare saving for the next rank, increasing production, adding capacity and meeting generator prerequisites. The simple browser setup protects Coal, Fuel and Gems. Missing mandatory prices stop the route. Optional price gaps leave supported alternatives available. The inventory now has 14 topics with partial coverage across the five integration areas.
 
 Next expose optional passive Gem claims for generator and Coal targets in the browser. The advanced joint path already demonstrates a claim funding a generator prerequisite. Reuse its reward ownership and timing. Keep isolated plans independent of mining profiles and show why a Gem shortfall blocks them.
+
+## 2026-12-17 — Freebie Pack acquisition
+
+The experimental generator and Coal setup now supports optional Gem claims through the existing passive engine and shared wallet. The browser shows the pack deficit, collection times and remaining bank. Existing packs work without a timer. New banking requires an explicit clock and eligible modes. Ordinary payout and exact clock behavior remain open in `missing-data.json`.
+
+Next make the generator setup available for direct Coal, Fuel and Gem balance targets. Carry forward schedule boundaries, protected spending and active claims. Compare direct accumulation with supported investments under the same budget and retain manual resource profiles for other scenarios.

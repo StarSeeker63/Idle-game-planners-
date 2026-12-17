@@ -104,6 +104,26 @@ function resolveGeneratorStats(stats,investment){
  }
 }
 
+// Store rev34981 lines 13–19. No raw bonus field establishes the final
+// Gems per pack. Cooldown units must be selected before applying speed.
+function generatorFreebies(account,settings){
+ if(!settings||!['banked-only','game-seconds','real-seconds'].includes(settings.clock))throw Error('Choose a Freebie Pack clock')
+ const {clock,banked,claimSeconds,claimAll,gemsPerClaim,bankingEnabled}=settings
+ const resolve=(field,key)=>{
+  const saved=read(account.raw.stats,field)
+  if(saved!==null&&settings[key]!==undefined&&settings[key]!==saved)throw Error(field+' conflicts with export')
+  return saved??settings[key]
+ }
+ const bankCap=resolve('freebie_bank_cap','bankCap')
+ const config={allowCandidate:true,rewardScope:'gems-only',jointRewardPolicy:'passive-exclusive',
+  bankPolicy:'stop-at-cap-reset',extraRewardProcs:'disabled',clock,banked,bankCap,claimSeconds,claimAll,gemsPerClaim}
+ if(clock==='banked-only')return config
+ const seconds=resolve('freebie_cooldown_seconds','cooldownSeconds')
+ if(!known(seconds)||!seconds||!known(settings.progressSeconds))throw Error('Enter the cooldown and elapsed time for the next Freebie Pack')
+ const scale=clock==='real-seconds'?account.progression.gameSpeed:1
+ return {...config,bankingEnabled,cooldownGameSeconds:seconds*scale,progressGameSeconds:settings.progressSeconds*scale}
+}
+
 // A fixed floor and an empty mining scope deliberately exclude other income.
 // Only the three support balances participate. Never seed a missing wallet.
 function prepareGeneratorOnly(account,scenario){
@@ -111,6 +131,7 @@ function prepareGeneratorOnly(account,scenario){
  const {currentFloor:floor,gameSpeed,obeliskReached,damage}=account.progression
  if(g?.confirmedFuelUnlocked!==true||obeliskReached!==null&&obeliskReached<18)
   throw Error('Confirm Drone Fuel unlock at Obelisk 18 (Drones rev35036)')
+ if(scenario.passive!==undefined||scenario.currencyRates!==undefined)throw Error('Generator scenarios can use only one Gem source. Configure generatorOnly.freebies.')
  if(scenario.support||scenario.resourceScope||scenario.profiles||scenario.jointProfiles)
   throw Error('Use a separate support scenario for other production sources')
  const {level,startingCycleSeconds,startingCapacityMultiplier,additiveCapacity,cycleSpeedMultiplier,buySeconds,model,priceVariant,initialCycleProgress}=g
@@ -127,7 +148,8 @@ function prepareGeneratorOnly(account,scenario){
  const {capacity,coalPerGameHour}=createGeneratorModel(investment,levels).values(level)
  const {Coal:coal,Gems:gems,Fuel:fuelItems}=account.wallet
  const generator={enabled:true,investment,coal,gems,fuelItems,capacity,coalPerGameHour,runs:g.runs,hephaestusDiscount:g.hephaestusDiscount}
- return {generatorOnly:true,resourceScope:[],balances:{},floor,accessibleFloors:[floor],gameSpeed,founder,schedule,initialOfflineGameHours,
+ const passive=g.freebies===undefined?undefined:generatorFreebies(account,g.freebies)
+ return {generatorOnly:true,passive,resourceScope:[],balances:{},floor,accessibleFloors:[floor],gameSpeed,founder,schedule,initialOfflineGameHours,
   rawExport:account.raw,importedWallet:account.wallet,pickaxeDamage:damage,allowCandidate,
   workshopLevel:account.upgrades['workshop.w1.pickaxe'].level,workshopUnlocked:false,
   transmuterEnabled:false,mineWhileCrafting:false,secondsPerPaidCraft:0,floorSwitchSeconds:0,purchaseSeconds:0,

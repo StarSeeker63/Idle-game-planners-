@@ -204,7 +204,11 @@ export function discoverActions(sim,s,goal,{remainingHours=720,reserves={},allow
   }
   for(const [kind,vec] of [['direct',directVector],['craft',oreVector]])if(Object.keys(vec).length>1)vectors.set(id+':'+kind,vec);
  }
- if(info.passive?.banked>0&&fit(info.passive.claimSeconds))add('claim:freebies',[{type:'claimFreebies'}],'Claim banked freebie rewards');
+ if(info.passive?.banked>0&&fit(info.passive.claimSeconds)&&(!info.coalInfo?.generatorOnly||targets.has('Gems'))){
+  const {banked,gemsPerClaim}=info.passive
+  const reason=info.coalInfo?.generatorOnly?'Claim '+banked+' banked '+(banked===1?'pack':'packs')+' for '+banked*gemsPerClaim+' Gems':'Claim banked freebie rewards'
+  add('claim:freebies',[{type:'claimFreebies'}],reason)
+ }
  if(info.lootbugs?.banked>0&&fit(info.lootbugs.claimSeconds))add('claim:lootbugs',[{type:'claimLootbugs'}],'Claim banked lootbug free and golden rewards');
  if(fit(info.switchSeconds))for(const f of info.accessibleFloors)if(f!==s.floor)add('floor:'+f,[{type:'switch',floor:f}],goal.kind==='floor'&&f===s.floorProgress?.highestFloor?'Move to the highest unlocked floor to earn clears':'Compare another confirmed accessible floor');
  if(info.combat&&!info.combat.expectedDefeated&&info.combat.readyAt<=s.elapsedHours&&info.combat.fightHours<=Math.min(info.untilBoundary,remainingHours)&&active)add('combat:attempt',[{type:'fight'}],'Attempt current Obelisk; HP persists');
@@ -232,6 +236,22 @@ export function discoverActions(sim,s,goal,{remainingHours=720,reserves={},allow
    const boundary=Math.min(remainingHours,p.untilBoundary,p.untilCap>0?p.untilCap:Infinity,p.untilSupport??Infinity,p.untilPush??Infinity,p.untilPassive??Infinity,p.untilLootbug??Infinity,
     info.combat&&!info.combat.expectedDefeated&&info.combat.readyAt>s.elapsedHours?info.combat.readyAt-s.elapsedHours:Infinity);
    if(boundary>0 && !(goal.kind==='workshop' && [...targets].some(([k,values])=>[...values].some(v=>{const dt=productionTargetWait(p,k,wallet[k],v);return dt>0&&dt<=boundary}))))add('wait:boundary',[{type:'eventWait',maxHours:boundary}],boundary===p.untilPush?'Finish clears to unlock floor '+(s.floor+1):'Advance to next schedule, support, cap or cooldown event');
+   // Stop at the pack count needed for each Fuel batch, or the last
+   // collection that fits before leaving active play. Never treat unclaimed
+   // Gems as spendable or cross a simulator boundary.
+   if(p.freebieBank&&active&&targets.has('Gems')){
+    const {first,interval}=p.freebieBank
+    const {banked,capacity,gemsPerClaim,claimSeconds}=info.passive
+    const latest=Math.min(boundary,Math.min(info.untilBoundary,remainingHours)-claimSeconds/3600)
+    const available=Math.min(capacity-banked,1+Math.floor((latest-first+eps(first,latest))/interval))
+    for(const v of targets.get('Gems')){
+     const count=Math.min(available,Math.ceil((v-wallet.Gems)/gemsPerClaim)-banked)
+     if(count<=0)continue
+     const dt=first+(count-1)*interval
+     if(dt<=latest+eps(dt,latest))add('wait:freebies:'+count,[{type:'eventWait',maxHours:Math.min(dt,boundary)}],
+      'Wait for '+count+' more Freebie '+(count===1?'Pack':'Packs')+' to bank')
+    }
+   }
    for(const [k,values] of targets)if(boundary>0)for(const v of values){
     const dt=productionTargetWait(p,k,wallet[k],v);
     if(dt>0&&dt<=boundary)add('wait:'+k,[{type:'eventWait',maxHours:boundary,target:{[k]:v}}],generatorGoal&&k==='Coal'?'Wait until you have '+v+' Coal':'Farm until required resource is available');
@@ -265,13 +285,15 @@ export function planAutomatically({sim,goal,depth=16,beamWidth=40,maxTransitions
   }
   const route=generatorBill(info.generatorLevel,required)
   if(route.missingLevel)return blocked(missingGeneratorPrice(route.missingLevel))
-  // In the isolated setup no action can add Gems. Joint profiles may have
-  // claimable income, so leave those to the simulator and the shared wallet.
-  if(info.generatorOnly&&route.fuel>0){
+  // Only rule out a route immediately when its total possible payout is
+  // bounded. Timed banking and joint income require schedule simulation.
+  if(info.generatorOnly&&route.fuel>0&&!start.passive?.canBank){
    const wallet=sim.wallet(initial),costs=start.supportActions.fuelCosts
    const count=Math.max(0,Math.ceil(route.fuel+(reserves.Fuel??0)-wallet.Fuel))
-   const short=count*costs.Gems+(reserves.Gems??0)-wallet.Gems
-   if(short>0)return {status:'insufficient-resources',reason:'Generator upgrades need '+short+(short===1?' more Gem':' more Gems')+' after reserves. This setup has no external Gem income.',best:null,greedy:null,beam:null}
+   const claimable=start.passive?start.passive.banked*start.passive.gemsPerClaim:0
+   const short=count*costs.Gems+(reserves.Gems??0)-wallet.Gems-claimable
+   const source=start.passive?' and all existing packs. No new packs will bank.':'. This setup has no external Gem income.'
+   if(short>0)return {status:'insufficient-resources',reason:'Generator upgrades need '+short+(short===1?' more Gem':' more Gems')+' after reserves'+source,best:null,greedy:null,beam:null}
   }
   const minimumActions=route.steps.length+ranks
   if(minimumActions>depth)return {status:'not-reached-within-search',reason:'At least '+minimumActions+' purchase actions are required, plus any waits or Fuel crafting. Increase the search depth above '+depth+'.',best:null,greedy:null,beam:null}
@@ -297,12 +319,16 @@ export function planAutomatically({sim,goal,depth=16,beamWidth=40,maxTransitions
    if(coalGoal&&!locked&&(!storageGap||!q)){
     const needed=storageGap?info.coalQuotes.find(x=>x.id==='coalCapacity')?.costs.Coal:undefined
     const target=needed!==undefined?needed+(reserves.Coal??0):next
-    return [remaining(s),0,storageGap,0,Math.max(0,target-sim.wallet(s).Coal),0,s.elapsedHours]
+    return [remaining(s),0,storageGap,0,Math.max(0,target-sim.wallet(s).Coal),0,0,s.elapsedHours]
    }
    const costs=info.supportActions.fuelCosts,wallet=sim.wallet(s)
    const need=Math.max(0,Math.ceil(q.costs.Fuel+(reserves.Fuel??0)-wallet.Fuel))
    const shortage=k=>Math.max(0,need*costs[k]+(reserves[k]??0)-wallet[k])
-   return [remaining(s),locked,storageGap,shortage('Gems'),shortage('Coal'),need,s.elapsedHours]
+   const claimable=info.coalInfo.generatorOnly&&info.passive?info.passive.banked*info.passive.gemsPerClaim:0
+   // For equal coverage prefer a funded wallet. This avoids spending an
+   // extra search step crafting a partial batch before the same claim.
+   const gemGap=shortage('Gems')
+   return [remaining(s),locked,storageGap,Math.max(0,gemGap-claimable),shortage('Coal'),gemGap,need,s.elapsedHours]
   }
   const needs=goal.kind==='resource'?{[goal.resource]:goal.target}:goal.kind==='workshopUpgrade'?(sim.remainingWorkshopBill(s,goal.target)??info.workshopProductionQuotes.find(q=>q.id===goal.id)?.costs):info.workshopQuote;
   let short=0,uncrafted=0,usefulRate=0;

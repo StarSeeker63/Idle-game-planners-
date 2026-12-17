@@ -78,4 +78,5 @@ User instructed not to stop for another routine prompt after a milestone. Contin
 
 - [x] Added supported generator level goals, multi-batch Fuel acquisition, live Coal gates, an isolated account scenario and a browser demo. Covered missing prices, reserve boundaries, offline caps, fluid rounding, partial production profiles and replay.
 - [x] Direct Coal upgrade goals now compare prerequisite generator purchases, optional investments and reserves. The isolated planner handles the 16 listed purchase targets. Only production and capacity change that scenario after purchase. Exact clock policies, omitted Fuel prices and live behavior remain unresolved.
-- [ ] Extend the browser setup to optional passive Gem claims on generator and Coal routes. Reuse the joint scenario and shared wallet, keep direct Gem income excluded when the passive system owns it, and show claim timing. Preserve the isolated no-income option.
+- [x] Generator and Coal routes now support optional active claims of banked Freebie Packs. Both reuse the passive engine and the support wallet. The default still excludes Gem income.
+- [ ] Add direct Coal, Fuel and Gem balance targets to the generator setup. Use the actual generator, Fuel batches, claim events and reserves for these goals. Keep the existing manual resource profile option.

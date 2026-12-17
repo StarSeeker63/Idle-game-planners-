@@ -1196,14 +1196,18 @@
         "autonomous-planner.js",
         "account-prototype.js",
         "experimental.js",
-        "tools/browser-smoke.mjs"
+        "tools/browser-smoke.mjs",
+        "passive-system.js",
+        "freebie-route.test.mjs"
       ],
       "mapped": [
         "coal_capacity_multi",
         "coal_drone_exp_multi",
         "coal_fuel_duration_multi",
         "coal_fuel_save_chance",
-        "coal_generation_seconds"
+        "coal_generation_seconds",
+        "freebie_bank_cap",
+        "freebie_cooldown_seconds"
       ]
     },
     {
@@ -2010,7 +2014,14 @@
       },
       "files": [
         "gem-upgrades.js",
-        "gem-bomb.test.mjs"
+        "gem-bomb.test.mjs",
+        "passive-system.js",
+        "freebie-route.test.mjs",
+        "account-import.js",
+        "event-simulator.js",
+        "autonomous-planner.js",
+        "experimental.js",
+        "tools/browser-smoke.mjs"
       ],
       "mapped": [
         "freebie_5x_chance",
@@ -2050,11 +2061,15 @@
         "autonomous-planner.js",
         "account-prototype.js",
         "experimental.js",
-        "tools/browser-smoke.mjs"
+        "tools/browser-smoke.mjs",
+        "passive-system.js",
+        "freebie-route.test.mjs"
       ],
       "mapped": [
         "coal_generation_seconds",
-        "coal_capacity_multi"
+        "coal_capacity_multi",
+        "freebie_bank_cap",
+        "freebie_cooldown_seconds"
       ]
     },
     {
@@ -3292,12 +3307,20 @@
       "files": [
         "economy-ledger.js",
         "passive-support.test.mjs",
+        "passive-system.js",
+        "freebie-route.test.mjs",
+        "account-import.js",
+        "event-simulator.js",
+        "autonomous-planner.js",
+        "experimental.js",
+        "tools/browser-smoke.mjs",
         "skill-panel.js",
         "skill-route.test.mjs",
         "passive-prestige.test.mjs"
       ],
       "mapped": [
-        "freebie_bank_cap"
+        "freebie_bank_cap",
+        "freebie_cooldown_seconds"
       ]
     },
     {

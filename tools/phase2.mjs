@@ -50,6 +50,14 @@ const topics=read('coverage.json').map(({name,id,status,fields,relatedFields=[]}
   axes.extraction=axes.cost=axes.formula=axes.website='partial'
   relatedFields=[...relatedFields,'coal_generation_seconds','coal_capacity_multi']
  }
+ if(['Coal','Generators','Store','Gem'].includes(name)){
+  files.push('passive-system.js','freebie-route.test.mjs')
+  relatedFields=[...relatedFields,'freebie_bank_cap','freebie_cooldown_seconds']
+  if(name==='Store'||name==='Gem'){
+   files.push('account-import.js','event-simulator.js','autonomous-planner.js','experimental.js','tools/browser-smoke.mjs')
+   axes.website='partial'
+  }
+ }
  if(name==='Production')axes.website='partial'
  if(name==='Production')files.push('experimental.js','event-simulator.js','autonomous-planner.js','production-goal.test.mjs','tools/browser-smoke.mjs')
  if(name==='Workshop'){
@@ -70,7 +78,7 @@ const topics=read('coverage.json').map(({name,id,status,fields,relatedFields=[]}
   axes.optimization=axes.simulation='partial'
   axes.save=axes.functional=axes.website='partial'
  }
- const mapped=[...new Set([...fields,...relatedFields,...(name==='Store'?['freebie_bank_cap']:[])])].filter(k=>recognized.has(k))
+ const mapped=[...new Set([...fields,...relatedFields])].filter(k=>recognized.has(k))
  axes.save=mapped.length||name==='Skill-Tree'?'partial':'unknown'
  if(axes.validation==='not-applicable')for(const k in axes)if(axes[k]==='unknown')axes[k]='not-applicable'
  for(const file of files)if(!existsSync(file))throw Error(file)

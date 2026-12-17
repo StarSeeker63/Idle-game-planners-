@@ -18,6 +18,18 @@ export function generatorFixture(){
  return {...f,goal:{kind:'generatorLevel',target:7}}
 }
 
+export function freebieFixture(){
+ const f=generatorFixture()
+ f.goal.target=6
+ Object.assign(f.exportData.stats,{freebie_bank_cap:4,freebie_cooldown_seconds:600})
+ f.accountOptions.balances={Coal:250,Fuel:4,Gems:5}
+ f.scenario.generatorOnly.freebies={claimAll:true,clock:'game-seconds',banked:1,progressSeconds:300,
+  bankingEnabled:{active:true,unattended:true,offline:true},gemsPerClaim:5,claimSeconds:3}
+ f.scenario.generatorOnly.buySeconds=2
+ f.search={depth:10,beamWidth:25,horizonHours:2,maxTotalTransitions:4000}
+ return f
+}
+
 export function coalFixture(){
  const f=generatorFixture()
  f.goal={kind:'coalUpgrade',id:'coalCapacity',target:2}

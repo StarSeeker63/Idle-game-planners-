@@ -51,6 +51,18 @@
       "fallback": "Require a known level quote or skip purchase."
     },
     {
+      "id": "save:freebie.payout",
+      "reason": "No confirmed save mapping for banked packs, elapsed pack time or claim-all. Raw freebie_gems_bonus does not establish the final payout.",
+      "reference": "save-schema.json",
+      "fallback": "Require explicit pack count, ordinary Gems per pack, claim-all and action duration. Keep random rewards and bonuses out of the generator wallet."
+    },
+    {
+      "id": "clock:freebie",
+      "reason": "The exported cooldown clock, exact cap reset and which modes advance the timer are unresolved. Store rev34981 and Offline rev31039.",
+      "reference": "wiki/pages/154.txt",
+      "fallback": "Allow existing packs only or require game or real seconds, elapsed time, capacity and eligible modes. Stop at capacity and apply the offline cap as a candidate policy."
+    },
+    {
       "id": "save:coal.ranks",
       "reason": "Current Coal upgrade ranks and the effective Drone Suit Upgrade Cap rank limit have no confirmed export slots.",
       "reference": "save-schema.json",

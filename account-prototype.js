@@ -53,14 +53,23 @@ export function runAccountPlan({exportData,accountOptions={},scenario={},goal,se
  const plan=planAutomatically({...search,sim,goal});
  if(!plan.best)return {status:plan.status,readiness,coverage,search:plan,best:null};
  const replay=sim.replay(plan.best.commands),steps=[];let previous=sim.initial;
+ const packs=scenario.generatorOnly?.freebies
+ const freebies=packs?{claims:0,packs:0,gems:0,banked:replay.state.passive.banked}:null
  for(const [i,s] of replay.trace.entries()){
   const before=sim.wallet(previous),after=sim.wallet(s),changes={};
   for(const k of Object.keys(after))if(known(before[k])&&known(after[k])&&after[k]!==before[k])changes[k]=after[k]-before[k];
   const unlockedFloor=s.floorProgress&&s.floorProgress.highestFloor>previous.floorProgress.highestFloor?s.floorProgress.highestFloor:null;
-  steps.push({...(goal.kind==='coalUpgrade'?{coalLevel:s.support.coalLevels[goal.id]}:{}),...(s.support?.generatorLevel!==undefined?{generatorLevel:s.support.generatorLevel}:{}),unlockedFloor,command:plan.best.commands[i],floorBefore:previous.floor,floorAfter:s.floor,elapsedHours:s.elapsedHours,durationHours:s.elapsedHours-previous.elapsedHours,changes,pickaxeDamageBefore:previous.pickaxeDamage,pickaxeDamageAfter:s.pickaxeDamage,combatRemainingHP:s.combat?.remainingHealth??null,reason:plan.best.trace[i]?.reason??null});
+  const freebiesClaimed=freebies&&plan.best.commands[i].type==='claimFreebies'?previous.passive.banked:0
+  if(freebiesClaimed){
+   freebies.claims++
+   freebies.packs+=freebiesClaimed
+   freebies.gems+=changes.Gems
+  }
+  steps.push({...(freebies?{freebiesClaimed,bankedAfter:s.passive.banked}:{}),...(goal.kind==='coalUpgrade'?{coalLevel:s.support.coalLevels[goal.id]}:{}),...(s.support?.generatorLevel!==undefined?{generatorLevel:s.support.generatorLevel}:{}),unlockedFloor,command:plan.best.commands[i],floorBefore:previous.floor,floorAfter:s.floor,elapsedHours:s.elapsedHours,durationHours:s.elapsedHours-previous.elapsedHours,changes,pickaxeDamageBefore:previous.pickaxeDamage,pickaxeDamageAfter:s.pickaxeDamage,combatRemainingHP:s.combat?.remainingHealth??null,reason:plan.best.trace[i]?.reason??null});
   previous=s;
  }
- return {status:plan.status,readiness,coverage,search:plan,best:{...(goal.kind==='coalUpgrade'?{finalCoalLevel:replay.state.support.coalLevels[goal.id]}:{}),...(['generatorLevel','coalUpgrade'].includes(goal.kind)?{finalGeneratorLevel:sim.actionInfo(replay.state).coalInfo.generatorLevel}:{}),productionWindow:replay.state.productionWindow??null,elapsedHours:plan.best.elapsedHours,commands:plan.best.commands,steps,finalUpgradeLevel:goal.kind==='workshopUpgrade'?replay.state.workshopProduction.levels[goal.id]:null,finalSkillLevel:goal.kind==='skill'?replay.state.skillLevels[goal.id]:null,finalDamage:replay.state.pickaxeDamage,finalWorkshopLevel:replay.state.workshopLevel,finalCombat:replay.state.combat??null,finalFloorProgress:replay.state.floorProgress??null},evidence:{status:sim.evidence.status,
+ return {status:plan.status,readiness,coverage,search:plan,best:{...(freebies?{freebies}:{}),...(goal.kind==='coalUpgrade'?{finalCoalLevel:replay.state.support.coalLevels[goal.id]}:{}),...(['generatorLevel','coalUpgrade'].includes(goal.kind)?{finalGeneratorLevel:sim.actionInfo(replay.state).coalInfo.generatorLevel}:{}),productionWindow:replay.state.productionWindow??null,elapsedHours:plan.best.elapsedHours,commands:plan.best.commands,steps,finalUpgradeLevel:goal.kind==='workshopUpgrade'?replay.state.workshopProduction.levels[goal.id]:null,finalSkillLevel:goal.kind==='skill'?replay.state.skillLevels[goal.id]:null,finalDamage:replay.state.pickaxeDamage,finalWorkshopLevel:replay.state.workshopLevel,finalCombat:replay.state.combat??null,finalFloorProgress:replay.state.floorProgress??null},evidence:{status:sim.evidence.status,
+  ...(packs?{freebies:{clock:packs.clock,gemsPerPack:packs.gemsPerClaim,source:'Store rev34981'}}:{}),
   ...(goal.kind==='coalUpgrade'?{coalTarget:{id:goal.id,source:coalTargets[goal.id].source,
    effect:scenario.generatorOnly&&!['coalProduction','coalCapacity'].includes(goal.id)?'purchase only':'candidate effect'}}:{}),
   limitations:scenario.skillRoute?[...sim.evidence.limitations,scenario.skillRoute.chronokeeperEffects===true?'Only tracked Chronokeeper effects change. Provisional prerequisites and expected rewards.':'Provisional skill mappings and prerequisites. Skill effects held fixed. Bit income may be expected value.']:sim.evidence.limitations,priceVariant:sim.evidence.priceVariant,craftRounding:sim.evidence.craftRounding}};
