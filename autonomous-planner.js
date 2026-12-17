@@ -1,6 +1,6 @@
 // State-dependent action discovery and bounded replay search.
 // Uses the existing simulator; no game mechanics or rates invented here.
-import {productionTargetWait} from './generator-model.js';
+import {generatorBill,missingGeneratorPrice,productionTargetWait} from './generator-model.js';
 const valid=x=>typeof x==='number'&&Number.isFinite(x)&&x>=0;
 const eps=(a,b)=>8*Number.EPSILON*Math.max(Math.abs(a),Math.abs(b));
 const enough=(a,b)=>valid(a)&&a+eps(a,b)>=b;
@@ -10,6 +10,9 @@ function goalFns(sim,goal){
   if(!valid(goal.hours)||!goal.hours||!goal.target||typeof goal.resource!=='string')throw Error('Invalid production goal');
   return {target:goal.target,value:s=>!Object.hasOwn(s.balances,goal.resource)?null:
    s.productionWindow?.resource===goal.resource&&s.productionWindow.hours>=goal.hours?s.productionWindow.minimumRate:0};
+ }
+ if(goal.kind==='generatorLevel'&&Number.isSafeInteger(goal.target)&&goal.target>0){
+  return {value:s=>s.support?.generatorLevel,target:goal.target}
  }
  if(goal.kind==='resource'&&typeof goal.resource==='string')return {value:s=>sim.wallet(s)[goal.resource],target:goal.target};
  if(goal.kind==='skill'){
@@ -85,7 +88,24 @@ export function discoverActions(sim,s,goal,{remainingHours=720,reserves={},allow
  for(const q of info.regularQuotes??[]){if(fit(q.seconds)&&affordable(q.costs))add('regular:'+q.id,[{type:'buyRegular',id:q.id}],'Improve regular damage pool');demand('regular:'+q.id,q.costs);}
  for(const reason of info.regularBlockers??[])blocked.push(reason);
  for(const q of info.gemQuotes??[]){if(fit(q.seconds)&&affordable(q.costs))add('gem:'+q.id,[{type:'buyGem',id:q.id}],'Invest Gems in '+q.effect);demand('gem:'+q.id,q.costs);}
- if(allowSupport)for(const [list,type] of [[info.suitUnlockQuotes,'unlockDroneSuit'],[info.coalQuotes,'buyCoalUpgrade']])for(const q of list??[]){if(fit(q.seconds)&&affordable(q.costs))add(type+':'+q.id,[{type,id:q.id}],q.effect);demand(type+':'+q.id,q.costs);}
+ const generatorGoal=goal.kind==='generatorLevel'
+ if(allowSupport&&generatorGoal&&s.support?.generatorLevel){
+  const bill=generatorBill(s.support.generatorLevel,goal.target)
+  if(bill.missingLevel)blocked.push(missingGeneratorPrice(bill.missingLevel))
+  // Offer the whole batch as well as the next quote. Recompute both after
+  // every purchase or refill. No partial bill can stand in for the full cost.
+  else if(bill.steps.length>1)demand('remaining generator purchases',{Fuel:bill.fuel})
+ }
+ if(allowSupport)for(const [list,type] of [[info.suitUnlockQuotes,'unlockDroneSuit'],[info.coalQuotes,'buyCoalUpgrade']])for(const q of list??[]){
+  let reason=q.effect
+  if(q.id==='generatorLevel')reason='Spend '+q.costs.Fuel+' Fuel for generator level '+q.level
+  if(q.id==='coalProduction'||q.id==='coalCapacity'){
+   const name=q.id==='coalProduction'?'Coal Production':'Coal Capacity'
+   reason='Spend '+q.costs.Coal+' Coal on '+name+' level '+q.level
+  }
+  if(fit(q.seconds)&&affordable(q.costs))add(type+':'+q.id,[{type,id:q.id}],reason)
+  demand(type+':'+q.id,q.costs)
+ }
  if(allowSupport)for(const q of info.suitQuotes??[]){if(fit(q.seconds)&&affordable(q.costs))add('suit:'+q.id,[{type:'buyDroneSuit',id:q.id}],'Invest Drone points in '+q.effect);demand('suit:'+q.id,q.costs);}
  if(allowSupport)for(const q of info.baseDroneQuotes??[]){if(fit(q.seconds)&&affordable(q.costs))add('base-drone:'+q.id,[{type:'buyBaseDrone',id:q.id}],'Invest Drone points in '+q.effect);demand('base-drone:'+q.id,q.costs);}
  // Limited, useful batches: one item, the next grade threshold, and the
@@ -116,9 +136,9 @@ export function discoverActions(sim,s,goal,{remainingHours=720,reserves={},allow
    // policy until an explicit additional burn model is supplied.
    if(counts.size){fuelPlans.set(id,counts);for(const n of counts)demandFuel(n);}
   }
-  if(s.support.fuelItems<1)demandFuel(1);
+  if(!generatorGoal&&s.support.fuelItems<1)demandFuel(1);
   for(const n of fuelBatches){
-   if(active&&maxMake>0){const count=Math.min(n,maxMake);if(count>0)add('makeFuel:'+count,[{type:'makeFuel',count}],'Acquire a useful fuel batch');}
+   if(active&&maxMake>0){const count=Math.min(n,maxMake);if(count>0)add('makeFuel:'+count,[{type:'makeFuel',count}],'Make '+count+' Fuel for '+(count*costs.Coal)+' Coal and '+(count*costs.Gems)+' Gems');}
   }
  }
  // Back-chain needed Drone points into Gold, then needed Gold into ore.
@@ -172,7 +192,7 @@ export function discoverActions(sim,s,goal,{remainingHours=720,reserves={},allow
    const count=Math.min(want,Math.floor(spendable('Fuel')??0));if(count>0)add('refuel:'+id+':'+count,[{type:'refuel',id,count}],'Refuel toward next supported milestone');
   }
   // The simulator validates actual fuel price and equipment limits.
-  if(s.support.fuelItems===0&&info.supportActions&&affordable(info.supportActions.fuelCosts))add('makeFuel',[{type:'makeFuel',count:1}],'Craft fuel for equipped drones');
+  if(!generatorGoal&&s.support.fuelItems===0&&info.supportActions&&affordable(info.supportActions.fuelCosts))add('makeFuel',[{type:'makeFuel',count:1}],'Craft fuel for equipped drones');
   const equipped=Object.entries(s.support.drones).filter(([,d])=>d.equipped).map(([id])=>id).sort();
   for(const [id,d] of Object.entries(s.support.drones))if(!d.equipped){
    if(equipped.length<info.supportActions.slots)add('equip:'+id,[{type:'equip',ids:[...equipped,id].sort()}],'Try an available suit');
@@ -185,14 +205,15 @@ export function discoverActions(sim,s,goal,{remainingHours=720,reserves={},allow
  if(remainingHours>0){
   let p;try{p=sim.production(s)}catch(e){blocked.push(String(e.message??e))}
   if(p){
-   if(goal.kind==='production'&&goal.hours<=remainingHours&&p.rates[goal.resource]>=goal.target)
+   if(goal.kind==='production'&&!valid(p.rates[goal.resource]))blocked.push('Missing production rate for '+goal.resource)
+   else if(goal.kind==='production'&&goal.hours<=remainingHours&&p.rates[goal.resource]>=goal.target)
     add('sustain:'+goal.resource,[{type:'sustainProduction',resource:goal.resource,target:goal.target,hours:goal.hours}],'Maintain '+goal.resource+' at '+goal.target+' or more per real hour for '+goal.hours+' real hours');
    const boundary=Math.min(remainingHours,p.untilBoundary,p.untilCap>0?p.untilCap:Infinity,p.untilSupport??Infinity,p.untilPush??Infinity,p.untilPassive??Infinity,p.untilLootbug??Infinity,
     info.combat&&!info.combat.expectedDefeated&&info.combat.readyAt>s.elapsedHours?info.combat.readyAt-s.elapsedHours:Infinity);
    if(boundary>0 && !(goal.kind==='workshop' && [...targets].some(([k,values])=>[...values].some(v=>{const dt=productionTargetWait(p,k,wallet[k],v);return dt>0&&dt<=boundary}))))add('wait:boundary',[{type:'eventWait',maxHours:boundary}],boundary===p.untilPush?'Finish clears to unlock floor '+(s.floor+1):'Advance to next schedule, support, cap or cooldown event');
    for(const [k,values] of targets)if(boundary>0)for(const v of values){
     const dt=productionTargetWait(p,k,wallet[k],v);
-    if(dt>0&&dt<=boundary)add('wait:'+k,[{type:'eventWait',maxHours:boundary,target:{[k]:v}}],'Farm until required resource is available');
+    if(dt>0&&dt<=boundary)add('wait:'+k,[{type:'eventWait',maxHours:boundary,target:{[k]:v}}],generatorGoal&&k==='Coal'?'Wait until you have '+v+' Coal':'Farm until required resource is available');
    }
    for(const [id,vec] of vectors){
     const dt=Math.max(...Object.entries(vec).map(([k,v])=>enough(wallet[k],v)?0:productionTargetWait(p,k,wallet[k],v)));
@@ -209,6 +230,10 @@ export function planAutomatically({sim,goal,depth=16,beamWidth=40,maxTransitions
  const g=goalFns(sim,goal),initial=sim.initial,initialValue=g.value(initial);
  const unavailable=initialValue==null||!valid(initialValue);
  if(unavailable)return {status:'blocked-by-information',reason:'Goal not represented by the current simulation',best:null,greedy:null,beam:null};
+ if(goal.kind==='generatorLevel'){
+  const bill=generatorBill(initialValue,g.target)
+  if(bill.missingLevel)return {status:'blocked-by-information',reason:missingGeneratorPrice(bill.missingLevel),best:null,greedy:null,beam:null}
+ }
  const reached=s=>enough(g.value(s),g.target);
  const remaining=s=>Math.max(0,g.target-g.value(s))/Math.max(1,g.target);
  // Secondary score accounts for progress toward the next Workshop quote,
@@ -220,13 +245,23 @@ export function planAutomatically({sim,goal,depth=16,beamWidth=40,maxTransitions
   if(goal.kind==='floor'&&s.floorProgress)return [remaining(s),-s.floorProgress.clears,s.floor===s.floorProgress.highestFloor?0:1,s.elapsedHours];
   if(goal.kind==='obelisk'&&s.combat)return [s.combat.remainingHealth,s.elapsedHours];
  const info=sim.actionInfo(s);
+  if(goal.kind==='generatorLevel'){
+   const q=info.coalQuotes.find(q=>q.id==='generatorLevel')
+   const costs=info.supportActions.fuelCosts,wallet=sim.wallet(s)
+   const need=Math.max(0,Math.ceil(q.costs.Fuel+(reserves.Fuel??0)-wallet.Fuel))
+   const shortage=k=>Math.max(0,need*costs[k]+(reserves[k]??0)-wallet[k])
+   return [remaining(s),shortage('Gems'),shortage('Coal'),need,s.elapsedHours]
+  }
   const needs=goal.kind==='resource'?{[goal.resource]:goal.target}:goal.kind==='workshopUpgrade'?(sim.remainingWorkshopBill(s,goal.target)??info.workshopProductionQuotes.find(q=>q.id===goal.id)?.costs):info.workshopQuote;
   let short=0,uncrafted=0,usefulRate=0;
   let rates={}; // Incomplete joint profiles cannot supply a rate tie-breaker.
   try{rates=sim.production(s).rates}catch(error){
-   if(!error.message.startsWith("No joint profile"))throw error;
+   if(!/^(No joint profile|Missing applicable production profile|Missing\/invalid .* joint game-hour rate)/.test(error.message))throw error;
   }
-  if(goal.kind==='production')return [remaining(s),-Math.min(goal.target,rates[goal.resource]??0),s.elapsedHours];
+  if(goal.kind==='production'){
+   const rate=rates[goal.resource]
+   return [remaining(s),valid(rate)?-Math.min(goal.target,rate):Infinity,s.elapsedHours]
+  }
   for(const [k,v] of Object.entries(needs??{})){
    const recipe=info.recipes.find(r=>r.bar===k);
    if(!valid(s.balances[k])){short++;continue}

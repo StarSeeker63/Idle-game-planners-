@@ -6,6 +6,18 @@ export function prototypeFixture(){
  return {exportData:{version:'synthetic',stats},accountOptions:{highestFloor:18,balances:wallet},scenario:{allowCandidate:true,resourceScope:scope,schedule:{active:24,unattended:0},founder:false,transmuterEnabled:false,mineWhileCrafting:false,secondsPerPaidCraft:0,floorSwitchSeconds:0,purchaseSeconds:0,workshopUnlocked:true,priceVariant:'wiki-floor',craftRounding:'floor',accessibleFloors:[15,16,17,18],barCards:Object.fromEntries(names.map(n=>[n+'.bar',1])),equalExpectedOreYield:true,profiles:Object.fromEntries([15,16,17,18].map(f=>[f,[p]]))},goal:{kind:'workshop',target:1},search:{depth:16,beamWidth:100,horizonHours:12,maxTransitions:25000}};
 }
 
+export function generatorFixture(){
+ const f=prototypeFixture()
+ Object.assign(f.exportData.stats,{obelisk_level:18,coal_generation_seconds:90,coal_capacity_multi:1})
+ f.accountOptions={balances:{Coal:50,Gems:105,Fuel:0}}
+ f.scenario={allowCandidate:true,founder:false,schedule:{active:24,unattended:0,startHour:0},
+  generatorOnly:{level:5,confirmedFuelUnlocked:true,priceVariant:'literal-target-overrides-only',
+   model:'source-cycle-fluid',cycleSpeedMultiplier:1,additiveCapacity:150,buySeconds:0,
+   hephaestusDiscount:false,runs:{active:true,unattended:true,offline:false}}}
+ f.search={depth:10,beamWidth:30,horizonHours:12}
+ return {...f,goal:{kind:'generatorLevel',target:7}}
+}
+
 export function skillFixture(){
  const f=prototypeFixture()
  f.exportData.stats.skill_tree_nodes_array=Array(69).fill(0)

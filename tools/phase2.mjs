@@ -22,7 +22,7 @@ const evidence=[
  ['Drones','support-system','drone-purchase',true],
  ['Fuel','support-system','fuel-search',true],
  ['Coal','coal-investment','suit-coal',true],
- ['Generators','generator-model','generator-discrete',false],
+ ['Generators','generator-model','generator-discrete',true],
  ['Lootbugs','lootbug-production','lootbug-production',false],
  ['Stargazing','star-production','star-production',false],
  ['Veins','vein-production','vein-production',false],
@@ -38,6 +38,12 @@ const topics=read('coverage.json').map(({name,id,status,fields,relatedFields=[]}
   files.push(row[1]+'.js',row[2]+'.test.mjs')
   for(const k of ['simulation','normalization','dependency','functional'])axes[k]='partial'
   if(row[3])axes.optimization='partial'
+ }
+ if(name==='Generators'){
+  files.push('generator-route.test.mjs','support-system.js','coal-investment.js','account-import.js',
+   'event-simulator.js','autonomous-planner.js','account-prototype.js','experimental.js','tools/browser-smoke.mjs')
+  axes.extraction=axes.cost=axes.formula=axes.website='partial'
+  relatedFields=[...relatedFields,'coal_generation_seconds','coal_capacity_multi']
  }
  if(name==='Production')axes.website='partial'
  if(name==='Production')files.push('experimental.js','event-simulator.js','autonomous-planner.js','production-goal.test.mjs','tools/browser-smoke.mjs')

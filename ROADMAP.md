@@ -65,3 +65,9 @@ Sustained production targets now include the hold interval in elapsed time. Exte
 ## 2026-12-14 GitHub evidence workflow
 
 The GitHub-only evidence workflow is active. See missing-data.json and workbook-evidence.json. Structural tests passed 108/108. Continue generator acquisition where supported and leave unknown prices unavailable.
+
+## 2026-12-17 Generator acquisition
+
+Generator level goals now run through the account planner, shared event simulator and experimental browser. The isolated setup needs no mining inputs. It supports optional Coal investments, cycle timing, repeated Fuel batches and per-level spending. The planner distinguishes a missing production profile from an explicit zero rate. The current inventory records partial integration for 13 topics. Full game validation is still deferred.
+
+Next extend the same acquisition flow to direct Coal upgrade targets, including prerequisite generator levels, explicit missing prices and competing Fuel reserves. Preserve the existing joint-profile path for accounts with passive Gem income. Keep the remaining evidence gaps in `missing-data.json`.

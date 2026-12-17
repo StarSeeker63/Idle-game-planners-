@@ -46,6 +46,9 @@ export function buildEvidence() {
   for (const {id} of regularDamageDefinitions) {
     gap('price:'+id,'Missing per-level quantity curve','regular-upgrades.js','Require a known level quote or skip purchase.')
   }
+  gap('price:generator.level','Generator purchases lack reconciled Fuel prices for targets 2, 11, 12, 15 and 27 onward. Drones rev35036 line 307 and Drones/Costs rev32835 row 19 use different representations with unresolved indexing and rounding.','wiki/costs/7850.jsonl','Use only explicit target-level overrides. Stop the dependent route at the first gap. The table length is not a game cap.')
+  gap('clock:generator','Exact cycle phase, Elixir timing, capacity rounding and offline mode behavior are unresolved for generator production.','wiki/pages/160.txt','Require explicit clock, speed, flat capacity and mode choices. Keep continuous average and discrete policies distinct.')
+  gap('save:generator','Generator level, Coal, Fuel items and Gems lack usable export mappings for purchases.','save-schema.json','Require level and balances. Resolve cycle seconds and capacity multiplier from known stats without inferring the other fields.')
   gap('effect:gem.pickaxe','Conflicting damage scaling','FORMULA_VALIDATION.md','Keep alternative models explicit.')
   gap('table:fishing.aquarium','Malformed table','ROADMAP.md','Exclude affected rows.')
   gap('transition:prestige','Incomplete reset and rebuild semantics','TASKS.md','Keep reference projections separate from executable resets.')

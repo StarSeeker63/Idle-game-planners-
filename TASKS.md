@@ -73,3 +73,8 @@ User instructed not to stop for another routine prompt after a milestone. Contin
 2. Natural vein candidate plus bounded joint Void/Veinseeker and manual Veinmorpher models implemented and Node-tested; validate observed rates, saturation, roll order and combined portal/morph effects; derive dynamic effective stats only from verified formulas. Bounded star and lootbug models now Node-tested; expand with temporary effects, remaining rewards, random online rotations, automatic follow, support buffs and actual observations using distinct expected streams and exact applicability/ownership. Connect supported reward transitions and progression gates; keep uncertain targeting/temporary effects explicit. Investigate authoritative prestige reset and rebuild evidence before an executable reset.
 3. Continue optimizing search ranking, exact tiny scenario comparisons, automatic acquisition and appropriate action batches; report budget limits across all runs and benchmark bigger mixed-economy scenarios. Refactor shared upgrade registry only where tested behavior is preserved.
 4. Extend synthetic importer coverage and goal-specific setup. Keep unmapped fields unknown and continue supported planning.
+
+## 2026-12-17 Generator update
+
+- [x] Added supported generator level goals, multi-batch Fuel acquisition, live Coal gates, an isolated account scenario and a browser demo. Covered missing prices, reserve boundaries, offline caps, fluid rounding, partial production profiles and replay.
+- [ ] Allow a selected Coal upgrade to be the goal. Compare prerequisite generator purchases and Fuel reserves with saving Coal. Keep unknown ranks, gates and prices explicit. Exact cycle policies, omitted Fuel prices and live behavior remain unresolved.

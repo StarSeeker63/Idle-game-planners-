@@ -3,15 +3,15 @@
   "scoped": 142,
   "tally": {
     "source": 141,
-    "extraction": 138,
+    "extraction": 139,
     "normalization": 36,
-    "formula": 25,
-    "cost": 15,
+    "formula": 26,
+    "cost": 16,
     "dependency": 24,
-    "save": 21,
+    "save": 22,
     "simulation": 24,
-    "optimization": 18,
-    "website": 21,
+    "optimization": 19,
+    "website": 22,
     "validation": 0,
     "functional": 24
   },
@@ -22,6 +22,7 @@
     "Drones",
     "Floors",
     "Gem",
+    "Generators",
     "Mining",
     "Obelisk",
     "Skill-Tree",
@@ -2016,23 +2017,35 @@
       "name": "Generators",
       "axes": {
         "source": "partial",
-        "extraction": "unknown",
+        "extraction": "partial",
         "normalization": "partial",
-        "formula": "unknown",
-        "cost": "unknown",
+        "formula": "partial",
+        "cost": "partial",
         "dependency": "partial",
-        "save": "unknown",
+        "save": "partial",
         "simulation": "partial",
-        "optimization": "unknown",
-        "website": "unknown",
+        "optimization": "partial",
+        "website": "partial",
         "validation": "unknown",
         "functional": "partial"
       },
       "files": [
         "generator-model.js",
-        "generator-discrete.test.mjs"
+        "generator-discrete.test.mjs",
+        "generator-route.test.mjs",
+        "support-system.js",
+        "coal-investment.js",
+        "account-import.js",
+        "event-simulator.js",
+        "autonomous-planner.js",
+        "account-prototype.js",
+        "experimental.js",
+        "tools/browser-smoke.mjs"
       ],
-      "mapped": []
+      "mapped": [
+        "coal_generation_seconds",
+        "coal_capacity_multi"
+      ]
     },
     {
       "id": "topic:Giant",

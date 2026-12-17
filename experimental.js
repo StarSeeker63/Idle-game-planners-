@@ -1,10 +1,11 @@
 import {workshopProductionCatalog as workshopItems,workshopPath,workshopBill} from './workshop-production.js';
 import {resetSkills,bindSkills} from './skill-panel.js';
-import {prototypeFixture} from './prototype-fixture.js';
+import {prototypeFixture,generatorFixture} from './prototype-fixture.js';
 import {importAccount} from './account-import.js';
 import {economyCatalog} from './economy-ledger.js';
 import {auditObservation} from './observation-model.js';
 import {applyObservationToConfig} from './calibration-config.js';
+import {generatorBill,generatorFuelCosts,missingGeneratorPrice} from './generator-model.js';
 import {simpleCombatConfig} from './simple-combat-config.js';
 const $=id=>document.getElementById(id);
 const el=(tag,text)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=String(text);return n};
@@ -56,7 +57,7 @@ function resetCombat(stats={}){
 }
 function renderAccount(data){
  clearObservation();invalidate();resetSimple();advancedConfig=null;set('config','');$('configStatus').textContent='';
- account=importAccount(data);resetSkills();resetInvestments();set('workshopThrough','');$('fixedWorkshop').checked=false;set('workshopItem','unlockPlenty');$('workshopPath').textContent='';$('workshopBill').textContent='';raw=account.raw;resetCombat(raw.stats);
+ account=importAccount(data);resetSkills();resetInvestments();set('workshopThrough','');$('fixedWorkshop').checked=false;set('workshopItem','unlockPlenty');$('workshopPath').textContent='';$('workshopBill').textContent='';raw=account.raw;resetCombat(raw.stats);resetGenerator(raw.stats);
  $('accountStatus').textContent='Loaded '+(account.version??'unknown version')+' · '+account.versionStatus;
  $('coverage').hidden=false;const s=account.summary;
  metrics($('coverageMetrics'),[['Stat fields',s.fields],['Interpreted fields',s.interpretedFields],['Array slots',s.arraySlots],['Mapped array slots',s.mappedArraySlots]]);
@@ -94,7 +95,75 @@ function describeWorkshop(){
 }
 $('workshopItem').onchange=describeWorkshop
 $('target').addEventListener('input',()=>{if($('goalKind').value==='workshopUpgrade')describeWorkshop()})
+function resetGenerator(stats={}){
+ $('generatorSetup').querySelector('details').open=false
+ for(const field of $('generatorSetup').querySelectorAll('input,select')) {
+  if(field.type==='checkbox')field.checked=false
+  else field.value=''
+ }
+ for(const [id,k] of [['genCapacity','coal_capacity_multi'],['genCycle','coal_generation_seconds']]){
+  $(id).readOnly=Number.isFinite(stats[k])
+  if($(id).readOnly)set(id,stats[k])
+ }
+ $('genTotals').replaceChildren()
+ $('genPreview').textContent=''
+}
+function generatorPreview(){
+ $('genProgressField').hidden=$('genModel').value!=='source-cycle-discrete'
+ const output=$('genPreview')
+ $('genTotals').replaceChildren()
+ output.textContent='Enter current and target levels for the Fuel bill.'
+ const start=Number($('genLevel').value),end=Number($('target').value)
+ if(![start,end].every(v=>Number.isSafeInteger(v)&&v>0))return
+ const bill=generatorBill(start,end)
+ if(bill.missingLevel){
+  output.textContent=missingGeneratorPrice(bill.missingLevel)+(bill.steps.length?' You can plan through level '+(bill.missingLevel-1)+'.':'')
+  return
+ }
+ if(!bill.steps.length){output.textContent='Target already reached.';return}
+ const stats=[['Total Fuel',fmt(bill.fuel)]]
+ output.textContent=bill.steps.map(s=>'Level '+s.level+' · '+fmt(s.fuel)+' Fuel').join('  →  ')
+ const have=Number($('genFuel').value)
+ if($('genFuel').value!==''&&Number.isSafeInteger(have)&&have>=0){
+  const count=Math.max(0,bill.fuel-have)
+  stats.push(['Fuel to make',fmt(count)])
+  if($('genDiscount').value){
+   const costs=generatorFuelCosts(bool('genDiscount'))
+   stats.push(['Coal to spend',fmt(costs.Coal*count)],['Gems to spend',fmt(costs.Gems*count)])
+   if($('genCoal').value!==''&&Number($('genCoal').value)>=0)stats.push(['Coal to earn',fmt(Math.max(0,costs.Coal*count-Number($('genCoal').value)))])
+   if($('genGems').value!==''&&Number($('genGems').value)<costs.Gems*count)output.textContent+=' · Short by '+fmt(costs.Gems*count-Number($('genGems').value))+' Gems.'
+  }
+ }
+ metrics($('genTotals'),stats)
+}
+$('generatorSetup').addEventListener('input',generatorPreview)
+$('target').addEventListener('input',()=>{if(!$('generatorSetup').hidden)generatorPreview()})
+function generatorConfig(){
+ const active=num('active',{max:24}),unattended=num('unattended',{max:24}),startHour=num('startHour',{max:24})
+ const mode=$('genModes').value,model=$('genModel').value
+ if(!mode||!model)throw Error('Choose when the generator runs and how to model its cycles.')
+ if(!$('genConfirm').checked)throw Error('Confirm the Drone Fuel unlock and generator assumptions.')
+ const generatorOnly={confirmedFuelUnlocked:true,priceVariant:'literal-target-overrides-only',
+  level:num('genLevel',{integer:true,min:1}),startingCycleSeconds:num('genCycle'),startingCapacityMultiplier:num('genCapacity'),
+  additiveCapacity:num('genExtra'),cycleSpeedMultiplier:num('genSpeed'),buySeconds:num('genSeconds'),model,
+  runs:{active:true,unattended:mode!=='active',offline:mode==='all'},hephaestusDiscount:bool('genDiscount')}
+ if(model==='source-cycle-discrete')generatorOnly.initialCycleProgress=num('genProgress')
+ const levels={}
+ for(const [key,id] of [['coalProduction','genProductionLevel'],['coalCapacity','genCapacityLevel']]){
+  if($(id).value!=='')levels[key]=num(id,{integer:true,max:25})
+ }
+ if(Object.keys(levels).length)generatorOnly.coalUpgrades=levels
+ const balances={Coal:num('genCoal'),Fuel:num('genFuel',{integer:true}),Gems:num('genGems',{integer:true})}
+ const scenario={allowCandidate:true,founder:bool('founder'),schedule:{active,unattended,startHour},
+  initialOfflineGameHours:startHour>=active+unattended?num('offlineUsed'):0,generatorOnly}
+ return {accountOptions:{balances},goal:goal(),scenario}
+}
 function updateGoal(){
+ const generator=$('goalKind').value==='generatorLevel'
+ $('generatorSetup').hidden=!generator
+ for(const id of ['floorFields','transmuterField','miningFields','build','observationPanel'])$(id).hidden=generator
+ $('planTitle').textContent=generator?'3 / Plan':'4 / Plan'
+ if(generator)generatorPreview()
  $('floorSetup').hidden=$('goalKind').value!=='floor'
  $('damageInvestments').hidden=!['damage','obelisk','resource','floor'].includes($('goalKind').value)
  $('workshopSetup').hidden=$('goalKind').value!=='workshopUpgrade'
@@ -106,7 +175,7 @@ function updateGoal(){
  updateSkillTiming();$('durationField').hidden=$('goalKind').value!=='production';$('resourceField').hidden=!['resource','production'].includes($('goalKind').value);$('combatFields').hidden=$('goalKind').value!=='obelisk'}
 function updateSchedule(){const a=Number($('active').value),u=Number($('unattended').value);$('offlineText').textContent=$('active').value!==''&&$('unattended').value!==''&&a+u<=24?'Offline hours/day: '+fmt(24-a-u):'Specify a valid schedule totaling at most 24 online hours.'}
 for(const r of economyCatalog.resources){const o=el('option',r.id);o.value=r.id;$('goalResource').append(o)}
-$('goalKind').onchange=()=>{updateGoal();if($('goalKind').value==='obelisk')set('target','');resetSimple();advancedConfig=null;invalidate()};
+$('goalKind').onchange=()=>{if(['obelisk','generatorLevel'].includes($('goalKind').value))set('target','');updateGoal();resetSimple();advancedConfig=null;invalidate()};
 for(const id of ['active','unattended'])$(id).oninput=updateSchedule;
 function floorList(){
  const highest=num('highest',{integer:true,min:1,max:132}),start=num('floor',{integer:true,min:1,max:highest});
@@ -130,6 +199,7 @@ function clearModes(f,g){
 }
 function goal(){
  const kind=$('goalKind').value
+ if(kind==='generatorLevel')return {kind,target:num('target',{integer:true,min:1})}
  if(kind==='workshopUpgrade')return {kind,id:$('workshopItem').value,target:num('target',{integer:true,min:1})}
  if(kind==='production')return {kind,resource:$('goalResource').value,target:num('target'),hours:num('holdHours')};
  if(kind==='skill')return {kind,id:$('skillGoal').value,target:num('skillRank',{min:1,max:3,integer:true})};return {kind,target:num('target',{integer:['workshop','contracts','obelisk','floor'].includes(kind),min:kind==='obelisk'?1:0}),...(kind==='resource'?{resource:$('goalResource').value}:{})}}
@@ -184,6 +254,7 @@ function prepareInputs(prefill=null){
 }
 function simpleConfig(replacement=null){
  if(!account||!raw)throw Error('Load an account first');
+ if($('goalKind').value==='generatorLevel')return generatorConfig()
  const accessible=floorList(),g=goal(),fs=profileFloors(accessible,g);if(!simpleScope.length||JSON.stringify(fs)!==JSON.stringify(simpleFloors))throw Error('Prepare relevant inputs after changing floors or goal');
  const active=num('active',{max:24}),unattended=num('unattended',{max:24}),startHour=num('startHour',{max:23.999999999});
  if(active+unattended>24)throw Error('Online hours exceed 24');
@@ -252,8 +323,19 @@ function applyDemo(){
  set('goalKind',f.goal.kind);set('target',f.goal.target);set('active',24);set('unattended',0);set('startHour',0);set('founder','no');set('transmuter','no');set('offlineUsed',0);set('workshopUnlocked','yes');set('priceVariant','wiki-floor');set('craftRounding','floor');set('craftSeconds',0);set('switchSeconds',0);set('buySeconds',0);$('candidate').checked=true;
  prepareInputs(f);updateSchedule();stateText('Fictional example ready. All production rates and action timing are synthetic.');
 }
+$('generatorDemo').onclick=()=>{
+ const f=generatorFixture(),g=f.scenario.generatorOnly,w=f.accountOptions.balances
+ renderAccount(f.exportData)
+ for(const [id,value] of Object.entries({goalKind:f.goal.kind,target:f.goal.target,...f.scenario.schedule,
+  founder:'no',genLevel:g.level,genCoal:w.Coal,genGems:w.Gems,genFuel:w.Fuel,genExtra:g.additiveCapacity,
+  genSpeed:g.cycleSpeedMultiplier,genSeconds:g.buySeconds,genModel:g.model,genModes:'online',genDiscount:'no',
+  depth:f.search.depth,width:f.search.beamWidth,horizon:f.search.horizonHours}))set(id,value)
+ $('genConfirm').checked=true
+ updateGoal();updateSchedule()
+ stateText('Fictional generator example ready. Select Calculate plan to compare routes.')
+}
 $('demo').onclick=()=>{try{applyDemo()}catch(e){stateText(e.message)}};
-$('clear').onclick=()=>{clearObservation();invalidate();raw=null;account=null;resetSkills();resetInvestments();set('workshopThrough','');$('fixedWorkshop').checked=false;set('workshopItem','unlockPlenty');$('workshopPath').textContent='';$('workshopBill').textContent='';advancedConfig=null;resetSimple();resetCombat();set('goalKind','workshop');updateGoal();$('coverage').hidden=true;$('accountStatus').textContent='No account loaded.';set('config','');$('configStatus').textContent='';$('exportFile').value='';$('configFile').value='';for(const id of ['highest','floor','floors','target','active','unattended','startHour','founder','transmuter','offlineUsed','workshopUnlocked','priceVariant','craftRounding','craftSeconds','switchSeconds','buySeconds'])set(id,'');$('candidate').checked=false;updateSchedule();stateText('Account cleared.')};
+$('clear').onclick=()=>{clearObservation();invalidate();raw=null;account=null;resetSkills();resetInvestments();set('workshopThrough','');$('fixedWorkshop').checked=false;set('workshopItem','unlockPlenty');$('workshopPath').textContent='';$('workshopBill').textContent='';advancedConfig=null;resetSimple();resetCombat();resetGenerator();set('goalKind','workshop');updateGoal();$('coverage').hidden=true;$('accountStatus').textContent='No account loaded.';set('config','');$('configStatus').textContent='';$('exportFile').value='';$('configFile').value='';for(const id of ['highest','floor','floors','target','active','unattended','startHour','founder','transmuter','offlineUsed','workshopUnlocked','priceVariant','craftRounding','craftSeconds','switchSeconds','buySeconds'])set(id,'');$('candidate').checked=false;updateSchedule();stateText('Account cleared.')};
 $('exportFile').onchange=async()=>{try{const file=$('exportFile').files[0];if(file){if(file.size>10_000_000)throw Error('Export exceeds 10 MB');renderAccount(JSON.parse(await file.text()))}}catch(e){stateText('Import failed: '+e.message)}};
 $('configFile').onchange=async()=>{try{const file=$('configFile').files[0];if(file){if(file.size>10_000_000)throw Error('Config exceeds 10 MB');invalidate();advancedConfig=null;set('config',await file.text());$('configStatus').textContent='Review and use configuration.'}}catch(e){stateText(e.message)}};
 $('useConfig').onclick=()=>{try{const c=JSON.parse($('config').value);if(!c.accountOptions||!c.scenario||!c.goal)throw Error('Config must contain accountOptions, scenario and goal');invalidate();advancedConfig=c;$('configStatus').textContent='Advanced config selected; it overrides simple setup. Search budget below still applies.';stateText('Advanced configuration ready.')}catch(e){stateText(e.message)}};
@@ -290,10 +372,22 @@ $('obsApply').onclick=()=>{
 };
 function renderResult(r){
  $('result').hidden=false;const best=r.best,search=r.search;
- metrics($('resultMetrics'),[['Status',r.status],['Best real hours',fmt(best?.elapsedHours)],['Greedy real hours',fmt(search?.greedy?.elapsedHours)],['Beam real hours',fmt(search?.beam?.elapsedHours)],...(best?.productionWindow?[['Minimum per real hour',fmt(best.productionWindow.minimumRate)],['Real hours sustained',fmt(best.productionWindow.hours)]]:[]),...(best?.finalFloorProgress?[['Highest unlocked floor',best.finalFloorProgress.highestFloor]]:[]),...(best?.finalUpgradeLevel!=null?[['Final Workshop level',fmt(best.finalUpgradeLevel)]]:[]),...(best?.finalSkillLevel!=null?[['Final skill level',fmt(best.finalSkillLevel)]]:[]),['Final damage',fmt(best?.finalDamage)],...(best?.finalCombat?[['Expected remaining HP',fmt(best.finalCombat.remainingHealth)]]:[])]);
- $('resultEvidence').textContent=best?'Candidate model: '+(r.evidence?.limitations??[]).join('; '):[...(r.readiness?.missing??[]),...(r.readiness?.warnings??[])].join('; ')||'No supported goal-reaching path found within this search.';
- const tbody=$('steps').querySelector('tbody');tbody.replaceChildren();for(const s of best?.steps??[]){const tr=el('tr');
-  for(const v of [s.command.type+(s.command.id?' '+s.command.id:s.command.recipe?' '+s.command.recipe:'')+' — '+(s.reason??''),fmt(s.durationHours)+' h',String(s.floorBefore)+' → '+String(s.floorAfter)+(s.unlockedFloor?' · unlocked '+s.unlockedFloor:''),Object.entries(s.changes).map(([k,v])=>(v>0?'+':'')+fmt(v)+' '+k).join('; ')||'—',fmt(s.pickaxeDamageBefore)+' → '+fmt(s.pickaxeDamageAfter)])tr.append(el('td',v));tbody.append(tr)}
+ metrics($('resultMetrics'),[['Status',r.status],['Best real hours',fmt(best?.elapsedHours)],['Greedy real hours',fmt(search?.greedy?.elapsedHours)],['Beam real hours',fmt(search?.beam?.elapsedHours)],...(best?.finalGeneratorLevel!=null?[['Final generator level',fmt(best.finalGeneratorLevel)]]:[]),...(best?.productionWindow?[['Minimum per real hour',fmt(best.productionWindow.minimumRate)],['Real hours sustained',fmt(best.productionWindow.hours)]]:[]),...(best?.finalFloorProgress?[['Highest unlocked floor',best.finalFloorProgress.highestFloor]]:[]),...(best?.finalUpgradeLevel!=null?[['Final Workshop level',fmt(best.finalUpgradeLevel)]]:[]),...(best?.finalSkillLevel!=null?[['Final skill level',fmt(best.finalSkillLevel)]]:[]),...(best?.finalGeneratorLevel!=null?[]:[['Final damage',fmt(best?.finalDamage)]]),...(best?.finalCombat?[['Expected remaining HP',fmt(best.finalCombat.remainingHealth)]]:[])]);
+ $('resultEvidence').textContent=best?'Candidate estimates. '+(r.evidence?.limitations??[]).join(' · '):[...(r.readiness?.missing??[]),...(r.readiness?.warnings??[]),...(search?.reason?[search.reason]:search?.diagnostics?.blocked??[])].join(' · ')||'No supported goal-reaching path found within this search.';
+ const generator=best?.finalGeneratorLevel!=null
+ const columns=generator?['Action','Real time','Elapsed','Resource change','Generator']:['Action','Real time','Floor','Resource change','Damage']
+ $('steps').querySelectorAll('th').forEach((th,i)=>th.textContent=columns[i])
+ const tbody=$('steps').querySelector('tbody')
+ tbody.replaceChildren()
+ for(const s of best?.steps??[]){
+  const tr=el('tr')
+  const action=generator?(s.reason||s.command.type):s.command.type+(s.command.id?' '+s.command.id:s.command.recipe?' '+s.command.recipe:'')+' — '+(s.reason??'')
+  const floor=String(s.floorBefore)+' → '+String(s.floorAfter)+(s.unlockedFloor?' · unlocked '+s.unlockedFloor:'')
+  const changes=Object.entries(s.changes).map(([k,v])=>(v>0?'+':'')+fmt(v)+' '+k).join(' · ')||'—'
+  const last=generator?'Level '+s.generatorLevel:fmt(s.pickaxeDamageBefore)+' → '+fmt(s.pickaxeDamageAfter)
+  for(const v of [action,fmt(s.durationHours)+' h',generator?fmt(s.elapsedHours)+' h':floor,changes,last])tr.append(el('td',v))
+  tbody.append(tr)
+ }
  $('diagnostics').textContent=JSON.stringify({readiness:r.readiness,search:search?{status:search.status,greedy:search.greedy&&{reached:search.greedy.reached,attempted:search.greedy.attempted},beam:search.beam&&{reached:search.beam.reached,attempted:search.beam.attempted,budgetLimited:search.beam.budgetLimited,blocked:search.beam.blocked,rejected:search.beam.rejected}}:null,evidence:r.evidence},null,2);
  stateText(best?'Plan found and replayed. No global optimum or game-validated timing claimed.':'Plan not reached: review missing inputs and diagnostics.');
 }

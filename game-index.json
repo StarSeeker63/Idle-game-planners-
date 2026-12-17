@@ -85,6 +85,12 @@
     "stat-graph.js": [
       "compileStatGraph"
     ],
+    "generator-model.js": [
+      "generatorBill",
+      "generatorFuelCosts",
+      "createGeneratorModel",
+      "productionTargetWait"
+    ],
     "autonomous-planner.js": [
       "discoverActions",
       "planAutomatically"
@@ -131,6 +137,13 @@
       "scope": "Separate GitHub implementation. Excluded from main coverage."
     }
   ],
+  "generators": {
+    "record": "costs:7850:19",
+    "rules": "wiki/pages/160.txt",
+    "goal": "generatorLevel",
+    "demo": "generatorFixture() in prototype-fixture.js or Load generator demo in experimental.html",
+    "status": "Partial. Target-level Fuel overrides only. See price:generator.level and clock:generator in missing-data.json."
+  },
   "workshop": {
     "record": "costs:7963:8",
     "generate": "node tools/workshop.mjs",

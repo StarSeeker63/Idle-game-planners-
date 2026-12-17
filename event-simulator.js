@@ -35,21 +35,26 @@ function debit(wallet,costs){
 export function createSliceSimulator(input){
  validateCatalog(sliceCatalog);
  const c=clone(input);if(c.allowCandidate!==true)throw Error('Explicit candidate consent required');
+ const generatorOnly=c.generatorOnly===true
  const generalized=c.resourceScope!==undefined,resourceIds=generalized?c.resourceScope:legacyResourceIds;
- if(!Array.isArray(resourceIds)||!resourceIds.length||new Set(resourceIds).size!==resourceIds.length||resourceIds.some(k=>!economyCatalog.resources.some(r=>r.id===k)))throw Error('Invalid resource scope');
+ if(!Array.isArray(resourceIds)||(!generatorOnly&&!resourceIds.length)||new Set(resourceIds).size!==resourceIds.length||resourceIds.some(k=>!economyCatalog.resources.some(r=>r.id===k)))throw Error('Invalid resource scope');
+ if(generatorOnly&&(resourceIds.length||!c.support?.generator?.investment||c.accessibleFloors?.length!==1||
+  c.floorProgress||c.workshopUnlocked!==false||c.transmuterEnabled!==false||c.supportActionSeconds!==0||
+  c.jointProfiles||c.profiles||c.combat||c.passive||c.lootbugs||c.workshopProduction||c.gemUpgrades||
+  Object.keys(c.support.drones??{}).length||Object.keys(c.support.bombs??{}).length))throw Error('Invalid generator-only scope')
  if(generalized&&c.support!==undefined&&resourceIds.some(k=>supportCurrencyIds.includes(k)))throw Error('Duplicate support currency');
  const bars=resourceIds.filter(k=>k.endsWith('.bar')),zero=()=>Object.fromEntries(resourceIds.map(k=>[k,0]));
  const recipes=(generalized?economyCatalog.recipes:sliceCatalog.recipes).filter(r=>resourceIds.includes(r.ore)&&resourceIds.includes(r.bar));
  const schedule=validateSchedule(c.schedule),speed=num(c.gameSpeed,'game speed');if(!speed)throw Error('Positive game speed required');
  const founder=bool(c.founder,'Founder state'),transmuter=bool(c.transmuterEnabled,'Transmuter state');
  const craftIncome=bool(c.mineWhileCrafting,'craft mining assumption'),craftSeconds=num(c.secondsPerPaidCraft,'craft seconds/paid craft'),switchSeconds=num(c.floorSwitchSeconds,'switch seconds'),buySeconds=num(c.purchaseSeconds,'purchase seconds');
- const cap=integer(c.workshopCap,'effective workshop cap'),level=integer(c.workshopLevel,'workshop level');
- if(cap<level||cap>10000||cap===0)throw Error('Invalid effective cap');
- if(!['wiki-floor','workbook-cumulative-round'].includes(c.priceVariant))throw Error('Explicit cost variant required');
- if(!['floor','nearest'].includes(c.craftRounding))throw Error('Explicit craft rounding required');
- const unlock=bool(c.workshopUnlocked,'workshop unlock confirmation'),damage=num(c.pickaxeDamage,'starting pickaxe damage');if(!damage)throw Error('Positive damage required');
+ const cap=generatorOnly?null:integer(c.workshopCap,'effective workshop cap'),level=generatorOnly?c.workshopLevel:integer(c.workshopLevel,'workshop level');
+ if(!generatorOnly&&(cap<level||cap>10000||cap===0))throw Error('Invalid effective cap');
+ if(!generatorOnly&&!['wiki-floor','workbook-cumulative-round'].includes(c.priceVariant))throw Error('Explicit cost variant required');
+ if(!generatorOnly&&!['floor','nearest'].includes(c.craftRounding))throw Error('Explicit craft rounding required');
+ const unlock=bool(c.workshopUnlocked,'workshop unlock confirmation'),damage=generatorOnly?c.pickaxeDamage:num(c.pickaxeDamage,'starting pickaxe damage');if(!generatorOnly&&!damage)throw Error('Positive damage required');
  const coefficient=sliceCatalog.upgrade.bonusPerLevel,derive=compileStatGraph(['workshopDamageLevel','otherDamage'],[{output:'pickaxeDamage',inputs:['workshopDamageLevel','otherDamage'],operator:'multiply-by-linear-pool',parameters:{coefficient}}]);
- const otherDamage=damage/(1+coefficient*level),offlineCap=founder?sliceCatalog.offline.founderCapGameHours:sliceCatalog.offline.capGameHours;
+ const otherDamage=generatorOnly?null:damage/(1+coefficient*level),offlineCap=founder?sliceCatalog.offline.founderCapGameHours:sliceCatalog.offline.capGameHours;
  if(!Array.isArray(c.accessibleFloors)||!c.accessibleFloors.length||new Set(c.accessibleFloors).size!==c.accessibleFloors.length)throw Error('Explicit accessible floor IDs required');
  const floorProgress=c.floorProgress??null;
  const worldEnd=f=>f<=42?42:f<=72?72:f<=102?102:132;
@@ -62,7 +67,7 @@ export function createSliceSimulator(input){
   const clears=num(floorProgress.initialClears,'initial clears');if(highest<gate&&clears>=floorClearRequirement(highest,floorProgress.clearMultiplier,floorProgress.rounding).required)throw Error('Initial clears already reach next floor');
  }
  const possibleFloors=[...c.accessibleFloors,...(floorProgress?Array.from({length:floorProgress.confirmedGateThrough-floorProgress.highestFloor},(_,i)=>floorProgress.highestFloor+i+1):[])];
- const floorMap=new Map((generalized?economyCatalog.floors:sliceCatalog.floors).map(f=>[f.id,f]));for(const f of possibleFloors){if(!floorMap.has(f))throw Error('Unsupported floor '+f);if(Object.keys(floorMap.get(f).shares).some(k=>!resourceIds.includes(k)))throw Error('Missing tracked ore for floor '+f);}
+ const floorMap=new Map((generalized?economyCatalog.floors:sliceCatalog.floors).map(f=>[f.id,f]));for(const f of possibleFloors){if(!floorMap.has(f))throw Error('Unsupported floor '+f);if(!generatorOnly&&Object.keys(floorMap.get(f).shares).some(k=>!resourceIds.includes(k)))throw Error('Missing tracked ore for floor '+f);}
  if(!c.accessibleFloors.includes(c.floor))throw Error('Starting floor inaccessible');
  const wallet=Object.fromEntries(resourceIds.map(k=>[k,num(c.balances?.[k],'balance '+k)]));
  const currencyScope=resourceIds.filter(k=>!k.endsWith('.ore')&&!k.endsWith('.bar'));
@@ -156,7 +161,7 @@ export function createSliceSimulator(input){
  const reservedConditions=['floor','mode','gameSpeed','gameVersion','droneGrades','baseDroneLevels','suitLevels','equipment','powered','fireRates','bombDamage','bombCapacities','oreSellMultiplier','bombRechargeMultiplier','workshopProductionLevels','droneFuelDurationMultiplier','droneXPMultiplier'];
  if(reservedConditions.some(k=>Object.hasOwn(fixedConditions,k)))throw Error('Cannot override dynamic production conditions');
  if(support&&transmuter&&!Object.hasOwn(c.support.bombs,'transmuter'))throw Error('Direct bar scenario requires tracked Transmuter');
- if(support&&(!jointProfiles||c.supportActionSeconds!==0))throw Error('Explicit joint profiles and zero support action duration required');
+ if(support&&!generatorOnly&&(!jointProfiles||c.supportActionSeconds!==0))throw Error('Explicit joint profiles and zero support action duration required');
  const calculated=c.calculatedMining??{};
  if(!support&&currencyScope.length)for(const m of modes.filter(m=>schedule[m]>0))for(const k of currencyScope)num(c.currencyRates?.[m]?.[k],'explicit real-hour currency rate '+m+'/'+k);
  const combat=c.combat??null;
@@ -173,6 +178,7 @@ export function createSliceSimulator(input){
  const requiresProfile=(f,m)=>!calcFor(f,m)||transmuter;
  if(!support&&possibleFloors.some(f=>modes.some(m=>schedule[m]>0&&!calcFor(f,m)))&&c.equalExpectedOreYield!==true)throw Error('Explicit equal ore yield scenario required for fallback');
  for(const f of possibleFloors){
+  if(generatorOnly)continue;
   if(support){if(!Array.isArray(jointProfiles[f]))throw Error('Missing joint profiles for floor '+f);continue;}
   if(!modes.some(m=>schedule[m]>0&&requiresProfile(f,m)))continue;
   const rows=c.profiles?.[f];if(!Array.isArray(rows)||!rows.length||rows[0].minDamage!==0)throw Error('Missing baseline profile for floor '+f);
@@ -188,7 +194,7 @@ export function createSliceSimulator(input){
  }
  const blocks=[];let boundary=0;for(const mode of modes){const end=boundary+schedule[mode];if(end>boundary)blocks.push({mode,start:boundary,end});boundary=end}
  const stateSet=new WeakSet();
- const state=(x,window)=>{if(window)x.productionWindow=window;else if(x.productionWindow){x={...x};delete x.productionWindow}for(const k of resourceIds)num(x.balances[k],'result '+k);num(x.elapsedHours,'elapsed time');num(x.pickaxeDamage,'damage');num(x.offlineUsed,'offline used');const s=freeze(x);stateSet.add(s);return s};
+ const state=(x,window)=>{if(window)x.productionWindow=window;else if(x.productionWindow){x={...x};delete x.productionWindow}for(const k of resourceIds)num(x.balances[k],'result '+k);num(x.elapsedHours,'elapsed time');if(!generatorOnly)num(x.pickaxeDamage,'damage');num(x.offlineUsed,'offline used');const s=freeze(x);stateSet.add(s);return s};
  const check=s=>{if(!stateSet.has(s))throw Error('State belongs to a different simulation');return s};
  function phaseAt(s){const phase=s.phase;const b=blocks.find(b=>phase>=b.start&&phase<b.end);return {...b,phase,remaining:b.end-phase}}
  const firstMode=phaseAt({phase:schedule.startHour}).mode;
@@ -239,7 +245,8 @@ export function createSliceSimulator(input){
   if(eligibleRows.length>1&&eligibleRows.at(-2).minDamage===row.minDamage)throw Error('Ambiguous production profile for current conditions');
   const p=row?.[phase.mode];
   let profileStatus,jointClears,jointVeinEffects;
-  if(support){
+  if(generatorOnly){profileStatus='generator-only'}
+  else if(support){
    if(income&&remainingCap>0){const joint=selectJointProfile(jointProfiles[s.floor],{mode:phase.mode,damage:s.pickaxeDamage,plan:supportPlan,resourceIds,allowDirectBars:transmuter,context,requiredConditions});
     for(const k of resourceIds)rates[k]=joint.rates[k]*speed*(phase.mode==='offline'?(k.endsWith('.bar')?sliceCatalog.offline.transmuter:k.endsWith('.ore')?sliceCatalog.offline.ore:1):1);
     profileStatus='joint-'+joint.status;jointClears=joint.clearsPerGameHour;jointVeinEffects=joint.veinEffects;
@@ -290,7 +297,7 @@ export function createSliceSimulator(input){
   }
   const nextPassive=passive?passive.advance(s.passive,p.mode,speed,p.untilCap>0,dt):null;
   const nextLootbugs=lootbugs?lootbugs.advance(s.lootbugs,{floor:s.floor,mode:p.mode,speed,eligible:p.untilCap>0,supportPlan:p.supportPlan},dt):null;
-  const nextSupport=support?support.advance(s.support,p.mode,s.floor,dt*speed,{deploy:income,eligible:p.untilCap>0}):null;
+  const nextSupport=support?support.advance(s.support,p.mode,s.floor,dt*speed,{deploy:income,eligible:p.untilCap>0,coalTarget:event==='target'?target.Coal:undefined}):null;
   return {state:state({...s,elapsedHours:elapsed,phase,balances,offlineUsed,...(support?{support:nextSupport}:{}),...(floorProgress?{floorProgress:progress}:{}),...(passive?{passive:nextPassive}:{}),...(lootbugs?{lootbugs:nextLootbugs}:{})}),event};
  }
  function sustainProduction(s,{resource,target,hours}){
@@ -301,6 +308,7 @@ export function createSliceSimulator(input){
   for(let i=0;s.elapsedHours<end;i++){
    if(i>=10000)throw Error('Event budget exceeded');
    const rate=production(s).rates[resource];
+   if(!Number.isFinite(rate))throw Error('Missing production rate for '+resource);
    if(!(rate>=target))throw Error('Production requires a sustained rate');
    minimumRate=Math.min(minimumRate,rate);
    s=step(s,end-s.elapsedHours).state;
@@ -443,5 +451,5 @@ export function createSliceSimulator(input){
  }
  return Object.freeze({initial,production,remainingWorkshopBill,step,advance,switchFloor,craft,quote,purchase,replay,supportAction,fight,contractAction,buyRegular,claimFreebies,claimLootbugs,buyDroneSuit,unlockDroneSuit,buyCoalUpgrade,buyBaseDrone,buyGem,buyWorkshopProduction,conversionAction,quoteDronePoints:(s,count)=>{check(s);if(!conversions)throw Error('Conversions disabled');return conversions.pointQuote(s.conversions,count)},actionInfo,wallet:s=>{check(s);return walletView(s)},
   evidence:freeze({status:'expected-value-candidate',support:support?.evidence??null,priceVariant:c.priceVariant,craftRounding:c.craftRounding,rawExport:c.rawExport??null,importedWallet:c.importedWallet??null,
-  limitations:[...(workshopProduction?.dynamic?['Workshop calculator ratios relative to starting stats, no final rounding. Bomb effects require support profiles.']:[]),'fixed speed and other stats','calculated active serial scenario or explicit fallback; no verified targeting physics','equal yield per ore node only in fallback','craft count is expected paid crafts; RNG not simulated','action timing and income assumptions supplied by scenario',...(floorProgress?['floor progression uses expected online clears and explicitly confirmed same-world gates; not guaranteed unlock']:[]),...(passive?['freebie banking clock and extra reward procs explicitly selected; offline chest quantities are expectations']:[]),...(veins?[jointVeins?'joint vein income uses explicit matched effective Veinseeker stats, uniform earlier ore portal routing, conditional portal multipliers, full clears and bounded active manual morph; explicit morph ordering, no combined Void/morph, Elixir or saturation model':'natural vein income only; explicit full-clear rates, yield and fixed effective stats; no portal, Veinseeker, Elixir or saturation model']:[]),...(stars?['expected star production uses fixed wish or explicit external online rates, offline camp/follow/wish, supplied fixed effective stats and no temporary effects or spawn saturation; off-target follow/wish income excluded']:[]),...(lootbugs?['expected lootbug bank uses explicit clock/cap and fixed golden mix, active claim only, free and golden tangible rewards; paid offers, temporary buffs, Cherry/Arch/Fishing rewards and dynamic Bear effects excluded']:[])]})});
+  limitations:generatorOnly?['Generator only. Fixed speed and supplied cycle assumptions. No other income or drone spending.','Literal Fuel prices use candidate target-level indexing (Drones/Costs rev32835). Fuel crafting takes zero time.']: [ ...(workshopProduction?.dynamic?['Workshop calculator ratios relative to starting stats, no final rounding. Bomb effects require support profiles.']:[]),'fixed speed and other stats','calculated active serial scenario or explicit fallback; no verified targeting physics','equal yield per ore node only in fallback','craft count is expected paid crafts; RNG not simulated','action timing and income assumptions supplied by scenario',...(floorProgress?['floor progression uses expected online clears and explicitly confirmed same-world gates; not guaranteed unlock']:[]),...(passive?['freebie banking clock and extra reward procs explicitly selected; offline chest quantities are expectations']:[]),...(veins?[jointVeins?'joint vein income uses explicit matched effective Veinseeker stats, uniform earlier ore portal routing, conditional portal multipliers, full clears and bounded active manual morph; explicit morph ordering, no combined Void/morph, Elixir or saturation model':'natural vein income only; explicit full-clear rates, yield and fixed effective stats; no portal, Veinseeker, Elixir or saturation model']:[]),...(stars?['expected star production uses fixed wish or explicit external online rates, offline camp/follow/wish, supplied fixed effective stats and no temporary effects or spawn saturation; off-target follow/wish income excluded']:[]),...(lootbugs?['expected lootbug bank uses explicit clock/cap and fixed golden mix, active claim only, free and golden tangible rewards; paid offers, temporary buffs, Cherry/Arch/Fishing rewards and dynamic Bear effects excluded']:[])]})});
 }

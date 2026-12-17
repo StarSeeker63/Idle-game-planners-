@@ -5,18 +5,37 @@ const overrides=Object.freeze({3:2,4:4,5:6,6:9,7:12,8:17,9:24,10:33,13:97,14:141
 const n=(v,k,positive=false)=>{if(typeof v!=='number'||!Number.isFinite(v)||v<0||positive&&v===0)throw Error('Invalid '+k);return v};
 const int=(v,k)=>{n(v,k,true);if(!Number.isSafeInteger(v))throw Error('Invalid '+k);return v};
 const close=(a,b)=>Math.abs(a-b)<=1e-10*Math.max(1,Math.abs(a),Math.abs(b));
+// Drones/Costs rev32835, costs:7850:19. Keep the target-level interpretation
+// explicit. The table's row count is not a gameplay cap. Never skip a gap.
+export function generatorBill(current,target){
+ int(current,'generator level');int(target,'generator target')
+ const steps=[]
+ let fuel=0
+ for(let level=current+1;level<=target;level++){
+  if(!Object.hasOwn(overrides,level))return {steps,fuel:null,missingLevel:level}
+  steps.push({level,fuel:overrides[level]})
+  fuel+=overrides[level]
+ }
+ return {steps,fuel,missingLevel:null}
+}
+export const missingGeneratorPrice=level=>'Missing generator Fuel price for level '+level+'. Only literal target prices in Drones/Costs rev32835 are supported.'
+
+export function generatorFuelCosts(discount){
+ if(typeof discount!=='boolean')throw Error('Explicit Hephaestus discount required')
+ return {Coal:discount?40:50,Gems:5} // Drones rev35036, Make Fuel from Coal
+}
 export function createGeneratorModel(config,initialCoalLevels={},initialGeneratorLevel){
  const c=structuredClone(config);
  if(!['source-cycle-fluid','source-cycle-discrete'].includes(c.model)||c.capacityModel!=='separate-multiplicative-coal-pool'||c.priceVariant!=='literal-target-overrides-only')throw Error('Explicit candidate generator model required');
  const level=int(c.level,'generator level');if(initialGeneratorLevel!==undefined&&level!==initialGeneratorLevel)throw Error('Generator level conflicts with coal investment');
  const cycle=n(c.startingCycleSeconds,'starting cycle seconds',true),speed=n(c.cycleSpeedMultiplier,'cycle speed multiplier',true),multi=n(c.startingCapacityMultiplier,'capacity multiplier',true),add=n(c.additiveCapacity,'additive capacity'),seconds=n(c.buySeconds,'generator purchase seconds');
- const production0=initialCoalLevels.coalProduction??0,capacity0=initialCoalLevels.coalCapacity??0;
- if(cycle<=25-production0)throw Error('Generator cycle would become nonpositive');
+ const {coalProduction:production0,coalCapacity:capacity0}=initialCoalLevels
+ if(production0!==undefined&&cycle<=25-production0)throw Error('Generator cycle would become nonpositive');
  function values(l,levels={}){
   int(l,'generator level');if(l<level)throw Error('Generator level below initial');
   const p=levels.coalProduction??production0,k=levels.coalCapacity??capacity0;
-  const cycleSeconds=n(cycle-(p-production0),'effective cycle seconds',true);
-  const capacityMultiplier=multi*(1+.1*k)/(1+.1*capacity0);
+  const cycleSeconds=production0===undefined?cycle:n(cycle-(p-production0),'effective cycle seconds',true);
+  const capacityMultiplier=capacity0===undefined?multi:multi*(1+.1*k)/(1+.1*capacity0);
   return {cycleSeconds,capacity:n(l*1000*capacityMultiplier+add,'effective coal capacity'),coalPerGameHour:n(3600*l*speed/cycleSeconds,'coal rate')};
  }
  const initial=values(level,initialCoalLevels);

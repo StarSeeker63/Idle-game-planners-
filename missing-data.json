@@ -51,6 +51,24 @@
       "fallback": "Require a known level quote or skip purchase."
     },
     {
+      "id": "price:generator.level",
+      "reason": "Generator purchases lack reconciled Fuel prices for targets 2, 11, 12, 15 and 27 onward. Drones rev35036 line 307 and Drones/Costs rev32835 row 19 use different representations with unresolved indexing and rounding.",
+      "reference": "wiki/costs/7850.jsonl",
+      "fallback": "Use only explicit target-level overrides. Stop the dependent route at the first gap. The table length is not a game cap."
+    },
+    {
+      "id": "clock:generator",
+      "reason": "Exact cycle phase, Elixir timing, capacity rounding and offline mode behavior are unresolved for generator production.",
+      "reference": "wiki/pages/160.txt",
+      "fallback": "Require explicit clock, speed, flat capacity and mode choices. Keep continuous average and discrete policies distinct."
+    },
+    {
+      "id": "save:generator",
+      "reason": "Generator level, Coal, Fuel items and Gems lack usable export mappings for purchases.",
+      "reference": "save-schema.json",
+      "fallback": "Require level and balances. Resolve cycle seconds and capacity multiplier from known stats without inferring the other fields."
+    },
+    {
       "id": "effect:gem.pickaxe",
       "reason": "Conflicting damage scaling",
       "reference": "FORMULA_VALIDATION.md",
@@ -103,12 +121,6 @@
       "reason": "missing export slot",
       "reference": "phase2.json",
       "fallback": "Skip blocked transition."
-    },
-    {
-      "id": "topic:Generators",
-      "reason": "Review pending for Generators (coverage flag only)",
-      "reference": "phase2.json",
-      "fallback": "Use individually cited rules where present."
     },
     {
       "id": "topic:Production",

@@ -6,9 +6,17 @@ import {supportCurrencyIds} from './economy-ledger.js';
 const known=x=>typeof x==='number'&&Number.isFinite(x)&&x>=0;
 export function accountReadiness(account,scenario,goal){
  const missing=[],warnings=[...account.issues];
- if(account.progression.highestFloor===null)missing.push('Highest reached floor (not current occupied floor)');
  if(account.versionStatus==='unvalidated version'&&scenario.allowUnverifiedVersion!==true)missing.push('Consent for unvalidated export version');
  if(!scenario.schedule)missing.push('Play schedule and starting phase');
+ if(scenario.generatorOnly!==undefined){
+  if(goal?.kind!=='generatorLevel'||!Number.isSafeInteger(goal.target)||goal.target<1)missing.push('Positive whole generator target level')
+  if(scenario.allowCandidate!==true)missing.push('Candidate model consent')
+  if(typeof scenario.founder!=='boolean')missing.push('Founder status')
+  for(const k of supportCurrencyIds)if(!known(account.wallet[k]))missing.push('Support balance: '+k)
+  return {ready:!missing.length&&!warnings.length,missing,warnings}
+ }
+ if(account.progression.highestFloor===null)missing.push('Highest reached floor (not current occupied floor)');
+ if(goal?.kind==='generatorLevel'&&!scenario.support?.generator?.investment)missing.push('Explicit generator investment scenario')
  if(!Array.isArray(scenario.resourceScope)||!scenario.resourceScope.length)missing.push('Tracked resource scope');
  else for(const k of scenario.resourceScope)if(!known(account.wallet[k]))missing.push('Balance: '+k);
  if(!scenario.profiles&&!scenario.calculatedMining&&!scenario.jointProfiles)missing.push('Supported production profile or explicit calculated mining scenario');
@@ -41,10 +49,10 @@ export function runAccountPlan({exportData,accountOptions={},scenario={},goal,se
   const before=sim.wallet(previous),after=sim.wallet(s),changes={};
   for(const k of Object.keys(after))if(known(before[k])&&known(after[k])&&after[k]!==before[k])changes[k]=after[k]-before[k];
   const unlockedFloor=s.floorProgress&&s.floorProgress.highestFloor>previous.floorProgress.highestFloor?s.floorProgress.highestFloor:null;
-  steps.push({unlockedFloor,command:plan.best.commands[i],floorBefore:previous.floor,floorAfter:s.floor,elapsedHours:s.elapsedHours,durationHours:s.elapsedHours-previous.elapsedHours,changes,pickaxeDamageBefore:previous.pickaxeDamage,pickaxeDamageAfter:s.pickaxeDamage,combatRemainingHP:s.combat?.remainingHealth??null,reason:plan.best.trace[i]?.reason??null});
+  steps.push({...(s.support?.generatorLevel!==undefined?{generatorLevel:s.support.generatorLevel}:{}),unlockedFloor,command:plan.best.commands[i],floorBefore:previous.floor,floorAfter:s.floor,elapsedHours:s.elapsedHours,durationHours:s.elapsedHours-previous.elapsedHours,changes,pickaxeDamageBefore:previous.pickaxeDamage,pickaxeDamageAfter:s.pickaxeDamage,combatRemainingHP:s.combat?.remainingHealth??null,reason:plan.best.trace[i]?.reason??null});
   previous=s;
  }
- return {status:plan.status,readiness,coverage,search:plan,best:{productionWindow:replay.state.productionWindow??null,elapsedHours:plan.best.elapsedHours,commands:plan.best.commands,steps,finalUpgradeLevel:goal.kind==='workshopUpgrade'?replay.state.workshopProduction.levels[goal.id]:null,finalSkillLevel:goal.kind==='skill'?replay.state.skillLevels[goal.id]:null,finalDamage:replay.state.pickaxeDamage,finalWorkshopLevel:replay.state.workshopLevel,finalCombat:replay.state.combat??null,finalFloorProgress:replay.state.floorProgress??null},evidence:{status:sim.evidence.status,limitations:scenario.skillRoute?[...sim.evidence.limitations,scenario.skillRoute.chronokeeperEffects===true?'Only tracked Chronokeeper effects change. Provisional prerequisites and expected rewards.':'Provisional skill mappings and prerequisites. Skill effects held fixed. Bit income may be expected value.']:sim.evidence.limitations,priceVariant:sim.evidence.priceVariant,craftRounding:sim.evidence.craftRounding}};
+ return {status:plan.status,readiness,coverage,search:plan,best:{...(goal.kind==='generatorLevel'?{finalGeneratorLevel:replay.state.support.generatorLevel}:{}),productionWindow:replay.state.productionWindow??null,elapsedHours:plan.best.elapsedHours,commands:plan.best.commands,steps,finalUpgradeLevel:goal.kind==='workshopUpgrade'?replay.state.workshopProduction.levels[goal.id]:null,finalSkillLevel:goal.kind==='skill'?replay.state.skillLevels[goal.id]:null,finalDamage:replay.state.pickaxeDamage,finalWorkshopLevel:replay.state.workshopLevel,finalCombat:replay.state.combat??null,finalFloorProgress:replay.state.floorProgress??null},evidence:{status:sim.evidence.status,limitations:scenario.skillRoute?[...sim.evidence.limitations,scenario.skillRoute.chronokeeperEffects===true?'Only tracked Chronokeeper effects change. Provisional prerequisites and expected rewards.':'Provisional skill mappings and prerequisites. Skill effects held fixed. Bit income may be expected value.']:sim.evidence.limitations,priceVariant:sim.evidence.priceVariant,craftRounding:sim.evidence.craftRounding}};
 }
 // Calibration of a single constant-condition observation. Do not extrapolate
 // across equipment, floors, damage, schedule, or depletion transitions.

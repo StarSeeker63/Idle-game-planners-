@@ -269,3 +269,15 @@ Sustained production goals in event-simulator.js, autonomous-planner.js, account
 ## 2026-12-14 GitHub evidence workflow
 
 Updated AGENTS.md, CODEX_START.md, README.md, SOURCE_GUIDE.md, DATABASE.md, ROADMAP.md, TASKS.md and SIMULATOR_P4/P5 instructions. Added tools/evidence.mjs, workbook-evidence.json, missing-data.json, game-index.json links and evidence.test.mjs. FORMULA_VALIDATION.md records scope. Baseline 107 tests passed. After generation, node --test passed 108/108. No gameplay comparisons. Next address generator acquisition using tracked evidence.
+
+## 2026-12-17 Schedule-aware generator acquisition
+
+Started from `28266bf` on `phase2/consolidated` with 108 passing Node tests. The local index matched the GitHub tree exactly. Synced the branch by verifying the GitHub commit object and fast-forwarding the matching local references without rewriting files.
+
+- `generator-model.js`, `coal-investment.js`, `support-system.js`, `event-simulator.js` and `autonomous-planner.js` now plan supported generator levels, compare whole and partial Fuel batches, preserve reserves, recalculate rates and open explicitly tracked Coal gates. Fixed a fluid rounding residue that delayed an affordable batch to the horizon. Separated missing production coverage from known zero output.
+- `account-import.js`, `account-prototype.js`, `prototype-fixture.js`, `experimental.html`, `experimental.css` and `experimental.js` add a focused scenario, imported cycle and multiplier checks, a live bill, optional Coal purchases, a demo and a replay timeline.
+- `game-index.json`, `tools/phase2.mjs`, `phase2.json`, `tools/evidence.mjs` and `missing-data.json` route the implementation and record the cost, clock and export gaps. Regenerated `workbook-evidence.json` without content changes. Updated `README.md`, `FORMULA_VALIDATION.md`, `ROADMAP.md` and `TASKS.md`.
+- `generator-route.test.mjs` adds ten structural tests. `tools/browser-smoke.mjs` covers importing a fictional account, two upgrades, a missing price, clearing, the demo and the production investment. Local checks passed with 118 Node tests, six Python normalization tests, the synthetic account CLI, one-year and search benchmarks, Chrome smoke and Git whitespace checks.
+- Identical synthetic level 19 to 20 scenario with 500 Coal, 7,475 Gems, no Fuel and rank 0 Coal Production. Depth 20, width 40, 110 real hours and a 6,000-transition shared limit. Greedy took 97.6974 hours. Beam bought Coal Production first and took 97.2624 hours. Both replayed, with 811 combined attempts. This is a software regression fixture. Gameplay accuracy and global optimality remain unproven.
+
+Next support direct Coal upgrade goals with prerequisite generator purchases. Preserve missing prices and clock assumptions.

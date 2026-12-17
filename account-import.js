@@ -1,3 +1,4 @@
+import {createGeneratorModel} from './generator-model.js';
 import workshopCatalog from './workshop-catalog.js';
 import skillSlots from './skill-slots.js';
 // Export guide rev35366 (WIP); existing workbook-audited planner mappings.
@@ -91,12 +92,55 @@ export function importAccount(input,{balances={},highestFloor=null}={}){
  const missing=[...Object.keys(wallet).filter(k=>wallet[k]===null).map(k=>'balance:'+k),...['highestFloor','damage','gameSpeed','currentFloor'].filter(k=>progression[k]===null),...['workshop level','effective workshop cap'].filter((k,i)=>i?read(s,'bomb_workshop_cap_increase')===null:upgrades['workshop.w1.pickaxe'].level===null)];
  return {raw,skillLevels,version,versionStatus,issues,progression,upgrades,drones,wallet,coverage,arrayCoverage,summary:{fields:coverage.length,arrays:coverage.filter(x=>x.rawType==='array').length,arraySlots:coverage.reduce((a,x)=>a+(x.slots??0),0),interpretedFields:coverage.filter(x=>x.status!=='unresolved').length,unresolvedFields:coverage.filter(x=>x.status==='unresolved').length,mappedArraySlots:arrayCoverage.filter(x=>x.status!=='unresolved').length,unresolvedArraySlots:arrayCoverage.filter(x=>x.status==='unresolved').length,knownBalances:Object.values(wallet).filter(known).length,missing,conflicts:['overcap probability semantics','floor-local effective game speed','gem damage pool','Midas maximum','price rounding','Obelisk reached vs defeated']},status:'partial interpretation; preserve every raw field'};
 }
+// Stats/Drones rev31215. The export provides two effective stats, not a
+// generator level, inventories, additive capacity, or the Elixir clock.
+function resolveGeneratorStats(stats,investment){
+ for(const [key,field] of [['startingCycleSeconds','coal_generation_seconds'],['startingCapacityMultiplier','coal_capacity_multi']]){
+  const v=read(stats,field)
+  if(v===null)continue
+  if(investment[key]!==undefined&&investment[key]!==v)throw Error(field+' conflicts with export')
+  investment[key]=v
+ }
+}
+
+// A fixed floor and an empty mining scope deliberately exclude other income.
+// Only the three support balances participate. Never seed a missing wallet.
+function prepareGeneratorOnly(account,scenario){
+ const {generatorOnly:g,allowCandidate,founder,schedule,initialOfflineGameHours}=scenario
+ const {currentFloor:floor,gameSpeed,obeliskReached,damage}=account.progression
+ if(g?.confirmedFuelUnlocked!==true||obeliskReached!==null&&obeliskReached<18)
+  throw Error('Confirm Drone Fuel unlock at Obelisk 18 (Drones rev35036)')
+ if(scenario.support||scenario.resourceScope||scenario.profiles||scenario.jointProfiles)
+  throw Error('Use a separate support scenario for other production sources')
+ const {level,startingCycleSeconds,startingCapacityMultiplier,additiveCapacity,cycleSpeedMultiplier,buySeconds,model,priceVariant,initialCycleProgress}=g
+ const investment={level,startingCycleSeconds,startingCapacityMultiplier,additiveCapacity,cycleSpeedMultiplier,buySeconds,model,priceVariant,
+  capacityModel:'separate-multiplicative-coal-pool',...(model==='source-cycle-discrete'?{
+   initialCycleProgress,capPolicy:'stop-at-cap-reset',upgradePhasePolicy:'retain-fraction',disabledPhasePolicy:'pause'}:{})}
+ resolveGeneratorStats(account.raw.stats,investment)
+ // A blank level disables that investment. Its existing effect is already in
+ // the exported cycle or multiplier. Zero means the player confirmed rank 0.
+ const levels=g.coalUpgrades
+ if(levels!==undefined&&(!levels||Object.keys(levels).some(id=>!['coalProduction','coalCapacity'].includes(id))))
+  throw Error('Only Coal Production and Coal Capacity are supported in generator-only planning')
+ const coalInvestment=levels===undefined?undefined:{model:'C01-multiplicative-pool',generatorLevel:level,buySeconds,levels}
+ const {capacity,coalPerGameHour}=createGeneratorModel(investment,levels).values(level)
+ const {Coal:coal,Gems:gems,Fuel:fuelItems}=account.wallet
+ const generator={enabled:true,investment,coal,gems,fuelItems,capacity,coalPerGameHour,runs:g.runs,hephaestusDiscount:g.hephaestusDiscount}
+ return {generatorOnly:true,resourceScope:[],balances:{},floor,accessibleFloors:[floor],gameSpeed,founder,schedule,initialOfflineGameHours,
+  rawExport:account.raw,importedWallet:account.wallet,pickaxeDamage:damage,allowCandidate,
+  workshopLevel:account.upgrades['workshop.w1.pickaxe'].level,workshopUnlocked:false,
+  transmuterEnabled:false,mineWhileCrafting:false,secondsPerPaidCraft:0,floorSwitchSeconds:0,purchaseSeconds:0,
+  supportActionSeconds:0,support:{generator,coalInvestment,allowCandidate,chargeModel:'fluid-expected',fixedGrades:true,
+   bombs:{},drones:{},droneSlots:0,autoUnlocked:false,cherryCharges:0,rechargeMultiplier:1,fuelDurationMultiplier:1,fuelBurnFactorByFloor:{[floor]:1}}}
+}
+
 // Only import the fields needed by the supported Workshop slice. Additional
 // scenario choices are supplied explicitly; no caller override of save stats.
 export function prepareAccountSimulation(account,scenario){
  const a=account,p=a.progression,s=a.raw.stats,resolved=structuredClone(scenario);
  if(a.versionStatus==='unvalidated version'&&scenario.allowUnverifiedVersion!==true)throw Error('Unvalidated export version requires explicit consent');
  if(a.issues?.length)throw Error('Invalid or inconsistent export: '+a.issues.join('; '));
+ if(resolved.generatorOnly!==undefined)return prepareGeneratorOnly(a,resolved)
  const floor=scenario.floor??p.currentFloor;
  if(p.highestFloor===null)throw Error('Highest reached floor required');
  if(!int(floor)||floor<1||floor>p.highestFloor)throw Error('Inaccessible starting floor');
@@ -111,6 +155,10 @@ export function prepareAccountSimulation(account,scenario){
  if(resolved.floorProgress)copyKnown(resolved.floorProgress,'clearMultiplier',p.floorClearMultiplier,'Floor clear multiplier')
  if(resolved.support){
   const cfg=resolved.support;
+  if(cfg.generator?.investment){
+   resolveGeneratorStats(s,cfg.generator.investment)
+   if(p.obeliskReached!==null&&p.obeliskReached<18)throw Error('Generator investment requires Drone Fuel unlock at Obelisk 18')
+  }
 
   copyKnown(cfg,'droneSlots',read(s,'drone_count'),'Drone slot count');
   copyKnown(cfg,'fuelDurationMultiplier',read(s,'coal_fuel_duration_multi'),'Fuel duration multiplier');
