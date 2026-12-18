@@ -14,10 +14,15 @@ export function accountReadiness(account,scenario,goal){
   try{coalBill(goal.id,levels?.[goal.id],goal.target,scenario.generatorOnly?.confirmedSuitCap)}
   catch(e){missing.push(e.message)}
  }
+ if(goal?.kind==='dronePower'&&!scenario.generatorOnly?.drone)missing.push('Configure an equipped suit in the generator setup')
  if(scenario.generatorOnly!==undefined){
   const ids=Object.keys(scenario.generatorOnly?.coalUpgrades??{})
   if(ids.some(id=>!['coalProduction','coalCapacity'].includes(id)&&!(goal?.kind==='coalUpgrade'&&goal.id===id)))missing.push('Only the selected Coal target and optional production or capacity ranks can be tracked together.')
-  if(goal?.kind==='resource'){
+  const drone=scenario.generatorOnly?.drone
+  if(goal?.kind!=='dronePower'&&drone!==undefined)missing.push('Use a powered time goal for the selected drone')
+  if(goal?.kind==='dronePower'){
+   if(!known(goal.target)||!goal.target||!Number.isFinite(goal.target*3600)||!goal.drone||goal.drone!==drone?.id)missing.push('Choose the configured suit and a positive target in real hours')
+  }else if(goal?.kind==='resource'){
    if(!supportCurrencyIds.includes(goal.resource))missing.push('Choose Coal, Fuel or Gems for a generator balance')
    if(!known(goal.target)||goal.resource!=='Coal'&&!Number.isSafeInteger(goal.target))missing.push('Nonnegative balance target with whole Fuel and Gems')
   }else if(!['generatorLevel','coalUpgrade'].includes(goal?.kind)||!Number.isSafeInteger(goal.target)||goal.target<1)missing.push('Positive whole generator or Coal upgrade target level')
@@ -57,7 +62,13 @@ export function runAccountPlan({exportData,accountOptions={},scenario={},goal,se
  if(!plan.best)return {status:plan.status,readiness,coverage,search:plan,best:null};
  const replay=sim.replay(plan.best.commands),steps=[];let previous=sim.initial;
  const balanceGoal=scenario.generatorOnly&&goal.kind==='resource'
- const finalBalances=balanceGoal?sim.wallet(replay.state):null
+ const powerId=goal.kind==='dronePower'?goal.drone:null
+ const finalBalances=balanceGoal||powerId?sim.wallet(replay.state):null
+ const endDrone=powerId?replay.state.support.drones[powerId]:null
+ const dronePower=powerId?{id:powerId,hours:replay.state.dronePower.hours,target:goal.target,
+  idleHours:Math.max(0,replay.state.elapsedHours-replay.state.dronePower.hours),
+  initialSeconds:sim.initial.support.drones[powerId].fuelSeconds,remainingSeconds:endDrone.fuelSeconds,
+  initialGrade:sim.initial.support.drones[powerId].grade,finalGrade:endDrone.grade,fuelUsed:0,fuelCrafted:0,refills:0}:null
  const balance=balanceGoal?{resource:goal.resource,target:goal.target,initial:sim.wallet(sim.initial)[goal.resource],final:finalBalances[goal.resource]}:null
  const packs=scenario.generatorOnly?.freebies
  const freebies=packs?{claims:0,packs:0,gems:0,banked:replay.state.passive.banked}:null
@@ -71,10 +82,16 @@ export function runAccountPlan({exportData,accountOptions={},scenario={},goal,se
    freebies.packs+=freebiesClaimed
    freebies.gems+=changes.Gems
   }
-  steps.push({...(balance?{balanceAfter:after[goal.resource]}:{}),...(freebies?{freebiesClaimed,bankedAfter:s.passive.banked}:{}),...(goal.kind==='coalUpgrade'?{coalLevel:s.support.coalLevels[goal.id]}:{}),...(s.support?.generatorLevel!==undefined?{generatorLevel:s.support.generatorLevel}:{}),unlockedFloor,command:plan.best.commands[i],floorBefore:previous.floor,floorAfter:s.floor,elapsedHours:s.elapsedHours,durationHours:s.elapsedHours-previous.elapsedHours,changes,pickaxeDamageBefore:previous.pickaxeDamage,pickaxeDamageAfter:s.pickaxeDamage,combatRemainingHP:s.combat?.remainingHealth??null,reason:plan.best.trace[i]?.reason??null});
+  if(dronePower&&plan.best.commands[i].type==='makeFuel')dronePower.fuelCrafted+=plan.best.commands[i].count
+  if(dronePower&&plan.best.commands[i].type==='refuel'){
+   dronePower.fuelUsed+=plan.best.commands[i].count
+   dronePower.refills++
+  }
+  const droneStep=powerId?{poweredHours:s.dronePower.hours,grade:s.support.drones[powerId].grade,fuelSeconds:s.support.drones[powerId].fuelSeconds}:{}
+  steps.push({...droneStep,...(balance?{balanceAfter:after[goal.resource]}:{}),...(freebies?{freebiesClaimed,bankedAfter:s.passive.banked}:{}),...(goal.kind==='coalUpgrade'?{coalLevel:s.support.coalLevels[goal.id]}:{}),...(s.support?.generatorLevel!==undefined?{generatorLevel:s.support.generatorLevel}:{}),unlockedFloor,command:plan.best.commands[i],floorBefore:previous.floor,floorAfter:s.floor,elapsedHours:s.elapsedHours,durationHours:s.elapsedHours-previous.elapsedHours,changes,pickaxeDamageBefore:previous.pickaxeDamage,pickaxeDamageAfter:s.pickaxeDamage,combatRemainingHP:s.combat?.remainingHealth??null,reason:plan.best.trace[i]?.reason??null});
   previous=s;
  }
- return {status:plan.status,readiness,coverage,search:plan,best:{...(balance?{balance,finalBalances}:{}),...(freebies?{freebies}:{}),...(goal.kind==='coalUpgrade'?{finalCoalLevel:replay.state.support.coalLevels[goal.id]}:{}),...(balance||['generatorLevel','coalUpgrade'].includes(goal.kind)?{finalGeneratorLevel:sim.actionInfo(replay.state).coalInfo.generatorLevel}:{}),productionWindow:replay.state.productionWindow??null,elapsedHours:plan.best.elapsedHours,commands:plan.best.commands,steps,finalUpgradeLevel:goal.kind==='workshopUpgrade'?replay.state.workshopProduction.levels[goal.id]:null,finalSkillLevel:goal.kind==='skill'?replay.state.skillLevels[goal.id]:null,finalDamage:replay.state.pickaxeDamage,finalWorkshopLevel:replay.state.workshopLevel,finalCombat:replay.state.combat??null,finalFloorProgress:replay.state.floorProgress??null},evidence:{status:sim.evidence.status,
+ return {status:plan.status,readiness,coverage,search:plan,best:{...(balance?{balance,finalBalances}:{}),...(dronePower?{dronePower,finalBalances}:{}),...(freebies?{freebies}:{}),...(goal.kind==='coalUpgrade'?{finalCoalLevel:replay.state.support.coalLevels[goal.id]}:{}),...(balance||dronePower||['generatorLevel','coalUpgrade'].includes(goal.kind)?{finalGeneratorLevel:sim.actionInfo(replay.state).coalInfo.generatorLevel}:{}),productionWindow:replay.state.productionWindow??null,elapsedHours:plan.best.elapsedHours,commands:plan.best.commands,steps,finalUpgradeLevel:goal.kind==='workshopUpgrade'?replay.state.workshopProduction.levels[goal.id]:null,finalSkillLevel:goal.kind==='skill'?replay.state.skillLevels[goal.id]:null,finalDamage:replay.state.pickaxeDamage,finalWorkshopLevel:replay.state.workshopLevel,finalCombat:replay.state.combat??null,finalFloorProgress:replay.state.floorProgress??null},evidence:{status:sim.evidence.status,
   ...(packs?{freebies:{clock:packs.clock,gemsPerPack:packs.gemsPerClaim,source:'Store rev34981'}}:{}),
   ...(goal.kind==='coalUpgrade'?{coalTarget:{id:goal.id,source:coalTargets[goal.id].source,
    effect:scenario.generatorOnly&&!['coalProduction','coalCapacity'].includes(goal.id)?'purchase only':'candidate effect'}}:{}),

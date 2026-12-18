@@ -315,3 +315,14 @@ Started from `9c72460` on `phase2/consolidated` with 138 Node tests.
 - Local checks passed with 150 Node tests, six Python tests, Chrome smoke, CLI demo, one-year simulation, search benchmark and Git whitespace checks. Checked 320 and 390 pixel widths. The fictional Coal target took 2 hours 5 minutes with investment versus 2 hours 30 minutes without. The fictional 22 Fuel target finished in 24 hours with two Fuel crafted before unattended play, down from 25 hours 40 minutes. These are bounded synthetic comparisons. No gameplay accuracy check was run.
 
 Next connect balance acquisition and the existing support clock to a single equipped drone's powered duration.
+
+## 2026-12-17 — One equipped drone's powered duration
+
+- Added `drone-power.js` for floor burn, timer and export checks, fixed or changing grades and the refill estimate. Connected it to `account-import.js`, `event-simulator.js`, `autonomous-planner.js` and `account-prototype.js`. The generator scenario now tracks one confirmed equipped suit on a fixed floor with full Fuel cost. It preserves other exported data without simulating the other suits.
+- The goal measures cumulative real time while fuel burns. The search compares active refills, batch crafting, grade changes, pack claims and generator investment. Replayed results separate time powered and paused, Fuel crafted and loaded, remaining timer, grade and wallet changes.
+- Added `drone-panel.js`, the powered-time goal and demo in `experimental.html`, `experimental.js`, `experimental.css` and `prototype-fixture.js`. The form resets suit-specific fields on a change of suit, flags missing values and uses minutes for input. The worker takes hours.
+- Indexed the goal and candidate evidence in `game-index.json`. Updated the inventory and unresolved timer and clock records in `tools/phase2.mjs`, `phase2.json`, `tools/evidence.mjs` and `missing-data.json`. Regenerated workbook evidence without content changes. Updated `README.md`, `FORMULA_VALIDATION.md`, `ROADMAP.md` and `TASKS.md`.
+- Added 13 tests in `drone-power.test.mjs` and extended `tools/browser-smoke.mjs`. Fixed a schedule rollover when the phase rounded to midnight during a short final wait. A grade-change regression showed that an equal-time plan could spend three Fuel when two sufficed. The search now favors fewer purchases and refills on time ties.
+- Local checks passed with 163 Node tests, six Python tests, Chrome browser smoke including mobile layout, CLI demo, one-year simulation and search benchmark. The fictional 15-minute Midas demo took 33 minutes 20 seconds and kept ten Gems. In a separate 40-minute case, a generator investment finished in 5 hours 3 minutes 20 seconds versus 6 hours 18 minutes 20 seconds without upgrades. These are bounded functional comparisons. No game accuracy validation was run.
+
+Next expose the existing grade target for one equipped suit through the same browser inputs, including its confirmed cap and XP policy.

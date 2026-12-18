@@ -89,3 +89,9 @@ Next make the generator setup available for direct Coal, Fuel and Gem balance ta
 The experimental resource goal now offers generator-based Coal, Fuel and Gem acquisition alongside the manual rate path. The browser reports the target balance after each action, ending balances and a time comparison with saving directly. The search can craft a smaller batch before unattended play to free storage. The inventory now lists 15 topics with partial integration across the five tracked areas.
 
 Next extend the same acquisition route to a powered-duration goal for one equipped drone. Start with the existing fuel and grade model and an explicit remaining timer. Compare refueling immediately, crafting additional Fuel and waiting for the next active window. Preserve reserves, credit only supported burn time and report missing inputs without inferring equipment or grade.
+
+## 2026-12-17 — Drone powered time
+
+The experimental planner supports cumulative powered minutes for one equipped drone on the current floor. It plans refills, Fuel production, optional generator investments and pack claims around active windows. It shows elapsed, powered and paused time, grade, refill counts, starting and remaining timers, and ending balances. Fixed grade and optional grade progression share the existing support clock.
+
+Next expose the existing fuel grade objective through this same browser setup. Require a reachable target within the confirmed cap. Compare collecting enough XP with current resources against investing in production. Keep grade timing and reward effects explicitly provisional.

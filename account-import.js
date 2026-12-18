@@ -1,3 +1,4 @@
+import {powerSetup} from './drone-power.js'
 import {coalTargets} from './coal-investment.js';
 import {createGeneratorModel} from './generator-model.js';
 import workshopCatalog from './workshop-catalog.js';
@@ -149,12 +150,13 @@ function prepareGeneratorOnly(account,scenario){
  const {Coal:coal,Gems:gems,Fuel:fuelItems}=account.wallet
  const generator={enabled:true,investment,coal,gems,fuelItems,capacity,coalPerGameHour,runs:g.runs,hephaestusDiscount:g.hephaestusDiscount}
  const passive=g.freebies===undefined?undefined:generatorFreebies(account,g.freebies)
- return {generatorOnly:true,passive,resourceScope:[],balances:{},floor,accessibleFloors:[floor],gameSpeed,founder,schedule,initialOfflineGameHours,
+ const drone=g.drone===undefined?null:powerSetup(account,g.drone)
+ return {generatorOnly:true,...(drone?{powerSuit:g.drone.id}:{}),passive,resourceScope:[],balances:{},floor,accessibleFloors:[floor],gameSpeed,founder,schedule,initialOfflineGameHours,
   rawExport:account.raw,importedWallet:account.wallet,pickaxeDamage:damage,allowCandidate,
   workshopLevel:account.upgrades['workshop.w1.pickaxe'].level,workshopUnlocked:false,
   transmuterEnabled:false,mineWhileCrafting:false,secondsPerPaidCraft:0,floorSwitchSeconds:0,purchaseSeconds:0,
   supportActionSeconds:0,support:{generator,coalInvestment,allowCandidate,chargeModel:'fluid-expected',fixedGrades:true,
-   bombs:{},drones:{},droneSlots:0,autoUnlocked:false,cherryCharges:0,rechargeMultiplier:1,fuelDurationMultiplier:1,fuelBurnFactorByFloor:{[floor]:1}}}
+   bombs:{},drones:{},droneSlots:0,autoUnlocked:false,cherryCharges:0,rechargeMultiplier:1,fuelDurationMultiplier:1,fuelBurnFactorByFloor:{[floor]:1},...drone}}
 }
 
 // Only import the fields needed by the supported Workshop slice. Additional

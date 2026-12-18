@@ -51,6 +51,14 @@ const topics=read('coverage.json').map(({name,id,status,fields,relatedFields=[]}
   relatedFields=[...relatedFields,'coal_generation_seconds','coal_capacity_multi']
  }
  if(['Coal','Generators','Fuel','Gem'].includes(name))files.push('generator-balance.test.mjs')
+ if(['Drones','Fuel','Generators'].includes(name)){
+  files.push('drone-power.js','drone-panel.js','drone-power.test.mjs','drone-grade.js')
+  relatedFields=[...relatedFields,'coal_fuel_duration_multi','coal_drone_exp_multi']
+  if(name==='Drones'){
+   files.push('account-import.js','event-simulator.js','autonomous-planner.js','account-prototype.js','experimental.js','tools/browser-smoke.mjs')
+   axes.website='partial'
+  }
+ }
  if(name==='Fuel'){
   files.push('generator-model.js','account-prototype.js')
   relatedFields=[...relatedFields,'coal_generation_seconds','coal_capacity_multi']

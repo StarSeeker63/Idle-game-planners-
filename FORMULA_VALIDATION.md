@@ -154,3 +154,15 @@ This feature changes planning and reporting. It reuses the existing candidate ge
 For direct Fuel acquisition, the item count to craft is the positive difference between target and owned Fuel. Each input shortfall is its batch cost plus the protected input amount minus the starting input stock, floored at zero. The target itself already includes protected units. Upgrades can spend unprotected stock and the search recalculates shortages after every action. The comparison without upgrades can still craft Fuel and claim packs. Both paths obey the same clocks and action windows.
 
 `generator-balance.test.mjs` checks the synthetic balances and costs after replay. Tests cover capped storage, whole cycles, time remaining in active play, partial offline allowance, Gem credits, purchase alternatives, missing prices, search budgets and the manual-rate path. The timing examples are software fixtures. Live game accuracy remains unverified.
+
+## 2026-12-17 — Cumulative drone powered time
+
+Candidate integration based on Drones rev35036 (including the burn rules in `wiki/pages/160.txt`), Stats/Drones rev31215, Floors rev35180, Calculator:DroneGrade rev27293 and the existing Offline rev31039 policy. The scenario holds the equipped suit, floor and game speed fixed. `drone-power.js` identifies floors with natural Djinnium in the floor table. The timer burns at twice the usual rate on those floors. A real hour of eligible burn consumes 3,600 × game speed × floor factor timer seconds.
+
+The simulator splits time at depletion, grade, schedule and offline boundaries. It credits the actual duration of segments with positive burn, including eligible portions of a pack claim. Gaps count toward arrival time only. The loaded timer and wallet remain separate. The current refill estimate subtracts the timer from the remaining burn requirement, then rounds up to whole items at the current duration. A small relative tolerance avoids adding an item at a floating-point boundary.
+
+Fixed grade uses the raw duration from `droneFuelQuote`. Grade progression uses the existing calculator XP model, selected earning modes, supplied cap and progress, and whole seconds rounded down per newly loaded item. The search recalculates needs after each event. When a grade change is possible, preflight uses at most one required refill as a lower bound so a cheaper future refill stays feasible.
+
+The objective is minimum elapsed time within the search limits. Equal-time candidates favor fewer upgrade purchases, then fewer Fuel items loaded, fewer items crafted and fewer commands. Comparisons use the same starting stock, clock, horizon and reserves. An upgrade-free route can still craft, claim and refuel. No global optimum is guaranteed.
+
+The scenario charges full Fuel with instant active refills. It excludes random fuel savings, suit swaps, buffs, other drones and related production effects. The timer, rounding and XP assumptions remain unverified against live gameplay. See `save:drone.timer` and `clock:drone.power` in `missing-data.json`. The synthetic tests in `drone-power.test.mjs` exercise replay and boundary behavior only.

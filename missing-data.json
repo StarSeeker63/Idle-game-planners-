@@ -87,6 +87,18 @@
       "fallback": "Require explicit clock, speed, flat capacity and mode choices. Keep continuous average and discrete policies distinct."
     },
     {
+      "id": "save:drone.timer",
+      "reason": "The equipped and fueled flag does not supply a positive remaining timer, grade XP progress or unlocked grade cap.",
+      "reference": "save-schema.json",
+      "fallback": "Require confirmation of the equipped suit, timer seconds and grade. An equipped suit explicitly out of fuel starts empty. Require progress and cap when modeling grade XP."
+    },
+    {
+      "id": "clock:drone.power",
+      "reason": "Fuel duration rounding, grade XP while paused, offline timing and fuel saving behavior remain unverified.",
+      "reference": "wiki/pages/160.txt",
+      "fallback": "Count cumulative real time only while fuel burns on the current floor. Use full Fuel costs and instant active refills. Keep grade and XP choices explicit."
+    },
+    {
       "id": "save:generator",
       "reason": "Generator level, Coal, Fuel items and Gems lack usable export mappings for purchases and balance targets.",
       "reference": "save-schema.json",

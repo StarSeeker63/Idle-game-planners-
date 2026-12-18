@@ -36,12 +36,16 @@ export function createSliceSimulator(input){
  validateCatalog(sliceCatalog);
  const c=clone(input);if(c.allowCandidate!==true)throw Error('Explicit candidate consent required');
  const generatorOnly=c.generatorOnly===true
+ const powerSuit=c.powerSuit
+ if(powerSuit!==undefined&&(!generatorOnly||typeof powerSuit!=='string'||!powerSuit||
+  Object.keys(c.support?.drones??{}).length!==1||c.support.drones[powerSuit]?.equipped!==true||
+  c.support.fuelSave!==undefined||c.support.droneSlots!==1))throw Error('Power tracking requires a single fixed equipped suit and full Fuel costs')
  const generalized=c.resourceScope!==undefined,resourceIds=generalized?c.resourceScope:legacyResourceIds;
  if(!Array.isArray(resourceIds)||(!generatorOnly&&!resourceIds.length)||new Set(resourceIds).size!==resourceIds.length||resourceIds.some(k=>!economyCatalog.resources.some(r=>r.id===k)))throw Error('Invalid resource scope');
  if(generatorOnly&&(resourceIds.length||!c.support?.generator?.investment||c.accessibleFloors?.length!==1||
   c.floorProgress||c.workshopUnlocked!==false||c.transmuterEnabled!==false||c.supportActionSeconds!==0||
   c.jointProfiles||c.profiles||c.combat||c.currencyRates!==undefined||c.lootbugs||c.workshopProduction||c.gemUpgrades||
-  Object.keys(c.support.drones??{}).length||Object.keys(c.support.bombs??{}).length))throw Error('Invalid generator-only scope')
+  (!powerSuit&&Object.keys(c.support.drones??{}).length)||Object.keys(c.support.bombs??{}).length))throw Error('Invalid generator-only scope')
  if(generalized&&c.support!==undefined&&resourceIds.some(k=>supportCurrencyIds.includes(k)))throw Error('Duplicate support currency');
  const bars=resourceIds.filter(k=>k.endsWith('.bar')),zero=()=>Object.fromEntries(resourceIds.map(k=>[k,0]));
  const recipes=(generalized?economyCatalog.recipes:sliceCatalog.recipes).filter(r=>resourceIds.includes(r.ore)&&resourceIds.includes(r.bar));
@@ -230,7 +234,9 @@ export function createSliceSimulator(input){
   }
   return state({...next,...effects,skillIndex:s.skillIndex+1,skillLevels:{...s.skillLevels,[q.id]:q.level}})
  }
- const initial=state({...(skill?{skillIndex:0,skillLevels:skill.levels}:{}),elapsedHours:0,phase:schedule.startHour,floor:c.floor,balances:wallet,workshopLevel:level,pickaxeDamage:damage,offlineUsed:used,...(support?{support:support.initial}:{}),...(combat?{combat:{level:combat.level,remainingHealth:combat.remainingHealth,readyAt:combat.readyAt,expectedDefeated:combat.remainingHealth===0}}:{}),...(contract?{contracts:contract.initial}:{}),...(regular?{regular:regular.initial}:{}),...(passive?{passive:passive.initial}:{}),...(lootbugs?{lootbugs:lootbugs.initial}:{}),...(workshopProduction?{workshopProduction:workshopProduction.initial}:{}),...(gems?{gemUpgrades:gems.initial}:{}),...(conversions?{conversions:conversions.initial}:{}),...(floorProgress?{floorProgress:{highestFloor:floorProgress.highestFloor,clears:floorProgress.initialClears}}:{})});
+ const powerClock=powerSuit?{id:powerSuit,hours:0,burnPerHour:3600*speed*c.support.fuelBurnFactorByFloor[c.floor]}:null
+ if(powerClock&&(!Number.isFinite(powerClock.burnPerHour)||powerClock.burnPerHour<=0))throw Error('Missing or invalid floor fuel burn')
+ const initial=state({...(powerClock?{dronePower:powerClock}:{}),...(skill?{skillIndex:0,skillLevels:skill.levels}:{}),elapsedHours:0,phase:schedule.startHour,floor:c.floor,balances:wallet,workshopLevel:level,pickaxeDamage:damage,offlineUsed:used,...(support?{support:support.initial}:{}),...(combat?{combat:{level:combat.level,remainingHealth:combat.remainingHealth,readyAt:combat.readyAt,expectedDefeated:combat.remainingHealth===0}}:{}),...(contract?{contracts:contract.initial}:{}),...(regular?{regular:regular.initial}:{}),...(passive?{passive:passive.initial}:{}),...(lootbugs?{lootbugs:lootbugs.initial}:{}),...(workshopProduction?{workshopProduction:workshopProduction.initial}:{}),...(gems?{gemUpgrades:gems.initial}:{}),...(conversions?{conversions:conversions.initial}:{}),...(floorProgress?{floorProgress:{highestFloor:floorProgress.highestFloor,clears:floorProgress.initialClears}}:{})});
  // Cache rates by floor and damage; state wallets and time do not affect the
  // fixed-stat scenario. Keep cache bounded for long search runs.
  const rateCache=new Map();
@@ -283,11 +289,15 @@ export function createSliceSimulator(input){
   if(dt===0)return {state:s,event};
   const elapsed=s.elapsedHours+dt;if(elapsed===s.elapsedHours)throw Error('Time precision exhausted');
   const balances={...s.balances};if(income)for(const k of resourceIds)balances[k]+=p.rates[k]*dt;
-  const phase=dt===p.untilBoundary?(phaseAt(s).end%24):s.phase+dt;
+  // A limit a fraction of an ulp short of midnight can still round
+  // to hour 24. Roll over the phase and offline usage together.
+  const endPhase=phaseAt(s).end
+  const crossed=dt===p.untilBoundary||s.phase+dt>=endPhase
+  const phase=crossed?endPhase%24:s.phase+dt;
   let offlineUsed=p.mode==='offline'?(dt===p.untilCap?offlineCap:Math.min(offlineCap,s.offlineUsed+dt*speed)):0;
   // The clock is contiguous by design: at each new offline block reset only
   // after an online period. All-offline schedules remain one continuous session.
-  if(event==='schedule-boundary'||dt===p.untilBoundary){
+  if(crossed){
    const nextMode=phaseAt({phase}).mode;
    if(nextMode!=='offline'||p.mode!=='offline')offlineUsed=0;
   }
@@ -299,7 +309,10 @@ export function createSliceSimulator(input){
   const nextPassive=passive?passive.advance(s.passive,p.mode,speed,p.untilCap>0,dt):null;
   const nextLootbugs=lootbugs?lootbugs.advance(s.lootbugs,{floor:s.floor,mode:p.mode,speed,eligible:p.untilCap>0,supportPlan:p.supportPlan},dt):null;
   const nextSupport=support?support.advance(s.support,p.mode,s.floor,dt*speed,{deploy:income,eligible:p.untilCap>0,coalTarget:event==='target'?target.Coal:undefined}):null;
-  return {state:state({...s,elapsedHours:elapsed,phase,balances,offlineUsed,...(support?{support:nextSupport}:{}),...(floorProgress?{floorProgress:progress}:{}),...(passive?{passive:nextPassive}:{}),...(lootbugs?{lootbugs:nextLootbugs}:{})}),event};
+  // The support clock already splits at depletion, grade changes and
+  // offline exhaustion. Count only real time actually spent burning.
+  const powered=powerSuit&&p.supportPlan.fuelRates[powerSuit]>0
+  return {state:state({...s,...(powered?{dronePower:{...s.dronePower,hours:s.dronePower.hours+dt}}:{}),elapsedHours:elapsed,phase,balances,offlineUsed,...(support?{support:nextSupport}:{}),...(floorProgress?{floorProgress:progress}:{}),...(passive?{passive:nextPassive}:{}),...(lootbugs?{lootbugs:nextLootbugs}:{})}),event};
  }
  function sustainProduction(s,{resource,target,hours}){
   if(!resourceIds.includes(resource)||!(num(hours,'hours')>0)||!(num(target,'rate')>0))throw Error('Invalid production goal');
@@ -346,6 +359,7 @@ export function createSliceSimulator(input){
   return state({...next,workshopLevel:l,pickaxeDamage:damageAt(l,next.contracts,next.regular,next.gemUpgrades,next.workshopProduction)});
  }
  function supportAction(s,type,args){check(s);if(!support)throw Error('Support disabled');if(phaseAt(s).mode!=='active')throw Error('Support action requires active play');
+  if(powerSuit&&type==='equip')throw Error('The powered suit must stay equipped')
   const next=type==='equip'?support.equip(s.support,args.ids):type==='refuel'?support.refuel(s.support,args.id,args.count):type==='makeFuel'?support.makeFuel(s.support,args.count):null;
   if(!next)throw Error('Unknown support action');return state({...s,support:next});}
  function fight(s){check(s);if(!combat||s.combat.expectedDefeated)throw Error('No available combat target');
@@ -452,6 +466,10 @@ export function createSliceSimulator(input){
  }
  return Object.freeze({initial,production,remainingWorkshopBill,step,advance,switchFloor,craft,quote,purchase,replay,supportAction,fight,contractAction,buyRegular,claimFreebies,claimLootbugs,buyDroneSuit,unlockDroneSuit,buyCoalUpgrade,buyBaseDrone,buyGem,buyWorkshopProduction,conversionAction,quoteDronePoints:(s,count)=>{check(s);if(!conversions)throw Error('Conversions disabled');return conversions.pointQuote(s.conversions,count)},actionInfo,wallet:s=>{check(s);return walletView(s)},
   evidence:freeze({status:'expected-value-candidate',support:support?.evidence??null,priceVariant:c.priceVariant,craftRounding:c.craftRounding,rawExport:c.rawExport??null,importedWallet:c.importedWallet??null,
-  limitations:generatorOnly?['Only Coal Production and Coal Capacity affect the generator. Other Coal targets stop at purchase. Fixed speed, no drone spending.',
+  limitations:generatorOnly?[...(powerSuit?[
+   'Cumulative real time while one equipped suit burns fuel on the current floor. Dry periods and time past the offline cap earn no credit.',
+   'Full Fuel cost, instant active refills, fixed game speed and no suit buffs. Drones rev35036.',
+   c.support.fixedGrades?'Fixed grade and raw fuel duration.':'Candidate grade XP and rounded refill durations from Calculator:DroneGrade rev27293.'
+  ]:['Only Coal Production and Coal Capacity affect the generator. Other Coal targets stop at purchase. Fixed speed, no drone spending.']),
    ...(passive?['Active collection credits '+passive.gemsPerClaim+' Gems per pack. '+(c.passive.clock==='banked-only'?'Existing packs only.':'Timer uses '+(c.passive.clock==='real-seconds'?'real':'game')+' seconds and stops at capacity.')+' Random bonuses and other rewards excluded. Store rev34981.']:['No additional Gem income.']),'Literal Fuel prices use candidate target-level indexing (Drones/Costs rev32835). Fuel crafting takes zero time.']: [ ...(workshopProduction?.dynamic?['Workshop calculator ratios relative to starting stats, no final rounding. Bomb effects require support profiles.']:[]),'fixed speed and other stats','calculated active serial scenario or explicit fallback; no verified targeting physics','equal yield per ore node only in fallback','craft count is expected paid crafts; RNG not simulated','action timing and income assumptions supplied by scenario',...(floorProgress?['floor progression uses expected online clears and explicitly confirmed same-world gates; not guaranteed unlock']:[]),...(passive?['freebie banking clock and extra reward procs explicitly selected; offline chest quantities are expectations']:[]),...(veins?[jointVeins?'joint vein income uses explicit matched effective Veinseeker stats, uniform earlier ore portal routing, conditional portal multipliers, full clears and bounded active manual morph; explicit morph ordering, no combined Void/morph, Elixir or saturation model':'natural vein income only; explicit full-clear rates, yield and fixed effective stats; no portal, Veinseeker, Elixir or saturation model']:[]),...(stars?['expected star production uses fixed wish or explicit external online rates, offline camp/follow/wish, supplied fixed effective stats and no temporary effects or spawn saturation; off-target follow/wish income excluded']:[]),...(lootbugs?['expected lootbug bank uses explicit clock/cap and fixed golden mix, active claim only, free and golden tangible rewards; paid offers, temporary buffs, Cherry/Arch/Fishing rewards and dynamic Bear effects excluded']:[])]})});
 }

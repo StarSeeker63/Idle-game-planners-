@@ -106,3 +106,16 @@ For a personal plan, choose **Resource balance**, then **Coal**, **Fuel** or **G
 Choose **Manual rates** to keep using independent rate inputs. The two methods never combine income. The generator comparison reports ending balances and the time difference when a faster upgrade route is found. An unavailable comparison means that direct saving exceeded a modeled limit or no direct route was found within the budget.
 
 For a worker or CLI configuration use `{"kind":"resource","resource":"Fuel","target":20}` with `scenario.generatorOnly`. See `balanceFixture()` in `prototype-fixture.js`. Inspect `best.balance`, `best.finalBalances`, each step's `balanceAfter` and `search.direct`. The search is bounded and does not prove optimality.
+
+## Powered time for one equipped drone
+
+In `experimental.html`, select **Load drone demo** and **Calculate plan**. The fictional Midas example starts with 100 seconds on the timer and one unused Fuel. It crafts three more, loads four in total and keeps ten Gems. It takes 33 minutes 20 seconds to accumulate 15 powered minutes, including 18 minutes 20 seconds without power.
+
+For your own export, choose **Drone powered time** and enter the number of powered minutes you want from now on. Select and confirm one equipped suit on your current floor. Enter its remaining timer in seconds separately from the unused Fuel in your wallet. A positive fueled flag alone cannot determine the timer. The form uses the exported grade and duration multiplier when available.
+
+- **Keep current grade** uses the same duration for every refill.
+- **Simulate grade XP** needs the unlocked cap, progress within the current grade, XP multiplier and earning rules. A higher grade improves later refills. It leaves the loaded timer unchanged.
+
+Fill in the generator settings, schedule, reserves and optional Freebie Packs as for a Fuel balance. The estimate before calculation uses today's grade. The plan can wait for resources or a better grade, craft Fuel before unattended play, or buy a generator upgrade. Dry time and time after the offline cap count toward elapsed time only. The goal allows interruptions. Other drones and their bonuses are outside this calculation.
+
+The worker and CLI take real hours, so 15 minutes is `{"kind":"dronePower","drone":"midas","target":0.25}`. See `droneFixture()` in `prototype-fixture.js` for the matching `scenario.generatorOnly.drone`. The replay reports `best.dronePower`, `best.finalBalances` and each step's `poweredHours`, `fuelSeconds` and `grade`. These are bounded estimates with full Fuel costs and instant active refills.

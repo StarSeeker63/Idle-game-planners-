@@ -93,6 +93,12 @@
       "coalBill",
       "createCoalInvestment"
     ],
+    "drone-power.js": [
+      "floorBurnFactor",
+      "powerSetup",
+      "powerBill",
+      "powerPreview"
+    ],
     "generator-model.js": [
       "generatorBill",
       "generatorBalanceBill",
@@ -159,6 +165,13 @@
     "goal": "coalUpgrade",
     "demo": "coalFixture() in prototype-fixture.js or Load Coal demo in experimental.html",
     "status": "16 purchase targets in the isolated generator setup. Only Coal Production and Coal Capacity modify that setup. See save:coal.ranks and effects:coal.targets in missing-data.json."
+  },
+  "dronePower": {
+    "goal": "dronePower with a confirmed drone ID and cumulative real hours in scenario.generatorOnly. The browser takes minutes.",
+    "rules": "Drones rev35036, Stats/Drones rev31215, Floors rev35180, Calculator:DroneGrade rev27293 and Offline rev31039. See drone-power.js, drone-grade.js and support-system.js.",
+    "demo": "droneFixture() in prototype-fixture.js or Load drone demo in experimental.html",
+    "tests": "drone-power.test.mjs and tools/browser-smoke.mjs",
+    "status": "One fixed equipped suit, current floor, full Fuel cost. Pauses during dry and capped time. Candidate clocks. See save:drone.timer, clock:drone.power and generatorBalances."
   },
   "generatorBalances": {
     "goal": "resource with Coal, Fuel or Gems in scenario.generatorOnly",

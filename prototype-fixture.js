@@ -26,6 +26,16 @@ export function balanceFixture(){
  return f
 }
 
+export function droneFixture(){
+ const f=generatorFixture()
+ f.goal={kind:'dronePower',drone:'midas',target:.25}
+ Object.assign(f.exportData.stats,{midas_fuel_grade:0,is_drone_midas_equipped:true,is_drone_midas_equipped_and_fueled:true,coal_fuel_duration_multi:1})
+ f.accountOptions.balances={Coal:50,Fuel:1,Gems:25}
+ f.scenario.generatorOnly.drone={id:'midas',confirmedEquipped:true,gradeMode:'fixed',fuelSeconds:100,burnFactor:1}
+ f.search={depth:20,beamWidth:40,maxTotalTransitions:6000,horizonHours:24,reserves:{Gems:10}}
+ return f
+}
+
 export function freebieFixture(){
  const f=generatorFixture()
  f.goal.target=6
