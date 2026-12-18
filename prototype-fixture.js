@@ -18,6 +18,14 @@ export function generatorFixture(){
  return {...f,goal:{kind:'generatorLevel',target:7}}
 }
 
+export function balanceFixture(){
+ const f=generatorFixture()
+ f.goal={kind:'resource',resource:'Coal',target:550}
+ f.accountOptions.balances={Coal:50,Fuel:9,Gems:0}
+ f.search={beamWidth:25,depth:15,maxTotalTransitions:5000,horizonHours:36}
+ return f
+}
+
 export function freebieFixture(){
  const f=generatorFixture()
  f.goal.target=6

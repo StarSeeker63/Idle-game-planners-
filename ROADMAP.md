@@ -83,3 +83,9 @@ Next expose optional passive Gem claims for generator and Coal targets in the br
 The experimental generator and Coal setup now supports optional Gem claims through the existing passive engine and shared wallet. The browser shows the pack deficit, collection times and remaining bank. Existing packs work without a timer. New banking requires an explicit clock and eligible modes. Ordinary payout and exact clock behavior remain open in `missing-data.json`.
 
 Next make the generator setup available for direct Coal, Fuel and Gem balance targets. Carry forward schedule boundaries, protected spending and active claims. Compare direct accumulation with supported investments under the same budget and retain manual resource profiles for other scenarios.
+
+## 2026-12-17 — Direct generator balance targets
+
+The experimental resource goal now offers generator-based Coal, Fuel and Gem acquisition alongside the manual rate path. The browser reports the target balance after each action, ending balances and a time comparison with saving directly. The search can craft a smaller batch before unattended play to free storage. The inventory now lists 15 topics with partial integration across the five tracked areas.
+
+Next extend the same acquisition route to a powered-duration goal for one equipped drone. Start with the existing fuel and grade model and an explicit remaining timer. Compare refueling immediately, crafting additional Fuel and waiting for the next active window. Preserve reserves, credit only supported burn time and report missing inputs without inferring equipment or grade.

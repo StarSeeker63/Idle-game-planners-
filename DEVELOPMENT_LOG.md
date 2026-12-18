@@ -304,3 +304,14 @@ Started from `8765688` on `phase2/consolidated` with 129 passing Node tests.
 - The synthetic generator demo took 25 minutes 5 seconds for both searches. With five reserved Gems and no spendable Gems the Coal demo collected 30 Gems in two claims. Beam search reached Coal Capacity rank 2 at 16.875 hours versus 16.975111 hours for greedy with identical inputs. This tests scheduling and replay only. Payout, clock and cap behavior remain provisional. No global optimum or gameplay validation is claimed.
 
 Next support direct Coal, Fuel and Gem balances through the same generator setup.
+
+## 2026-12-17 — Direct Coal, Fuel and Gem balance goals
+
+Started from `9c72460` on `phase2/consolidated` with 138 Node tests.
+
+- `generator-model.js` now calculates the direct balance bill. `autonomous-planner.js` adds storage-aware crafting, pre-departure Fuel batches, balance ranking, bounded saving without upgrades and hard shortfalls for finite Gem income. `account-prototype.js` validates scoped resource targets and reports actual ending balances and step progress.
+- `experimental.html`, `experimental.js`, `experimental.css` and `prototype-fixture.js` add the source selector, demo, balance preview and real-time comparison. `game-index.json`, `tools/phase2.mjs`, `phase2.json`, `tools/evidence.mjs` and `missing-data.json` update the scope, inventory and unresolved balance mappings. Regenerated `workbook-evidence.json` with no content change. Updated `README.md`, `FORMULA_VALIDATION.md`, `ROADMAP.md` and `TASKS.md`.
+- `generator-balance.test.mjs` adds 12 tests. `tools/browser-smoke.mjs` exercises the demo, protected Fuel, all three targets, missing Gem income, manual input and clearing. The first regression run caught incorrect negative-reserve handling in Workshop search. Restored its explicit error. A floating-point tie previously added an unnecessary claim. The shorter route now wins that tie. The manual-rate browser check now reads rendered metric text after the worker completes.
+- Local checks passed with 150 Node tests, six Python tests, Chrome smoke, CLI demo, one-year simulation, search benchmark and Git whitespace checks. Checked 320 and 390 pixel widths. The fictional Coal target took 2 hours 5 minutes with investment versus 2 hours 30 minutes without. The fictional 22 Fuel target finished in 24 hours with two Fuel crafted before unattended play, down from 25 hours 40 minutes. These are bounded synthetic comparisons. No gameplay accuracy check was run.
+
+Next connect balance acquisition and the existing support clock to a single equipped drone's powered duration.

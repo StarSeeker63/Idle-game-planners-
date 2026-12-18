@@ -6,12 +6,12 @@
     "extraction": 139,
     "normalization": 36,
     "formula": 27,
-    "cost": 17,
+    "cost": 18,
     "dependency": 24,
     "save": 22,
     "simulation": 24,
     "optimization": 19,
-    "website": 23,
+    "website": 24,
     "validation": 0,
     "functional": 24
   },
@@ -22,6 +22,7 @@
     "Craft",
     "Drones",
     "Floors",
+    "Fuel",
     "Gem",
     "Generators",
     "Mining",
@@ -1197,6 +1198,7 @@
         "account-prototype.js",
         "experimental.js",
         "tools/browser-smoke.mjs",
+        "generator-balance.test.mjs",
         "passive-system.js",
         "freebie-route.test.mjs"
       ],
@@ -1926,18 +1928,28 @@
         "extraction": "partial",
         "normalization": "partial",
         "formula": "unknown",
-        "cost": "unknown",
+        "cost": "partial",
         "dependency": "partial",
         "save": "partial",
         "simulation": "partial",
         "optimization": "partial",
-        "website": "unknown",
+        "website": "partial",
         "validation": "unknown",
         "functional": "partial"
       },
       "files": [
         "support-system.js",
-        "fuel-search.test.mjs"
+        "fuel-search.test.mjs",
+        "generator-balance.test.mjs",
+        "generator-model.js",
+        "account-prototype.js",
+        "passive-system.js",
+        "freebie-route.test.mjs",
+        "account-import.js",
+        "event-simulator.js",
+        "autonomous-planner.js",
+        "experimental.js",
+        "tools/browser-smoke.mjs"
       ],
       "mapped": [
         "angler_fuel_grade",
@@ -1952,7 +1964,11 @@
         "prism_fuel_grade",
         "starburst_fuel_grade",
         "veinseeker_fuel_grade",
-        "void_fuel_grade"
+        "void_fuel_grade",
+        "coal_generation_seconds",
+        "coal_capacity_multi",
+        "freebie_bank_cap",
+        "freebie_cooldown_seconds"
       ]
     },
     {
@@ -2015,6 +2031,7 @@
       "files": [
         "gem-upgrades.js",
         "gem-bomb.test.mjs",
+        "generator-balance.test.mjs",
         "passive-system.js",
         "freebie-route.test.mjs",
         "account-import.js",
@@ -2062,6 +2079,7 @@
         "account-prototype.js",
         "experimental.js",
         "tools/browser-smoke.mjs",
+        "generator-balance.test.mjs",
         "passive-system.js",
         "freebie-route.test.mjs"
       ],

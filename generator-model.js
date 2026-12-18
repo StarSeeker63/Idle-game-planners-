@@ -24,6 +24,22 @@ export function generatorFuelCosts(discount){
  if(typeof discount!=='boolean')throw Error('Explicit Hephaestus discount required')
  return {Coal:discount?40:50,Gems:5} // Drones rev35036, Make Fuel from Coal
 }
+// A balance target includes owned stock, including protected units of
+// the target itself. Reserves constrain only the inputs that are spent.
+export function generatorBalanceBill({resource,target},wallet,reserves,costs){
+ if(!['Coal','Fuel','Gems'].includes(resource))throw Error('Choose Coal, Fuel or Gems for a generator balance')
+ n(target,'target balance')
+ if(resource!=='Coal'&&!Number.isSafeInteger(target))throw Error('Enter a whole '+resource+' target')
+ const initial=n(wallet[resource],resource+' balance')
+ const remaining=Math.max(0,target-initial)
+ const count=resource==='Fuel'?remaining:0
+ const spend=count?{Coal:count*costs.Coal,Gems:count*costs.Gems}:{Coal:0,Gems:0}
+ const short=k=>Math.max(0,spend[k]+(reserves[k]??0)-n(wallet[k],k+' balance'))
+ return {resource,target,initial,remaining,spend,
+  coalNeeded:resource==='Coal'?remaining:short('Coal'),
+  gemsNeeded:resource==='Gems'?remaining:short('Gems')}
+}
+
 export function createGeneratorModel(config,initialCoalLevels={},initialGeneratorLevel){
  const c=structuredClone(config);
  if(!['source-cycle-fluid','source-cycle-discrete'].includes(c.model)||c.capacityModel!=='separate-multiplicative-coal-pool'||c.priceVariant!=='literal-target-overrides-only')throw Error('Explicit candidate generator model required');

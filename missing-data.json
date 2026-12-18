@@ -88,7 +88,7 @@
     },
     {
       "id": "save:generator",
-      "reason": "Generator level, Coal, Fuel items and Gems lack usable export mappings for purchases.",
+      "reason": "Generator level, Coal, Fuel items and Gems lack usable export mappings for purchases and balance targets.",
       "reference": "save-schema.json",
       "fallback": "Require level and balances. Resolve cycle seconds and capacity multiplier from known stats without inferring the other fields."
     },

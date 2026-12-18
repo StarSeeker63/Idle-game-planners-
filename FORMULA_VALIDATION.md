@@ -146,3 +146,11 @@ The candidate timing assumptions follow the existing passive engine and the Offl
 During active play a claim removes the whole starting bank and takes the entered real duration. Packs earned during that duration stay banked. At completion the support wallet receives the starting count multiplied by the player-entered Gems per ordinary pack. No other Gem rates, procs or chest balances participate in the isolated model. The full joint model retains its other rewards.
 
 `freebie-route.test.mjs` checks timing, exact spending, batching, protected balances, mode transitions, unsupported inputs and deterministic replay. These synthetic checks do not establish game accuracy.
+
+## 2026-12-17 — Direct generator balance targets
+
+This feature changes planning and reporting. It reuses the existing candidate generator clocks in `generator-model.js` and `support-system.js` (Drones rev35036, Stats/Drones rev31215). Drones rev35036 supplies the Fuel recipe through `generatorFuelCosts`. Generator purchases continue to use literal target-level prices from Drones/Costs rev32835, row 19. Store rev34981 and the existing Offline rev31039 candidate policy govern optional pack claims. No new production rate or payout was inferred.
+
+For direct Fuel acquisition, the item count to craft is the positive difference between target and owned Fuel. Each input shortfall is its batch cost plus the protected input amount minus the starting input stock, floored at zero. The target itself already includes protected units. Upgrades can spend unprotected stock and the search recalculates shortages after every action. The comparison without upgrades can still craft Fuel and claim packs. Both paths obey the same clocks and action windows.
+
+`generator-balance.test.mjs` checks the synthetic balances and costs after replay. Tests cover capped storage, whole cycles, time remaining in active play, partial offline allowance, Gem credits, purchase alternatives, missing prices, search budgets and the manual-rate path. The timing examples are software fixtures. Live game accuracy remains unverified.

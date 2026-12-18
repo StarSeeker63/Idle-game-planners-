@@ -50,10 +50,16 @@ const topics=read('coverage.json').map(({name,id,status,fields,relatedFields=[]}
   axes.extraction=axes.cost=axes.formula=axes.website='partial'
   relatedFields=[...relatedFields,'coal_generation_seconds','coal_capacity_multi']
  }
- if(['Coal','Generators','Store','Gem'].includes(name)){
+ if(['Coal','Generators','Fuel','Gem'].includes(name))files.push('generator-balance.test.mjs')
+ if(name==='Fuel'){
+  files.push('generator-model.js','account-prototype.js')
+  relatedFields=[...relatedFields,'coal_generation_seconds','coal_capacity_multi']
+  axes.cost='partial'
+ }
+ if(['Coal','Generators','Fuel','Store','Gem'].includes(name)){
   files.push('passive-system.js','freebie-route.test.mjs')
   relatedFields=[...relatedFields,'freebie_bank_cap','freebie_cooldown_seconds']
-  if(name==='Store'||name==='Gem'){
+  if(name==='Store'||name==='Gem'||name==='Fuel'){
    files.push('account-import.js','event-simulator.js','autonomous-planner.js','experimental.js','tools/browser-smoke.mjs')
    axes.website='partial'
   }

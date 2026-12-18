@@ -92,3 +92,17 @@ For either **Generator level** or **Coal upgrade rank**, enable **Include Gems f
 - A claim must fit within active play. It empties the bank at the start and credits the shared wallet at completion. The generator and eligible pack clock continue during the claim. Random bonuses and other rewards are excluded.
 
 For worker or CLI use, see `freebieFixture()` in `prototype-fixture.js`. Omit `scenario.generatorOnly.freebies` to exclude this income. A plan with this option reports claims, packs, Gems collected and the ending bank in `best.freebies`.
+
+## Coal, Fuel and Gem balance goals
+
+Open `experimental.html`, choose **Load balance demo** and select **Calculate plan**. For the fictional account, saving from 50 to 550 Coal takes 2 hours 30 minutes. Spending nine Fuel on a generator upgrade reduces that time to 2 hours 5 minutes. Set the Fuel reserve to nine to see how protecting that stock changes the recommendation.
+
+For a personal plan, choose **Resource balance**, then **Coal**, **Fuel** or **Gems**. With **Generator and packs**, supply your generator setup, current balances and play schedule. The target is the total on hand, including any protected units. Reserves must be present at the start and remain available after every action.
+
+- Coal follows the selected generator clock and storage limit. Whole cycles can finish above the target.
+- Fuel is made in whole batches during active play. The planner accounts for owned Fuel, Coal capacity, protected inputs, the discount selection and Gem claims.
+- Gems enter this wallet only after an active Freebie Pack claim. Select **Include Gems from Freebie Packs** for new income. A full claim can put you above your target. The pack timing and payout assumptions described above still apply.
+
+Choose **Manual rates** to keep using independent rate inputs. The two methods never combine income. The generator comparison reports ending balances and the time difference when a faster upgrade route is found. An unavailable comparison means that direct saving exceeded a modeled limit or no direct route was found within the budget.
+
+For a worker or CLI configuration use `{"kind":"resource","resource":"Fuel","target":20}` with `scenario.generatorOnly`. See `balanceFixture()` in `prototype-fixture.js`. Inspect `best.balance`, `best.finalBalances`, each step's `balanceAfter` and `search.direct`. The search is bounded and does not prove optimality.

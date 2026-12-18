@@ -1,12 +1,12 @@
 import {workshopProductionCatalog as workshopItems,workshopPath,workshopBill} from './workshop-production.js';
 import {resetSkills,bindSkills} from './skill-panel.js';
-import {prototypeFixture,generatorFixture,coalFixture,freebieFixture} from './prototype-fixture.js';
+import {prototypeFixture,generatorFixture,coalFixture,freebieFixture,balanceFixture} from './prototype-fixture.js';
 import {importAccount} from './account-import.js';
-import {economyCatalog} from './economy-ledger.js';
+import {economyCatalog,supportCurrencyIds} from './economy-ledger.js';
 import {auditObservation} from './observation-model.js';
 import {applyObservationToConfig} from './calibration-config.js';
 import {coalBill,coalTargets} from './coal-investment.js';
-import {generatorBill,generatorFuelCosts,missingGeneratorPrice} from './generator-model.js';
+import {generatorBalanceBill,generatorBill,generatorFuelCosts,missingGeneratorPrice} from './generator-model.js';
 import {simpleCombatConfig} from './simple-combat-config.js';
 const $=id=>document.getElementById(id);
 const el=(tag,text)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=String(text);return n};
@@ -98,8 +98,14 @@ $('workshopItem').onchange=describeWorkshop
 $('target').addEventListener('input',()=>{if($('goalKind').value==='workshopUpgrade')describeWorkshop()})
 for(const item of Object.values(coalTargets))$('coalItem').add(new Option(item.name,item.id))
 const coalMode=()=>$('goalKind').value==='coalUpgrade'
-const generatorMode=()=>coalMode()||$('goalKind').value==='generatorLevel'
+const supportsBalance=()=>$('goalKind').value==='resource'&&supportCurrencyIds.includes($('goalResource').value)
+const balanceMode=()=>supportsBalance()&&$('balanceSource').value==='generator'
+const generatorMode=()=>coalMode()||$('goalKind').value==='generatorLevel'||balanceMode()
 function resetGenerator(stats={}){
+ set('balanceSource','generator')
+ set('goalResource','Coal')
+ $('balanceComparison').replaceChildren()
+ $('balanceComparison').hidden=true
  for(const section of $('generatorSetup').querySelectorAll('details'))section.open=false
  set('coalItem','coalProduction')
  set('coalOwned','')
@@ -152,6 +158,42 @@ function packPreview(short,stats){
  if(more&&$('packClock').value==='banked-only')return ' · Still short by '+fmt(short-banked*payout)+' Gems after claiming all existing packs.'
  return ' · Claim at least '+fmt(count)+(count===1?' pack':' packs')+' to cover the '+fmt(short)+' Gem shortfall.'
 }
+function generatorWallet(){
+ return {Coal:num('genCoal'),Fuel:num('genFuel',{integer:true}),Gems:num('genGems',{integer:true})}
+}
+function balancePreview(output){
+ const resource=$('goalResource').value
+ output.textContent='Enter your target, balances and any amounts to protect.'
+ if($('target').value===''||supportCurrencyIds.some(k=>$('gen'+k).value===''))return
+ try{
+  const wallet=generatorWallet(),keep=reserves()
+  for(const [key,minimum] of Object.entries(keep))if(wallet[key]<minimum)throw Error(key+' reserve exceeds your starting balance.')
+  const stats=[['On hand',fmt(wallet[resource])],['Target',fmt(num('target'))]]
+  if(resource==='Fuel'&&!$('genDiscount').value){
+   metrics($('genTotals'),stats)
+   output.textContent='Choose the Hephaestus discount setting for the Fuel bill.'
+   return
+  }
+  const costs=resource==='Fuel'?generatorFuelCosts(bool('genDiscount')):null
+  const bill=generatorBalanceBill(goal(),wallet,keep,costs)
+  stats.push([resource+' needed',fmt(bill.remaining)])
+  let message='Target already reached.'
+  if(bill.remaining){
+   if(resource==='Coal')message='The generator can keep producing until storage fills. The search checks whether upgrading first saves time.'
+   if(resource==='Fuel'){
+    stats.push(['Coal to spend',fmt(bill.spend.Coal)],['Gems to spend',fmt(bill.spend.Gems)],['Coal to earn',fmt(bill.coalNeeded)])
+    message='Direct crafting costs exclude optional upgrades. Fuel is made in active play.'
+   }
+   if(resource==='Gems')message='Only claimed Gems count toward this target.'
+   if(bill.gemsNeeded){
+    message+=packPreview(bill.gemsNeeded,stats)
+    if(!$('useFreebies').checked)message+=' Enable Freebie Packs to include Gem income.'
+   }
+  }
+  metrics($('genTotals'),stats)
+  output.textContent=message
+ }catch(e){output.textContent=e.message}
+}
 function generatorPreview(){
  $('freebieSetup').hidden=!$('useFreebies').checked
  $('packTiming').hidden=!$('useFreebies').checked||!['game-seconds','real-seconds'].includes($('packClock').value)
@@ -168,6 +210,8 @@ function generatorPreview(){
  $('genProgressField').hidden=$('genModel').value!=='source-cycle-discrete'
  const output=$('genPreview')
  $('genTotals').replaceChildren()
+ $('coalOptions').hidden=balanceMode()&&$('goalResource').value==='Gems'
+ if(balanceMode())return balancePreview(output)
  output.textContent=coal?'Enter a target rank and current generator level.':'Enter current and target levels for the Fuel bill.'
  const start=Number($('genLevel').value),end=Number($('target').value)
  if(!Number.isSafeInteger(end)||end<1)return
@@ -231,23 +275,29 @@ function generatorConfig(){
   if(selected.id==='suitUpgradeCap'&&$('suitCap').value!=='')generatorOnly.confirmedSuitCap=num('suitCap',{min:2,max:7,integer:true})
  }
  for(const [key,id] of [['coalProduction','genProductionLevel'],['coalCapacity','genCapacityLevel']]){
-  if(selected?.id!==key&&$(id).value!=='')levels[key]=num(id,{integer:true,max:coalTargets[key].cap})
+  if(!$('coalOptions').hidden&&selected?.id!==key&&$(id).value!=='')levels[key]=num(id,{integer:true,max:coalTargets[key].cap})
  }
  if(Object.keys(levels).length)generatorOnly.coalUpgrades=levels
- const balances={Coal:num('genCoal'),Fuel:num('genFuel',{integer:true}),Gems:num('genGems',{integer:true})}
+ const balances=generatorWallet()
  const scenario={allowCandidate:true,founder:bool('founder'),schedule:{active,unattended,startHour},
   initialOfflineGameHours:startHour>=active+unattended?num('offlineUsed'):0,generatorOnly}
  return {accountOptions:{balances},goal:goal(),scenario,search:{reserves:reserves()}}
 }
 function updateGoal(){
  const generator=generatorMode()
+ $('balanceSourceField').hidden=!supportsBalance()
+ $('targetLabel').textContent=balanceMode()?'Target balance':'Target'
+ $('target').step=balanceMode()&&$('goalResource').value!=='Coal'?'1':'any'
+ $('balanceHelp').hidden=!balanceMode()
+ $('balanceHelp').textContent='Enter the total you want on hand. Protected amounts count toward the target. '+
+  ($('goalResource').value==='Gems'?'Choose a pack timer or use existing packs only.':'The planner compares saving directly with buying upgrades.')
  $('coalSetup').hidden=!coalMode()
  $('generatorSetup').hidden=!generator
  for(const id of ['floorFields','transmuterField','miningFields','build','observationPanel'])$(id).hidden=generator
  $('planTitle').textContent=generator?'3 / Plan':'4 / Plan'
  if(generator)generatorPreview()
  $('floorSetup').hidden=$('goalKind').value!=='floor'
- $('damageInvestments').hidden=!['damage','obelisk','resource','floor'].includes($('goalKind').value)
+ $('damageInvestments').hidden=generator||!['damage','obelisk','resource','floor'].includes($('goalKind').value)
  $('workshopSetup').hidden=$('goalKind').value!=='workshopUpgrade'
  if(!$('workshopSetup').hidden)describeWorkshop()
  const skill=$('goalKind').value==='skill'
@@ -256,7 +306,17 @@ function updateGoal(){
  $(skill?'skillMount':'previewMount').append($('skillPanel'))
  updateSkillTiming();$('durationField').hidden=$('goalKind').value!=='production';$('resourceField').hidden=!['resource','production'].includes($('goalKind').value);$('combatFields').hidden=$('goalKind').value!=='obelisk'}
 function updateSchedule(){const a=Number($('active').value),u=Number($('unattended').value);$('offlineText').textContent=$('active').value!==''&&$('unattended').value!==''&&a+u<=24?'Offline hours/day: '+fmt(24-a-u):'Specify a valid schedule totaling at most 24 online hours.'}
-for(const r of economyCatalog.resources){const o=el('option',r.id);o.value=r.id;$('goalResource').append(o)}
+for(const [title,ids] of [['Generator and Freebie Packs',['Coal','Fuel','Gems']],['Other resources',economyCatalog.resources.map(r=>r.id).filter(id=>!supportCurrencyIds.includes(id))]]){
+ const group=el('optgroup')
+ group.label=title
+ for(const id of ids)group.append(new Option(id,id))
+ $('goalResource').append(group)
+}
+$('goalResource').onchange=()=>{
+ if($('goalKind').value==='resource'){set('target','');updateGoal()}
+ resetSimple();invalidate()
+}
+$('balanceSource').onchange=()=>{updateGoal();resetSimple();invalidate()}
 $('goalKind').onchange=()=>{if(generatorMode()||$('goalKind').value==='obelisk')set('target','');updateGoal();resetSimple();advancedConfig=null;invalidate()};
 for(const id of ['active','unattended'])$(id).oninput=updateSchedule;
 function floorList(){
@@ -413,6 +473,7 @@ function loadGeneratorDemo(f){
   founder:'no',genLevel:g.level,genCoal:w.Coal,genGems:w.Gems,genFuel:w.Fuel,genExtra:g.additiveCapacity,
   genSpeed:g.cycleSpeedMultiplier,genSeconds:g.buySeconds,genModel:g.model,genModes:'online',genDiscount:'no',
   depth:f.search.depth,width:f.search.beamWidth,horizon:f.search.horizonHours}))set(id,value)
+ if(f.goal.kind==='resource')set('goalResource',f.goal.resource)
  if(f.goal.kind==='coalUpgrade'){
   set('coalItem',f.goal.id)
   set('coalOwned',g.coalUpgrades[f.goal.id])
@@ -433,6 +494,7 @@ function loadGeneratorDemo(f){
 $('generatorDemo').onclick=()=>loadGeneratorDemo(generatorFixture())
 $('coalDemo').onclick=()=>loadGeneratorDemo(coalFixture())
 $('freebieDemo').onclick=()=>loadGeneratorDemo(freebieFixture())
+$('balanceDemo').onclick=()=>loadGeneratorDemo(balanceFixture())
 $('demo').onclick=()=>{try{applyDemo()}catch(e){stateText(e.message)}};
 $('clear').onclick=()=>{clearObservation();invalidate();raw=null;account=null;resetSkills();resetInvestments();set('workshopThrough','');$('fixedWorkshop').checked=false;set('workshopItem','unlockPlenty');$('workshopPath').textContent='';$('workshopBill').textContent='';advancedConfig=null;resetSimple();resetCombat();resetGenerator();set('goalKind','workshop');updateGoal();$('coverage').hidden=true;$('accountStatus').textContent='No account loaded.';set('config','');$('configStatus').textContent='';$('exportFile').value='';$('configFile').value='';for(const id of ['highest','floor','floors','target','active','unattended','startHour','founder','transmuter','offlineUsed','workshopUnlocked','priceVariant','craftRounding','craftSeconds','switchSeconds','buySeconds'])set(id,'');$('candidate').checked=false;updateSchedule();stateText('Account cleared.')};
 $('exportFile').onchange=async()=>{try{const file=$('exportFile').files[0];if(file){if(file.size>10_000_000)throw Error('Export exceeds 10 MB');renderAccount(JSON.parse(await file.text()))}}catch(e){stateText('Import failed: '+e.message)}};
@@ -477,16 +539,48 @@ function packTime(hours){
  const mins=Math.floor(seconds/60),remainder=seconds-60*mins
  return (mins>=60?Math.floor(mins/60)+' h ':'')+(mins%60)+' min'+(remainder>0?' '+fmt(remainder)+' s':'')
 }
+function balanceResult(best,search){
+ const box=$('balanceComparison')
+ box.replaceChildren()
+ box.hidden=!best?.balance
+ if(box.hidden)return
+ const {resource,initial,final,target}=best.balance
+ const direct=search.direct,invested=best.commands.some(e=>e.type==='buyCoalUpgrade')
+ const title=el('h3',fmt(initial)+' → '+fmt(final)+' '+resource)
+ const summary=el('p')
+ if(initial>=target)summary.textContent='You already have the target balance. No actions needed.'
+ else if(resource==='Gems')summary.textContent='Collect '+fmt(best.freebies.packs)+(best.freebies.packs===1?' pack':' packs')+' in '+fmt(best.freebies.claims)+' active '+(best.freebies.claims===1?'claim':'claims')+' to reach at least '+fmt(target)+' Gems.'
+ else if(!direct.reached)summary.textContent=direct.reason??'Saving without upgrades did not reach the target within the search limits.'
+ else if(!invested)summary.textContent='Save directly. No faster upgrade route was found within the search limits.'
+ else summary.textContent='Upgrading saves '+packTime(direct.elapsedHours-best.elapsedHours)+' compared with saving directly.'
+ box.append(title,summary)
+ if(invested&&direct.reached&&direct.elapsedHours>0){
+  for(const [label,hours] of [['With upgrades',best.elapsedHours],['Without upgrades',direct.elapsedHours]]){
+   const row=el('div'),bar=el('progress')
+   row.className='timeComparison'
+   bar.max=direct.elapsedHours
+   bar.value=hours
+   bar.setAttribute('aria-label',label+' in real time')
+   bar.setAttribute('aria-valuetext',packTime(hours))
+   row.append(el('span',label),bar,el('strong',packTime(hours)))
+   box.append(row)
+  }
+ }
+ const wallet=el('p','Ending balances · '+['Coal','Fuel','Gems'].map(k=>fmt(best.finalBalances[k])+' '+k).join(' · '))
+ wallet.className='muted'
+ box.append(wallet)
+}
 function renderResult(r){
  $('result').hidden=false;const best=r.best,search=r.search;
- const duration=(label,hours)=>best?.freebies?[label+' time',packTime(hours)]:[label+' real hours',fmt(hours)]
+ balanceResult(best,search)
+ const duration=(label,hours)=>best?.freebies||best?.balance?[label+' time',packTime(hours)]:[label+' real hours',fmt(hours)]
  metrics($('resultMetrics'),[['Status',r.status],duration('Best',best?.elapsedHours),duration('Greedy',search?.greedy?.elapsedHours),duration('Beam',search?.beam?.elapsedHours),...(best?.finalCoalLevel!=null?[[coalTargets[search.goal.id].name+' rank',fmt(best.finalCoalLevel)]]:[]),...(best?.finalGeneratorLevel!=null?[['Final generator level',fmt(best.finalGeneratorLevel)]]:[]),...(best?.freebies?[['Claim actions',best.freebies.claims],['Packs claimed',fmt(best.freebies.packs)],['Gems collected',fmt(best.freebies.gems)],['Packs left banked',fmt(best.freebies.banked)]]:[]),...(best?.productionWindow?[['Minimum per real hour',fmt(best.productionWindow.minimumRate)],['Real hours sustained',fmt(best.productionWindow.hours)]]:[]),...(best?.finalFloorProgress?[['Highest unlocked floor',best.finalFloorProgress.highestFloor]]:[]),...(best?.finalUpgradeLevel!=null?[['Final Workshop level',fmt(best.finalUpgradeLevel)]]:[]),...(best?.finalSkillLevel!=null?[['Final skill level',fmt(best.finalSkillLevel)]]:[]),...(best?.finalGeneratorLevel!=null?[]:[['Final damage',fmt(best?.finalDamage)]]),...(best?.finalCombat?[['Expected remaining HP',fmt(best.finalCombat.remainingHealth)]]:[])]);
  $('resultEvidence').textContent=best?'Candidate estimates. '+(r.evidence?.limitations??[]).join(' · '):[...(r.readiness?.missing??[]),...(r.readiness?.warnings??[]),...(search?.reason?[search.reason]:search?.diagnostics?.blocked??[])].join(' · ')||'No supported goal-reaching path found within this search.';
  if(best&&r.evidence?.coalTarget)$('resultEvidence').textContent+=' · '+r.evidence.coalTarget.source
  const generator=best?.finalGeneratorLevel!=null
- const columns=generator?['Action','Real time','Elapsed','Resource change',best.finalCoalLevel!=null?'Progress':'Generator']:['Action','Real time','Floor','Resource change','Damage']
+ const columns=generator?['Action','Real time','Elapsed','Resource change',best.balance?best.balance.resource+' on hand':best.finalCoalLevel!=null?'Progress':'Generator']:['Action','Real time','Floor','Resource change','Damage']
  $('steps').querySelectorAll('th').forEach((th,i)=>th.textContent=columns[i])
- const time=best?.freebies?packTime:h=>fmt(h)+' h'
+ const time=best?.freebies||best?.balance?packTime:h=>fmt(h)+' h'
  const tbody=$('steps').querySelector('tbody')
  tbody.replaceChildren()
  for(const s of best?.steps??[]){
@@ -494,13 +588,13 @@ function renderResult(r){
   const action=generator?(s.reason||s.command.type):s.command.type+(s.command.id?' '+s.command.id:s.command.recipe?' '+s.command.recipe:'')+' — '+(s.reason??'')
   const floor=String(s.floorBefore)+' → '+String(s.floorAfter)+(s.unlockedFloor?' · unlocked '+s.unlockedFloor:'')
   const changes=Object.entries(s.changes).map(([k,v])=>(v>0?'+':'')+fmt(v)+' '+k).join(' · ')||'—'
-  const last=s.coalLevel!=null?'Generator '+(s.generatorLevel??best.finalGeneratorLevel)+' · Rank '+s.coalLevel:
+  const last=best.balance?fmt(s.balanceAfter):s.coalLevel!=null?'Generator '+(s.generatorLevel??best.finalGeneratorLevel)+' · Rank '+s.coalLevel:
    generator?'Level '+s.generatorLevel:fmt(s.pickaxeDamageBefore)+' → '+fmt(s.pickaxeDamageAfter)
   const progress=best.freebies?last+' · '+fmt(s.bankedAfter)+' banked':last
   for(const v of [action,time(s.durationHours),generator?time(s.elapsedHours):floor,changes,progress])tr.append(el('td',v))
   tbody.append(tr)
  }
- $('diagnostics').textContent=JSON.stringify({readiness:r.readiness,search:search?{status:search.status,greedy:search.greedy&&{reached:search.greedy.reached,attempted:search.greedy.attempted},beam:search.beam&&{reached:search.beam.reached,attempted:search.beam.attempted,budgetLimited:search.beam.budgetLimited,blocked:search.beam.blocked,rejected:search.beam.rejected}}:null,evidence:r.evidence},null,2);
+ $('diagnostics').textContent=JSON.stringify({readiness:r.readiness,search:search?{status:search.status,greedy:search.greedy&&{reached:search.greedy.reached,attempted:search.greedy.attempted},direct:search.direct&&{reached:search.direct.reached,attempted:search.direct.attempted,elapsedHours:search.direct.elapsedHours,reason:search.direct.reason},beam:search.beam&&{reached:search.beam.reached,attempted:search.beam.attempted,budgetLimited:search.beam.budgetLimited,blocked:search.beam.blocked,rejected:search.beam.rejected}}:null,evidence:r.evidence},null,2);
  stateText(best?'Plan found and replayed. No global optimum or game-validated timing claimed.':'Plan not reached: review missing inputs and diagnostics.');
 }
 $('run').onclick=()=>{
