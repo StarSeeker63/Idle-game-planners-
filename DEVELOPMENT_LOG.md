@@ -117,3 +117,14 @@ Start from `index.html`, `PROJECT_BASELINE.md`, and this log. Do not restart the
 Integrated wiki 9f35ba8 on main baseline 1c15dc2. Added DATABASE.md, coverage.json, workbooks.json, save-schema.json, tools/catalog.mjs, tools/workbooks.py, tools/save_schema.py and catalog.test.mjs. Updated game-index.json, .gitattributes, AGENTS, README, SOURCE_GUIDE, ROADMAP and FORMULA_VALIDATION. Public data excludes private values, workbook expressions and artwork binaries. No runtime changes.
 
 Node 24.22 node --test passed 14 baseline and 18 final tests. Independent import matched all 2069 generated wiki files byte for byte. Six workbook hashes and formula counts match private evidence. See DATABASE.md for limitations. Preserve unresolved labels and parser warnings on refresh. No gameplay validation or Phase 2 work.
+
+
+## 2026-12-18: Pending design — stochastic star rotations and joint farming
+
+- Model farming actions as simultaneous resource-production vectors, especially veins and stars; account for opportunity costs and avoid double counting.
+- Separate long-term upgrade planning (probability-weighted production) from conditional floor selection after observed star rotations. Evaluate available floors and resource marginal values, including switching costs.
+- Respect active, unattended-online and offline schedule phases; only permit floor changes when supported by player availability or verified automation.
+- Candidate model: five configurations, half-hour online rotations. Verify configuration count, timing, offline behavior, probabilities, independence and any seed predictability against designated sources. Uniform independent rotations are provisional assumptions only; preserve unknowns.
+- For unattended periods, evaluate the fixed floor across possible configurations rather than assuming adaptive switching. For active periods, evaluate conditional actions per configuration.
+- Prefer expected-value planning initially; consider stochastic branching or Monte Carlo only when affordability thresholds, purchase timing or adaptive decisions materially change outcomes.
+- Status: design note only; implementation and validation pending. No governing instructions or game formulas changed.
