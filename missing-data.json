@@ -96,7 +96,7 @@
       "id": "clock:drone.power",
       "reason": "Fuel duration rounding, grade XP while paused, offline timing and fuel saving behavior remain unverified.",
       "reference": "wiki/pages/160.txt",
-      "fallback": "Count cumulative real time only while fuel burns on the current floor. Use full Fuel costs and instant active refills. Keep grade and XP choices explicit."
+      "fallback": "Count powered time only during fuel burn. For a grade target require an unlocked cap, progress, XP multiplier, earning modes and claim policy. Keep full Fuel costs and instant active refills. Use the calculator grade model as a candidate."
     },
     {
       "id": "save:generator",

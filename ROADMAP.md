@@ -95,3 +95,9 @@ Next extend the same acquisition route to a powered-duration goal for one equipp
 The experimental planner supports cumulative powered minutes for one equipped drone on the current floor. It plans refills, Fuel production, optional generator investments and pack claims around active windows. It shows elapsed, powered and paused time, grade, refill counts, starting and remaining timers, and ending balances. Fixed grade and optional grade progression share the existing support clock.
 
 Next expose the existing fuel grade objective through this same browser setup. Require a reachable target within the confirmed cap. Compare collecting enough XP with current resources against investing in production. Keep grade timing and reward effects explicitly provisional.
+
+## 2026-12-17 — Equipped drone grade goals
+
+The account worker and experimental page now support a target grade for one confirmed equipped suit. They show the difference between earning XP, burning fuel without XP and waiting without power. The plan can stage refills across grade changes, preserve reserves and compare funding routes. The advanced multi-system grade goal still uses its original support setup.
+
+Next extend these drone routes to compare Fuel Duration and Drone Experience Gain purchases with spending Coal on Fuel. Start from the tracked Coal rules, confirmed current ranks and the generator gates. Recompute remaining XP time and new refill durations after each purchase. Preserve already loaded seconds and earned XP, and retain the fixed-multiplier option when ranks are unknown.

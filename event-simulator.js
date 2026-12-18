@@ -236,6 +236,16 @@ export function createSliceSimulator(input){
  }
  const powerClock=powerSuit?{id:powerSuit,hours:0,burnPerHour:3600*speed*c.support.fuelBurnFactorByFloor[c.floor]}:null
  if(powerClock&&(!Number.isFinite(powerClock.burnPerHour)||powerClock.burnPerHour<=0))throw Error('Missing or invalid floor fuel burn')
+ const gradeModel=powerClock&&c.support.gradeProgression
+ if(gradeModel){
+  // This isolated scenario keeps the XP and duration multipliers fixed.
+  // Future inactive blocks begin with a fresh offline allowance.
+  const earns=gradeModel.earnModes
+  Object.assign(powerClock,{xpHours:0,cap:gradeModel.suits[powerSuit].cap,xpMultiplier:gradeModel.xpMultiplier,
+   durationMultiplier:c.support.fuelDurationMultiplier,earnActive:earns.active,canEarn:blocks.some(b=>earns[b.mode]),
+   afterActive:blocks.filter(b=>b.mode!=='active').map(b=>({earn:earns[b.mode],
+    hours:Math.min(b.end-b.start,b.mode==='offline'?offlineCap/speed:Infinity)}))})
+ }
  const initial=state({...(powerClock?{dronePower:powerClock}:{}),...(skill?{skillIndex:0,skillLevels:skill.levels}:{}),elapsedHours:0,phase:schedule.startHour,floor:c.floor,balances:wallet,workshopLevel:level,pickaxeDamage:damage,offlineUsed:used,...(support?{support:support.initial}:{}),...(combat?{combat:{level:combat.level,remainingHealth:combat.remainingHealth,readyAt:combat.readyAt,expectedDefeated:combat.remainingHealth===0}}:{}),...(contract?{contracts:contract.initial}:{}),...(regular?{regular:regular.initial}:{}),...(passive?{passive:passive.initial}:{}),...(lootbugs?{lootbugs:lootbugs.initial}:{}),...(workshopProduction?{workshopProduction:workshopProduction.initial}:{}),...(gems?{gemUpgrades:gems.initial}:{}),...(conversions?{conversions:conversions.initial}:{}),...(floorProgress?{floorProgress:{highestFloor:floorProgress.highestFloor,clears:floorProgress.initialClears}}:{})});
  // Cache rates by floor and damage; state wallets and time do not affect the
  // fixed-stat scenario. Keep cache bounded for long search runs.
@@ -312,7 +322,9 @@ export function createSliceSimulator(input){
   // The support clock already splits at depletion, grade changes and
   // offline exhaustion. Count only real time actually spent burning.
   const powered=powerSuit&&p.supportPlan.fuelRates[powerSuit]>0
-  return {state:state({...s,...(powered?{dronePower:{...s.dronePower,hours:s.dronePower.hours+dt}}:{}),elapsedHours:elapsed,phase,balances,offlineUsed,...(support?{support:nextSupport}:{}),...(floorProgress?{floorProgress:progress}:{}),...(passive?{passive:nextPassive}:{}),...(lootbugs?{lootbugs:nextLootbugs}:{})}),event};
+  const earning=powered&&p.supportPlan.gradeRates[powerSuit]>0
+  const clock=powered?{...s.dronePower,hours:s.dronePower.hours+dt,...(earning?{xpHours:s.dronePower.xpHours+dt}:{})}:null
+  return {state:state({...s,...(clock?{dronePower:clock}:{}),elapsedHours:elapsed,phase,balances,offlineUsed,...(support?{support:nextSupport}:{}),...(floorProgress?{floorProgress:progress}:{}),...(passive?{passive:nextPassive}:{}),...(lootbugs?{lootbugs:nextLootbugs}:{})}),event};
  }
  function sustainProduction(s,{resource,target,hours}){
   if(!resourceIds.includes(resource)||!(num(hours,'hours')>0)||!(num(target,'rate')>0))throw Error('Invalid production goal');

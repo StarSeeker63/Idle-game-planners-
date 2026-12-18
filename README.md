@@ -119,3 +119,15 @@ For your own export, choose **Drone powered time** and enter the number of power
 Fill in the generator settings, schedule, reserves and optional Freebie Packs as for a Fuel balance. The estimate before calculation uses today's grade. The plan can wait for resources or a better grade, craft Fuel before unattended play, or buy a generator upgrade. Dry time and time after the offline cap count toward elapsed time only. The goal allows interruptions. Other drones and their bonuses are outside this calculation.
 
 The worker and CLI take real hours, so 15 minutes is `{"kind":"dronePower","drone":"midas","target":0.25}`. See `droneFixture()` in `prototype-fixture.js` for the matching `scenario.generatorOnly.drone`. The replay reports `best.dronePower`, `best.finalBalances` and each step's `poweredHours`, `fuelSeconds` and `grade`. These are bounded estimates with full Fuel costs and instant active refills.
+
+## Reach a drone fuel grade
+
+Open `experimental.html`, select **Load grade demo**, then **Calculate plan**. In this fictional example Midas starts at grade 0 with 400 XP and 100 seconds already loaded. The route earns another 8,600 XP and reaches grade 2 in 33 minutes. Waiting to load some Fuel until grade 1 lets the drone finish on eight items. Loading everything at grade 0 would take nine. The route preserves ten Gems.
+
+For your own account choose **Drone fuel grade**, select an equipped suit and enter a positive whole target up to your unlocked cap. Enter XP gained **within your current grade**, the XP multiplier, and when the suit earns XP. Confirm whether claims and purchases allow XP. Keep unused Fuel separate from seconds left on the drone. The same generator balances, reserves, play schedule and optional Freebie Packs used for powered time apply here.
+
+- **Minimum Fuel** assumes each second of burn earns XP and you can always delay refills until needed. It includes items you already own. **Minimum to craft** credits only the items available after reserves.
+- **Fuel at current grade** estimates the items needed if you loaded them all before any grade increase, assuming continuous XP. Your schedule can require more.
+- The result separates time earning XP, time powered without XP, and paused time. A step's current XP resets at each grade increase. The end of the route shows remaining timer seconds and the final balances.
+
+Use `{"kind":"droneGrade","drone":"midas","target":2}` with `scenario.generatorOnly.drone.gradeMode` set to `"progress"` for the account worker or CLI. See `droneGradeFixture()` in `prototype-fixture.js`. The result includes `best.droneGrade`, `best.dronePower`, `best.finalBalances` and per-step `gradeXP` and `xpHours`. The model holds the XP and duration multipliers fixed. Search limits can leave a feasible route undiscovered.

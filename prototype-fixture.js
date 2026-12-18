@@ -36,6 +36,15 @@ export function droneFixture(){
  return f
 }
 
+export function droneGradeFixture(){
+ const f=droneFixture()
+ f.goal={kind:'droneGrade',drone:'midas',target:2}
+ Object.assign(f.scenario.generatorOnly.drone,{gradeMode:'progress',progressXP:400,cap:2,xpMultiplier:5,
+  earnModes:{active:true,unattended:true,offline:false},earnWhilePaused:false})
+ f.accountOptions.balances={Coal:150,Fuel:3,Gems:35}
+ return f
+}
+
 export function freebieFixture(){
  const f=generatorFixture()
  f.goal.target=6

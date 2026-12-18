@@ -1,7 +1,7 @@
 import {workshopProductionCatalog as workshopItems,workshopPath,workshopBill} from './workshop-production.js';
 import {resetSkills,bindSkills} from './skill-panel.js';
 import {powerConfig,previewPower,renderPower,resetPowerPanel,selectPowerSuit} from './drone-panel.js'
-import {prototypeFixture,generatorFixture,coalFixture,freebieFixture,balanceFixture,droneFixture} from './prototype-fixture.js';
+import {prototypeFixture,generatorFixture,coalFixture,freebieFixture,balanceFixture,droneFixture,droneGradeFixture} from './prototype-fixture.js';
 import {importAccount} from './account-import.js';
 import {economyCatalog,supportCurrencyIds} from './economy-ledger.js';
 import {auditObservation} from './observation-model.js';
@@ -101,7 +101,8 @@ for(const item of Object.values(coalTargets))$('coalItem').add(new Option(item.n
 const coalMode=()=>$('goalKind').value==='coalUpgrade'
 const supportsBalance=()=>$('goalKind').value==='resource'&&supportCurrencyIds.includes($('goalResource').value)
 const balanceMode=()=>supportsBalance()&&$('balanceSource').value==='generator'
-const powerMode=()=>$('goalKind').value==='dronePower'
+const gradeMode=()=>$('goalKind').value==='droneGrade'
+const powerMode=()=>$('goalKind').value==='dronePower'||gradeMode()
 const generatorMode=()=>coalMode()||$('goalKind').value==='generatorLevel'||balanceMode()||powerMode()
 $('powerSuit').addEventListener('input',()=>selectPowerSuit(account))
 function resetGenerator(stats={}){
@@ -293,8 +294,12 @@ function updateGoal(){
  const generator=generatorMode()
  $('balanceSourceField').hidden=!supportsBalance()
  $('droneSetup').hidden=!powerMode()
- $('targetLabel').textContent=powerMode()?'Target powered minutes':balanceMode()?'Target balance':'Target'
- $('target').step=balanceMode()&&$('goalResource').value!=='Coal'?'1':'any'
+ $('powerHelp').hidden=gradeMode()
+ $('gradeHelp').hidden=!gradeMode()
+ $('powerPolicyField').hidden=gradeMode()
+ $('targetLabel').textContent=gradeMode()?'Target fuel grade':powerMode()?'Target powered minutes':balanceMode()?'Target balance':'Target'
+ $('target').step=gradeMode()||balanceMode()&&$('goalResource').value!=='Coal'?'1':'any'
+ $('target').min=gradeMode()?'1':'0'
  $('balanceHelp').hidden=!balanceMode()
  $('balanceHelp').textContent='Enter the total you want on hand. Protected amounts count toward the target. '+
   ($('goalResource').value==='Gems'?'Choose a pack timer or use existing packs only.':'The planner compares saving directly with buying upgrades.')
@@ -348,6 +353,7 @@ function clearModes(f,g){
 }
 function goal(){
  const kind=$('goalKind').value
+ if(kind==='droneGrade')return {kind,drone:$('powerSuit').value,target:num('target',{integer:true,min:1})}
  if(kind==='dronePower')return {kind,drone:$('powerSuit').value,target:num('target',{min:Number.MIN_VALUE})/60}
  if(kind==='coalUpgrade')return {kind,id:$('coalItem').value,target:num('target',{integer:true,min:1})}
  if(kind==='generatorLevel')return {kind,target:num('target',{integer:true,min:1})}
@@ -482,12 +488,17 @@ function loadGeneratorDemo(f){
   genSpeed:g.cycleSpeedMultiplier,genSeconds:g.buySeconds,genModel:g.model,genModes:'online',genDiscount:'no',
   depth:f.search.depth,width:f.search.beamWidth,horizon:f.search.horizonHours}))set(id,value)
  if(f.goal.kind==='resource')set('goalResource',f.goal.resource)
- if(f.goal.kind==='dronePower'){
-  set('target',f.goal.target*60)
+ if(g.drone){
+  if(f.goal.kind==='dronePower')set('target',f.goal.target*60)
   set('powerSuit',f.goal.drone)
   selectPowerSuit(account)
   set('powerPolicy',g.drone.gradeMode)
   set('powerTimer',g.drone.fuelSeconds)
+  if(g.drone.gradeMode==='progress'){
+   const d=g.drone
+   for(const [id,v] of Object.entries({powerXP:d.progressXP,powerCap:d.cap,powerXPBoost:d.xpMultiplier,
+    powerModes:d.earnModes.offline?'all':d.earnModes.unattended?'online':'active',powerPaused:d.earnWhilePaused?'yes':'no'}))set(id,v)
+  }
   $('powerConfirm').checked=true
   $('reservePanel').open=true
  }
@@ -513,6 +524,7 @@ $('coalDemo').onclick=()=>loadGeneratorDemo(coalFixture())
 $('freebieDemo').onclick=()=>loadGeneratorDemo(freebieFixture())
 $('balanceDemo').onclick=()=>loadGeneratorDemo(balanceFixture())
 $('droneDemo').onclick=()=>loadGeneratorDemo(droneFixture())
+$('gradeDemo').onclick=()=>loadGeneratorDemo(droneGradeFixture())
 $('demo').onclick=()=>{try{applyDemo()}catch(e){stateText(e.message)}};
 $('clear').onclick=()=>{clearObservation();invalidate();raw=null;account=null;resetSkills();resetInvestments();set('workshopThrough','');$('fixedWorkshop').checked=false;set('workshopItem','unlockPlenty');$('workshopPath').textContent='';$('workshopBill').textContent='';advancedConfig=null;resetSimple();resetCombat();resetGenerator();set('goalKind','workshop');updateGoal();$('coverage').hidden=true;$('accountStatus').textContent='No account loaded.';set('config','');$('configStatus').textContent='';$('exportFile').value='';$('configFile').value='';for(const id of ['highest','floor','floors','target','active','unattended','startHour','founder','transmuter','offlineUsed','workshopUnlocked','priceVariant','craftRounding','craftSeconds','switchSeconds','buySeconds'])set(id,'');$('candidate').checked=false;updateSchedule();stateText('Account cleared.')};
 $('exportFile').onchange=async()=>{try{const file=$('exportFile').files[0];if(file){if(file.size>10_000_000)throw Error('Export exceeds 10 MB');renderAccount(JSON.parse(await file.text()))}}catch(e){stateText('Import failed: '+e.message)}};
@@ -593,11 +605,12 @@ function renderResult(r){
  balanceResult(best,search)
  renderPower(best,search,fmt,packTime)
  const duration=(label,hours)=>best?.freebies||best?.balance||best?.dronePower?[label+' time',packTime(hours)]:[label+' real hours',fmt(hours)]
- metrics($('resultMetrics'),[['Status',r.status],duration('Best',best?.elapsedHours),duration('Greedy',search?.greedy?.elapsedHours),duration('Beam',search?.beam?.elapsedHours),...(best?.finalCoalLevel!=null?[[coalTargets[search.goal.id].name+' rank',fmt(best.finalCoalLevel)]]:[]),...(best?.finalGeneratorLevel!=null?[['Final generator level',fmt(best.finalGeneratorLevel)]]:[]),...(best?.freebies?[['Claim actions',best.freebies.claims],['Packs claimed',fmt(best.freebies.packs)],['Gems collected',fmt(best.freebies.gems)],['Packs left banked',fmt(best.freebies.banked)]]:[]),...(best?.productionWindow?[['Minimum per real hour',fmt(best.productionWindow.minimumRate)],['Real hours sustained',fmt(best.productionWindow.hours)]]:[]),...(best?.finalFloorProgress?[['Highest unlocked floor',best.finalFloorProgress.highestFloor]]:[]),...(best?.finalUpgradeLevel!=null?[['Final Workshop level',fmt(best.finalUpgradeLevel)]]:[]),...(best?.finalSkillLevel!=null?[['Final skill level',fmt(best.finalSkillLevel)]]:[]),...(best?.finalGeneratorLevel!=null?[]:[['Final damage',fmt(best?.finalDamage)]]),...(best?.finalCombat?[['Expected remaining HP',fmt(best.finalCombat.remainingHealth)]]:[])]);
+ const statusMetric=best?.droneGrade?['Powered time',packTime(best.dronePower.hours)]:['Status',r.status]
+ metrics($('resultMetrics'),[statusMetric,duration('Best',best?.elapsedHours),duration('Greedy',search?.greedy?.elapsedHours),duration('Beam',search?.beam?.elapsedHours),...(best?.finalCoalLevel!=null?[[coalTargets[search.goal.id].name+' rank',fmt(best.finalCoalLevel)]]:[]),...(best?.finalGeneratorLevel!=null?[['Final generator level',fmt(best.finalGeneratorLevel)]]:[]),...(best?.freebies?[['Claim actions',best.freebies.claims],['Packs claimed',fmt(best.freebies.packs)],['Gems collected',fmt(best.freebies.gems)],['Packs left banked',fmt(best.freebies.banked)]]:[]),...(best?.productionWindow?[['Minimum per real hour',fmt(best.productionWindow.minimumRate)],['Real hours sustained',fmt(best.productionWindow.hours)]]:[]),...(best?.finalFloorProgress?[['Highest unlocked floor',best.finalFloorProgress.highestFloor]]:[]),...(best?.finalUpgradeLevel!=null?[['Final Workshop level',fmt(best.finalUpgradeLevel)]]:[]),...(best?.finalSkillLevel!=null?[['Final skill level',fmt(best.finalSkillLevel)]]:[]),...(best?.finalGeneratorLevel!=null?[]:[['Final damage',fmt(best?.finalDamage)]]),...(best?.finalCombat?[['Expected remaining HP',fmt(best.finalCombat.remainingHealth)]]:[])]);
  $('resultEvidence').textContent=best?'Candidate estimates. '+(r.evidence?.limitations??[]).join(' · '):[...(r.readiness?.missing??[]),...(r.readiness?.warnings??[]),...(search?.reason?[search.reason]:search?.diagnostics?.blocked??[])].join(' · ')||'No supported goal-reaching path found within this search.';
  if(best&&r.evidence?.coalTarget)$('resultEvidence').textContent+=' · '+r.evidence.coalTarget.source
  const generator=best?.finalGeneratorLevel!=null
- const columns=generator?['Action','Real time','Elapsed','Resource change',best.dronePower?'Powered · Grade':best.balance?best.balance.resource+' on hand':best.finalCoalLevel!=null?'Progress':'Generator']:['Action','Real time','Floor','Resource change','Damage']
+ const columns=generator?['Action','Real time','Elapsed','Resource change',best.droneGrade?'Powered · Grade · Current XP':best.dronePower?'Powered · Grade':best.balance?best.balance.resource+' on hand':best.finalCoalLevel!=null?'Progress':'Generator']:['Action','Real time','Floor','Resource change','Damage']
  $('steps').querySelectorAll('th').forEach((th,i)=>th.textContent=columns[i])
  const time=best?.freebies||best?.balance||best?.dronePower?packTime:h=>fmt(h)+' h'
  const tbody=$('steps').querySelector('tbody')
@@ -607,7 +620,7 @@ function renderResult(r){
   const action=generator?(s.reason||s.command.type):s.command.type+(s.command.id?' '+s.command.id:s.command.recipe?' '+s.command.recipe:'')+' — '+(s.reason??'')
   const floor=String(s.floorBefore)+' → '+String(s.floorAfter)+(s.unlockedFloor?' · unlocked '+s.unlockedFloor:'')
   const changes=Object.entries(s.changes).map(([k,v])=>(v>0?'+':'')+fmt(v)+' '+k).join(' · ')||'—'
-  const last=best.dronePower?time(s.poweredHours)+' · Grade '+s.grade:best.balance?fmt(s.balanceAfter):s.coalLevel!=null?'Generator '+(s.generatorLevel??best.finalGeneratorLevel)+' · Rank '+s.coalLevel:
+  const last=best.dronePower?time(s.poweredHours)+' · Grade '+s.grade+(best.droneGrade?' · '+fmt(s.gradeXP)+' XP':''):best.balance?fmt(s.balanceAfter):s.coalLevel!=null?'Generator '+(s.generatorLevel??best.finalGeneratorLevel)+' · Rank '+s.coalLevel:
    generator?'Level '+s.generatorLevel:fmt(s.pickaxeDamageBefore)+' → '+fmt(s.pickaxeDamageAfter)
   const progress=best.freebies?last+' · '+fmt(s.bankedAfter)+' banked':last
   for(const v of [action,time(s.durationHours),generator?time(s.elapsedHours):floor,changes,progress])tr.append(el('td',v))

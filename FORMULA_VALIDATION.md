@@ -166,3 +166,15 @@ Fixed grade uses the raw duration from `droneFuelQuote`. Grade progression uses 
 The objective is minimum elapsed time within the search limits. Equal-time candidates favor fewer upgrade purchases, then fewer Fuel items loaded, fewer items crafted and fewer commands. Comparisons use the same starting stock, clock, horizon and reserves. An upgrade-free route can still craft, claim and refuel. No global optimum is guaranteed.
 
 The scenario charges full Fuel with instant active refills. It excludes random fuel savings, suit swaps, buffs, other drones and related production effects. The timer, rounding and XP assumptions remain unverified against live gameplay. See `save:drone.timer` and `clock:drone.power` in `missing-data.json`. The synthetic tests in `drone-power.test.mjs` exercise replay and boundary behavior only.
+
+## 2026-12-17 — Equipped drone grade targets
+
+This integration reuses Drones rev35036, Stats/Drones rev31215, Calculator:DroneGrade rev27293, Floors rev35180 and the Offline rev31039 candidate policy. See `drone-grade.js` for per-suit XP bases, `support-system.js` for earning and refill rules, `drone-power.js` for the estimate and `event-simulator.js` for the actual grade transitions. No new game constants were added.
+
+For a target above the current grade, `droneGradeXPBetween` sums the per-grade requirements from the current grade up to the target. The estimate subtracts current progress once. The required earning time in hours is the remaining XP divided by the XP multiplier and the timer seconds burned per real hour. A target already met requires no additional time. The account path requires a known unlocked cap, current grade and progress, explicit earning modes and the policy for claims and purchases. The listed maximum is only an upper bound on the input cap.
+
+The minimum refill estimate assumes every second of burn earns XP. At each grade, use the loaded timer first, load only whole items needed at that grade, and carry unused seconds into the next grade. Each new item's duration uses the calculator's whole-second floor at the grade of loading. With fixed multipliers and nondecreasing durations, earlier refills cannot reduce this item count. This lower bound can rule out unfunded routes if Gem availability is bounded. It cannot prove that a route fits active windows.
+
+The search also considers batches that cover a useful window before the next active period, including intervening burn without XP. The existing support clock determines each grade event. Power with no XP, XP-earning power, and time without burn remain separate in replay. The search compares saving, production and capacity purchases, supported generator levels and optional pack claims under the same schedule and reserves. It excludes changes to XP and Fuel duration multipliers during the route.
+
+`drone-grade-route.test.mjs` and `tools/browser-smoke.mjs` use synthetic inputs. Offline behavior, exact XP ticks and refill rounding remain provisional. No live-game comparison was run. See `save:drone.timer` and `clock:drone.power`.

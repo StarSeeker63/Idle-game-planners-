@@ -52,7 +52,7 @@ const topics=read('coverage.json').map(({name,id,status,fields,relatedFields=[]}
  }
  if(['Coal','Generators','Fuel','Gem'].includes(name))files.push('generator-balance.test.mjs')
  if(['Drones','Fuel','Generators'].includes(name)){
-  files.push('drone-power.js','drone-panel.js','drone-power.test.mjs','drone-grade.js')
+  files.push('drone-power.js','drone-panel.js','drone-power.test.mjs','drone-grade.js','drone-grade.test.mjs','drone-grade-route.test.mjs')
   relatedFields=[...relatedFields,'coal_fuel_duration_multi','coal_drone_exp_multi']
   if(name==='Drones'){
    files.push('account-import.js','event-simulator.js','autonomous-planner.js','account-prototype.js','experimental.js','tools/browser-smoke.mjs')

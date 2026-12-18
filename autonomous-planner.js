@@ -1,6 +1,6 @@
 // State-dependent action discovery and bounded replay search.
 // Uses the existing simulator; no game mechanics or rates invented here.
-import {powerBill} from './drone-power.js'
+import {gradeBill,powerBill} from './drone-power.js'
 import {coalBill,coalTargets} from './coal-investment.js';
 import {generatorBalanceBill,generatorBill,missingGeneratorPrice,productionTargetWait} from './generator-model.js';
 const valid=x=>typeof x==='number'&&Number.isFinite(x)&&x>=0;
@@ -50,6 +50,7 @@ function comparePowerSpend(a,b){
  return a.commands.length-b.commands.length
 }
 function powerNeed(s,goal,info){
+ if(goal.kind==='droneGrade')return gradeBill(goal.target,s.dronePower,s.support.drones[goal.drone],info.mode==='active'?info.untilBoundary:0)
  return powerBill(goal.target,s.dronePower,s.support.drones[goal.drone],info.supportActions.refuelInfo[goal.drone].secondsPerItem)
 }
 const key=s=>JSON.stringify(s); // all dynamic state, including phase, clocks and wallets
@@ -107,7 +108,8 @@ export function discoverActions(sim,s,goal,{remainingHours=720,reserves={},allow
  for(const reason of info.regularBlockers??[])blocked.push(reason);
  for(const q of info.gemQuotes??[]){if(fit(q.seconds)&&affordable(q.costs))add('gem:'+q.id,[{type:'buyGem',id:q.id}],'Invest Gems in '+q.effect);demand('gem:'+q.id,q.costs);}
  const coalGoal=goal.kind==='coalUpgrade'
- const power=goal.kind==='dronePower'?powerNeed(s,goal,info):null
+ const gradeGoal=goal.kind==='droneGrade'&&!!s.dronePower
+ const power=goal.kind==='dronePower'||gradeGoal?powerNeed(s,goal,info):null
  const generatorGoal=goal.kind==='generatorLevel'||coalGoal
  // Loaded time can finish the route without any more purchases. Let
  // normal event waits split at depletion, grades and offline caps.
@@ -185,6 +187,10 @@ export function discoverActions(sim,s,goal,{remainingHours=720,reserves={},allow
    const quote=info.supportActions.refuelInfo?.[id],counts=new Set();
    if(power&&power.items){
     counts.add(power.items)
+    if(gradeGoal){
+     if(power.windowItems)counts.add(power.windowItems)
+     if(power.minimumItems)demandFuel(power.minimumItems)
+    }
     // A staged craft can power the suit while the last items accrue.
     // Use current output only to select a candidate. The simulator
     // still steps at every schedule, storage and timer boundary.
@@ -283,9 +289,17 @@ export function discoverActions(sim,s,goal,{remainingHours=720,reserves={},allow
    else if(goal.kind==='production'&&goal.hours<=remainingHours&&p.rates[goal.resource]>=goal.target)
     add('sustain:'+goal.resource,[{type:'sustainProduction',resource:goal.resource,target:goal.target,hours:goal.hours}],'Maintain '+goal.resource+' at '+goal.target+' or more per real hour for '+goal.hours+' real hours');
    const burning=power&&p.supportPlan.fuelRates[goal.drone]>0
-   const boundary=Math.min(burning?power.hours:Infinity,remainingHours,p.untilBoundary,p.untilCap>0?p.untilCap:Infinity,p.untilSupport??Infinity,p.untilPush??Infinity,p.untilPassive??Infinity,p.untilLootbug??Infinity,
+   // Grade completion is an event of the support clock. Burn alone may
+   // earn no XP, so a duration estimate must never stop a grade wait.
+   const boundary=Math.min(burning&&!gradeGoal?power.hours:Infinity,remainingHours,p.untilBoundary,p.untilCap>0?p.untilCap:Infinity,p.untilSupport??Infinity,p.untilPush??Infinity,p.untilPassive??Infinity,p.untilLootbug??Infinity,
     info.combat&&!info.combat.expectedDefeated&&info.combat.readyAt>s.elapsedHours?info.combat.readyAt-s.elapsedHours:Infinity);
-   if(boundary>0 && !(goal.kind==='workshop' && [...targets].some(([k,values])=>[...values].some(v=>{const dt=productionTargetWait(p,k,wallet[k],v);return dt>0&&dt<=boundary}))))add('wait:boundary',[{type:'eventWait',maxHours:boundary}],power?(burning?'Run the equipped drone':p.untilCap===0?'Wait for the offline cap to reset':'Wait for the next available action'):boundary===p.untilPush?'Finish clears to unlock floor '+(s.floor+1):'Advance to next schedule, support, cap or cooldown event');
+   if(boundary>0 && !(goal.kind==='workshop' && [...targets].some(([k,values])=>[...values].some(v=>{const dt=productionTargetWait(p,k,wallet[k],v);return dt>0&&dt<=boundary})))){
+    let reason=boundary===p.untilPush?'Finish clears to unlock floor '+(s.floor+1):'Advance to next schedule, support, cap or cooldown event'
+    if(power&&!burning)reason=p.untilCap===0?'Wait for the offline cap to reset':'Wait for the next available action'
+    else if(burning&&gradeGoal)reason=p.supportPlan.gradeRates[goal.drone]>0?'Earn grade XP':'Run without grade XP'
+    else if(burning)reason='Run the equipped drone'
+    add('wait:boundary',[{type:'eventWait',maxHours:boundary}],reason)
+   }
    // Free storage before leaving active play. The last craftable batch
    // may be smaller than the storage limit and the full remaining bill.
    // Query the actual clock so a cycle at the boundary is never spent early.
@@ -340,7 +354,8 @@ export function planAutomatically({sim,goal,depth=16,beamWidth=40,maxTransitions
   if(!valid(v))throw Error('Unknown/invalid reserve '+k)
   if(!enough(sim.wallet(initial)[k],v))return {status:'blocked-by-information',reason:'Initial reserve unavailable '+k,best:null,greedy:null,beam:null}
  }
- const powerGoal=goal.kind==='dronePower'
+ const gradeGoal=goal.kind==='droneGrade'&&!!initial.dronePower
+ const powerGoal=goal.kind==='dronePower'||gradeGoal
  const startBalance=(goal.kind==='resource'||powerGoal)&&initial.support?sim.actionInfo(initial):null
  const balanceGoal=!powerGoal&&startBalance?.coalInfo?.generatorOnly===true
  const acquisition=balanceGoal||powerGoal
@@ -350,18 +365,21 @@ export function planAutomatically({sim,goal,depth=16,beamWidth=40,maxTransitions
   const stop=(status,reason)=>({status,reason,best:null,greedy:null,beam:null})
   let bill
   const refuel=powerGoal?supportActions.refuelInfo[goal.drone]:null
-  // A grade gain can reduce future refill costs. Only the current
-  // refill is mandatory while a grade change is possible.
+  if(gradeGoal&&initial.dronePower.cap===undefined)return stop('blocked-by-information','Grade goals require grade XP progression.')
+  if(gradeGoal&&initialValue<g.target&&!initial.dronePower.canEarn)return stop('blocked-by-information','No scheduled mode earns grade XP. Check the schedule and XP settings.')
+  // An optimistic grade-by-grade bill keeps later, longer refills feasible.
+  // For a duration target, only the next refill is certain while XP can change.
   try{
-   const items=powerGoal?powerNeed(initial,goal,startBalance).items:0
-   const required=powerGoal&&refuel.gradeFuelSeconds!==null?Math.min(1,items):items
+   const need=powerGoal?powerNeed(initial,goal,startBalance):null
+   const items=need?.items??0
+   const required=gradeGoal?need.minimumItems:powerGoal&&refuel.gradeFuelSeconds!==null?Math.min(1,items):items
    const demand=powerGoal?{resource:'Fuel',target:required+(reserves.Fuel??0)}:goal
    bill=generatorBalanceBill(demand,sim.wallet(initial),reserves,supportActions.fuelCosts)
   }
   catch(e){return stop('blocked-by-information',e.message)}
   if(!passive?.canBank&&bill.gemsNeeded>0){
    const short=bill.gemsNeeded-(passive?passive.banked*passive.gemsPerClaim:0)
-   if(short>0)return stop('insufficient-resources',(powerGoal?'Drone power':goal.resource)+' target needs '+short+(short===1?' more Gem':' more Gems')+
+   if(short>0)return stop('insufficient-resources',(gradeGoal?'Drone grade':powerGoal?'Drone power':goal.resource)+' target needs '+short+(short===1?' more Gem':' more Gems')+
     (passive?' after claiming all existing packs. No new packs will bank.':'. Enable Freebie Packs to include Gem income.'))
   }
   // Fuel can be made in repeated batches. Only a single craft has to
@@ -408,7 +426,7 @@ export function planAutomatically({sim,goal,depth=16,beamWidth=40,maxTransitions
  function rank(s){
   if(goal.kind==='skill')return [remaining(s),-s.skillIndex,-sim.wallet(s)['Skill points'],-(sim.wallet(s)['Skill bits']??0),s.elapsedHours]
   if(goal.kind==='contracts'&&s.contracts){const o=sim.actionInfo(s).contractOffer;let short=0;if(o)for(const [k,v] of Object.entries(o.costs))short+=valid(s.balances[k])?Math.max(0,v-s.balances[k])/Math.max(1,v):1;return [remaining(s),short,s.elapsedHours];}
-  if(goal.kind==='droneGrade'&&s.support?.drones[goal.drone])return [remaining(s),-(s.support.drones[goal.drone].gradeXP??0),s.elapsedHours];
+  if(!gradeGoal&&goal.kind==='droneGrade'&&s.support?.drones[goal.drone])return [remaining(s),-(s.support.drones[goal.drone].gradeXP??0),s.elapsedHours];
   if(goal.kind==='floor'&&s.floorProgress)return [remaining(s),-s.floorProgress.clears,s.floor===s.floorProgress.highestFloor?0:1,s.elapsedHours];
   if(goal.kind==='obelisk'&&s.combat)return [s.combat.remainingHealth,s.elapsedHours];
   const info=sim.actionInfo(s);
@@ -417,7 +435,7 @@ export function planAutomatically({sim,goal,depth=16,beamWidth=40,maxTransitions
    const required=power.items+(reserves.Fuel??0)
    const bill=generatorBalanceBill({resource:'Fuel',target:required},wallet,reserves,info.supportActions.fuelCosts)
    const claimable=info.passive?info.passive.banked*info.passive.gemsPerClaim:0
-   const idle=Math.max(0,s.elapsedHours-s.dronePower.hours)
+   const idle=Math.max(0,s.elapsedHours-(gradeGoal?s.dronePower.xpHours:s.dronePower.hours))
    // Estimate overlap between running on current Fuel and earning
    // remaining Coal. Only the event replay determines completion.
    const p=sim.production(s)
